@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Reading - English Learning Demo</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-header">
+            <a href="https://amigoslearn.com">
+                <img src="/logo.png" alt="Amigos Learn Logo" class="header-logo">
+            </a>
+        </div>
+        <header>
+            <h1>🔮 Cold Reading Demonstration</h1>
+            <p class="subtitle">Learn how "psychics" and "mentalists" create seemingly personalized predictions</p>
+            <a href="{{ url_for('main.learn') }}" class="learn-link">📚 What is Cold Reading?</a>
+        </header>
+
+        <div class="card">
+            <h2>Tell Us About Yourself</h2>
+            <p class="description">Answer these questions and receive your "personalized" prediction...</p>
+
+            <!-- Progress indicator -->
+            <div class="progress-indicator">
+                <span class="progress-text">Question <span id="current-question">1</span> of 4</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <form action="{{ url_for('main.predict') }}" method="POST" id="multi-step-form">
+                <!-- Step 1: Name -->
+                <div class="form-step active" data-step="1">
+                    <div class="form-group">
+                        <label for="name">What's your name?</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <button type="button" class="submit-btn next-btn" onclick="nextStep()">Continue ➔</button>
+                </div>
+
+                <!-- Step 2: Age Range -->
+                <div class="form-step" data-step="2">
+                    <div class="form-group">
+                        <label for="age_range">What's your age range?</label>
+                        <select id="age_range" name="age_range" required>
+                            <option value="">Select age range</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="46-55">46-55</option>
+                            <option value="56+">56+</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="submit-btn secondary-btn prev-btn" onclick="prevStep()">← Back</button>
+                        <button type="button" class="submit-btn next-btn" onclick="nextStep()">Continue ➔</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Motivation -->
+                <div class="form-step" data-step="3">
+                    <div class="form-group">
+                        <label for="motivation">What motivates you most in life?</label>
+                        <select id="motivation" name="motivation" required>
+                            <option value="">Choose one</option>
+                            <option value="success">Success and achievement</option>
+                            <option value="relationships">Relationships and connection</option>
+                            <option value="knowledge">Knowledge and learning</option>
+                            <option value="freedom">Freedom and independence</option>
+                            <option value="security">Security and stability</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="submit-btn secondary-btn prev-btn" onclick="prevStep()">← Back</button>
+                        <button type="button" class="submit-btn next-btn" onclick="nextStep()">Continue ➔</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Challenge -->
+                <div class="form-step" data-step="4">
+                    <div class="form-group">
+                        <label for="challenge">What's your biggest challenge right now?</label>
+                        <select id="challenge" name="challenge" required>
+                            <option value="">Choose one</option>
+                            <option value="career">Career decisions</option>
+                            <option value="relationships">Relationship issues</option>
+                            <option value="self-doubt">Self-doubt</option>
+                            <option value="direction">Finding direction in life</option>
+                            <option value="balance">Work-life balance</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="submit-btn secondary-btn prev-btn" onclick="prevStep()">← Back</button>
+                        <button type="submit" class="submit-btn">✨ Reveal My Prediction</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <p>This is an educational tool to demonstrate cold reading techniques used in English.</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateProgress() {
+            document.getElementById('current-question').textContent = currentStep;
+            const progressPercentage = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-fill').style.width = progressPercentage + '%';
+        }
+
+        function showStep(stepNumber) {
+            // Hide all steps
+            const steps = document.querySelectorAll('.form-step');
+            steps.forEach(step => step.classList.remove('active'));
+
+            // Show current step
+            const currentStepElement = document.querySelector(`.form-step[data-step="${stepNumber}"]`);
+            if (currentStepElement) {
+                currentStepElement.classList.add('active');
+            }
+
+            updateProgress();
+        }
+
+        function validateCurrentStep() {
+            const currentStepElement = document.querySelector(`.form-step[data-step="${currentStep}"]`);
+            const inputs = currentStepElement.querySelectorAll('input[required], select[required]');
+
+            for (let input of inputs) {
+                if (!input.value) {
+                    input.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function nextStep() {
+            if (!validateCurrentStep()) {
+                return;
+            }
+
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>

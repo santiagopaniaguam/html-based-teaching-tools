@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Models Academy</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📊 Business Models Academy</h1>
+            <p class="tagline">Master the fundamentals of modern business strategies</p>
+        </div>
+    </header>
+
+    <nav class="tab-navigation">
+        <div class="container">
+            <button class="tab-btn active" data-tab="learn">Learn</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="survey">Survey</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Learn Section -->
+        <section id="learn" class="tab-content active">
+            <div class="intro">
+                <h2>Understanding Business Models</h2>
+                <p>A business model describes how a company creates, delivers, and captures value. Explore the most common and successful business models used by organizations worldwide.</p>
+            </div>
+
+            <div class="models-grid">
+                <!-- Subscription Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>Subscription Model</h3>
+                        <span class="model-icon">🔄</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">Customers pay a recurring fee (monthly/yearly) for continuous access to a product or service.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>Predictable recurring revenue</li>
+                                <li>Long-term customer relationships</li>
+                                <li>Focus on retention and churn reduction</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">Netflix, Spotify, Adobe Creative Cloud, Microsoft 365</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Freemium Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>Freemium Model</h3>
+                        <span class="model-icon">🎁</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">Basic services are free, while premium features require payment.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>Large user base with free tier</li>
+                                <li>Conversion of free users to paid</li>
+                                <li>Viral growth potential</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">Dropbox, LinkedIn, Slack, Canva</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketplace Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>Marketplace Model</h3>
+                        <span class="model-icon">🏪</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">Platform connects buyers and sellers, taking a commission on transactions.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>Network effects (value increases with users)</li>
+                                <li>Transaction-based revenue</li>
+                                <li>Two-sided platform dynamics</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">Airbnb, Uber, eBay, Etsy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E-commerce Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>E-commerce Model</h3>
+                        <span class="model-icon">🛒</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">Selling products directly to consumers online, owning inventory.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>Direct-to-consumer sales</li>
+                                <li>Inventory management</li>
+                                <li>Logistics and fulfillment</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">Amazon, Warby Parker, Casper, Allbirds</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advertising Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>Advertising Model</h3>
+                        <span class="model-icon">📢</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">Free services funded by displaying advertisements to users.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>User attention is the product</li>
+                                <li>Scale is critical</li>
+                                <li>Data-driven targeting</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">Google Search, Facebook, YouTube, Twitter</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SaaS Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>SaaS (Software as a Service)</h3>
+                        <span class="model-icon">☁️</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">Cloud-based software accessed via subscription, typically for businesses.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>Centrally hosted and maintained</li>
+                                <li>Subscription-based pricing</li>
+                                <li>Scalable infrastructure</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">Salesforce, Shopify, HubSpot, Zoom</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Razor and Blades Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>Razor and Blades Model</h3>
+                        <span class="model-icon">🪒</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">Sell the base product cheaply, profit from recurring consumables.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>Low-margin or subsidized base product</li>
+                                <li>High-margin consumables</li>
+                                <li>Customer lock-in</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">Gillette razors, Nespresso, printers and ink cartridges</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Franchise Model -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <h3>Franchise Model</h3>
+                        <span class="model-icon">🏢</span>
+                    </div>
+                    <div class="model-content">
+                        <p class="model-description">License brand and business system to independent operators for fees and royalties.</p>
+                        <div class="model-details">
+                            <h4>Key Characteristics:</h4>
+                            <ul>
+                                <li>Rapid geographic expansion</li>
+                                <li>Franchisee investment</li>
+                                <li>Standardized operations</li>
+                            </ul>
+                            <h4>Examples:</h4>
+                            <p class="examples">McDonald's, Subway, 7-Eleven, Anytime Fitness</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <h2>Test Your Knowledge</h2>
+                <p class="quiz-intro">Answer these questions to assess your understanding of business models.</p>
+
+                <div id="quiz-questions">
+                    <!-- Question 1 -->
+                    <div class="question-card">
+                        <h3>Question 1</h3>
+                        <p class="question-text">Which business model is characterized by offering basic services for free while charging for premium features?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="a">
+                                <span>Subscription Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="b">
+                                <span>Freemium Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="c">
+                                <span>Advertising Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="d">
+                                <span>Marketplace Model</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="question-card">
+                        <h3>Question 2</h3>
+                        <p class="question-text">Airbnb and Uber are examples of which business model?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="a">
+                                <span>E-commerce Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="b">
+                                <span>SaaS Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="c">
+                                <span>Marketplace Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="d">
+                                <span>Franchise Model</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="question-card">
+                        <h3>Question 3</h3>
+                        <p class="question-text">What is the primary revenue source for the advertising business model?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="a">
+                                <span>Subscription fees from users</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="b">
+                                <span>Displaying ads to users</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="c">
+                                <span>Transaction commissions</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="d">
+                                <span>Product sales</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="question-card">
+                        <h3>Question 4</h3>
+                        <p class="question-text">Which business model involves selling a base product cheaply and profiting from consumables?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a">
+                                <span>Subscription Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b">
+                                <span>Razor and Blades Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c">
+                                <span>Freemium Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="d">
+                                <span>Franchise Model</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="question-card">
+                        <h3>Question 5</h3>
+                        <p class="question-text">Netflix and Spotify primarily use which business model?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="a">
+                                <span>Subscription Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="b">
+                                <span>Advertising Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="c">
+                                <span>E-commerce Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="d">
+                                <span>Marketplace Model</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="question-card">
+                        <h3>Question 6</h3>
+                        <p class="question-text">What is a key characteristic of the SaaS business model?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q6" value="a">
+                                <span>Physical product delivery</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="b">
+                                <span>Cloud-based software accessed via subscription</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="c">
+                                <span>One-time purchase of software</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="d">
+                                <span>Free service funded by ads</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="question-card">
+                        <h3>Question 7</h3>
+                        <p class="question-text">Which model benefits most from network effects?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q7" value="a">
+                                <span>E-commerce Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="b">
+                                <span>Subscription Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="c">
+                                <span>Marketplace Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="d">
+                                <span>Razor and Blades Model</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 8 -->
+                    <div class="question-card">
+                        <h3>Question 8</h3>
+                        <p class="question-text">McDonald's expansion strategy primarily uses which business model?</p>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q8" value="a">
+                                <span>Subscription Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="b">
+                                <span>Marketplace Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="c">
+                                <span>Franchise Model</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="d">
+                                <span>SaaS Model</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="submit-quiz" class="submit-btn">Submit Quiz</button>
+
+                <div id="quiz-results" class="quiz-results hidden">
+                    <h3>Your Results</h3>
+                    <div class="score-display">
+                        <span class="score-number" id="score">0</span>
+                        <span class="score-total">/ 8</span>
+                    </div>
+                    <p class="score-message" id="score-message"></p>
+                    <button id="retake-quiz" class="retake-btn">Retake Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Survey Section -->
+        <section id="survey" class="tab-content">
+            <div class="survey-container">
+                <h2>Find Your Perfect Business Model</h2>
+                <p class="survey-intro">Answer a few questions about your business idea, and we'll recommend the best business model for you.</p>
+
+                <form id="survey-form">
+                    <!-- Question 1: Business Type -->
+                    <div class="survey-question">
+                        <h3>1. What type of product or service are you offering?</h3>
+                        <div class="survey-options">
+                            <label class="survey-option">
+                                <input type="radio" name="productType" value="physical">
+                                <div class="option-content">
+                                    <span class="option-title">Physical Products</span>
+                                    <span class="option-desc">Tangible goods that need to be manufactured and shipped</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="productType" value="digital">
+                                <div class="option-content">
+                                    <span class="option-title">Digital Products/Software</span>
+                                    <span class="option-desc">Software, apps, or digital content</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="productType" value="service">
+                                <div class="option-content">
+                                    <span class="option-title">Services</span>
+                                    <span class="option-desc">Professional services, consulting, or labor</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="productType" value="platform">
+                                <div class="option-content">
+                                    <span class="option-title">Platform/Marketplace</span>
+                                    <span class="option-desc">Connect buyers and sellers or service providers</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2: Revenue Preference -->
+                    <div class="survey-question">
+                        <h3>2. How do you prefer to generate revenue?</h3>
+                        <div class="survey-options">
+                            <label class="survey-option">
+                                <input type="radio" name="revenue" value="recurring">
+                                <div class="option-content">
+                                    <span class="option-title">Recurring Payments</span>
+                                    <span class="option-desc">Customers pay regularly (monthly/yearly)</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="revenue" value="onetime">
+                                <div class="option-content">
+                                    <span class="option-title">One-Time Purchases</span>
+                                    <span class="option-desc">Customers pay once per transaction</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="revenue" value="commission">
+                                <div class="option-content">
+                                    <span class="option-title">Transaction Fees</span>
+                                    <span class="option-desc">Take a percentage of each transaction</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="revenue" value="ads">
+                                <div class="option-content">
+                                    <span class="option-title">Advertising</span>
+                                    <span class="option-desc">Free service funded by displaying ads</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3: Customer Acquisition -->
+                    <div class="survey-question">
+                        <h3>3. What's your customer acquisition strategy?</h3>
+                        <div class="survey-options">
+                            <label class="survey-option">
+                                <input type="radio" name="acquisition" value="viral">
+                                <div class="option-content">
+                                    <span class="option-title">Viral/Word of Mouth</span>
+                                    <span class="option-desc">Users invite others and spread organically</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="acquisition" value="direct">
+                                <div class="option-content">
+                                    <span class="option-title">Direct Sales/Marketing</span>
+                                    <span class="option-desc">Active outreach and paid advertising</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="acquisition" value="partnerships">
+                                <div class="option-content">
+                                    <span class="option-title">Partnerships/Licensing</span>
+                                    <span class="option-desc">Partner with others to expand reach</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="acquisition" value="organic">
+                                <div class="option-content">
+                                    <span class="option-title">Organic/Content Marketing</span>
+                                    <span class="option-desc">SEO, content, and inbound marketing</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 4: Initial Investment -->
+                    <div class="survey-question">
+                        <h3>4. Are you willing to offer free access initially?</h3>
+                        <div class="survey-options">
+                            <label class="survey-option">
+                                <input type="radio" name="freeAccess" value="yes">
+                                <div class="option-content">
+                                    <span class="option-title">Yes, Free Tier</span>
+                                    <span class="option-desc">Offer free version to build user base</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="freeAccess" value="trial">
+                                <div class="option-content">
+                                    <span class="option-title">Free Trial Only</span>
+                                    <span class="option-desc">Limited time free access</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="freeAccess" value="no">
+                                <div class="option-content">
+                                    <span class="option-title">No, Paid from Start</span>
+                                    <span class="option-desc">Customers pay from day one</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 5: Scalability -->
+                    <div class="survey-question">
+                        <h3>5. What's your growth priority?</h3>
+                        <div class="survey-options">
+                            <label class="survey-option">
+                                <input type="radio" name="growth" value="userbase">
+                                <div class="option-content">
+                                    <span class="option-title">Massive User Base</span>
+                                    <span class="option-desc">Focus on getting many users first</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="growth" value="revenue">
+                                <div class="option-content">
+                                    <span class="option-title">Immediate Revenue</span>
+                                    <span class="option-desc">Generate income from day one</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="growth" value="geographic">
+                                <div class="option-content">
+                                    <span class="option-title">Geographic Expansion</span>
+                                    <span class="option-desc">Expand to multiple locations quickly</span>
+                                </div>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="growth" value="retention">
+                                <div class="option-content">
+                                    <span class="option-title">Customer Retention</span>
+                                    <span class="option-desc">Build long-term customer relationships</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-survey" class="submit-btn">Get My Recommendation</button>
+                </form>
+
+                <div id="survey-results" class="survey-results hidden">
+                    <div class="recommendation-card">
+                        <h3>Recommended Business Model</h3>
+                        <div class="recommended-model">
+                            <span class="rec-icon" id="rec-icon"></span>
+                            <h2 id="rec-model-name"></h2>
+                        </div>
+                        <p class="rec-description" id="rec-description"></p>
+
+                        <div class="rec-details">
+                            <h4>Why This Model Fits:</h4>
+                            <ul id="rec-reasons"></ul>
+                        </div>
+
+                        <div class="rec-next-steps">
+                            <h4>Next Steps:</h4>
+                            <ul id="rec-steps"></ul>
+                        </div>
+
+                        <div class="rec-examples">
+                            <h4>Successful Examples:</h4>
+                            <p id="rec-examples-text"></p>
+                        </div>
+
+                        <button id="retake-survey" class="retake-btn">Take Survey Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Business Models Academy. Learn. Practice. Master.</p>
+        </div>
+</footer>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

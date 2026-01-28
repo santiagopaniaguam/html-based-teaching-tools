@@ -1,0 +1,130 @@
+
+📱 ESL Activities for the "Offline QR" Tool
+Concept: Transforming the QR code into a "Digital Scratch-Off Card." Core Mechanic: The teacher types text, clicks "Hide," and the students must scan to reveal the information. This creates a gap between finding the info and using it, which promotes memory retention and engagement.
+
+1. The "Modern" Running Dictation
+A high-energy activity combining reading, memory, and speaking.
+
+Level: All Levels
+
+Skill: Reading, Speaking, Listening, Writing
+
+Setup: Print 5–10 generated codes containing sentences. Stick them on the walls outside the classroom or in the hallway.
+
+The Flow:
+
+Students work in pairs: The Runner and The Scribe.
+
+The Runner runs to a code, scans it, and reads the sentence silently.
+
+Constraint: They cannot take a photo or screenshot. They must memorize the sentence.
+
+They run back to The Scribe and dictate the sentence.
+
+The pair swaps roles after 3 sentences.
+
+Why it works: The app's "Hide" feature ensures the text isn't visible on the wall to the naked eye. It forces interaction.
+
+2. The "Private" Grammar Check (Low Anxiety)
+A psychological approach to error correction that reduces classroom embarrassment.
+
+Level: Beginner / Intermediate
+
+Skill: Grammar, Self-Correction
+
+Setup: Create a worksheet with fill-in-the-blank questions (e.g., Past Tense Irregulars). Place a small QR code next to each question containing the correct answer.
+
+The Flow:
+
+Students attempt to answer the questions on their own first.
+
+When finished, they scan the code to reveal the answer key for that specific question.
+
+If they are wrong, they correct it privately.
+
+Psychological Benefit: This builds self-esteem. Students are not waiting for the teacher's "red pen"; they are self-regulating their learning in a safe environment.
+
+3. Mystery Role-Play Roulette
+Encourages improvisation and prevents over-rehearsing.
+
+Level: Intermediate / Advanced
+
+Skill: Speaking, Improvisation
+
+Setup: Generate codes containing specific emotions or conflicting secret goals.
+
+Example A: "You are angry because the other person owes you money."
+
+Example B: "You are shy and want to borrow a pen."
+
+The Flow:
+
+Two students come to the front.
+
+Student A scans Code A; Student B scans Code B. Only they see their own prompt.
+
+They must start a conversation immediately.
+
+The rest of the class must guess the "Secret Context" based on the tone and vocabulary used.
+
+4. "Draw What You Read"
+Testing comprehension without using translation.
+
+Level: Beginner / Young Learners
+
+Skill: Reading Comprehension, Vocabulary
+
+Setup: Generate codes with descriptive sentences involving shapes, colors, or prepositions of place.
+
+Example: "A blue triangle is on top of a red square. To the right, there is a small sun."
+
+The Flow:
+
+Student scans the code.
+
+They must draw exactly what the text describes on a whiteboard.
+
+The class scans the code afterward to verify if the drawing matches the text.
+
+5. Pronunciation "Secret Agent"
+Focusing on phonics and intonation in a private setting.
+
+Level: All Levels
+
+Skill: Pronunciation, Phonics
+
+Setup: Generate codes with difficult minimal pairs or tongue twisters.
+
+Example: "Sheep should sleep in a shed."
+
+The Flow:
+
+Hand a printed code card to a student.
+
+They scan it and practice whispering the phrase to themselves until they feel confident.
+
+Output: They record a voice note sending it to the teacher, OR they whisper it to a partner who must write down exactly what they heard.
+
+6. The "Physical" Story Tree (Hierarchy Flow)
+A physical "Choose Your Own Adventure" using classroom space.
+
+Level: Intermediate
+
+Skill: Logic, Reading, Conditional phrasing
+
+Setup: You create a branching story using multiple codes.
+
+The Flow:
+
+Start (Code 1 on the whiteboard): Scans to read: "You are in a dark forest. To go North, scan the code by the window. To go South, scan the code by the door."
+
+Branch A (Window Code): "You find a river. To swim, scan the Teacher's Desk. To build a raft, scan the Bookshelf."
+
+Students physically move around the room following the narrative branches.
+
+Why it works: It turns a reading exercise into a kinesthetic logic puzzle (similar to the hierarchy maps you enjoy creating).
+
+Teacher Tips for this App:
+No Internet Required: Remind students they don't need Wi-Fi. Just the camera app (or a generic QR scanner app) works, as the text is embedded in the code.
+
+Airplane Mode: This is great for "distraction-free" lessons. Ask students to put phones in Airplane Mode; the scanner will still work.

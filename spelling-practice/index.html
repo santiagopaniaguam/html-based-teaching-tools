@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spelling Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0d1f33 100%);
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode .container {
+            background: #2c3e50;
+            color: #ecf0f1;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #4A90E2;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(74, 144, 226, 0.5);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #5dade2;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4A90E2;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode h1 {
+            color: #5dade2;
+        }
+
+        .progress {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .progress {
+            color: #bdc3c7;
+        }
+
+        .meaning {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #4A90E2;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .meaning {
+            background: #34495e;
+            border-left-color: #5dade2;
+        }
+
+        .meaning-text {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .meaning-text {
+            color: #ecf0f1;
+        }
+
+        .word-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            min-height: 80px;
+        }
+
+        .letter-box {
+            width: 50px;
+            height: 60px;
+            border: 2px solid #4A90E2;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .letter-box {
+            background: #34495e;
+            color: #ecf0f1;
+            border-color: #5dade2;
+        }
+
+        .letter-box.gap {
+            background: #fff;
+        }
+
+        body.dark-mode .letter-box.gap {
+            background: #2c3e50;
+        }
+
+        .letter-box input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #4A90E2;
+            background: transparent;
+            outline: none;
+            text-transform: lowercase;
+        }
+
+        body.dark-mode .letter-box input {
+            color: #5dade2;
+        }
+
+        .letter-box.correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+
+        body.dark-mode .letter-box.correct {
+            background: #2e7d32;
+            border-color: #66bb6a;
+        }
+
+        .letter-box.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+            animation: shake 0.3s;
+        }
+
+        body.dark-mode .letter-box.incorrect {
+            background: #c62828;
+            border-color: #e57373;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-check {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .btn-check:hover {
+            background: #357ABD;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        body.dark-mode .btn-check {
+            background: #5dade2;
+        }
+
+        body.dark-mode .btn-check:hover {
+            background: #3498db;
+        }
+
+        .btn-show {
+            background: #64b5f6;
+            color: white;
+        }
+
+        .btn-show:hover {
+            background: #42a5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 181, 246, 0.4);
+        }
+
+        body.dark-mode .btn-show {
+            background: #1976d2;
+        }
+
+        body.dark-mode .btn-show:hover {
+            background: #1565c0;
+        }
+
+        .btn-next {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-next:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        body.dark-mode .btn-next {
+            background: #66bb6a;
+        }
+
+        body.dark-mode .btn-next:hover {
+            background: #4caf50;
+        }
+
+        .feedback {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            min-height: 30px;
+            transition: color 0.3s ease;
+        }
+
+        .feedback.correct {
+            color: #4caf50;
+        }
+
+        body.dark-mode .feedback.correct {
+            color: #66bb6a;
+        }
+
+        .feedback.incorrect {
+            color: #f44336;
+        }
+
+        body.dark-mode .feedback.incorrect {
+            color: #e57373;
+        }
+
+        .score {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .score {
+            color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        <h1>Spelling Practice</h1>
+        <div class="progress">Word <span id="current">1</span> of <span id="total">200</span></div>
+
+        <div class="meaning">
+            <div class="meaning-text" id="meaning"></div>
+        </div>
+
+        <div class="word-container" id="wordContainer"></div>
+
+        <div class="buttons">
+            <button class="btn-check" onclick="checkAnswer()">Check</button>
+            <button class="btn-show" onclick="showAnswer()">Show Answer</button>
+            <button class="btn-next" onclick="nextWord()">Next Word</button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+        <div class="score">Score: <span id="score">0</span> / <span id="attempts">0</span></div>
+    </div>
+
+    <script>
+        const words = [
+            { word: "accommodation", meaning: "A place to live or stay, especially temporarily" },
+            { word: "acknowledge", meaning: "To accept or admit the existence or truth of something" },
+            { word: "acquaintance", meaning: "A person one knows slightly, but who is not a close friend" },
+            { word: "acquire", meaning: "To gain possession of something" },
+            { word: "amateur", meaning: "A person who engages in an activity for pleasure rather than professionally" },
+            { word: "apparent", meaning: "Clearly visible or understood; obvious" },
+            { word: "argument", meaning: "A reason or set of reasons given to support an idea" },
+            { word: "arrangement", meaning: "The action or process of organizing or being organized" },
+            { word: "assassination", meaning: "The murder of an important person for political reasons" },
+            { word: "atheist", meaning: "A person who disbelieves in the existence of God" },
+            { word: "beginning", meaning: "The point in time or space at which something starts" },
+            { word: "believe", meaning: "To accept something as true or feel sure of its truth" },
+            { word: "bicycle", meaning: "A vehicle with two wheels that you ride by pushing pedals" },
+            { word: "brief", meaning: "Of short duration or distance" },
+            { word: "business", meaning: "A person's regular occupation or trade" },
+            { word: "calendar", meaning: "A chart showing the days, weeks, and months of a year" },
+            { word: "campaign", meaning: "An organized course of action to achieve a goal" },
+            { word: "candidate", meaning: "A person who applies for a job or is nominated for election" },
+            { word: "category", meaning: "A class or division of things regarded as having common characteristics" },
+            { word: "cemetery", meaning: "A burial ground; a graveyard" },
+            { word: "certain", meaning: "Known for sure; established beyond doubt" },
+            { word: "characteristic", meaning: "A feature or quality belonging typically to a person or thing" },
+            { word: "colleague", meaning: "A person with whom one works in a profession" },
+            { word: "column", meaning: "A vertical arrangement of items or a pillar" },
+            { word: "committee", meaning: "A group appointed for a specific function" },
+            { word: "conscience", meaning: "An inner feeling as to the rightness of one's behavior" },
+            { word: "conscious", meaning: "Aware of and responding to one's surroundings" },
+            { word: "consensus", meaning: "General agreement among a group" },
+            { word: "convenient", meaning: "Fitting in well with a person's needs or plans" },
+            { word: "correspondence", meaning: "Letters sent or received; communication by exchange of letters" },
+            { word: "curiosity", meaning: "A strong desire to know or learn something" },
+            { word: "definitely", meaning: "Without doubt; certainly" },
+            { word: "description", meaning: "A spoken or written account of something" },
+            { word: "desperate", meaning: "Feeling or showing a hopeless sense of urgency" },
+            { word: "development", meaning: "The process of growing or causing something to grow" },
+            { word: "dictionary", meaning: "A book that lists the words of a language with their meanings" },
+            { word: "difference", meaning: "The state or quality of being unlike or distinct" },
+            { word: "disappear", meaning: "To cease to be visible; to vanish" },
+            { word: "disappoint", meaning: "To fail to fulfill the hopes or expectations of someone" },
+            { word: "discipline", meaning: "Training to obey rules or a code of behavior" },
+            { word: "embarrass", meaning: "To cause to feel awkward or ashamed" },
+            { word: "environment", meaning: "The surroundings or conditions in which something exists" },
+            { word: "equipment", meaning: "The tools or apparatus needed for a particular purpose" },
+            { word: "exaggerate", meaning: "To represent something as greater than it really is" },
+            { word: "excellent", meaning: "Extremely good; outstanding" },
+            { word: "existence", meaning: "The fact or state of living or being real" },
+            { word: "experience", meaning: "Practical contact with events or facts" },
+            { word: "experiment", meaning: "A scientific test to discover or prove something" },
+            { word: "extraordinary", meaning: "Very unusual or remarkable" },
+            { word: "familiar", meaning: "Well known from long association" },
+            { word: "February", meaning: "The second month of the year" },
+            { word: "foreign", meaning: "Of or from a country other than one's own" },
+            { word: "forty", meaning: "The number equivalent to four tens; 40" },
+            { word: "forward", meaning: "In the direction that one is facing or traveling" },
+            { word: "friend", meaning: "A person with whom one has a bond of mutual affection" },
+            { word: "government", meaning: "The group of people who control a country" },
+            { word: "grammar", meaning: "The rules of a language governing word forms and combinations" },
+            { word: "guarantee", meaning: "A formal promise that something will happen or be done" },
+            { word: "guard", meaning: "To watch over and protect from harm" },
+            { word: "happened", meaning: "Past tense of happen; took place or occurred" },
+            { word: "harass", meaning: "To subject someone to aggressive pressure or intimidation" },
+            { word: "height", meaning: "The measurement of someone or something from base to top" },
+            { word: "hierarchy", meaning: "A system of ranking people or things one above another" },
+            { word: "humorous", meaning: "Causing laughter or amusement; funny" },
+            { word: "ignorance", meaning: "Lack of knowledge or information" },
+            { word: "imaginary", meaning: "Existing only in the imagination; not real" },
+            { word: "immediately", meaning: "At once; instantly" },
+            { word: "incidentally", meaning: "Used to introduce a point not directly connected to the topic" },
+            { word: "independent", meaning: "Free from outside control; self-governing" },
+            { word: "intelligence", meaning: "The ability to acquire and apply knowledge and skills" },
+            { word: "interrupt", meaning: "To stop the continuous progress of something" },
+            { word: "irresistible", meaning: "Too attractive or tempting to resist" },
+            { word: "knowledge", meaning: "Facts and information acquired through experience or education" },
+            { word: "laboratory", meaning: "A room or building for scientific experiments and research" },
+            { word: "leisure", meaning: "Free time; time spent not working" },
+            { word: "library", meaning: "A building containing books available for borrowing or reference" },
+            { word: "license", meaning: "Official permission to do or own something" },
+            { word: "lightning", meaning: "The flash of light during a thunderstorm" },
+            { word: "maintenance", meaning: "The process of keeping something in good condition" },
+            { word: "maneuver", meaning: "A movement requiring skill and care" },
+            { word: "mathematics", meaning: "The study of numbers, quantities, and shapes" },
+            { word: "medieval", meaning: "Relating to the Middle Ages" },
+            { word: "millennium", meaning: "A period of one thousand years" },
+            { word: "miniature", meaning: "A thing that is much smaller than normal" },
+            { word: "mischievous", meaning: "Causing trouble in a playful way" },
+            { word: "misspell", meaning: "To spell a word incorrectly" },
+            { word: "mysterious", meaning: "Difficult to understand or explain; puzzling" },
+            { word: "necessary", meaning: "Required to be done or achieved; essential" },
+            { word: "neighbor", meaning: "A person living next door or near another" },
+            { word: "nervous", meaning: "Easily agitated or worried" },
+            { word: "noticeable", meaning: "Easily seen or noticed; clear or apparent" },
+            { word: "occasion", meaning: "A particular time or event" },
+            { word: "occurred", meaning: "Past tense of occur; happened or took place" },
+            { word: "occurrence", meaning: "An incident or event" },
+            { word: "official", meaning: "Relating to an authority or public body" },
+            { word: "opportunity", meaning: "A favorable time or situation for doing something" },
+            { word: "original", meaning: "Present from the beginning; first or earliest" },
+            { word: "parallel", meaning: "Lines that run side by side and never meet" },
+            { word: "particular", meaning: "Used to emphasize that something is specific" },
+            { word: "pavilion", meaning: "A building used for sports or entertainment" },
+            { word: "permanent", meaning: "Lasting or intended to last indefinitely" },
+            { word: "perseverance", meaning: "Persistence in doing something despite difficulty" },
+            { word: "personnel", meaning: "People employed in an organization" },
+            { word: "persuade", meaning: "To cause someone to do something through reasoning" },
+            { word: "physical", meaning: "Relating to the body or material things" },
+            { word: "physician", meaning: "A person qualified to practice medicine; a doctor" },
+            { word: "piece", meaning: "A portion of something; a part" },
+            { word: "playwright", meaning: "A person who writes plays" },
+            { word: "pneumonia", meaning: "A lung inflammation caused by infection" },
+            { word: "politician", meaning: "A person engaged in politics, especially as a profession" },
+            { word: "possession", meaning: "The state of having or owning something" },
+            { word: "practically", meaning: "Nearly; almost; in a practical manner" },
+            { word: "prairie", meaning: "A large open area of grassland" },
+            { word: "precede", meaning: "To come before in time or order" },
+            { word: "prejudice", meaning: "Preconceived opinion not based on reason or experience" },
+            { word: "privilege", meaning: "A special right or advantage granted to a person or group" },
+            { word: "probably", meaning: "Almost certainly; likely" },
+            { word: "professor", meaning: "A university teacher of the highest rank" },
+            { word: "pronunciation", meaning: "The way in which a word is pronounced" },
+            { word: "psychology", meaning: "The scientific study of the human mind" },
+            { word: "publicly", meaning: "In a way that is open to public view" },
+            { word: "questionnaire", meaning: "A set of questions for gathering information" },
+            { word: "receipt", meaning: "A written acknowledgment of having received something" },
+            { word: "receive", meaning: "To be given or presented with something" },
+            { word: "recognize", meaning: "To identify from having encountered before" },
+            { word: "recommend", meaning: "To suggest as being good or suitable" },
+            { word: "reference", meaning: "The action of mentioning something" },
+            { word: "referred", meaning: "Past tense of refer; mentioned or alluded to" },
+            { word: "relevant", meaning: "Closely connected to the matter at hand" },
+            { word: "religious", meaning: "Relating to or believing in a religion" },
+            { word: "remember", meaning: "To have in or be able to bring to one's mind" },
+            { word: "repetition", meaning: "The action of repeating something" },
+            { word: "restaurant", meaning: "A place where people pay to sit and eat meals" },
+            { word: "rhythm", meaning: "A strong, regular repeated pattern of sound or movement" },
+            { word: "ridiculous", meaning: "Deserving or inviting mockery; absurd" },
+            { word: "sacrifice", meaning: "An act of giving up something valued for something else" },
+            { word: "schedule", meaning: "A plan for carrying out tasks at specific times" },
+            { word: "scissors", meaning: "A cutting instrument with two blades" },
+            { word: "separate", meaning: "Forming a unit apart or by itself" },
+            { word: "sergeant", meaning: "A rank of police or military officer" },
+            { word: "similar", meaning: "Having a resemblance in appearance or nature" },
+            { word: "sincerely", meaning: "In a genuine and honest manner" },
+            { word: "society", meaning: "The community of people living together" },
+            { word: "soldier", meaning: "A person who serves in an army" },
+            { word: "souvenir", meaning: "A thing kept as a reminder of a place or event" },
+            { word: "specific", meaning: "Clearly defined or identified; precise" },
+            { word: "strength", meaning: "The quality of being physically strong" },
+            { word: "successful", meaning: "Accomplishing a desired aim or result" },
+            { word: "sufficient", meaning: "Enough; adequate for the purpose" },
+            { word: "surprise", meaning: "An unexpected or astonishing event" },
+            { word: "technique", meaning: "A way of carrying out a particular task" },
+            { word: "temperature", meaning: "The degree of heat present in a substance" },
+            { word: "temporary", meaning: "Lasting for only a limited period of time" },
+            { word: "thorough", meaning: "Complete with attention to every detail" },
+            { word: "thought", meaning: "An idea or opinion produced by thinking" },
+            { word: "throughout", meaning: "In every part of; all the way through" },
+            { word: "tomorrow", meaning: "The day after today" },
+            { word: "tongue", meaning: "The organ in the mouth used for tasting and speaking" },
+            { word: "tragedy", meaning: "An event causing great suffering or destruction" },
+            { word: "transferred", meaning: "Past tense of transfer; moved from one place to another" },
+            { word: "truly", meaning: "In a truthful way; genuinely" },
+            { word: "Tuesday", meaning: "The day of the week following Monday" },
+            { word: "twelfth", meaning: "The ordinal number 12 in a sequence" },
+            { word: "tyranny", meaning: "Cruel and oppressive government or rule" },
+            { word: "undoubtedly", meaning: "Without doubt; certainly" },
+            { word: "unfortunately", meaning: "Used to express regret or disappointment" },
+            { word: "unique", meaning: "Being the only one of its kind; unlike anything else" },
+            { word: "until", meaning: "Up to the point in time or the event mentioned" },
+            { word: "unusual", meaning: "Not habitually occurring; remarkable or interesting" },
+            { word: "vacuum", meaning: "A space entirely devoid of matter" },
+            { word: "valuable", meaning: "Worth a great deal of money; extremely useful" },
+            { word: "variety", meaning: "The quality of being different or diverse" },
+            { word: "various", meaning: "Different from one another; diverse" },
+            { word: "vegetable", meaning: "A plant used as food" },
+            { word: "vehicle", meaning: "A thing used for transporting people or goods" },
+            { word: "vicious", meaning: "Deliberately cruel or violent" },
+            { word: "villain", meaning: "A bad person in a story or real life" },
+            { word: "Wednesday", meaning: "The day of the week following Tuesday" },
+            { word: "weird", meaning: "Strange or unusual; odd" },
+            { word: "welcome", meaning: "To greet someone in a friendly way" },
+            { word: "whether", meaning: "Expressing a doubt or choice between alternatives" },
+            { word: "which", meaning: "Used to ask for information specifying one or more from a set" },
+            { word: "writing", meaning: "The activity of creating written work" },
+            { word: "yacht", meaning: "A medium-sized sailboat or motorboat" },
+            { word: "achieve", meaning: "To successfully reach a desired objective" },
+            { word: "ancient", meaning: "Belonging to the very distant past" },
+            { word: "announce", meaning: "To make a public declaration about something" },
+            { word: "appropriate", meaning: "Suitable or proper in the circumstances" },
+            { word: "basically", meaning: "In the most essential respects; fundamentally" },
+            { word: "beautiful", meaning: "Pleasing the senses or mind aesthetically" },
+            { word: "because", meaning: "For the reason that; since" },
+            { word: "boundary", meaning: "A line that marks the limits of an area" },
+            { word: "brilliant", meaning: "Exceptionally clever or talented" },
+            { word: "Caribbean", meaning: "Relating to the Caribbean Sea and its islands" },
+            { word: "challenge", meaning: "A task that tests someone's abilities" },
+            { word: "chocolate", meaning: "A sweet food made from cacao beans" },
+            { word: "communicate", meaning: "To share or exchange information" },
+            { word: "community", meaning: "A group of people living in the same place" },
+            { word: "completely", meaning: "Totally; in every way or as much as possible" },
+            { word: "conscience", meaning: "Inner sense of right and wrong" }
+        ];
+
+        let currentWordIndex = 0;
+        let score = 0;
+        let attempts = 0;
+        let currentWord = {};
+        let inputs = [];
+        let answerChecked = false;
+
+        // Shuffle the words array on page load
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        const shuffledWords = shuffleArray(words);
+
+        function createGaps(word) {
+            const wordLength = word.length;
+            const numGaps = Math.max(2, Math.floor(wordLength * 0.4));
+            const gapPositions = new Set();
+
+            while (gapPositions.size < numGaps) {
+                gapPositions.add(Math.floor(Math.random() * wordLength));
+            }
+
+            return Array.from(gapPositions).sort((a, b) => a - b);
+        }
+
+        function displayWord() {
+            currentWord = shuffledWords[currentWordIndex];
+            const gapPositions = createGaps(currentWord.word);
+            answerChecked = false;
+
+            document.getElementById('meaning').textContent = currentWord.meaning;
+            document.getElementById('current').textContent = currentWordIndex + 1;
+            document.getElementById('total').textContent = shuffledWords.length;
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+
+            const container = document.getElementById('wordContainer');
+            container.innerHTML = '';
+            inputs = [];
+
+            for (let i = 0; i < currentWord.word.length; i++) {
+                const letterBox = document.createElement('div');
+                letterBox.className = 'letter-box';
+
+                if (gapPositions.includes(i)) {
+                    letterBox.classList.add('gap');
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.maxLength = 1;
+                    input.dataset.correctLetter = currentWord.word[i];
+                    input.dataset.position = i;
+
+                    input.addEventListener('input', function(e) {
+                        const value = e.target.value.toLowerCase();
+                        if (value && inputs[inputs.indexOf(input) + 1]) {
+                            inputs[inputs.indexOf(input) + 1].focus();
+                        }
+                    });
+
+                    input.addEventListener('keydown', function(e) {
+                        if (e.key === 'Backspace' && !e.target.value && inputs[inputs.indexOf(input) - 1]) {
+                            inputs[inputs.indexOf(input) - 1].focus();
+                        }
+                        if (e.key === 'Enter') {
+                            handleEnterKey();
+                        }
+                    });
+
+                    letterBox.appendChild(input);
+                    inputs.push(input);
+                } else {
+                    letterBox.textContent = currentWord.word[i];
+                }
+
+                container.appendChild(letterBox);
+            }
+
+            if (inputs.length > 0) {
+                inputs[0].focus();
+            }
+        }
+
+        function checkAnswer() {
+            let allCorrect = true;
+
+            inputs.forEach(input => {
+                const letterBox = input.parentElement;
+                const userLetter = input.value.toLowerCase();
+                const correctLetter = input.dataset.correctLetter.toLowerCase();
+
+                letterBox.classList.remove('correct', 'incorrect');
+
+                if (userLetter === correctLetter) {
+                    letterBox.classList.add('correct');
+                } else {
+                    letterBox.classList.add('incorrect');
+                    allCorrect = false;
+                }
+            });
+
+            attempts++;
+            document.getElementById('attempts').textContent = attempts;
+
+            const feedback = document.getElementById('feedback');
+            if (allCorrect) {
+                score++;
+                document.getElementById('score').textContent = score;
+                feedback.textContent = 'Correct! Well done!';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = 'Not quite right. Try again!';
+                feedback.className = 'feedback incorrect';
+            }
+        }
+
+        function showAnswer() {
+            inputs.forEach(input => {
+                const letterBox = input.parentElement;
+                input.value = input.dataset.correctLetter;
+                letterBox.classList.remove('incorrect');
+                letterBox.classList.add('correct');
+            });
+
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = `The correct spelling is: ${currentWord.word}`;
+            feedback.className = 'feedback';
+        }
+
+        function nextWord() {
+            currentWordIndex = (currentWordIndex + 1) % shuffledWords.length;
+            displayWord();
+        }
+
+        function handleEnterKey() {
+            if (!answerChecked) {
+                checkAnswer();
+                answerChecked = true;
+            } else {
+                nextWord();
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeToggle = document.querySelector('.theme-toggle');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            }
+        });
+
+        displayWord();
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

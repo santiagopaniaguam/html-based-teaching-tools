@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Markets 101</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#home" class="nav-link active">Home</a>
+                        <a href="#concepts" class="nav-link">Fundamental Concepts</a>
+                        <a href="#advanced" class="nav-link">Advanced Concepts</a>
+                        <a href="#models" class="nav-link">Statistical Models</a>
+                        <a href="#quiz" class="nav-link">Quiz</a>
+                    </nav>
+                </header>
+            
+                <main>
+                    <section id="home" class="content-section active">
+                        <h1>Welcome to Financial Markets 101</h1>
+                        <p>Your interactive guide to understanding the fundamentals of financial markets and the statistical models that drive them.</p>
+                    </section>
+            
+                    <section id="concepts" class="content-section">
+                        <h2>Fundamental Concepts</h2>
+                        <div class="card-container">
+                            <div class="card">
+                                <h3>What is a Stock?</h3>
+                                <p>A stock (also known as equity) represents a share in the ownership of a company and constitutes a claim on part of the company's assets and earnings. When you buy a company's stock, you're owning a piece of that company.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Supply and Demand</h3>
+                                <p>In financial markets, the price of a stock is determined by the law of supply and demand. If more people want to buy a stock (demand) than sell it (supply), the price goes up. If more people want to sell a stock than buy it, the price goes down.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Market Indexes</h3>
+                                <p>A market index is a hypothetical portfolio of investment holdings which represents a segment of the financial market. Indexes like the S&P 500 or the Dow Jones Industrial Average are used as benchmarks to gauge the overall performance of the market.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Bonds vs. Stocks</h3>
+                                <p>Stocks offer an ownership stake in a company, while bonds are a form of loan made to a company or government. Bonds are generally considered lower risk than stocks but typically offer lower potential returns.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Diversification</h3>
+                                <p>Diversification is a risk management strategy that mixes a wide variety of investments within a portfolio. The rationale is that a portfolio constructed of different kinds of assets will, on average, yield higher long-term returns and lower the risk of any single holding.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Bulls vs. Bears</h3>
+                                <p>A "bull market" is a period of generally rising prices, where investors are optimistic. A "bear market" is a period of falling prices, characterized by investor pessimism and negative sentiment. These terms describe the overall market trend.</p>
+                            </div>
+                             <div class="card">
+                                <h3>Order Types</h3>
+                                <p>A <strong>Market Order</strong> buys or sells a stock at the best available current price. A <strong>Limit Order</strong> buys or sells a stock only at a specific price or better. Limit orders give you more control over the price but may not be executed.</p>
+                            </div>
+                        </div>
+                    </section>
+            
+                    <section id="advanced" class="content-section">
+                        <h2>Advanced Concepts</h2>
+                        <div class="card-container">
+                            <div class="card">
+                                <h3>Options Trading</h3>
+                                <p>Options are contracts that give the owner the right, but not the obligation, to buy (a "call" option) or sell (a "put" option) an underlying asset at a set price on or before a certain date. They are used for hedging and speculation.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Futures Contracts</h3>
+                                <p>A futures contract is a standardized legal agreement to buy or sell something at a predetermined price at a specified time in the future. They are often used for commodities and financial instruments.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Algorithmic Trading</h3>
+                                <p>Also known as "algo-trading," this involves using computer programs to follow a defined set of instructions for placing a trade in order to generate profits at a speed and frequency that is impossible for a human trader.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Short Selling</h3>
+                                <p>Short selling is a trading strategy where an investor speculates on the decline in a stock's price. An investor borrows shares and sells them, hoping to buy them back later at a lower price and return the borrowed shares.</p>
+                            </div>
+                        </div>
+                    </section>
+            
+                    <section id="models" class="content-section">
+                        <h2>Statistical Models</h2>
+                        <div class="card-container">
+                            <div class="card">
+                                <h3>Moving Averages</h3>
+                                <p>A moving average is a calculation to analyze data points by creating a series of averages of different subsets of the full data set. It is used to smooth out price data and identify trends.</p>
+                                <canvas id="movingAverageChart"></canvas>
+                                <div class="chart-controls">
+                                    <label for="ma-window">Window:</label>
+                                    <input type="number" id="ma-window" value="5" min="2" max="30">
+                                </div>
+                            </div>
+                            <div class="card">
+                                <h3>Linear Regression</h3>
+                                <p>Linear regression is a statistical method used to model the relationship between a dependent variable and one or more independent variables. In finance, it can be used to predict stock prices based on factors like market performance.</p>
+                                <canvas id="linearRegressionChart"></canvas>
+                            </div>
+                            <div class="card">
+                                <h3>Monte Carlo Simulation</h3>
+                                <p>A Monte Carlo simulation is a model used to predict the probability of different outcomes when the intervention of random variables is present. It can be used to understand the impact of risk and uncertainty in forecasting models.</p>
+                                <canvas id="monteCarloChart"></canvas>
+                                <div class="chart-controls">
+                                    <button id="run-simulation">Run Simulation</button>
+                                    <p id="simulation-result"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>        
+                <section id="quiz" class="content-section">
+                    <h2>Test Your Knowledge</h2>
+                    <form id="quiz-form">
+                        <div class="quiz-question">
+                            <p>1. What represents a share in the ownership of a company?</p>
+                            <label><input type="radio" name="q1" value="bond"> Bond</label>
+                            <label><input type="radio" name="q1" value="stock"> Stock</label>
+                            <label><input type="radio" name="q1" value="index"> Index</label>
+                            <p class="question-result"></p>
+                        </div>
+        
+                        <div class="quiz-question">
+                            <p>2. What is the term for a market with generally rising prices?</p>
+                            <label><input type="radio" name="q2" value="bull"> Bull Market</label>
+                            <label><input type="radio" name="q2" value="bear"> Bear Market</label>
+                            <label><input type="radio" name="q2" value="stable"> Stable Market</label>
+                            <p class="question-result"></p>
+                        </div>
+        
+                        <div class="quiz-question">
+                            <p>3. Which order type guarantees a specific price or better?</p>
+                            <label><input type="radio" name="q3" value="market"> Market Order</label>
+                            <label><input type="radio" name="q3" value="stop"> Stop Order</label>
+                            <label><input type="radio" name="q3" value="limit"> Limit Order</label>
+                            <p class="question-result"></p>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Quiz</button>
+                    </form>
+                    <div id="quiz-results"></div>
+                </section>
+        
+            </main>
+        
+            <footer>
+                <p>&copy; 2025 Financial Markets 101</p>
+</footer>
+
+    <script src="js/main.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

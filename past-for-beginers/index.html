@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Past vs Present Perfect - Interactive Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>Master the Tenses</h1>
+            <p class="subtitle">Understanding Simple Past vs Present Perfect</p>
+            <div class="timeline-graphic">
+                <div class="timeline-line"></div>
+                <div class="timeline-marker past">
+                    <span>Simple Past</span>
+                    <div class="marker-dot"></div>
+                </div>
+                <div class="timeline-marker perfect">
+                    <span>Present Perfect</span>
+                    <div class="marker-dot"></div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="explanation">Explanation</button>
+            <button class="tab-btn" data-tab="timeline">Timeline View</button>
+            <button class="tab-btn" data-tab="examples">Examples</button>
+            <button class="tab-btn" data-tab="quiz">Practice Quiz</button>
+        </nav>
+
+        <main class="content">
+            <!-- Explanation Tab -->
+            <section id="explanation" class="tab-content active">
+                <div class="card-grid">
+                    <div class="tense-card past-card">
+                        <h2>Simple Past</h2>
+                        <div class="formula">Subject + Verb (past) + Object</div>
+                        <div class="use-cases">
+                            <h3>When to Use:</h3>
+                            <ul>
+                                <li><span class="highlight">Completed actions</span> at a specific time in the past</li>
+                                <li>The time is <span class="highlight">stated or understood</span></li>
+                                <li>No connection to the present</li>
+                            </ul>
+                        </div>
+                        <div class="time-words">
+                            <strong>Time markers:</strong>
+                            <div class="tags">
+                                <span class="tag">yesterday</span>
+                                <span class="tag">last week</span>
+                                <span class="tag">in 2020</span>
+                                <span class="tag">ago</span>
+                            </div>
+                        </div>
+                        <div class="example-box">
+                            <p><strong>Example:</strong></p>
+                            <p class="example-sentence">"I <span class="verb">visited</span> Paris <span class="time">last summer</span>."</p>
+                        </div>
+                    </div>
+
+                    <div class="tense-card perfect-card">
+                        <h2>Present Perfect</h2>
+                        <div class="formula">Subject + have/has + Past Participle</div>
+                        <div class="use-cases">
+                            <h3>When to Use:</h3>
+                            <ul>
+                                <li><span class="highlight">Past action</span> with present relevance</li>
+                                <li>The <span class="highlight">exact time is not important</span></li>
+                                <li>Experience or change that affects now</li>
+                            </ul>
+                        </div>
+                        <div class="time-words">
+                            <strong>Time markers:</strong>
+                            <div class="tags">
+                                <span class="tag">ever</span>
+                                <span class="tag">never</span>
+                                <span class="tag">just</span>
+                                <span class="tag">already</span>
+                                <span class="tag">yet</span>
+                                <span class="tag">since</span>
+                                <span class="tag">for</span>
+                            </div>
+                        </div>
+                        <div class="example-box">
+                            <p><strong>Example:</strong></p>
+                            <p class="example-sentence">"I <span class="verb">have visited</span> Paris <span class="time">three times</span>."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-difference">
+                    <h3>The Key Difference</h3>
+                    <div class="comparison">
+                        <div class="comparison-item">
+                            <div class="icon">📅</div>
+                            <p><strong>Simple Past:</strong> Focuses on <em>when</em> something happened</p>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="icon">🔗</div>
+                            <p><strong>Present Perfect:</strong> Focuses on the <em>connection to now</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timeline View Tab -->
+            <section id="timeline" class="tab-content">
+                <h2>Visual Timeline Comparison</h2>
+                <div class="interactive-timeline">
+                    <div class="scenario-selector">
+                        <button class="scenario-btn active" data-scenario="travel">Travel</button>
+                        <button class="scenario-btn" data-scenario="work">Work</button>
+                        <button class="scenario-btn" data-scenario="study">Study</button>
+                    </div>
+                    <div class="timeline-display">
+                        <div class="timeline-content" id="timeline-content">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Examples Tab -->
+            <section id="examples" class="tab-content">
+                <h2>Interactive Examples</h2>
+                <div class="examples-container">
+                    <div class="example-interactive" data-index="0">
+                        <div class="example-question">
+                            <p>Choose the correct sentence:</p>
+                        </div>
+                        <div class="example-options">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button id="prevExample" class="nav-btn">← Previous</button>
+                        <span class="example-counter"><span id="currentExample">1</span> of <span id="totalExamples">8</span></span>
+                        <button id="nextExample" class="nav-btn">Next →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Tab -->
+            <section id="quiz" class="tab-content">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2>Practice Quiz</h2>
+                        <div class="score-display">
+                            Score: <span id="score">0</span>/<span id="total">0</span>
+                        </div>
+                    </div>
+                    <div class="quiz-content" id="quiz-content">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <div class="quiz-controls">
+                        <button id="checkAnswer" class="btn-primary">Check Answer</button>
+                        <button id="nextQuestion" class="btn-secondary" style="display: none;">Next Question</button>
+                        <button id="restartQuiz" class="btn-secondary" style="display: none;">Restart Quiz</button>
+                    </div>
+                    <div class="quiz-feedback" id="feedback"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Master the nuances of English tenses through practice</p>
+</footer>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

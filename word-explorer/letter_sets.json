@@ -1,0 +1,733 @@
+[
+  {
+    "letters": "OAIQRD",
+    "word_count": 11,
+    "words_by_length": {
+      "3": 7,
+      "4": 3,
+      "5": 1
+    },
+    "total_points": 38,
+    "words": [
+      "AID",
+      "AIR",
+      "DIR",
+      "IRA",
+      "IRAQ",
+      "RADIO",
+      "RAID",
+      "RID",
+      "RIO",
+      "ROAD",
+      "ROD"
+    ]
+  },
+  {
+    "letters": "EARBCP",
+    "word_count": 28,
+    "words_by_length": {
+      "3": 20,
+      "4": 8
+    },
+    "total_points": 92,
+    "words": [
+      "ABC",
+      "ACE",
+      "ACER",
+      "ACRE",
+      "APR",
+      "ARC",
+      "ARE",
+      "BAR",
+      "BARE",
+      "BEAR",
+      "BRA",
+      "CAB",
+      "CAP",
+      "CAPE",
+      "CAR",
+      "CARE",
+      "EAR",
+      "EPA",
+      "ERA",
+      "PAC",
+      "PACE",
+      "PAR",
+      "PER",
+      "PRE",
+      "RACE",
+      "RAP",
+      "REC",
+      "REP"
+    ]
+  },
+  {
+    "letters": "AOURSG",
+    "word_count": 16,
+    "words_by_length": {
+      "3": 11,
+      "4": 4,
+      "5": 1
+    },
+    "total_points": 54,
+    "words": [
+      "AGO",
+      "ARG",
+      "AUG",
+      "AUS",
+      "GAS",
+      "GRAS",
+      "ORG",
+      "OUR",
+      "OURS",
+      "ROSA",
+      "RUG",
+      "RUGS",
+      "SAO",
+      "SUGAR",
+      "SUR",
+      "USA"
+    ]
+  },
+  {
+    "letters": "UEODGP",
+    "word_count": 7,
+    "words_by_length": {
+      "3": 6,
+      "4": 1
+    },
+    "total_points": 22,
+    "words": [
+      "DOE",
+      "DOG",
+      "DOUG",
+      "DUE",
+      "DUO",
+      "GEO",
+      "POD"
+    ]
+  },
+  {
+    "letters": "IEURHL",
+    "word_count": 6,
+    "words_by_length": {
+      "3": 4,
+      "4": 2
+    },
+    "total_points": 20,
+    "words": [
+      "HER",
+      "HIRE",
+      "LEU",
+      "LIE",
+      "RULE",
+      "URI"
+    ]
+  },
+  {
+    "letters": "UOPBDN",
+    "word_count": 11,
+    "words_by_length": {
+      "3": 5,
+      "4": 4,
+      "5": 2
+    },
+    "total_points": 41,
+    "words": [
+      "BON",
+      "BOND",
+      "BOUND",
+      "DON",
+      "DUO",
+      "POD",
+      "POND",
+      "POUND",
+      "PUB",
+      "UNDO",
+      "UPON"
+    ]
+  },
+  {
+    "letters": "EIOLMS",
+    "word_count": 24,
+    "words_by_length": {
+      "3": 11,
+      "4": 11,
+      "5": 2
+    },
+    "total_points": 87,
+    "words": [
+      "EOS",
+      "ISLE",
+      "ISO",
+      "LEO",
+      "LES",
+      "LIE",
+      "LIES",
+      "LIME",
+      "LOSE",
+      "MEL",
+      "MIL",
+      "MILE",
+      "MILES",
+      "OIL",
+      "OILS",
+      "SEMI",
+      "SIE",
+      "SIM",
+      "SLIM",
+      "SMILE",
+      "SOIL",
+      "SOL",
+      "SOLE",
+      "SOME"
+    ]
+  },
+  {
+    "letters": "AURMGL",
+    "word_count": 9,
+    "words_by_length": {
+      "3": 8,
+      "4": 1
+    },
+    "total_points": 28,
+    "words": [
+      "ARG",
+      "ARM",
+      "AUG",
+      "GUAM",
+      "MAG",
+      "MAR",
+      "MUG",
+      "RAM",
+      "RUG"
+    ]
+  },
+  {
+    "letters": "OAIRDB",
+    "word_count": 20,
+    "words_by_length": {
+      "3": 13,
+      "4": 4,
+      "5": 3
+    },
+    "total_points": 70,
+    "words": [
+      "AID",
+      "AIR",
+      "BAD",
+      "BAR",
+      "BID",
+      "BIO",
+      "BIRD",
+      "BOARD",
+      "BRA",
+      "BRAD",
+      "BROAD",
+      "DIR",
+      "IRA",
+      "RADIO",
+      "RAID",
+      "RID",
+      "RIO",
+      "ROAD",
+      "ROB",
+      "ROD"
+    ]
+  },
+  {
+    "letters": "IENBKC",
+    "word_count": 11,
+    "words_by_length": {
+      "3": 6,
+      "4": 5
+    },
+    "total_points": 38,
+    "words": [
+      "BEN",
+      "BIKE",
+      "BIN",
+      "ICE",
+      "INC",
+      "INK",
+      "KEN",
+      "NECK",
+      "NICE",
+      "NICK",
+      "NIKE"
+    ]
+  },
+  {
+    "letters": "OURSMJ",
+    "word_count": 6,
+    "words_by_length": {
+      "3": 5,
+      "4": 1
+    },
+    "total_points": 19,
+    "words": [
+      "MRS",
+      "OUR",
+      "OURS",
+      "ROM",
+      "SUM",
+      "SUR"
+    ]
+  },
+  {
+    "letters": "AEIDGM",
+    "word_count": 24,
+    "words_by_length": {
+      "3": 16,
+      "4": 5,
+      "5": 3
+    },
+    "total_points": 83,
+    "words": [
+      "AGE",
+      "AGED",
+      "AID",
+      "AIM",
+      "AIMED",
+      "DAM",
+      "DAME",
+      "DEM",
+      "DIE",
+      "DIG",
+      "DIM",
+      "GAME",
+      "GEM",
+      "IDE",
+      "IDEA",
+      "IMAGE",
+      "MAD",
+      "MADE",
+      "MAE",
+      "MAG",
+      "MED",
+      "MEDIA",
+      "MIA",
+      "MID"
+    ]
+  },
+  {
+    "letters": "AUKPRS",
+    "word_count": 14,
+    "words_by_length": {
+      "3": 12,
+      "4": 1,
+      "5": 1
+    },
+    "total_points": 45,
+    "words": [
+      "APR",
+      "ASK",
+      "ASP",
+      "AUS",
+      "PAR",
+      "PARK",
+      "PARKS",
+      "PAS",
+      "RAP",
+      "SAP",
+      "SPA",
+      "SUR",
+      "UPS",
+      "USA"
+    ]
+  },
+  {
+    "letters": "OAMBNJ",
+    "word_count": 12,
+    "words_by_length": {
+      "3": 10,
+      "4": 2
+    },
+    "total_points": 38,
+    "words": [
+      "BAN",
+      "BON",
+      "JAM",
+      "JAN",
+      "JOAN",
+      "JOB",
+      "JON",
+      "MAN",
+      "MON",
+      "NAM",
+      "OBJ",
+      "OMAN"
+    ]
+  },
+  {
+    "letters": "AIUBNC",
+    "word_count": 13,
+    "words_by_length": {
+      "3": 11,
+      "5": 1,
+      "4": 1
+    },
+    "total_points": 42,
+    "words": [
+      "ABC",
+      "ABU",
+      "BAN",
+      "BIN",
+      "CAB",
+      "CABIN",
+      "CAN",
+      "CIA",
+      "CUBA",
+      "IAN",
+      "INC",
+      "UNA",
+      "UNI"
+    ]
+  },
+  {
+    "letters": "AEHJNM",
+    "word_count": 11,
+    "words_by_length": {
+      "3": 7,
+      "4": 4
+    },
+    "total_points": 37,
+    "words": [
+      "HAM",
+      "JAM",
+      "JAN",
+      "JANE",
+      "JEAN",
+      "MAE",
+      "MAN",
+      "MEAN",
+      "MEN",
+      "NAM",
+      "NAME"
+    ]
+  },
+  {
+    "letters": "OAUMCH",
+    "word_count": 6,
+    "words_by_length": {
+      "3": 5,
+      "4": 1
+    },
+    "total_points": 19,
+    "words": [
+      "CAM",
+      "CHO",
+      "COM",
+      "HAM",
+      "MAC",
+      "MUCH"
+    ]
+  },
+  {
+    "letters": "OAKRNQ",
+    "word_count": 5,
+    "words_by_length": {
+      "3": 4,
+      "4": 1
+    },
+    "total_points": 16,
+    "words": [
+      "NOR",
+      "OAK",
+      "RAN",
+      "RANK",
+      "RON"
+    ]
+  },
+  {
+    "letters": "AEIGPM",
+    "word_count": 17,
+    "words_by_length": {
+      "3": 14,
+      "4": 2,
+      "5": 1
+    },
+    "total_points": 55,
+    "words": [
+      "AGE",
+      "AIM",
+      "AMP",
+      "EPA",
+      "GAME",
+      "GAP",
+      "GEM",
+      "IMAGE",
+      "MAE",
+      "MAG",
+      "MAP",
+      "MIA",
+      "MPG",
+      "PAGE",
+      "PAM",
+      "PIE",
+      "PIG"
+    ]
+  },
+  {
+    "letters": "AEOCSH",
+    "word_count": 21,
+    "words_by_length": {
+      "3": 12,
+      "4": 6,
+      "5": 3
+    },
+    "total_points": 75,
+    "words": [
+      "ACE",
+      "ASH",
+      "CASE",
+      "CASH",
+      "CHAOS",
+      "CHASE",
+      "CHO",
+      "CHOSE",
+      "COS",
+      "EACH",
+      "ECHO",
+      "ECO",
+      "EOS",
+      "HAS",
+      "HOSE",
+      "SAO",
+      "SEA",
+      "SEC",
+      "SHE",
+      "SHOE",
+      "SOC"
+    ]
+  },
+  {
+    "letters": "AIUCDK",
+    "word_count": 9,
+    "words_by_length": {
+      "4": 2,
+      "3": 7
+    },
+    "total_points": 29,
+    "words": [
+      "ACID",
+      "AID",
+      "AUD",
+      "CAD",
+      "CIA",
+      "DUCK",
+      "DUI",
+      "KAI",
+      "KID"
+    ]
+  },
+  {
+    "letters": "UOENRS",
+    "word_count": 27,
+    "words_by_length": {
+      "3": 16,
+      "4": 9,
+      "5": 2
+    },
+    "total_points": 94,
+    "words": [
+      "EOS",
+      "EURO",
+      "EUROS",
+      "NEO",
+      "NOR",
+      "NOSE",
+      "NURSE",
+      "ONE",
+      "ONES",
+      "ONS",
+      "OUR",
+      "OURS",
+      "RENO",
+      "RES",
+      "RON",
+      "ROSE",
+      "RUN",
+      "RUNS",
+      "SEN",
+      "SER",
+      "SON",
+      "SUE",
+      "SUN",
+      "SUR",
+      "SURE",
+      "USE",
+      "USER"
+    ]
+  },
+  {
+    "letters": "AEMGCQ",
+    "word_count": 10,
+    "words_by_length": {
+      "3": 7,
+      "4": 3
+    },
+    "total_points": 33,
+    "words": [
+      "ACE",
+      "AGE",
+      "CAGE",
+      "CAM",
+      "CAME",
+      "GAME",
+      "GEM",
+      "MAC",
+      "MAE",
+      "MAG"
+    ]
+  },
+  {
+    "letters": "IOUKNG",
+    "word_count": 8,
+    "words_by_length": {
+      "3": 6,
+      "4": 2
+    },
+    "total_points": 26,
+    "words": [
+      "GNU",
+      "GUN",
+      "ING",
+      "INK",
+      "ION",
+      "KING",
+      "KONG",
+      "UNI"
+    ]
+  },
+  {
+    "letters": "IAKDCJ",
+    "word_count": 7,
+    "words_by_length": {
+      "4": 2,
+      "3": 5
+    },
+    "total_points": 23,
+    "words": [
+      "ACID",
+      "AID",
+      "CAD",
+      "CIA",
+      "JACK",
+      "KAI",
+      "KID"
+    ]
+  },
+  {
+    "letters": "UIPLCK",
+    "word_count": 8,
+    "words_by_length": {
+      "4": 3,
+      "3": 5
+    },
+    "total_points": 27,
+    "words": [
+      "CLIP",
+      "CPU",
+      "CUP",
+      "LIP",
+      "LUCK",
+      "PCI",
+      "PIC",
+      "PICK"
+    ]
+  },
+  {
+    "letters": "IEDBLG",
+    "word_count": 14,
+    "words_by_length": {
+      "3": 13,
+      "4": 1
+    },
+    "total_points": 43,
+    "words": [
+      "BED",
+      "BID",
+      "BIG",
+      "DEL",
+      "DIE",
+      "DIG",
+      "GEL",
+      "IDE",
+      "IDLE",
+      "LED",
+      "LEG",
+      "LIB",
+      "LID",
+      "LIE"
+    ]
+  },
+  {
+    "letters": "AUQDBG",
+    "word_count": 7,
+    "words_by_length": {
+      "3": 6,
+      "4": 1
+    },
+    "total_points": 22,
+    "words": [
+      "ABU",
+      "AUD",
+      "AUG",
+      "BAD",
+      "BAG",
+      "BUG",
+      "QUAD"
+    ]
+  },
+  {
+    "letters": "UAOHDL",
+    "word_count": 10,
+    "words_by_length": {
+      "3": 5,
+      "4": 5
+    },
+    "total_points": 35,
+    "words": [
+      "AUD",
+      "DUAL",
+      "DUO",
+      "HAD",
+      "HALO",
+      "HOLD",
+      "LOAD",
+      "LOU",
+      "LOUD",
+      "OLD"
+    ]
+  },
+  {
+    "letters": "AOIFRN",
+    "word_count": 18,
+    "words_by_length": {
+      "3": 13,
+      "4": 5
+    },
+    "total_points": 59,
+    "words": [
+      "AIR",
+      "FAIR",
+      "FAN",
+      "FAR",
+      "FIN",
+      "FOR",
+      "IAN",
+      "INF",
+      "INFO",
+      "ION",
+      "IRA",
+      "IRAN",
+      "IRON",
+      "NOR",
+      "RAIN",
+      "RAN",
+      "RIO",
+      "RON"
+    ]
+  }
+]

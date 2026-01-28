@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Expressions - Learn English Idioms & Phrases</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏰ Time Expressions in English</h1>
+            <p class="subtitle">Master the language of time with idioms, phrases, and expressions</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number" id="totalExpressions">0</span>
+                <span class="stat-label">Total Expressions</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="learned">0</span>
+                <span class="stat-label">Learned</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="progress">0%</span>
+                <span class="stat-label">Progress</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="browse">Browse All</button>
+                <button class="tab-btn" data-tab="categories">Categories</button>
+                <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+                <button class="tab-btn" data-tab="quiz">Quiz</button>
+            </div>
+
+            <div class="search-filter">
+                <input type="text" id="searchInput" placeholder="Search expressions...">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Browse Tab -->
+            <div class="tab-content active" id="browse">
+                <div id="expressionsList" class="expressions-grid"></div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div class="tab-content" id="categories">
+                <div id="categoriesGrid" class="categories-container"></div>
+            </div>
+
+            <!-- Flashcards Tab -->
+            <div class="tab-content" id="flashcards">
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <h2 id="flashcardExpression"></h2>
+                                <p class="hint">Click to reveal meaning</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <p id="flashcardMeaning"></p>
+                                <p id="flashcardExample"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button id="prevCard" class="btn-secondary">← Previous</button>
+                        <span id="cardCounter">1 / 100</span>
+                        <button id="nextCard" class="btn-primary">Next →</button>
+                    </div>
+                    <button id="shuffleCards" class="btn-secondary">Shuffle Cards</button>
+                </div>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div class="tab-content" id="quiz">
+                <div class="quiz-container">
+                    <div id="quizStart" class="quiz-start">
+                        <h2>Test Your Knowledge!</h2>
+                        <p>Choose the correct meaning for each time expression</p>
+                        <button id="startQuiz" class="btn-primary">Start Quiz</button>
+                    </div>
+                    <div id="quizQuestion" class="quiz-question hidden">
+                        <div class="quiz-header">
+                            <span id="quizProgress">Question 1/10</span>
+                            <span id="quizScore">Score: 0/0</span>
+                        </div>
+                        <h3 id="questionExpression"></h3>
+                        <div id="quizOptions" class="quiz-options"></div>
+                    </div>
+                    <div id="quizResults" class="quiz-results hidden">
+                        <h2>Quiz Complete!</h2>
+                        <p class="final-score">Your Score: <span id="finalScore"></span></p>
+                        <button id="retakeQuiz" class="btn-primary">Try Again</button>
+                        <button id="backToBrowse" class="btn-secondary">Back to Browse</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

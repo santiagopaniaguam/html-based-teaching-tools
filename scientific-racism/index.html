@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Racism Archive - Educational Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Scientific Racism Archive</h1>
+            <p class="subtitle">An Educational Database Documenting the History and Harmful Legacy of Racist Pseudoscience</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>About This Archive</h2>
+            <p>This archive documents historical instances of scientific racism - the use of purported scientific methods, data, or research to justify racial discrimination, inequality, and harm. These pseudoscientific theories have been thoroughly debunked but caused immense suffering. Understanding this history is crucial to preventing its recurrence.</p>
+            <div class="warning">
+                <strong>Content Warning:</strong> This archive contains descriptions of racist pseudoscience and discriminatory practices that may be disturbing.
+            </div>
+        </section>
+
+        <section class="filters">
+            <h2>Filter Cases</h2>
+            <div class="filter-controls">
+                <label for="category-filter">Category:</label>
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="anthropology">Physical Anthropology</option>
+                    <option value="eugenics">Eugenics</option>
+                    <option value="psychology">Psychology & IQ Testing</option>
+                    <option value="medicine">Medical Experimentation</option>
+                    <option value="biology">Biology & Genetics</option>
+                    <option value="sociology">Sociology</option>
+                </select>
+
+                <label for="era-filter">Time Period:</label>
+                <select id="era-filter">
+                    <option value="all">All Periods</option>
+                    <option value="1700s">1700s</option>
+                    <option value="1800s">1800s</option>
+                    <option value="1900-1945">1900-1945</option>
+                    <option value="1945-2000">1945-2000</option>
+                    <option value="2000s">2000s+</option>
+                </select>
+
+                <input type="text" id="search-box" placeholder="Search cases...">
+            </div>
+        </section>
+
+        <section id="case-count" class="case-count"></section>
+
+        <section id="cases-container" class="cases-container">
+            <!-- Cases will be dynamically loaded here -->
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>This is an educational resource. All documented cases represent discredited pseudoscience.</p>
+            <p>Modern science affirms that race is a social construct with no biological basis for racial hierarchies.</p>
+        </div>
+</footer>
+
+    <script src="app.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

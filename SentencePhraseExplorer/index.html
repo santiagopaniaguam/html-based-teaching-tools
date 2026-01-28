@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phrase Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="theme-toggle">
+        <button onclick="toggleTheme()" class="theme-btn" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </div>
+
+    <div class="page-container">
+        <div>
+            <button onclick="changeBoxText('phrasesBox1')">
+                <span class="keyboard-shortcut">1</span>
+                Change Box 1
+            </button>
+            <button onclick="changeBoxText('phrasesBox2')">
+                <span class="keyboard-shortcut">2</span>
+                Change Box 2
+            </button>
+            <button onclick="changeBoxText('phrasesBox3')">
+                <span class="keyboard-shortcut">3</span>
+                Change Box 3
+            </button>
+            <button onclick="changeAllBoxesText()">
+                <span class="keyboard-shortcut">4</span>
+                Change All Boxes
+            </button>
+        </div>
+
+        <div>
+            <div class="box" id="box1"></div>
+            <div class="box" id="box2"></div>
+            <div class="box" id="box3"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>
+
+
+
+
+ 

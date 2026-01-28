@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin Sayings & Phrases</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #searchInput {
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            outline: none;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .stats {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .sayings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .saying-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .saying-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .latin-text {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .translation {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .explanation {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #667eea;
+            margin-top: 10px;
+        }
+
+        .no-results {
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            padding: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .sayings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📜 Latin Sayings</h1>
+            <p class="subtitle">Wisdom from Ancient Rome</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search sayings, translations, or explanations...">
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="wisdom">Wisdom</button>
+            <button class="filter-btn" data-category="law">Law</button>
+            <button class="filter-btn" data-category="philosophy">Philosophy</button>
+            <button class="filter-btn" data-category="life">Life</button>
+            <button class="filter-btn" data-category="rhetoric">Rhetoric</button>
+        </div>
+
+        <div class="stats">
+            <span id="displayCount">0</span> of <span id="totalCount">0</span> sayings
+        </div>
+
+        <div class="sayings-grid" id="sayingsGrid"></div>
+
+        <footer>
+            <p>Created for educational purposes • Latin wisdom through the ages</p>
+        </footer>
+    </div>
+
+    <script>
+        const latinSayings = [
+            {
+                latin: "Cui bono?",
+                translation: "To whose benefit?",
+                explanation: "A rhetorical question used to suggest that crimes are often committed by those who have the most to gain. Popularized by Cicero, this phrase is still used in legal and investigative contexts to determine motive.",
+                category: "law"
+            },
+            {
+                latin: "Carpe diem",
+                translation: "Seize the day",
+                explanation: "From the poet Horace, this phrase encourages making the most of the present time and not worrying about the future. It's become a popular motto for living life to the fullest.",
+                category: "life"
+            },
+            {
+                latin: "Veni, vidi, vici",
+                translation: "I came, I saw, I conquered",
+                explanation: "Julius Caesar's famous declaration after his swift victory at the Battle of Zela. It exemplifies decisive action and complete success.",
+                category: "wisdom"
+            },
+            {
+                latin: "Et tu, Brute?",
+                translation: "And you, Brutus?",
+                explanation: "Caesar's alleged last words upon seeing his friend Brutus among his assassins. It represents the ultimate betrayal by a trusted friend.",
+                category: "life"
+            },
+            {
+                latin: "Cogito, ergo sum",
+                translation: "I think, therefore I am",
+                explanation: "Though originally written in French by Descartes, this Latin version became famous as a fundamental element of Western philosophy, establishing the certainty of one's existence through the act of thinking.",
+                category: "philosophy"
+            },
+            {
+                latin: "Alea iacta est",
+                translation: "The die is cast",
+                explanation: "Spoken by Julius Caesar when crossing the Rubicon River, marking a point of no return. It signifies a decisive, irrevocable action.",
+                category: "wisdom"
+            },
+            {
+                latin: "Amor vincit omnia",
+                translation: "Love conquers all",
+                explanation: "From Virgil's Eclogues, this phrase expresses the power of love to overcome any obstacle. It has been used throughout literature and art.",
+                category: "life"
+            },
+            {
+                latin: "Memento mori",
+                translation: "Remember you must die",
+                explanation: "A reminder of mortality, used to encourage humility and appreciation of life. In ancient Rome, a slave would whisper this to victorious generals during their triumph parades.",
+                category: "philosophy"
+            },
+            {
+                latin: "In vino veritas",
+                translation: "In wine, there is truth",
+                explanation: "The idea that people speak their true thoughts when intoxicated. Attributed to the poet Alcaeus and later used by Pliny the Elder.",
+                category: "wisdom"
+            },
+            {
+                latin: "Tempus fugit",
+                translation: "Time flies",
+                explanation: "A reminder that time passes quickly. From Virgil's Georgics, the full phrase is 'fugit inreparabile tempus' (irrecoverable time flies).",
+                category: "life"
+            },
+            {
+                latin: "Dura lex, sed lex",
+                translation: "The law is harsh, but it is the law",
+                explanation: "Emphasizes that the law must be followed even when it seems severe or unfair. It reflects the principle that rule of law must be maintained.",
+                category: "law"
+            },
+            {
+                latin: "Per aspera ad astra",
+                translation: "Through hardships to the stars",
+                explanation: "Encourages perseverance through difficulties to achieve greatness. Used as a motto by many organizations and space programs.",
+                category: "wisdom"
+            },
+            {
+                latin: "Homo homini lupus",
+                translation: "Man is wolf to man",
+                explanation: "From Plautus, later popularized by Hobbes, suggesting that humans are naturally predatory toward each other. It comments on human nature and the state of nature.",
+                category: "philosophy"
+            },
+            {
+                latin: "Caveat emptor",
+                translation: "Let the buyer beware",
+                explanation: "A principle of commercial law that the buyer alone is responsible for checking the quality and suitability of goods before purchase.",
+                category: "law"
+            },
+            {
+                latin: "Ad hominem",
+                translation: "To the person",
+                explanation: "An argument that attacks the person rather than their position. It's considered a logical fallacy in rhetoric and debate.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Quid pro quo",
+                translation: "Something for something",
+                explanation: "An exchange of goods or services where one transfer is contingent upon the other. Used in legal, political, and business contexts.",
+                category: "law"
+            },
+            {
+                latin: "Ex nihilo nihil fit",
+                translation: "Nothing comes from nothing",
+                explanation: "A philosophical principle stating that nothing can be created from nothing. Used by Lucretius and other ancient philosophers.",
+                category: "philosophy"
+            },
+            {
+                latin: "Festina lente",
+                translation: "Make haste slowly",
+                explanation: "Augustus Caesar's favorite motto, advising careful speed. It emphasizes the importance of acting quickly but thoughtfully.",
+                category: "wisdom"
+            },
+            {
+                latin: "Ars longa, vita brevis",
+                translation: "Art is long, life is short",
+                explanation: "Attributed to Hippocrates, it reflects that it takes a long time to acquire and perfect one's expertise, but human life is short.",
+                category: "wisdom"
+            },
+            {
+                latin: "Audentes fortuna iuvat",
+                translation: "Fortune favors the bold",
+                explanation: "From Virgil's Aeneid, encouraging courage and decisive action. Similar to 'fortune favors the brave.'",
+                category: "wisdom"
+            },
+            {
+                latin: "Divide et impera",
+                translation: "Divide and conquer",
+                explanation: "A strategy of gaining and maintaining power by breaking up larger concentrations of power into smaller pieces. Used in military, political, and social contexts.",
+                category: "wisdom"
+            },
+            {
+                latin: "Errare humanum est",
+                translation: "To err is human",
+                explanation: "From Seneca the Younger, acknowledging that making mistakes is part of human nature. The full phrase often adds 'perseverare autem diabolicum' (but to persist in error is diabolical).",
+                category: "philosophy"
+            },
+            {
+                latin: "Fiat lux",
+                translation: "Let there be light",
+                explanation: "From the Latin Vulgate Bible's translation of Genesis. Used to signify illumination, enlightenment, or the beginning of creation.",
+                category: "philosophy"
+            },
+            {
+                latin: "Habeas corpus",
+                translation: "You shall have the body",
+                explanation: "A legal principle requiring that a person under arrest be brought before a judge or into court. It protects against unlawful imprisonment.",
+                category: "law"
+            },
+            {
+                latin: "In medias res",
+                translation: "Into the middle of things",
+                explanation: "A literary technique of starting a narrative in the middle of the action. From Horace's Ars Poetica.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Ipso facto",
+                translation: "By the fact itself",
+                explanation: "Something that is true by the very nature of the fact being discussed. Used to indicate an automatic or inevitable consequence.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Mens sana in corpore sano",
+                translation: "A healthy mind in a healthy body",
+                explanation: "From Juvenal's Satires, expressing the importance of both physical and mental health. Often used as a motto for schools and sports organizations.",
+                category: "wisdom"
+            },
+            {
+                latin: "Non sequitur",
+                translation: "It does not follow",
+                explanation: "A logical fallacy where the conclusion doesn't logically follow from the premise. Used in rhetoric and logic.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Panem et circenses",
+                translation: "Bread and circuses",
+                explanation: "From Juvenal, describing how Roman emperors kept the populace content with food and entertainment rather than addressing real issues. Still used to critique political manipulation.",
+                category: "wisdom"
+            },
+            {
+                latin: "Persona non grata",
+                translation: "An unwelcome person",
+                explanation: "A diplomatic term for someone who is not welcome in a particular country or setting. Still used in international relations.",
+                category: "law"
+            },
+            {
+                latin: "Post hoc ergo propter hoc",
+                translation: "After this, therefore because of this",
+                explanation: "A logical fallacy assuming that because one thing follows another, the first must have caused the second. Used to identify flawed reasoning.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Semper fidelis",
+                translation: "Always faithful",
+                explanation: "The motto of the United States Marine Corps and several other organizations, emphasizing loyalty and dedication.",
+                category: "wisdom"
+            },
+            {
+                latin: "Status quo",
+                translation: "The state in which",
+                explanation: "Refers to the existing state of affairs. Often used to describe maintaining current conditions rather than changing them.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Sub rosa",
+                translation: "Under the rose",
+                explanation: "Meaning 'in secret' or 'confidentially.' Originates from ancient practice of hanging a rose above meetings to indicate confidentiality.",
+                category: "wisdom"
+            },
+            {
+                latin: "Tabula rasa",
+                translation: "Blank slate",
+                explanation: "Used by John Locke to describe the human mind at birth, without innate ideas. It suggests that knowledge comes from experience.",
+                category: "philosophy"
+            },
+            {
+                latin: "Terra incognita",
+                translation: "Unknown land",
+                explanation: "Used to describe uncharted territories on old maps. Now used metaphorically for any unexplored area of knowledge.",
+                category: "wisdom"
+            },
+            {
+                latin: "Vox populi",
+                translation: "Voice of the people",
+                explanation: "Represents public opinion. The full phrase is 'vox populi, vox Dei' (the voice of the people is the voice of God).",
+                category: "rhetoric"
+            },
+            {
+                latin: "Acta non verba",
+                translation: "Deeds, not words",
+                explanation: "Emphasizes the importance of actions over mere talk. Encourages proving oneself through achievements rather than promises.",
+                category: "wisdom"
+            },
+            {
+                latin: "Ad infinitum",
+                translation: "To infinity",
+                explanation: "Continuing forever without end. Used to describe something that goes on indefinitely.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Alma mater",
+                translation: "Nourishing mother",
+                explanation: "Refers to the school, college, or university one attended. Emphasizes the nurturing role of educational institutions.",
+                category: "life"
+            },
+            {
+                latin: "Alter ego",
+                translation: "Other self",
+                explanation: "A second self or different version of oneself. Can refer to a trusted friend or an alternative personality.",
+                category: "philosophy"
+            },
+            {
+                latin: "Bona fide",
+                translation: "In good faith",
+                explanation: "Genuine, sincere, or authentic. Used to describe something done honestly without deception.",
+                category: "law"
+            },
+            {
+                latin: "Carpe noctem",
+                translation: "Seize the night",
+                explanation: "A variation of 'carpe diem,' encouraging one to make the most of nighttime opportunities.",
+                category: "life"
+            },
+            {
+                latin: "Casus belli",
+                translation: "Case for war",
+                explanation: "An event or action that justifies or provokes a war. Used in international relations and diplomacy.",
+                category: "law"
+            },
+            {
+                latin: "De facto",
+                translation: "In fact",
+                explanation: "Something that exists in reality, even if not officially recognized. Contrasted with 'de jure' (by law).",
+                category: "law"
+            },
+            {
+                latin: "Deus ex machina",
+                translation: "God from the machine",
+                explanation: "An unexpected solution to a seemingly impossible problem, often criticized as poor storytelling. From ancient Greek theater.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Dulce et decorum est pro patria mori",
+                translation: "It is sweet and fitting to die for one's country",
+                explanation: "From Horace, famously challenged by WWI poet Wilfred Owen as 'the old lie.' Represents patriotic sacrifice.",
+                category: "wisdom"
+            },
+            {
+                latin: "E pluribus unum",
+                translation: "Out of many, one",
+                explanation: "The traditional motto of the United States, referring to the union of the states. Emphasizes unity from diversity.",
+                category: "wisdom"
+            },
+            {
+                latin: "Emeritus",
+                translation: "Earned by service",
+                explanation: "Honorary title for retired professors or officials who retain their title. Recognizes distinguished service.",
+                category: "life"
+            },
+            {
+                latin: "Ex cathedra",
+                translation: "From the chair",
+                explanation: "With full authority. In Catholicism, refers to the Pope speaking officially on matters of faith and morals.",
+                category: "law"
+            },
+            {
+                latin: "Exempli gratia (e.g.)",
+                translation: "For example",
+                explanation: "Used to introduce examples. Commonly abbreviated as 'e.g.' in writing.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Id est (i.e.)",
+                translation: "That is",
+                explanation: "Used to clarify or rephrase. Commonly abbreviated as 'i.e.' in writing. Means 'in other words.'",
+                category: "rhetoric"
+            },
+            {
+                latin: "In absentia",
+                translation: "In absence",
+                explanation: "While absent. Used in legal contexts when someone is tried or sentenced without being present.",
+                category: "law"
+            },
+            {
+                latin: "In situ",
+                translation: "In position",
+                explanation: "In the original place. Used in archaeology, biology, and medicine to describe something in its natural location.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Magna cum laude",
+                translation: "With great praise",
+                explanation: "An academic honor given to graduates with high distinction. Part of the Latin honors system.",
+                category: "life"
+            },
+            {
+                latin: "Mea culpa",
+                translation: "Through my fault",
+                explanation: "An acknowledgment of one's mistake or guilt. A way of accepting responsibility for an error.",
+                category: "wisdom"
+            },
+            {
+                latin: "Mutatis mutandis",
+                translation: "With necessary changes",
+                explanation: "Once the necessary changes have been made. Used when comparing similar situations that require adjustments.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Non compos mentis",
+                translation: "Not of sound mind",
+                explanation: "A legal term indicating mental incompetence. Used to describe someone unable to make rational decisions.",
+                category: "law"
+            },
+            {
+                latin: "Novus ordo seclorum",
+                translation: "New order of the ages",
+                explanation: "Found on the US dollar bill, from Virgil's Eclogues. Refers to a new era or paradigm.",
+                category: "wisdom"
+            },
+            {
+                latin: "Pax Romana",
+                translation: "Roman Peace",
+                explanation: "The long period of relative peace and minimal expansion in the Roman Empire. Used to describe any extended period of peace.",
+                category: "wisdom"
+            },
+            {
+                latin: "Per capita",
+                translation: "By head",
+                explanation: "For each person. Used in statistics to express averages per individual in a population.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Prima facie",
+                translation: "At first sight",
+                explanation: "Based on first impression, before deeper investigation. In law, evidence that appears sufficient unless rebutted.",
+                category: "law"
+            },
+            {
+                latin: "Pro bono",
+                translation: "For the good",
+                explanation: "Professional work done voluntarily and without payment, especially legal services. Short for 'pro bono publico' (for the public good).",
+                category: "law"
+            },
+            {
+                latin: "Quid est veritas?",
+                translation: "What is truth?",
+                explanation: "Pontius Pilate's question to Jesus. A fundamental philosophical question about the nature of truth.",
+                category: "philosophy"
+            },
+            {
+                latin: "Sic transit gloria mundi",
+                translation: "Thus passes the glory of the world",
+                explanation: "A reminder that worldly success and fame are fleeting. Used during papal coronations in the Catholic Church.",
+                category: "wisdom"
+            },
+            {
+                latin: "Sine qua non",
+                translation: "Without which not",
+                explanation: "An essential condition or requirement. Something absolutely necessary.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Summa cum laude",
+                translation: "With highest praise",
+                explanation: "The highest academic honor. Given to graduates with exceptional distinction.",
+                category: "life"
+            },
+            {
+                latin: "Sui generis",
+                translation: "Of its own kind",
+                explanation: "Unique, in a class by itself. Used to describe something that doesn't fit into ordinary categories.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Ultra vires",
+                translation: "Beyond the powers",
+                explanation: "Acting beyond one's legal authority. Used in corporate and constitutional law.",
+                category: "law"
+            },
+            {
+                latin: "Vade mecum",
+                translation: "Go with me",
+                explanation: "A handbook or guidebook carried for frequent reference. Something constantly at hand for consultation.",
+                category: "wisdom"
+            },
+            {
+                latin: "Veritas vos liberabit",
+                translation: "The truth shall set you free",
+                explanation: "From the Gospel of John, this phrase emphasizes the liberating power of truth. Used as a motto by many universities.",
+                category: "philosophy"
+            },
+            {
+                latin: "Vice versa",
+                translation: "The position being reversed",
+                explanation: "The other way around. Used to indicate that the reverse of what was stated is also true.",
+                category: "rhetoric"
+            },
+            {
+                latin: "Vis-à-vis",
+                translation: "Face to face",
+                explanation: "In relation to or compared with. Used to discuss the relationship between two things.",
+                category: "rhetoric"
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderSayings(sayingsToRender) {
+            const grid = document.getElementById('sayingsGrid');
+            
+            if (sayingsToRender.length === 0) {
+                grid.innerHTML = '<div class="no-results">No sayings found matching your search.</div>';
+                document.getElementById('displayCount').textContent = '0';
+                return;
+            }
+
+            grid.innerHTML = sayingsToRender.map(saying => `
+                <div class="saying-card">
+                    <div class="latin-text">${saying.latin}</div>
+                    <div class="translation">${saying.translation}</div>
+                    <div class="explanation">${saying.explanation}</div>
+                    <span class="category">${saying.category}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('displayCount').textContent = sayingsToRender.length;
+        }
+
+        function filterSayings() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = latinSayings;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(saying => saying.category === currentFilter);
+            }
+
+            if (searchTerm) {
+                filtered = filtered.filter(saying => 
+                    saying.latin.toLowerCase().includes(searchTerm) ||
+                    saying.translation.toLowerCase().includes(searchTerm) ||
+                    saying.explanation.toLowerCase().includes(searchTerm) ||
+                    saying.category.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            renderSayings(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterSayings);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.category;
+                filterSayings();
+            });
+        });
+
+        document.getElementById('totalCount').textContent = latinSayings.length;
+        renderSayings(latinSayings);
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

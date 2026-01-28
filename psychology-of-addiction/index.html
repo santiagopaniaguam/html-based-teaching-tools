@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology of Addiction: Educational Module</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #50e3c2;
+            --text: #333;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --danger: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #777;
+        }
+
+        .tab:hover {
+            background-color: #f0f0f0;
+        }
+
+        .tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Content Sections */
+        .section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        p { line-height: 1.6; font-size: 1.05rem; }
+
+        /* Canvas Styles */
+        .canvas-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            background: white;
+            max-width: 100%;
+        }
+        .legend { font-size: 0.9rem; margin-top: 10px; display: flex; gap: 15px; }
+        .dot { height: 10px; width: 10px; display: inline-block; border-radius: 50%; margin-right: 5px; }
+
+        /* Cycle Diagram Styles */
+        .cycle-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cycle-step {
+            width: 140px;
+            height: 140px;
+            background: white;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .cycle-step:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .cycle-detail {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eefbff;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+        
+        .highlight { font-weight: bold; color: var(--primary); }
+
+        /* Footer buttons */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The Psychology of Addiction</h1>
+    <p>Understanding the Brain, Behavior, and Recovery</p>
+</header>
+
+<div class="container">
+    <nav class="nav-tabs">
+        <div class="tab active" onclick="switchTab('intro')">1. The Basics</div>
+        <div class="tab" onclick="switchTab('neuro')">2. The Brain (Neuroscience)</div>
+        <div class="tab" onclick="switchTab('cycle')">3. The Cycle</div>
+        <div class="tab" onclick="switchTab('recovery')">4. Recovery</div>
+    </nav>
+
+    <div id="intro" class="section active">
+        <h2>What is Addiction?</h2>
+        <p>From a psychological perspective, addiction is not merely a lack of willpower. It is a chronic, relapsing disorder characterized by compulsive drug seeking and use (or behavioral repetition) despite adverse consequences.</p>
+        
+        <h3>Key Psychological Criteria:</h3>
+        <ul>
+            <li><strong>Salience:</strong> The activity becomes the most important thing in life.</li>
+            <li><strong>Mood Modification:</strong> Using the activity to cope with emotional states.</li>
+            <li><strong>Tolerance:</strong> Needing more of the stimulus to get the same effect.</li>
+            <li><strong>Withdrawal:</strong> Unpleasant physical or emotional effects when stopping.</li>
+        </ul>
+    </div>
+
+    <div id="neuro" class="section">
+        <h2>The Reward Pathway</h2>
+        <p>Addiction hijacks the brain's <strong>Reward System</strong> (Mesolimbic Pathway). It floods the brain with <span class="highlight">Dopamine</span>, a neurotransmitter associated with pleasure and motivation.</p>
+        
+        <div class="canvas-container">
+            <canvas id="dopamineChart" width="600" height="300"></canvas>
+            <div class="legend">
+                <span><span class="dot" style="background: #4a90e2;"></span>Normal Pleasure (Food/Social)</span>
+                <span><span class="dot" style="background: #e74c3c;"></span>Addictive Stimulus</span>
+            </div>
+        </div>
+        
+        <p><strong>The "Hijack" Effect:</strong> Over time, the brain reduces its natural dopamine receptors to balance the surge. This leads to <em>anhedonia</em> (inability to feel pleasure from normal things) and creates a biological need for the addictive substance just to feel "normal."</p>
+        <button class="btn" onclick="drawChart()">Replay Animation</button>
+    </div>
+
+    <div id="cycle" class="section">
+        <h2>The Cycle of Addiction</h2>
+        <p>Psychologically, addiction operates on a feedback loop fueled by <strong>Operant Conditioning</strong> (Positive and Negative Reinforcement). Click a stage below to learn more.</p>
+
+        <div class="cycle-container">
+            <div class="cycle-step" onclick="showCycleDetail('trigger')">1. Trigger / Cue</div>
+            <div class="cycle-step" onclick="showCycleDetail('craving')">2. Craving</div>
+            <div class="cycle-step" onclick="showCycleDetail('action')">3. Ritual & Use</div>
+            <div class="cycle-step" onclick="showCycleDetail('guilt')">4. Guilt / Crash</div>
+        </div>
+
+        <div id="cycle-text" class="cycle-detail">
+            <h3 id="cycle-title"></h3>
+            <p id="cycle-desc"></p>
+        </div>
+    </div>
+
+    <div id="recovery" class="section">
+        <h2>Psychology of Recovery</h2>
+        <p>Recovery is based on the concept of <strong>Neuroplasticity</strong>—the brain's ability to rewire itself. It is a learning process.</p>
+
+        <h3>Effective Psychological Approaches:</h3>
+        <ul>
+            <li><strong>CBT (Cognitive Behavioral Therapy):</strong> Identifying triggers and changing thought patterns (e.g., "I can't handle this stress" -> "I have other coping mechanisms").</li>
+            <li><strong>Mindfulness:</strong> Learning to "surf the urge"—observing a craving without acting on it until it passes.</li>
+            <li><strong>Environment Design:</strong> Removing cues that trigger the cycle.</li>
+        </ul>
+        
+        <div style="background: #dff0d8; padding: 15px; border-radius: 5px; margin-top: 20px; color: #3c763d;">
+            <strong>Takeaway:</strong> Addiction is a learned pattern deeply improved by biology. Unlearning it takes time, repetition, and often professional support.
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prevBtn" onclick="navigate(-1)" disabled>Previous</button>
+        <button class="btn" id="nextBtn" onclick="navigate(1)">Next</button>
+    </div>
+
+</div>
+
+<script>
+    // State Management
+    const tabs = ['intro', 'neuro', 'cycle', 'recovery'];
+    let currentIndex = 0;
+
+    // Navigation Logic
+    function switchTab(tabId) {
+        // Update Tabs
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        const activeTab = Array.from(document.querySelectorAll('.tab')).find(t => t.innerText.toLowerCase().includes(tabId === 'neuro' ? 'brain' : tabId));
+        // Simple heuristic for tab matching or hardcoded index
+        const index = tabs.indexOf(tabId);
+        document.querySelectorAll('.tab')[index].classList.add('active');
+
+        // Update Content
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+
+        // Update Index for Next/Prev buttons
+        currentIndex = index;
+        updateButtons();
+
+        // Trigger Canvas Animation if Neuro tab
+        if(tabId === 'neuro') {
+            setTimeout(drawChart, 100);
+        }
+    }
+
+    function navigate(direction) {
+        currentIndex += direction;
+        if (currentIndex < 0) currentIndex = 0;
+        if (currentIndex >= tabs.length) currentIndex = tabs.length - 1;
+        switchTab(tabs[currentIndex]);
+    }
+
+    function updateButtons() {
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        document.getElementById('nextBtn').disabled = currentIndex === tabs.length - 1;
+    }
+
+    // Cycle Diagram Logic
+    const cycleData = {
+        trigger: { title: "1. Trigger (Cue)", text: "This is the 'Discriminative Stimulus'. It can be internal (stress, sadness) or external (seeing a bar, a specific time of day). The brain recognizes this cue and anticipates a reward." },
+        craving: { title: "2. Craving", text: "The brain releases a small amount of dopamine in anticipation. This creates a physiological urge. It is a motivational state, not just a thought." },
+        action: { title: "3. Ritual & Use", text: "The behavior is performed. This provides 'Positive Reinforcement' (euphoria) or 'Negative Reinforcement' (relief from pain/withdrawal). This reinforces the neural pathway." },
+        guilt: { title: "4. Guilt / Crash", text: "Dopamine levels crash below baseline. Feelings of shame or physical withdrawal occur. Paradoxically, this negative state becomes a new trigger (stress), restarting the loop." }
+    };
+
+    function showCycleDetail(stage) {
+        const detailBox = document.getElementById('cycle-text');
+        const title = document.getElementById('cycle-title');
+        const desc = document.getElementById('cycle-desc');
+
+        title.innerText = cycleData[stage].title;
+        desc.innerText = cycleData[stage].text;
+        detailBox.style.display = 'block';
+    }
+
+    // Canvas Visualization Logic (The Dopamine Spike)
+    function drawChart() {
+        const canvas = document.getElementById('dopamineChart');
+        const ctx = canvas.getContext('2d');
+        const width = canvas.width;
+        const height = canvas.height;
+
+        // Clear canvas
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw Axes
+        ctx.beginPath();
+        ctx.strokeStyle = '#888';
+        ctx.lineWidth = 2;
+        ctx.moveTo(50, 20);
+        ctx.lineTo(50, height - 30); // Y axis
+        ctx.lineTo(width - 20, height - 30); // X axis
+        ctx.stroke();
+
+        // Labels
+        ctx.fillStyle = '#555';
+        ctx.font = '14px Arial';
+        ctx.fillText("Dopamine Level", 60, 20);
+        ctx.fillText("Time", width - 60, height - 10);
+        
+        // Draw Baseline
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = '#aaa';
+        ctx.moveTo(50, height - 100);
+        ctx.lineTo(width - 20, height - 100);
+        ctx.stroke();
+        ctx.fillText("Baseline", 60, height - 105);
+        ctx.setLineDash([]);
+
+        // Animation Variables
+        let progress = 0;
+        
+        function animate() {
+            if (progress > 100) return;
+            
+            ctx.clearRect(51, 0, width, height - 32); // clear graph area
+            
+            // Redraw Baseline text (it gets cleared)
+            ctx.fillText("Baseline", 60, height - 105);
+
+            // Curve 1: Normal Pleasure
+            ctx.beginPath();
+            ctx.strokeStyle = '#4a90e2';
+            ctx.lineWidth = 3;
+            ctx.moveTo(50, height - 100);
+            
+            for (let x = 0; x <= width - 70; x+=5) {
+                if (x/ (width-70) * 100 > progress) break;
+                // Simple sine wave for normal spike
+                let y = (height - 100) - (Math.sin(x * 0.02) * 40 * (Math.exp(-x * 0.01))); 
+                if (x < 20) y = height - 100; // delay
+                ctx.lineTo(50 + x, y);
+            }
+            ctx.stroke();
+
+            // Curve 2: Addictive Spike
+            ctx.beginPath();
+            ctx.strokeStyle = '#e74c3c';
+            ctx.lineWidth = 3;
+            ctx.moveTo(50, height - 100);
+            
+            for (let x = 0; x <= width - 70; x+=5) {
+                if (x/ (width-70) * 100 > progress) break;
+                // Sharper, higher spike
+                let y = (height - 100) - (Math.sin(x * 0.02) * 120 * (Math.exp(-x * 0.008))); 
+                if (x < 20) y = height - 100; // delay
+                ctx.lineTo(50 + x, y);
+            }
+            ctx.stroke();
+
+            progress += 1.5;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

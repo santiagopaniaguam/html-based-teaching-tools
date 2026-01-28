@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Coffee Guide - Everything About Coffee</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Lora:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700;800&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-controls">
+                <button id="dark-mode-toggle" class="control-btn" title="Toggle Dark Mode">🌙</button>
+                <button id="language-toggle" class="control-btn" title="Switch Language">🌐 ES</button>
+            </div>
+            <h1 data-en="☕ The Complete Coffee Guide" data-es="☕ Guía Completa del Café">☕ The Complete Coffee Guide</h1>
+            <p class="tagline" data-en="Master the art and science of coffee preparation" data-es="Domina el arte y la ciencia de la preparación del café">Master the art and science of coffee preparation</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <button class="nav-btn active" data-section="brewing-methods" data-en="Brewing Methods" data-es="Métodos de Preparación">Brewing Methods</button>
+            <button class="nav-btn" data-section="coffee-types" data-en="Coffee Types" data-es="Tipos de Café">Coffee Types</button>
+            <button class="nav-btn" data-section="recipes" data-en="Recipes" data-es="Recetas">Recipes</button>
+            <button class="nav-btn" data-section="metrics" data-en="Metrics & Ratios" data-es="Métricas y Proporciones">Metrics & Ratios</button>
+            <button class="nav-btn" data-section="grind-guide" data-en="Grind Guide" data-es="Guía de Molienda">Grind Guide</button>
+            <button class="nav-btn" data-section="bean-guide" data-en="Bean Guide" data-es="Guía de Granos">Bean Guide</button>
+            <button class="nav-btn" data-section="equipment" data-en="Equipment" data-es="Equipamiento">Equipment</button>
+            <button class="nav-btn" data-section="terminology" data-en="Terminology" data-es="Terminología">Terminology</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Brewing Methods Section -->
+        <section id="brewing-methods" class="content-section active">
+            <h2 data-en="Brewing Methods" data-es="Métodos de Preparación">Brewing Methods</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Espresso</h3>
+                    <div class="method-details">
+                        <p class="description">Concentrated coffee brewed by forcing hot water through finely-ground coffee under high pressure.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> 90-96°C (195-205°F)</div>
+                            <div class="spec"><strong>Pressure:</strong> 9 bars</div>
+                            <div class="spec"><strong>Brew Time:</strong> 25-30 seconds</div>
+                            <div class="spec"><strong>Coffee:</strong> 18-20g</div>
+                            <div class="spec"><strong>Yield:</strong> 36-40ml (double shot)</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:2 (coffee:water)</div>
+                            <div class="spec"><strong>Grind:</strong> Extra fine</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Preheat the machine and portafilter</li>
+                                <li>Grind 18-20g of coffee finely</li>
+                                <li>Distribute grounds evenly in portafilter</li>
+                                <li>Tamp with 30 lbs of pressure</li>
+                                <li>Lock portafilter and start extraction</li>
+                                <li>Extract for 25-30 seconds</li>
+                                <li>Should produce honey-like flow with crema</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Pour Over (V60/Chemex/Kalita)</h3>
+                    <div class="method-details">
+                        <p class="description">Manual brewing method where hot water is poured over coffee grounds in a filter, allowing gravity to extract the coffee.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> 92-96°C (198-205°F)</div>
+                            <div class="spec"><strong>Brew Time:</strong> 2.5-4 minutes</div>
+                            <div class="spec"><strong>Coffee:</strong> 15-30g</div>
+                            <div class="spec"><strong>Water:</strong> 250-500ml</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:15 to 1:17</div>
+                            <div class="spec"><strong>Grind:</strong> Medium-fine</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Place filter in dripper and rinse with hot water</li>
+                                <li>Add 15-30g of medium-fine ground coffee</li>
+                                <li>Create a well in the center of the grounds</li>
+                                <li>Bloom: Pour 2x coffee weight in water (30-60g), wait 30-45s</li>
+                                <li>Pour in slow, circular motions to 60% total water</li>
+                                <li>Continue pouring in pulses until reaching final weight</li>
+                                <li>Total brew time should be 2.5-4 minutes</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>French Press</h3>
+                    <div class="method-details">
+                        <p class="description">Full immersion brewing method using a cylindrical pot with a plunger and metal filter.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> 93-96°C (200-205°F)</div>
+                            <div class="spec"><strong>Brew Time:</strong> 4-5 minutes</div>
+                            <div class="spec"><strong>Coffee:</strong> 30g (for 500ml)</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:15 to 1:17</div>
+                            <div class="spec"><strong>Grind:</strong> Coarse</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Preheat the French press with hot water</li>
+                                <li>Add coarse ground coffee (30g for 500ml)</li>
+                                <li>Pour hot water, saturating all grounds</li>
+                                <li>Stir gently after 1 minute</li>
+                                <li>Place lid with plunger up</li>
+                                <li>Wait until 4 minutes total brew time</li>
+                                <li>Press plunger down slowly and steadily</li>
+                                <li>Serve immediately to avoid over-extraction</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>AeroPress</h3>
+                    <div class="method-details">
+                        <p class="description">Versatile manual brewing device using air pressure to push water through coffee grounds.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> 80-92°C (175-198°F)</div>
+                            <div class="spec"><strong>Brew Time:</strong> 1-2.5 minutes</div>
+                            <div class="spec"><strong>Coffee:</strong> 14-18g</div>
+                            <div class="spec"><strong>Water:</strong> 200-250ml</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:14 to 1:17</div>
+                            <div class="spec"><strong>Grind:</strong> Fine to medium</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions (Standard Method):</h4>
+                            <ol>
+                                <li>Place filter in cap, rinse, and attach to chamber</li>
+                                <li>Add 14-18g medium-fine ground coffee</li>
+                                <li>Pour water to desired level</li>
+                                <li>Stir 10 times</li>
+                                <li>Insert plunger and wait 1-2 minutes</li>
+                                <li>Press gently for 20-30 seconds</li>
+                                <li>Stop when you hear hissing sound</li>
+                            </ol>
+                            <h4>Inverted Method:</h4>
+                            <ol>
+                                <li>Start with plunger inserted slightly into chamber</li>
+                                <li>Flip upside down, add coffee and water</li>
+                                <li>Stir and steep for 1-2 minutes</li>
+                                <li>Attach filter cap, flip, and press</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Moka Pot (Stovetop Espresso)</h3>
+                    <div class="method-details">
+                        <p class="description">Italian stovetop coffee maker that brews coffee by passing boiling water through ground coffee using steam pressure.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> Boiling point</div>
+                            <div class="spec"><strong>Brew Time:</strong> 4-5 minutes</div>
+                            <div class="spec"><strong>Pressure:</strong> 1-2 bars</div>
+                            <div class="spec"><strong>Grind:</strong> Fine (slightly coarser than espresso)</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Fill bottom chamber with hot water to safety valve</li>
+                                <li>Fill filter basket with fine ground coffee (don't tamp)</li>
+                                <li>Level off grounds, wipe rim clean</li>
+                                <li>Screw top and bottom together tightly</li>
+                                <li>Place on medium heat</li>
+                                <li>Leave lid open to watch extraction</li>
+                                <li>Remove from heat when coffee fills top chamber</li>
+                                <li>Run bottom under cold water to stop extraction</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Cold Brew</h3>
+                    <div class="method-details">
+                        <p class="description">Coffee brewed with cold or room temperature water over an extended period, producing smooth, low-acid concentrate.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> Cold/Room temp</div>
+                            <div class="spec"><strong>Brew Time:</strong> 12-24 hours</div>
+                            <div class="spec"><strong>Coffee:</strong> 100g</div>
+                            <div class="spec"><strong>Water:</strong> 1000ml</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:10 (concentrate) or 1:15 (ready to drink)</div>
+                            <div class="spec"><strong>Grind:</strong> Extra coarse</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Coarsely grind coffee beans</li>
+                                <li>Combine coffee and cold water in container</li>
+                                <li>Stir gently to ensure all grounds are wet</li>
+                                <li>Cover and steep at room temp or refrigerator</li>
+                                <li>Steep for 12-24 hours (longer = stronger)</li>
+                                <li>Filter through fine mesh or coffee filter</li>
+                                <li>Dilute concentrate 1:1 with water or milk</li>
+                                <li>Store in refrigerator up to 2 weeks</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Turkish Coffee</h3>
+                    <div class="method-details">
+                        <p class="description">Traditional method producing very strong, unfiltered coffee with grounds served in the cup.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> Just below boiling</div>
+                            <div class="spec"><strong>Brew Time:</strong> 3-4 minutes</div>
+                            <div class="spec"><strong>Coffee:</strong> 7-10g per cup</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:10</div>
+                            <div class="spec"><strong>Grind:</strong> Extra fine (powder-like)</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Grind coffee to powder consistency</li>
+                                <li>Add cold water to cezve/ibrik</li>
+                                <li>Add coffee (and sugar if desired)</li>
+                                <li>Stir to combine</li>
+                                <li>Place on low heat</li>
+                                <li>As foam forms and rises, remove from heat</li>
+                                <li>Let foam settle, return to heat</li>
+                                <li>Repeat 2-3 times</li>
+                                <li>Pour into cup, grounds and all</li>
+                                <li>Wait for grounds to settle before drinking</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Siphon/Vacuum Pot</h3>
+                    <div class="method-details">
+                        <p class="description">Theatrical brewing method using vapor pressure and vacuum to brew coffee.</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> 90-96°C (194-205°F)</div>
+                            <div class="spec"><strong>Brew Time:</strong> 1-2 minutes steeping</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:15 to 1:17</div>
+                            <div class="spec"><strong>Grind:</strong> Medium to medium-fine</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Add hot water to lower chamber</li>
+                                <li>Insert filter into upper chamber</li>
+                                <li>Apply heat source to lower chamber</li>
+                                <li>As water rises, add coffee to upper chamber</li>
+                                <li>Stir gently to saturate grounds</li>
+                                <li>Steep for 1-2 minutes</li>
+                                <li>Remove from heat</li>
+                                <li>Coffee draws down through filter into lower chamber</li>
+                                <li>Remove upper chamber and serve</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Origami Dripper</h3>
+                    <div class="method-details">
+                        <p class="description">Japanese pour-over dripper with a unique ribbed design that allows for versatile brewing using different filters (V60, Kalita Wave, or flat-bottom).</p>
+                        <div class="specs">
+                            <div class="spec"><strong>Water Temp:</strong> 92-96°C (198-205°F)</div>
+                            <div class="spec"><strong>Brew Time:</strong> 2.5-4 minutes</div>
+                            <div class="spec"><strong>Coffee:</strong> 15-25g</div>
+                            <div class="spec"><strong>Water:</strong> 250-400ml</div>
+                            <div class="spec"><strong>Ratio:</strong> 1:15 to 1:17</div>
+                            <div class="spec"><strong>Grind:</strong> Medium to medium-fine</div>
+                            <div class="spec"><strong>Filter Options:</strong> V60, Kalita Wave, or flat-bottom</div>
+                        </div>
+                        <div class="instructions">
+                            <h4>Instructions (with V60 filter):</h4>
+                            <ol>
+                                <li>Place V60 filter in Origami dripper and rinse with hot water</li>
+                                <li>Discard rinse water and add 15-25g of coffee</li>
+                                <li>Create a small well in the center of the grounds</li>
+                                <li>Start timer and bloom: Pour 2x coffee weight (30-50g water)</li>
+                                <li>Wait 30-45 seconds for bloom phase</li>
+                                <li>Pour in slow, circular motions from center outward</li>
+                                <li>Continue pouring in multiple pulses until reaching total water weight</li>
+                                <li>Aim for total brew time of 2.5-4 minutes</li>
+                                <li>Remove dripper and serve</li>
+                            </ol>
+                            <h4>Instructions (with Kalita Wave filter):</h4>
+                            <ol>
+                                <li>Place Kalita Wave filter in Origami dripper and rinse</li>
+                                <li>Add coffee and create flat, level bed</li>
+                                <li>Bloom with 2-3x coffee weight in water, wait 30-45s</li>
+                                <li>Pour in center, avoiding the sides of the filter</li>
+                                <li>Use multiple small pours to maintain consistent water level</li>
+                                <li>Total brew time: 3-3.5 minutes</li>
+                            </ol>
+                            <h4>Unique Features:</h4>
+                            <ul>
+                                <li>20 ribs create even extraction and airflow</li>
+                                <li>Compatible with multiple filter types for different brew styles</li>
+                                <li>Available in ceramic or acrylic (resin)</li>
+                                <li>Small (1-2 cups) and Medium (2-4 cups) sizes</li>
+                                <li>Ceramic retains heat better, acrylic is more durable</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coffee Types Section -->
+        <section id="coffee-types" class="content-section">
+            <h2>Coffee Types & Drinks</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Espresso-Based Drinks</h3>
+                    <div class="drink-list">
+                        <div class="drink">
+                            <h4>Espresso</h4>
+                            <p>1 shot (30ml) of pure espresso</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Doppio</h4>
+                            <p>Double espresso (60ml)</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Ristretto</h4>
+                            <p>Restricted shot, 15-20ml, more concentrated</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Lungo</h4>
+                            <p>Long shot, 50-60ml, more diluted</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Americano</h4>
+                            <p>Espresso (30ml) + hot water (90-150ml)</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Long Black</h4>
+                            <p>Hot water + espresso (preserves crema)</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Cappuccino</h4>
+                            <p>1/3 espresso (30ml) + 1/3 steamed milk (60ml) + 1/3 foam (60ml) = 150ml total</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Latte</h4>
+                            <p>Espresso (30ml) + steamed milk (200-240ml) + thin foam layer</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Flat White</h4>
+                            <p>Espresso (30-60ml) + microfoam milk (100-150ml), velvety texture</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Macchiato</h4>
+                            <p>Espresso (30ml) "marked" with small amount of foamed milk (15ml)</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Cortado</h4>
+                            <p>Equal parts espresso (30ml) and steamed milk (30ml)</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Mocha</h4>
+                            <p>Espresso + chocolate + steamed milk + whipped cream</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Affogato</h4>
+                            <p>Espresso shot poured over vanilla ice cream</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Regional Specialties</h3>
+                    <div class="drink-list">
+                        <div class="drink">
+                            <h4>Vietnamese Coffee (Cà Phê Sữa Đá)</h4>
+                            <p>Strong dark roast coffee brewed through phin filter over sweetened condensed milk and ice</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Greek Frappé</h4>
+                            <p>Instant coffee, sugar, water shaken until foamy, served over ice</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Irish Coffee</h4>
+                            <p>Hot coffee + Irish whiskey + sugar + cream float</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Spanish Café Bombón</h4>
+                            <p>Espresso + equal part sweetened condensed milk</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Cuban Coffee (Cafecito)</h4>
+                            <p>Sweet espresso whipped with sugar to create espuma</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Ethiopian Coffee Ceremony</h4>
+                            <p>Green beans roasted, ground, brewed in jebena pot, served in three rounds</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Cold Coffee Drinks</h3>
+                    <div class="drink-list">
+                        <div class="drink">
+                            <h4>Iced Coffee</h4>
+                            <p>Hot brewed coffee cooled and served over ice</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Cold Brew</h4>
+                            <p>Coffee steeped in cold water for 12-24 hours</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Nitro Cold Brew</h4>
+                            <p>Cold brew infused with nitrogen for creamy texture</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Iced Latte</h4>
+                            <p>Espresso + cold milk over ice</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Iced Americano</h4>
+                            <p>Espresso + cold water over ice</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Freddo Espresso</h4>
+                            <p>Double espresso shaken with ice, served foamy</p>
+                        </div>
+                        <div class="drink">
+                            <h4>Freddo Cappuccino</h4>
+                            <p>Freddo espresso topped with cold milk foam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recipes Section -->
+        <section id="recipes" class="content-section">
+            <h2>Detailed Recipes</h2>
+            <div class="cards-grid">
+                <div class="card recipe-card">
+                    <h3>Perfect Cappuccino</h3>
+                    <div class="recipe-content">
+                        <h4>Ingredients:</h4>
+                        <ul>
+                            <li>18-20g coffee beans</li>
+                            <li>150ml whole milk</li>
+                        </ul>
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Pull a double espresso (30ml, 25-30 seconds)</li>
+                            <li>Steam milk to 60-65°C (140-150°F)</li>
+                            <li>Create microfoam with glossy, paint-like texture</li>
+                            <li>Pour espresso into 150-180ml cup</li>
+                            <li>Pour steamed milk in circular motion</li>
+                            <li>Final ratio: 1/3 espresso, 1/3 milk, 1/3 foam</li>
+                            <li>Optionally create latte art</li>
+                        </ol>
+                        <h4>Tips:</h4>
+                        <p>Use whole milk for best foam. Keep steam wand just below surface for velvety microfoam.</p>
+                    </div>
+                </div>
+
+                <div class="card recipe-card">
+                    <h3>Bulletproof Coffee</h3>
+                    <div class="recipe-content">
+                        <h4>Ingredients:</h4>
+                        <ul>
+                            <li>240ml freshly brewed coffee</li>
+                            <li>1-2 tbsp grass-fed butter or ghee</li>
+                            <li>1-2 tbsp MCT oil or coconut oil</li>
+                        </ul>
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Brew coffee using your preferred method</li>
+                            <li>Add butter and MCT oil to blender</li>
+                            <li>Add hot coffee</li>
+                            <li>Blend for 20-30 seconds until frothy</li>
+                            <li>Serve immediately</li>
+                        </ol>
+                        <h4>Tips:</h4>
+                        <p>Must blend (don't stir) to emulsify fats. Start with smaller amounts of oil and increase gradually.</p>
+                    </div>
+                </div>
+
+                <div class="card recipe-card">
+                    <h3>Dalgona Coffee</h3>
+                    <div class="recipe-content">
+                        <h4>Ingredients:</h4>
+                        <ul>
+                            <li>2 tbsp instant coffee</li>
+                            <li>2 tbsp sugar</li>
+                            <li>2 tbsp hot water</li>
+                            <li>240ml milk (hot or cold)</li>
+                        </ul>
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Combine instant coffee, sugar, and hot water</li>
+                            <li>Whisk vigorously for 3-5 minutes (or use mixer)</li>
+                            <li>Continue until thick, fluffy peaks form</li>
+                            <li>Fill glass with milk and ice (or hot milk)</li>
+                            <li>Spoon whipped coffee on top</li>
+                            <li>Stir before drinking</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card recipe-card">
+                    <h3>Japanese Iced Coffee</h3>
+                    <div class="recipe-content">
+                        <h4>Ingredients:</h4>
+                        <ul>
+                            <li>20g coffee, medium-fine grind</li>
+                            <li>200g total water (120g hot + 80g ice)</li>
+                        </ul>
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Place 80g ice in carafe under pour-over</li>
+                            <li>Add filter and coffee grounds</li>
+                            <li>Bloom with 40g hot water, wait 30s</li>
+                            <li>Pour remaining 80g water slowly</li>
+                            <li>Coffee drips onto ice, flash-chilling</li>
+                            <li>Swirl to ensure even cooling</li>
+                            <li>Serve immediately over fresh ice</li>
+                        </ol>
+                        <h4>Why it's special:</h4>
+                        <p>Flash-chilling preserves aromatic compounds better than cold brew, creating brighter, more complex flavor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Section -->
+        <section id="metrics" class="content-section">
+            <h2>Coffee Metrics & Ratios</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Brew Ratios</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Ratio (Coffee:Water)</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Espresso</td>
+                                <td>1:2 to 1:2.5</td>
+                                <td>18g → 36-45ml</td>
+                            </tr>
+                            <tr>
+                                <td>Pour Over</td>
+                                <td>1:15 to 1:17</td>
+                                <td>20g → 300-340ml</td>
+                            </tr>
+                            <tr>
+                                <td>French Press</td>
+                                <td>1:15 to 1:17</td>
+                                <td>30g → 450-510ml</td>
+                            </tr>
+                            <tr>
+                                <td>AeroPress</td>
+                                <td>1:14 to 1:17</td>
+                                <td>15g → 210-255ml</td>
+                            </tr>
+                            <tr>
+                                <td>Cold Brew (concentrate)</td>
+                                <td>1:8 to 1:10</td>
+                                <td>100g → 800-1000ml</td>
+                            </tr>
+                            <tr>
+                                <td>Cold Brew (ready-to-drink)</td>
+                                <td>1:15 to 1:18</td>
+                                <td>100g → 1500-1800ml</td>
+                            </tr>
+                            <tr>
+                                <td>Moka Pot</td>
+                                <td>1:10</td>
+                                <td>15g → 150ml</td>
+                            </tr>
+                            <tr>
+                                <td>Turkish</td>
+                                <td>1:10</td>
+                                <td>10g → 100ml</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>Water Temperature Guide</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Temperature</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Espresso</td>
+                                <td>90-96°C (195-205°F)</td>
+                                <td>Higher for light roasts</td>
+                            </tr>
+                            <tr>
+                                <td>Pour Over</td>
+                                <td>92-96°C (198-205°F)</td>
+                                <td>Boiling for light roasts</td>
+                            </tr>
+                            <tr>
+                                <td>French Press</td>
+                                <td>93-96°C (200-205°F)</td>
+                                <td>Just off boil</td>
+                            </tr>
+                            <tr>
+                                <td>AeroPress</td>
+                                <td>80-92°C (175-198°F)</td>
+                                <td>Lower temps for less bitterness</td>
+                            </tr>
+                            <tr>
+                                <td>Cold Brew</td>
+                                <td>Room temp or cold</td>
+                                <td>15-22°C (60-72°F)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="tip-box">
+                        <p><strong>Pro Tip:</strong> After boiling, wait 30 seconds to reach ~95°C, or 60 seconds for ~90°C</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Extraction Times</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Total Time</th>
+                                <th>Contact Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Espresso</td>
+                                <td>25-30 seconds</td>
+                                <td>25-30 seconds</td>
+                            </tr>
+                            <tr>
+                                <td>Pour Over</td>
+                                <td>2.5-4 minutes</td>
+                                <td>~3 minutes average</td>
+                            </tr>
+                            <tr>
+                                <td>French Press</td>
+                                <td>4-5 minutes</td>
+                                <td>4 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>AeroPress</td>
+                                <td>1-2.5 minutes</td>
+                                <td>1-2 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>Cold Brew</td>
+                                <td>12-24 hours</td>
+                                <td>12-24 hours</td>
+                            </tr>
+                            <tr>
+                                <td>Moka Pot</td>
+                                <td>4-5 minutes</td>
+                                <td>~2-3 minutes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>TDS & Extraction</h3>
+                    <div class="metric-info">
+                        <h4>Total Dissolved Solids (TDS)</h4>
+                        <p>Measures the concentration of coffee solids in brewed coffee.</p>
+                        <ul>
+                            <li><strong>Espresso:</strong> 8-12% TDS</li>
+                            <li><strong>Filter Coffee:</strong> 1.2-1.5% TDS</li>
+                            <li><strong>Cold Brew:</strong> 1.5-2.5% TDS (concentrate)</li>
+                        </ul>
+
+                        <h4>Extraction Percentage</h4>
+                        <p>Percentage of coffee grounds dissolved into water.</p>
+                        <ul>
+                            <li><strong>Under-extracted:</strong> &lt;18% (sour, weak)</li>
+                            <li><strong>Ideal Range:</strong> 18-22%</li>
+                            <li><strong>Over-extracted:</strong> &gt;22% (bitter, harsh)</li>
+                        </ul>
+
+                        <h4>Formula:</h4>
+                        <p><code>Extraction % = (Brewed Coffee Weight × TDS%) / Dry Coffee Weight</code></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Milk Steaming Guide</h3>
+                    <div class="metric-info">
+                        <h4>Temperature</h4>
+                        <ul>
+                            <li><strong>Optimal:</strong> 60-65°C (140-150°F)</li>
+                            <li><strong>Maximum:</strong> 70°C (158°F) - proteins break down</li>
+                            <li><strong>Minimum:</strong> 55°C (131°F) for pasteurization</li>
+                        </ul>
+
+                        <h4>Milk Foam Volume</h4>
+                        <ul>
+                            <li><strong>Cappuccino:</strong> 1-2cm thick foam layer</li>
+                            <li><strong>Latte:</strong> 0.5cm microfoam</li>
+                            <li><strong>Flat White:</strong> 0.2-0.3cm microfoam</li>
+                            <li><strong>Macchiato:</strong> Dense foam dollop</li>
+                        </ul>
+
+                        <h4>Best Milk Types</h4>
+                        <ul>
+                            <li><strong>Whole Milk:</strong> 3.5% fat - best foam, sweet</li>
+                            <li><strong>2% Milk:</strong> Good foam, less creamy</li>
+                            <li><strong>Oat Milk:</strong> Best alternative for foam</li>
+                            <li><strong>Soy Milk:</strong> Decent foam, can curdle</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grind Guide Section -->
+        <section id="grind-guide" class="content-section">
+            <h2>Coffee Grind Size Guide</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Grind Sizes Explained</h3>
+                    <div class="grind-levels">
+                        <div class="grind-level">
+                            <h4>Extra Coarse</h4>
+                            <p class="texture">Texture: Like sea salt or peppercorns</p>
+                            <p class="use"><strong>Use for:</strong> Cold brew, cowboy coffee</p>
+                            <p class="time"><strong>Brew time:</strong> 12-24 hours</p>
+                        </div>
+
+                        <div class="grind-level">
+                            <h4>Coarse</h4>
+                            <p class="texture">Texture: Like kosher salt</p>
+                            <p class="use"><strong>Use for:</strong> French press, percolator, coffee cupping</p>
+                            <p class="time"><strong>Brew time:</strong> 4-5 minutes</p>
+                        </div>
+
+                        <div class="grind-level">
+                            <h4>Medium-Coarse</h4>
+                            <p class="texture">Texture: Like coarse sand</p>
+                            <p class="use"><strong>Use for:</strong> Chemex, Clever dripper, siphon</p>
+                            <p class="time"><strong>Brew time:</strong> 3-4 minutes</p>
+                        </div>
+
+                        <div class="grind-level">
+                            <h4>Medium</h4>
+                            <p class="texture">Texture: Like regular sand or granulated sugar</p>
+                            <p class="use"><strong>Use for:</strong> Drip coffee makers, pour over (Kalita Wave), AeroPress (3+ min)</p>
+                            <p class="time"><strong>Brew time:</strong> 2.5-3.5 minutes</p>
+                        </div>
+
+                        <div class="grind-level">
+                            <h4>Medium-Fine</h4>
+                            <p class="texture">Texture: Like fine sand, slightly finer than table salt</p>
+                            <p class="use"><strong>Use for:</strong> Pour over (V60), AeroPress (1-2 min), siphon</p>
+                            <p class="time"><strong>Brew time:</strong> 1.5-3 minutes</p>
+                        </div>
+
+                        <div class="grind-level">
+                            <h4>Fine</h4>
+                            <p class="texture">Texture: Like table salt or finer</p>
+                            <p class="use"><strong>Use for:</strong> Espresso, moka pot, AeroPress (short brew)</p>
+                            <p class="time"><strong>Brew time:</strong> 25-30 seconds (espresso)</p>
+                        </div>
+
+                        <div class="grind-level">
+                            <h4>Extra Fine</h4>
+                            <p class="texture">Texture: Like powdered sugar</p>
+                            <p class="use"><strong>Use for:</strong> Turkish coffee, some espresso</p>
+                            <p class="time"><strong>Brew time:</strong> Quick extraction</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Grinder Types</h3>
+                    <div class="grinder-info">
+                        <h4>Blade Grinders</h4>
+                        <p><strong>Pros:</strong> Inexpensive, compact</p>
+                        <p><strong>Cons:</strong> Inconsistent grind, heats beans, difficult to control size</p>
+                        <p><strong>Best for:</strong> Budget brewing, occasional use</p>
+
+                        <h4>Burr Grinders (Conical)</h4>
+                        <p><strong>Pros:</strong> Consistent grind, less heat, quieter</p>
+                        <p><strong>Cons:</strong> More expensive than blade</p>
+                        <p><strong>Best for:</strong> Most home brewing methods</p>
+
+                        <h4>Burr Grinders (Flat)</h4>
+                        <p><strong>Pros:</strong> Very consistent, uniform particles</p>
+                        <p><strong>Cons:</strong> More expensive, louder</p>
+                        <p><strong>Best for:</strong> Espresso, precision brewing</p>
+
+                        <h4>Hand Grinders</h4>
+                        <p><strong>Pros:</strong> Portable, no electricity, precise, affordable</p>
+                        <p><strong>Cons:</strong> Manual effort, slower</p>
+                        <p><strong>Best for:</strong> Travel, small batches, quiet environments</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Troubleshooting by Grind</h3>
+                    <div class="troubleshooting">
+                        <h4>Coffee tastes sour/weak?</h4>
+                        <p>→ Grind is too <strong>coarse</strong></p>
+                        <p>→ Solution: Grind finer, or increase brew time</p>
+
+                        <h4>Coffee tastes bitter/harsh?</h4>
+                        <p>→ Grind is too <strong>fine</strong></p>
+                        <p>→ Solution: Grind coarser, or decrease brew time</p>
+
+                        <h4>Espresso flows too fast?</h4>
+                        <p>→ Grind finer, tamp harder, use more coffee</p>
+
+                        <h4>Espresso flows too slow?</h4>
+                        <p>→ Grind coarser, tamp lighter, use less coffee</p>
+
+                        <h4>French press is muddy/silty?</h4>
+                        <p>→ Grind coarser to reduce fines passing through filter</p>
+
+                        <h4>Pour over draining too slow?</h4>
+                        <p>→ Grind coarser to increase flow rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bean Guide Section -->
+        <section id="bean-guide" class="content-section">
+            <h2>Coffee Bean Guide</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Coffee Species</h3>
+                    <div class="species-info">
+                        <h4>Arabica (Coffea arabica)</h4>
+                        <ul>
+                            <li><strong>Market share:</strong> ~60-70% of world production</li>
+                            <li><strong>Flavor:</strong> Sweet, complex, nuanced, higher acidity</li>
+                            <li><strong>Caffeine:</strong> 1.2-1.5%</li>
+                            <li><strong>Growing:</strong> Higher altitudes (600-2000m), cooler climates</li>
+                            <li><strong>Price:</strong> More expensive</li>
+                            <li><strong>Best for:</strong> Specialty coffee, pour over, espresso</li>
+                        </ul>
+
+                        <h4>Robusta (Coffea canephora)</h4>
+                        <ul>
+                            <li><strong>Market share:</strong> ~30-40% of world production</li>
+                            <li><strong>Flavor:</strong> Stronger, bitter, earthy, nutty, less acidic</li>
+                            <li><strong>Caffeine:</strong> 2.2-2.7% (nearly double Arabica)</li>
+                            <li><strong>Growing:</strong> Lower altitudes (0-600m), warmer climates</li>
+                            <li><strong>Price:</strong> Less expensive</li>
+                            <li><strong>Best for:</strong> Espresso blends (crema), instant coffee</li>
+                        </ul>
+
+                        <h4>Liberica (Coffea liberica)</h4>
+                        <ul>
+                            <li><strong>Market share:</strong> &lt;2% of world production</li>
+                            <li><strong>Flavor:</strong> Smoky, woody, unique, floral</li>
+                            <li><strong>Growing:</strong> Mainly Philippines, Malaysia</li>
+                            <li><strong>Characteristics:</strong> Large, irregular beans</li>
+                        </ul>
+
+                        <h4>Excelsa (variety of Liberica)</h4>
+                        <ul>
+                            <li><strong>Flavor:</strong> Tart, fruity, complex</li>
+                            <li><strong>Use:</strong> Often blended to add complexity</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Roast Levels</h3>
+                    <div class="roast-levels">
+                        <div class="roast">
+                            <h4>Light Roast</h4>
+                            <p><strong>Names:</strong> Light City, Half City, Cinnamon, New England</p>
+                            <p><strong>Color:</strong> Light brown</p>
+                            <p><strong>Surface:</strong> Dry (no oil)</p>
+                            <p><strong>Internal temp:</strong> 180-205°C (356-401°F)</p>
+                            <p><strong>Flavor:</strong> Bright acidity, toasted grain, pronounced origin flavors, tea-like</p>
+                            <p><strong>Caffeine:</strong> Highest (density retained)</p>
+                            <p><strong>Best for:</strong> Single-origin, pour over, showcasing terroir</p>
+                        </div>
+
+                        <div class="roast">
+                            <h4>Medium Roast</h4>
+                            <p><strong>Names:</strong> City, American, Breakfast</p>
+                            <p><strong>Color:</strong> Medium brown</p>
+                            <p><strong>Surface:</strong> Dry to slight sheen</p>
+                            <p><strong>Internal temp:</strong> 210-220°C (410-428°F)</p>
+                            <p><strong>Flavor:</strong> Balanced acidity and body, caramel sweetness, more rounded</p>
+                            <p><strong>Caffeine:</strong> Medium-high</p>
+                            <p><strong>Best for:</strong> Most brewing methods, espresso blends, drip coffee</p>
+                        </div>
+
+                        <div class="roast">
+                            <h4>Medium-Dark Roast</h4>
+                            <p><strong>Names:</strong> Full City, Vienna, After Dinner</p>
+                            <p><strong>Color:</strong> Dark brown, some oil on surface</p>
+                            <p><strong>Internal temp:</strong> 225-230°C (437-446°F)</p>
+                            <p><strong>Flavor:</strong> Lower acidity, heavier body, bittersweet chocolate, caramelized</p>
+                            <p><strong>Caffeine:</strong> Medium</p>
+                            <p><strong>Best for:</strong> Espresso, French press</p>
+                        </div>
+
+                        <div class="roast">
+                            <h4>Dark Roast</h4>
+                            <p><strong>Names:</strong> French, Italian, Espresso, Continental</p>
+                            <p><strong>Color:</strong> Very dark brown to nearly black</p>
+                            <p><strong>Surface:</strong> Shiny with oil</p>
+                            <p><strong>Internal temp:</strong> 240°C+ (464°F+)</p>
+                            <p><strong>Flavor:</strong> Bold, smoky, bitter, roast flavors dominate origin characteristics</p>
+                            <p><strong>Caffeine:</strong> Lowest (burned off during roasting)</p>
+                            <p><strong>Best for:</strong> Espresso, strong coffee preferences, milk-based drinks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Coffee Origins & Flavor Profiles</h3>
+                    <div class="origin-profiles">
+                        <h4>Africa</h4>
+                        <p><strong>Ethiopia:</strong> Fruity, floral, wine-like, bergamot, blueberry</p>
+                        <p><strong>Kenya:</strong> Bright acidity, blackcurrant, citrus, wine-like</p>
+                        <p><strong>Rwanda:</strong> Floral, citrus, caramel sweetness</p>
+                        <p><strong>Tanzania:</strong> Bright, fruity, black currant</p>
+
+                        <h4>Central America</h4>
+                        <p><strong>Colombia:</strong> Balanced, nutty, caramel, medium acidity</p>
+                        <p><strong>Guatemala:</strong> Chocolate, spice, smoky, full body</p>
+                        <p><strong>Costa Rica:</strong> Clean, bright, citrus, honey</p>
+                        <p><strong>Panama:</strong> Floral (Geisha), tea-like, jasmine</p>
+
+                        <h4>South America</h4>
+                        <p><strong>Brazil:</strong> Nutty, chocolate, low acidity, heavy body</p>
+                        <p><strong>Peru:</strong> Mild, nutty, chocolate, balanced</p>
+
+                        <h4>Asia-Pacific</h4>
+                        <p><strong>Indonesia (Sumatra):</strong> Earthy, herbal, full body, low acidity</p>
+                        <p><strong>Java:</strong> Spicy, earthy, heavy body</p>
+                        <p><strong>Yemen:</strong> Wine-like, fruity, complex, chocolate</p>
+                        <p><strong>India:</strong> Spicy, full body, low acidity</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Processing Methods</h3>
+                    <div class="processing-methods">
+                        <h4>Washed (Wet Process)</h4>
+                        <p><strong>Process:</strong> Cherry removed before drying, beans fermented and washed</p>
+                        <p><strong>Flavor:</strong> Clean, bright, acidic, highlights origin characteristics</p>
+                        <p><strong>Common in:</strong> Central America, East Africa</p>
+
+                        <h4>Natural (Dry Process)</h4>
+                        <p><strong>Process:</strong> Entire cherry dried with bean inside</p>
+                        <p><strong>Flavor:</strong> Fruity, sweet, heavy body, wine-like, complex</p>
+                        <p><strong>Common in:</strong> Ethiopia, Brazil</p>
+
+                        <h4>Honey Process (Pulped Natural)</h4>
+                        <p><strong>Process:</strong> Cherry skin removed, sticky mucilage left during drying</p>
+                        <p><strong>Flavor:</strong> Sweet, balanced, medium body, fruity notes</p>
+                        <p><strong>Varieties:</strong> White, yellow, red, black (more mucilage = darker)</p>
+                        <p><strong>Common in:</strong> Costa Rica, El Salvador</p>
+
+                        <h4>Wet-Hulled (Giling Basah)</h4>
+                        <p><strong>Process:</strong> Unique to Indonesia, parchment removed while wet</p>
+                        <p><strong>Flavor:</strong> Earthy, herbal, full body, low acidity</p>
+                        <p><strong>Common in:</strong> Indonesia (Sumatra)</p>
+
+                        <h4>Anaerobic Fermentation</h4>
+                        <p><strong>Process:</strong> Fermentation in sealed, oxygen-free tanks</p>
+                        <p><strong>Flavor:</strong> Experimental, intense fruit, wine-like, unique</p>
+                        <p><strong>Trend:</strong> Specialty coffee innovation</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Coffee Storage</h3>
+                    <div class="storage-guide">
+                        <h4>Whole Beans</h4>
+                        <ul>
+                            <li><strong>Peak freshness:</strong> 2-4 weeks after roasting</li>
+                            <li><strong>Storage:</strong> Airtight container, cool, dark, dry place</li>
+                            <li><strong>Temperature:</strong> Room temperature (not refrigerator)</li>
+                            <li><strong>Avoid:</strong> Light, air, moisture, heat</li>
+                        </ul>
+
+                        <h4>Ground Coffee</h4>
+                        <ul>
+                            <li><strong>Peak freshness:</strong> 30 minutes after grinding (ideal)</li>
+                            <li><strong>Usable:</strong> 1-2 weeks if stored properly</li>
+                            <li><strong>Recommendation:</strong> Grind just before brewing</li>
+                        </ul>
+
+                        <h4>Green Beans (Unroasted)</h4>
+                        <ul>
+                            <li><strong>Storage life:</strong> 1-2 years</li>
+                            <li><strong>Conditions:</strong> Cool, dry, ventilated</li>
+                        </ul>
+
+                        <h4>Freezing Coffee</h4>
+                        <p><strong>Controversy:</strong> Some experts say yes, others no</p>
+                        <p><strong>If freezing:</strong> Use airtight, vacuum-sealed bags, freeze once (don't refreeze), let come to room temp before opening</p>
+                        <p><strong>Best practice:</strong> Buy fresh, use within a month</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipment Section -->
+        <section id="equipment" class="content-section">
+            <h2>Coffee Equipment Guide</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Essential Equipment</h3>
+                    <div class="equipment-list">
+                        <h4>Grinders</h4>
+                        <ul>
+                            <li><strong>Entry Level:</strong> Hario Skerton, Porlex Mini (hand grinders)</li>
+                            <li><strong>Mid Range:</strong> Baratza Encore, Capresso Infinity</li>
+                            <li><strong>Advanced:</strong> Baratza Virtuoso+, Wilfa Svart</li>
+                            <li><strong>Espresso:</strong> Baratza Sette 270, Eureka Mignon</li>
+                            <li><strong>Professional:</strong> Mazzer, Mahlkönig, Ceado</li>
+                        </ul>
+
+                        <h4>Scales</h4>
+                        <ul>
+                            <li><strong>Must have:</strong> 0.1g precision</li>
+                            <li><strong>Nice to have:</strong> Timer function, auto-tare</li>
+                            <li><strong>Recommended:</strong> Hario V60 Drip Scale, Acaia Lunar/Pearl, Timemore Black Mirror</li>
+                        </ul>
+
+                        <h4>Kettles</h4>
+                        <ul>
+                            <li><strong>Gooseneck:</strong> Essential for pour over control</li>
+                            <li><strong>Electric:</strong> Fellow Stagg EKG, Brewista Artisan</li>
+                            <li><strong>Stovetop:</strong> Hario Buono, Takahiro</li>
+                            <li><strong>Features:</strong> Temperature control, hold function</li>
+                        </ul>
+
+                        <h4>Thermometers</h4>
+                        <ul>
+                            <li><strong>Types:</strong> Instant-read, probe, infrared</li>
+                            <li><strong>Use:</strong> Water temp, milk steaming</li>
+                            <li><strong>Range:</strong> 0-100°C minimum</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Espresso Machines</h3>
+                    <div class="equipment-list">
+                        <h4>Manual/Lever Machines</h4>
+                        <ul>
+                            <li><strong>Examples:</strong> Flair, ROK, La Pavoni</li>
+                            <li><strong>Pros:</strong> Full control, portable (some), affordable</li>
+                            <li><strong>Cons:</strong> Learning curve, physical effort</li>
+                        </ul>
+
+                        <h4>Semi-Automatic</h4>
+                        <ul>
+                            <li><strong>Entry:</strong> Gaggia Classic Pro, Breville Bambino</li>
+                            <li><strong>Mid:</strong> Rancilio Silvia, Lelit Anna</li>
+                            <li><strong>Advanced:</strong> Profitec Pro 300, Lelit Elizabeth</li>
+                            <li><strong>Features:</strong> Manual start/stop, temperature control</li>
+                        </ul>
+
+                        <h4>Automatic</h4>
+                        <ul>
+                            <li><strong>Examples:</strong> Breville Barista Pro, DeLonghi Dedica</li>
+                            <li><strong>Features:</strong> Programmable volumes, automated shots</li>
+                        </ul>
+
+                        <h4>Super-Automatic</h4>
+                        <ul>
+                            <li><strong>Examples:</strong> Jura, Miele, Saeco</li>
+                            <li><strong>Features:</strong> Built-in grinder, one-touch drinks, milk frothing</li>
+                            <li><strong>Pros:</strong> Convenience</li>
+                            <li><strong>Cons:</strong> Expensive, less control, complex maintenance</li>
+                        </ul>
+
+                        <h4>Commercial/Prosumer</h4>
+                        <ul>
+                            <li><strong>Examples:</strong> La Marzocco Linea Mini, Rocket Appartamento, ECM Synchronika</li>
+                            <li><strong>Features:</strong> Dual boilers, PID control, rotary pumps, superior build</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Filters & Accessories</h3>
+                    <div class="equipment-list">
+                        <h4>Paper Filters</h4>
+                        <ul>
+                            <li><strong>V60:</strong> Hario tabbed filters (01, 02, 03 sizes)</li>
+                            <li><strong>Chemex:</strong> Thick bonded filters (square or circular)</li>
+                            <li><strong>Kalita:</strong> Wave filters (155, 185 sizes)</li>
+                            <li><strong>Bleached vs Unbleached:</strong> Bleached = less paper taste, Unbleached = eco-friendly</li>
+                        </ul>
+
+                        <h4>Metal Filters</h4>
+                        <ul>
+                            <li><strong>Pros:</strong> Reusable, eco-friendly, more oils in cup</li>
+                            <li><strong>Cons:</strong> More sediment, requires cleaning</li>
+                            <li><strong>Examples:</strong> Able Kone (Chemex), stainless steel pour-over filters</li>
+                        </ul>
+
+                        <h4>Other Accessories</h4>
+                        <ul>
+                            <li><strong>Tamper:</strong> 51-58mm (match portafilter), calibrated or standard</li>
+                            <li><strong>Distribution tool:</strong> WDT tool, OCD distributor</li>
+                            <li><strong>Milk pitcher:</strong> 12oz, 20oz stainless steel, pointed spout for latte art</li>
+                            <li><strong>Knock box:</strong> For espresso puck disposal</li>
+                            <li><strong>Cleaning brushes:</strong> Group head brush, steam wand brush</li>
+                            <li><strong>Backflush disk:</strong> For espresso machine cleaning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Maintenance & Cleaning</h3>
+                    <div class="maintenance-guide">
+                        <h4>Daily (Espresso Machine)</h4>
+                        <ul>
+                            <li>Purge group head after each shot</li>
+                            <li>Wipe portafilter and basket</li>
+                            <li>Clean steam wand after each use</li>
+                            <li>Empty drip tray</li>
+                            <li>Backflush with water</li>
+                        </ul>
+
+                        <h4>Weekly</h4>
+                        <ul>
+                            <li>Backflush with detergent (espresso)</li>
+                            <li>Remove and soak portafilter baskets</li>
+                            <li>Clean grinder (remove grounds, brush burrs)</li>
+                            <li>Descale if needed (check water hardness)</li>
+                        </ul>
+
+                        <h4>Monthly</h4>
+                        <ul>
+                            <li>Deep clean espresso machine</li>
+                            <li>Replace water filter</li>
+                            <li>Check gaskets and seals</li>
+                            <li>Clean drip tray and water reservoir thoroughly</li>
+                        </ul>
+
+                        <h4>Cleaning Products</h4>
+                        <ul>
+                            <li><strong>Backflushing:</strong> Cafiza, Puly Caff</li>
+                            <li><strong>Descaling:</strong> Dezcal, citric acid solution</li>
+                            <li><strong>General:</strong> Bar Keeper's Friend (for stainless steel)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terminology Section -->
+        <section id="terminology" class="content-section">
+            <h2>Coffee Terminology</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Brewing Terms</h3>
+                    <dl class="terminology-list">
+                        <dt>Bloom</dt>
+                        <dd>The initial pour in pour-over brewing that allows coffee to degas (release CO2). Usually 2x coffee weight in water, 30-45 seconds.</dd>
+
+                        <dt>Channeling</dt>
+                        <dd>When water finds paths of least resistance through coffee bed, causing uneven extraction (espresso).</dd>
+
+                        <dt>Crema</dt>
+                        <dd>The golden-brown foam on top of espresso, created by emulsified oils and CO2.</dd>
+
+                        <dt>Extraction</dt>
+                        <dd>The process of dissolving coffee solubles from grounds into water.</dd>
+
+                        <dt>Preinfusion</dt>
+                        <dd>Low-pressure water applied to coffee before full extraction, helps even saturation (espresso).</dd>
+
+                        <dt>Tamp</dt>
+                        <dd>Compressing coffee grounds in portafilter to create even, level surface for espresso extraction.</dd>
+
+                        <dt>Degassing</dt>
+                        <dd>Release of CO2 from roasted coffee beans, peaks in first few days after roasting.</dd>
+
+                        <dt>Agitation</dt>
+                        <dd>Stirring or swirling coffee grounds during brewing to promote even extraction.</dd>
+
+                        <dt>Drawdown</dt>
+                        <dd>The time it takes for water to drain through coffee bed in pour-over brewing.</dd>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <h3>Tasting Terms</h3>
+                    <dl class="terminology-list">
+                        <dt>Acidity</dt>
+                        <dd>Brightness or liveliness in coffee, not sourness. Desirable quality (e.g., citric, malic, tartaric).</dd>
+
+                        <dt>Body</dt>
+                        <dd>The weight or mouthfeel of coffee. Ranges from light/tea-like to heavy/syrupy.</dd>
+
+                        <dt>Aftertaste/Finish</dt>
+                        <dd>Flavors that linger after swallowing. Can be short, long, clean, or complex.</dd>
+
+                        <dt>Balance</dt>
+                        <dd>How well different flavor components (acidity, sweetness, bitterness, body) work together.</dd>
+
+                        <dt>Complexity</dt>
+                        <dd>Multiple flavor notes and dimensions in a coffee.</dd>
+
+                        <dt>Sweetness</dt>
+                        <dd>Pleasant, sweet flavor notes (caramel, chocolate, fruit) without added sugar.</dd>
+
+                        <dt>Clean</dt>
+                        <dd>Free from defects, with clear, distinct flavors.</dd>
+
+                        <dt>Mouthfeel</dt>
+                        <dd>Tactile sensation: creamy, silky, velvety, astringent, etc.</dd>
+
+                        <dt>Notes</dt>
+                        <dd>Specific flavors detected: fruity, nutty, chocolatey, floral, etc.</dd>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <h3>Defects & Issues</h3>
+                    <dl class="terminology-list">
+                        <dt>Astringent</dt>
+                        <dd>Dry, puckering sensation, usually from over-extraction or poor quality beans.</dd>
+
+                        <dt>Bitter</dt>
+                        <dd>Harsh, unpleasant taste from over-extraction or over-roasting.</dd>
+
+                        <dt>Sour</dt>
+                        <dd>Unpleasantly acidic, often from under-extraction or under-roasting.</dd>
+
+                        <dt>Flat</dt>
+                        <dd>Lacking acidity and liveliness, dull flavor.</dd>
+
+                        <dt>Muddy</dt>
+                        <dd>Unclear, indistinct flavors, often from grind too fine or poor filtering.</dd>
+
+                        <dt>Earthy</dt>
+                        <dd>Can be positive (terroir) or negative (musty, moldy) depending on context.</dd>
+
+                        <dt>Grassy/Green</dt>
+                        <dd>Under-roasted or poorly stored green beans, unpleasant vegetal notes.</dd>
+
+                        <dt>Rubbery</dt>
+                        <dd>Defect from poor processing or storage.</dd>
+
+                        <dt>Quakers</dt>
+                        <dd>Underdeveloped beans that didn't roast properly, appear lighter, taste sour/peanutty.</dd>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <h3>Industry Terms</h3>
+                    <dl class="terminology-list">
+                        <dt>Single Origin</dt>
+                        <dd>Coffee from one specific region, farm, or lot (not blended).</dd>
+
+                        <dt>Microlot</dt>
+                        <dd>Small, specific lot of coffee with unique characteristics, often higher quality.</dd>
+
+                        <dt>Direct Trade</dt>
+                        <dd>Roasters buying directly from farmers, bypassing middlemen.</dd>
+
+                        <dt>Fair Trade</dt>
+                        <dd>Certification ensuring minimum price and ethical standards for farmers.</dd>
+
+                        <dt>Organic</dt>
+                        <dd>Grown without synthetic pesticides or fertilizers, certified.</dd>
+
+                        <dt>Shade Grown</dt>
+                        <dd>Coffee grown under tree canopy, promotes biodiversity.</dd>
+
+                        <dt>Bird Friendly</dt>
+                        <dd>Certification for shade-grown coffee that protects migratory birds.</dd>
+
+                        <dt>Cup Score</dt>
+                        <dd>Quality rating from professional cupping (0-100 scale). Specialty grade = 80+.</dd>
+
+                        <dt>Crop Year</dt>
+                        <dd>Year coffee was harvested (affects freshness of green beans).</dd>
+
+                        <dt>Screen Size</dt>
+                        <dd>Bean size classification (e.g., Kenya AA = screen 18, large beans).</dd>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <h3>Coffee Chemistry</h3>
+                    <dl class="terminology-list">
+                        <dt>Caffeine</dt>
+                        <dd>Stimulant alkaloid, ~95mg per 8oz cup (varies by method and bean).</dd>
+
+                        <dt>Chlorogenic Acids</dt>
+                        <dd>Antioxidants in coffee, contribute to acidity and bitterness.</dd>
+
+                        <dt>Maillard Reaction</dt>
+                        <dd>Chemical reaction during roasting creating brown color and complex flavors.</dd>
+
+                        <dt>Caramelization</dt>
+                        <dd>Sugar breakdown during roasting, creates sweetness and caramel notes.</dd>
+
+                        <dt>Volatile Compounds</dt>
+                        <dd>Aromatic compounds (800+) that create coffee's complex aroma.</dd>
+
+                        <dt>pH</dt>
+                        <dd>Coffee is typically 4.85-5.10 pH (acidic). Darker roasts = higher pH (less acidic).</dd>
+
+                        <dt>First Crack</dt>
+                        <dd>Audible popping during roasting (~196°C), indicates light roast stage.</dd>
+
+                        <dt>Second Crack</dt>
+                        <dd>Second popping sound (~224°C), indicates dark roast stage.</dd>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <h3>Cupping & Evaluation</h3>
+                    <dl class="terminology-list">
+                        <dt>Cupping</dt>
+                        <dd>Standardized method for tasting and evaluating coffee quality.</dd>
+
+                        <dt>Cupping Protocol (SCA)</dt>
+                        <dd>8.25g coffee, 150ml water at 93°C, 4-minute steep, break crust, evaluate aroma/flavor.</dd>
+
+                        <dt>Slurp</dt>
+                        <dd>Aspirating coffee across palate during cupping to aerate and distribute flavor.</dd>
+
+                        <dt>Breaking the Crust</dt>
+                        <dd>Pushing back floating grounds after steeping to release aromas.</dd>
+
+                        <dt>Defects (SCA)</dt>
+                        <dd>Category 1 (primary): full black, full sour, pod/cherry, foreign matter
+Category 2 (secondary): partial black, partial sour, parchment, floater, shell, broken/chipped, hull, withered</dd>
+
+                        <dt>Q Grader</dt>
+                        <dd>Certified coffee quality grader licensed by Coffee Quality Institute.</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p data-en="© 2025 Complete Coffee Guide - Master Your Brew" data-es="© 2025 Guía Completa del Café - Domina tu Preparación">© 2025 Complete Coffee Guide - Master Your Brew</p>
+        </div>
+</footer>
+
+    <script src="content-translations.js"></script>
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

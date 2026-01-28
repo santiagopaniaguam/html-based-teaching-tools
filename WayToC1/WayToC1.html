@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way to C1 - English Grammar Journey</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient-1: #667eea;
+            --bg-gradient-2: #764ba2;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --item-bg: #f8fafc;
+            --item-hover: #e2e8f0;
+            --header-text: #ffffff;
+            --description-bg: #f1f5f9;
+            --description-text: #64748b;
+        }
+
+        body.dark-theme {
+            --bg-gradient-1: #1e1b4b;
+            --bg-gradient-2: #312e81;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --card-bg: #1e293b;
+            --card-shadow: rgba(0, 0, 0, 0.5);
+            --item-bg: #334155;
+            --item-hover: #475569;
+            --header-text: #ffffff;
+            --description-bg: #334155;
+            --description-text: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--card-bg);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 8px 25px var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.5em;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 12px 35px var(--card-shadow);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        header {
+            text-align: center;
+            color: var(--header-text);
+            margin-bottom: 60px;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.3);
+        }
+
+        .levels-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .level-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.7s ease forwards;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--level-color-1), var(--level-color-2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .level-card:hover::before {
+            opacity: 1;
+        }
+
+        .level-card:nth-child(1) { animation-delay: 0.1s; }
+        .level-card:nth-child(2) { animation-delay: 0.2s; }
+        .level-card:nth-child(3) { animation-delay: 0.3s; }
+        .level-card:nth-child(4) { animation-delay: 0.4s; }
+        .level-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .level-card.a1 {
+            --level-color-1: #10b981;
+            --level-color-2: #059669;
+        }
+
+        .level-card.a2 {
+            --level-color-1: #3b82f6;
+            --level-color-2: #2563eb;
+        }
+
+        .level-card.b1 {
+            --level-color-1: #f59e0b;
+            --level-color-2: #d97706;
+        }
+
+        .level-card.b2 {
+            --level-color-1: #ef4444;
+            --level-color-2: #dc2626;
+        }
+
+        .level-card.c1 {
+            --level-color-1: #8b5cf6;
+            --level-color-2: #7c3aed;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .level-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px var(--card-shadow);
+        }
+
+        .level-header {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid;
+            text-align: center;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--level-color-1), var(--level-color-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .level-card.a1 .level-header {
+            border-color: #10b981;
+        }
+
+        .level-card.a2 .level-header {
+            border-color: #3b82f6;
+        }
+
+        .level-card.b1 .level-header {
+            border-color: #f59e0b;
+        }
+
+        .level-card.b2 .level-header {
+            border-color: #ef4444;
+        }
+
+        .level-card.c1 .level-header {
+            border-color: #8b5cf6;
+        }
+
+        .topic-count {
+            text-align: center;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .topic-list {
+            list-style: none;
+        }
+
+        .topic-item {
+            padding: 14px 18px;
+            margin: 10px 0;
+            background: var(--item-bg);
+            border-radius: 10px;
+            border-left: 4px solid;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            color: var(--text-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--level-color-1), var(--level-color-2));
+            transition: width 0.3s ease;
+        }
+
+        .topic-item:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .level-card.a1 .topic-item {
+            border-left-color: #10b981;
+        }
+
+        .level-card.a2 .topic-item {
+            border-left-color: #3b82f6;
+        }
+
+        .level-card.b1 .topic-item {
+            border-left-color: #f59e0b;
+        }
+
+        .level-card.b2 .topic-item {
+            border-left-color: #ef4444;
+        }
+
+        .level-card.c1 .topic-item {
+            border-left-color: #8b5cf6;
+        }
+
+        .topic-item:hover {
+            background: var(--item-hover);
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .level-description {
+            background: var(--description-bg);
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            text-align: center;
+            color: var(--description-text);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .levels-container {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-toggle {
+                width: 50px;
+                height: 50px;
+                top: 20px;
+                right: 20px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--header-text);
+            padding: 30px;
+            opacity: 0.9;
+            margin-top: 60px;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        /* Smooth transitions for theme change */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Logo Header */
+        .logo-header {
+            text-align: center;
+            padding: 20px 0 10px;
+            margin-bottom: 10px;
+        }
+
+        .logo-header a {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-header a:hover {
+            transform: scale(1.05);
+        }
+
+        .header-logo {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.2));
+        }
+
+        body.dark-theme .header-logo {
+            filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+    </button>
+
+    <div class="container">
+        <div class="logo-header">
+            <a href="https://amigoslearn.com">
+                <img src="/logo-white.png" alt="Amigos Learn Logo" class="header-logo">
+            </a>
+        </div>
+        <header>
+            <h1>Way to C1</h1>
+            <p class="subtitle">Your English Grammar Journey from Beginner to Advanced</p>
+            <div class="progress-indicator">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+            </div>
+        </header>
+
+        <div class="levels-container">
+            <!-- A1 Level -->
+            <div class="level-card a1">
+                <h2 class="level-header">A1</h2>
+                <p class="level-description">Beginner - Basic foundational grammar</p>
+                <p class="topic-count">16 Topics</p>
+                <ul class="topic-list">
+                    <li class="topic-item">to Be (sentences)</li>
+                    <li class="topic-item">Adjective Types</li>
+                    <li class="topic-item">Frequency Adverbs</li>
+                    <li class="topic-item">Be going to</li>
+                    <li class="topic-item">Noun Types</li>
+                    <li class="topic-item">How much/many</li>
+                    <li class="topic-item">Modals (basic sentences)</li>
+                    <li class="topic-item">Imperatives</li>
+                    <li class="topic-item">Intensifier Adverbs</li>
+                    <li class="topic-item">Simple Present/Past</li>
+                    <li class="topic-item">Possesive (nouns and adjectives)</li>
+                    <li class="topic-item">Preposition Types</li>
+                    <li class="topic-item">(Present/Past) Continous</li>
+                    <li class="topic-item">(Subject/Object) Pronouns</li>
+                    <li class="topic-item">There (is/are)</li>
+                    <li class="topic-item">Permission, Request</li>
+                </ul>
+            </div>
+
+            <!-- A2 Level -->
+            <div class="level-card a2">
+                <h2 class="level-header">A2</h2>
+                <p class="level-description">Elementary - Building on basics</p>
+                <p class="topic-count">18 Topics</p>
+                <ul class="topic-list">
+                    <li class="topic-item">Adverbial phrases of time</li>
+                    <li class="topic-item">Article Types</li>
+                    <li class="topic-item">Will</li>
+                    <li class="topic-item">Phrasal Verbs</li>
+                    <li class="topic-item">Prepositional Phrases</li>
+                    <li class="topic-item">Present Continous for the future</li>
+                    <li class="topic-item">Coordinating Conjuctions</li>
+                    <li class="topic-item">Types of Verbs</li>
+                    <li class="topic-item">Modals</li>
+                    <li class="topic-item">Imaginary Situations</li>
+                    <li class="topic-item">someone/no one/anyone/everyone</li>
+                    <li class="topic-item">something/nothing/anything/everything</li>
+                    <li class="topic-item">Similarity/Difference</li>
+                    <li class="topic-item">Types of Adjectives</li>
+                    <li class="topic-item">used to</li>
+                    <li class="topic-item">Third Person Imperatives</li>
+                    <li class="topic-item">Parts in a sentence</li>
+                    <li class="topic-item">Syntax</li>
+                </ul>
+            </div>
+
+            <!-- B1 Level -->
+            <div class="level-card b1">
+                <h2 class="level-header">B1</h2>
+                <p class="level-description">Intermediate - Expanding knowledge</p>
+                <p class="topic-count">19 Topics</p>
+                <ul class="topic-list">
+                    <li class="topic-item">Conditionals (basic)</li>
+                    <li class="topic-item">Connecting words</li>
+                    <li class="topic-item">Future Continous</li>
+                    <li class="topic-item">Modals in context</li>
+                    <li class="topic-item">Present Perfect (in context)</li>
+                    <li class="topic-item">Present Perfect vs Simple Past</li>
+                    <li class="topic-item">will vs be going to</li>
+                    <li class="topic-item">Past Perfect</li>
+                    <li class="topic-item">Perfect Continous</li>
+                    <li class="topic-item">Passive Voice</li>
+                    <li class="topic-item">Gerunds and Infinitives</li>
+                    <li class="topic-item">Relative Clauses</li>
+                    <li class="topic-item">Posibility, Deduction</li>
+                    <li class="topic-item">Reflexive, Reciprocal Pronouns</li>
+                    <li class="topic-item">Participal Adjectives</li>
+                    <li class="topic-item">Dependent Prepositions</li>
+                    <li class="topic-item">Present vs Past Perfect</li>
+                    <li class="topic-item">Emphasis with Auxiliary Verbs</li>
+                    <li class="topic-item">Types of objects</li>
+                </ul>
+            </div>
+
+            <!-- B2 Level -->
+            <div class="level-card b2">
+                <h2 class="level-header">B2</h2>
+                <p class="level-description">Upper Intermediate - Advanced structures</p>
+                <p class="topic-count">12 Topics</p>
+                <ul class="topic-list">
+                    <li class="topic-item">Reported Speech</li>
+                    <li class="topic-item">Future Perfect</li>
+                    <li class="topic-item">Conditionals (advanced)</li>
+                    <li class="topic-item">Speculation (Perfect Modals)</li>
+                    <li class="topic-item">Narrative Tenses</li>
+                    <li class="topic-item">Relative Clauses</li>
+                    <li class="topic-item">Regrets</li>
+                    <li class="topic-item">would vs used to</li>
+                    <li class="topic-item">Future from the past</li>
+                    <li class="topic-item">Causatives</li>
+                    <li class="topic-item">Participle Clauses</li>
+                    <li class="topic-item">Verb mood (indicative/imperative/subjunctive)</li>
+                </ul>
+            </div>
+
+            <!-- C1 Level -->
+            <div class="level-card c1">
+                <h2 class="level-header">C1</h2>
+                <p class="level-description">Advanced - Mastering complex grammar</p>
+                <p class="topic-count">7 Topics</p>
+                <ul class="topic-list">
+                    <li class="topic-item">Inversion with negative adverbials</li>
+                    <li class="topic-item">Narrative tenses for experience</li>
+                    <li class="topic-item">Passive voice in advanced sentences</li>
+                    <li class="topic-item">Cleft sentences</li>
+                    <li class="topic-item">Adverb clauses</li>
+                    <li class="topic-item">Discourse Makers</li>
+                    <li class="topic-item">Hedging</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Progress through each level to achieve English proficiency!</p>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-theme');
+            themeIcon.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+
+            if (body.classList.contains('dark-theme')) {
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Interactive topic items
+        document.querySelectorAll('.topic-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'translateX(8px) scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Progress indicator animation
+        const progressDots = document.querySelectorAll('.progress-dot');
+        let currentDot = 0;
+
+        setInterval(() => {
+            progressDots[currentDot].classList.remove('active');
+            currentDot = (currentDot + 1) % progressDots.length;
+            progressDots[currentDot].classList.add('active');
+        }, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Prediction - Cold Reading Demo</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-header">
+            <a href="https://amigoslearn.com">
+                <img src="/logo.png" alt="Amigos Learn Logo" class="header-logo">
+            </a>
+        </div>
+        <header>
+            <h1>🔮 Your Personal Prediction</h1>
+            <p class="subtitle">{{ prediction.name }}, here's what we sense about you...</p>
+        </header>
+
+        <div class="card">
+            <div class="prediction-section">
+                <h3>✨ Your Personality</h3>
+                <p class="prediction-text">{{ prediction.personality }}</p>
+            </div>
+
+            <div class="prediction-section">
+                <h3>🕰️ Your Past</h3>
+                <p class="prediction-text">{{ prediction.past }}</p>
+            </div>
+
+            <div class="prediction-section">
+                <h3>🔮 Your Future</h3>
+                <p class="prediction-text">{{ prediction.future }}</p>
+            </div>
+
+            <div class="prediction-section advice">
+                <h3>💡 Advice for You</h3>
+                <p class="prediction-text">{{ prediction.advice }}</p>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <h2>🎓 The Truth About Cold Reading</h2>
+            <p class="reveal-text">
+                Did this prediction feel accurate? That's the <strong>Barnum Effect</strong> in action!
+            </p>
+            <p class="reveal-text">
+                These statements are intentionally vague and apply to most people. Professional "psychics"
+                and "mentalists" use these techniques to appear insightful, but they're really just using
+                general statements that make you fill in the specific details from your own life.
+            </p>
+            <p class="reveal-text">
+                Notice how the questions you answered didn't really change the core predictions? That's
+                because cold reading relies on statements that apply broadly, regardless of your specific answers.
+            </p>
+            <ul class="techniques">
+                <li><strong>The Barnum Effect:</strong> General statements that feel personal</li>
+                <li><strong>Fishing:</strong> Making broad guesses and watching for reactions</li>
+                <li><strong>The Rainbow Ruse:</strong> Crediting you with both a trait and its opposite</li>
+                <li><strong>Fine Flattery:</strong> Positive statements that people want to believe</li>
+            </ul>
+        </div>
+
+        <div class="actions">
+            <button onclick="downloadPrediction()" class="btn download">📥 Download Prediction</button>
+            <a href="{{ url_for('main.index') }}" class="btn">🔄 Try Again</a>
+            <a href="{{ url_for('main.learn') }}" class="btn secondary">📚 Learn More</a>
+        </div>
+
+        <script>
+        function downloadPrediction() {
+            const prediction = {
+                name: "{{ prediction.name }}",
+                personality: "{{ prediction.personality }}",
+                past: "{{ prediction.past }}",
+                future: "{{ prediction.future }}",
+                advice: "{{ prediction.advice }}",
+                age_range: "{{ prediction.age_range }}",
+                motivation: "{{ prediction.motivation }}",
+                challenge: "{{ prediction.challenge }}"
+            };
+
+            const content = `
+╔════════════════════════════════════════════════════════════════════╗
+║              🔮 YOUR MYSTICAL PREDICTION 🔮                        ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Name: ${prediction.name}
+Age Range: ${prediction.age_range}
+Motivation: ${prediction.motivation}
+Current Challenge: ${prediction.challenge}
+
+────────────────────────────────────────────────────────────────────
+
+✨ YOUR PERSONALITY
+
+${prediction.personality}
+
+────────────────────────────────────────────────────────────────────
+
+🕰️ YOUR PAST
+
+${prediction.past}
+
+────────────────────────────────────────────────────────────────────
+
+🔮 YOUR FUTURE
+
+${prediction.future}
+
+────────────────────────────────────────────────────────────────────
+
+💡 ADVICE FOR YOU
+
+${prediction.advice}
+
+────────────────────────────────────────────────────────────────────
+
+🎓 THE TRUTH ABOUT COLD READING
+
+This prediction was generated using cold reading techniques, which
+demonstrate the Barnum Effect - statements that feel personal but
+apply to many people. These techniques are used by "psychics" and
+"mentalists" to create seemingly accurate predictions.
+
+Generated by Cold Reading Demonstration
+An educational tool to teach cold reading techniques
+            `.trim();
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mystical_prediction_' + Date.now() + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+        </script>
+
+        <footer>
+            <p>This is an educational tool to demonstrate cold reading techniques.</p>
+        </footer>
+    </div>
+</body>
+</html>

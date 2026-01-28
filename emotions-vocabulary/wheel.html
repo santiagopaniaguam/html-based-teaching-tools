@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plutchik's Emotion Wheel</title>
+    <link rel="stylesheet" href="wheel-style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Plutchik's Emotion Wheel</h1>
+        <p class="instructions">Hover over any emotion to see its description</p>
+
+        <div class="wheel-container">
+            <svg id="emotion-wheel" viewBox="-450 -450 900 900"></svg>
+            <div class="center-label">Emotions</div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-box intensity-strong"></div>
+                <span>Strong Intensity</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box intensity-moderate"></div>
+                <span>Moderate Intensity</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box intensity-mild"></div>
+                <span>Mild Intensity</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="wheel-script.js"></script>
+</body>
+</html>

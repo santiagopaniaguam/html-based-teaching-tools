@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Zodiac Finder SVG</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4338ca;
+            --secondary: #ec4899;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* Header & Tabs */
+        header { text-align: center; margin-bottom: 2rem; }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        p.subtitle { color: var(--text-muted); }
+
+        .tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .tab-btn {
+            background: transparent; border: 2px solid var(--card-bg); color: var(--text-muted);
+            padding: 0.75rem 1.5rem; border-radius: 2rem; cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .tab-btn.active { border-color: var(--primary); color: white; background-color: rgba(99, 102, 241, 0.1); }
+        .content-section { display: none; animation: fadeIn 0.4s ease; }
+        .content-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Input */
+        .input-card { background-color: var(--card-bg); padding: 2rem; border-radius: 1rem; text-align: center; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.05); }
+        .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        label { text-transform: uppercase; font-size: 0.875rem; color: var(--text-muted); letter-spacing: 0.05em; font-weight: 700; }
+        input[type="date"] { padding: 1rem; border-radius: 0.5rem; border: 2px solid #334155; background-color: #0f172a; color: white; font-size: 1.1rem; outline: none; cursor: pointer; }
+        input[type="date"]:focus { border-color: var(--primary); }
+        button.action-btn { background-color: var(--primary); color: white; border: none; padding: 1rem 2rem; border-radius: 0.5rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform 0.1s, background-color 0.2s; }
+        button.action-btn:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+
+        /* ----- SVG Badges ----- */
+        .badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white; /* This sets the fill color for the SVG */
+            margin: 1rem auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            padding: 20px; /* Padding ensures SVG doesn't touch edges */
+        }
+
+        /* SVG styling within the badge */
+        .badge svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor; /* Inherits white from .badge container */
+        }
+
+        /* Results Grid */
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; display: none; }
+        .results-grid.show { display: grid; }
+        .result-card { background-color: var(--card-bg); border-radius: 1rem; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.05); text-align: center; }
+        .system-name { color: var(--secondary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 0.5rem; }
+        .sign-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .sign-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+        /* Reference Guide */
+        .reference-group { margin-bottom: 2rem; }
+        .reference-title { font-size: 1.25rem; margin-bottom: 1rem; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; }
+        .reference-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+        .mini-card { background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0.5rem; text-align: center; font-size: 0.9rem; }
+        /* Mini badge styling overrides */
+        .badge.mini-badge { width: 50px; height: 50px; padding: 10px; margin: 0 auto 0.5rem auto; }
+
+        #error-msg { color: #ef4444; margin-top: 1rem; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Cosmic Identity</h1>
+            <p class="subtitle">Universal zodiac calculator with SVG icons</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('calculator')">Calculator</button>
+            <button class="tab-btn" onclick="switchTab('reference')">All Systems Guide</button>
+        </div>
+
+        <div id="calculator" class="content-section active">
+            <div class="input-card">
+                <div class="form-group">
+                    <label for="birthdate">Enter Date of Birth</label>
+                    <input type="date" id="birthdate">
+                </div>
+                <button class="action-btn" onclick="revealDestiny()">Find My Signs</button>
+                <p id="error-msg">Please select a valid date.</p>
+            </div>
+
+            <div class="results-grid" id="results">
+                <div class="result-card">
+                    <div class="system-name">Western Astrology</div>
+                    <div id="western-badge"></div>
+                    <div class="sign-name" id="western-name">--</div>
+                    <div class="sign-desc" id="western-desc">--</div>
+                </div>
+                <div class="result-card">
+                    <div class="system-name">Chinese Zodiac</div>
+                    <div id="chinese-badge"></div>
+                    <div class="sign-name" id="chinese-name">--</div>
+                    <div class="sign-desc" id="chinese-desc">--</div>
+                </div>
+                <div class="result-card">
+                    <div class="system-name">Celtic Tree</div>
+                    <div id="celtic-badge"></div>
+                    <div class="sign-name" id="celtic-name">--</div>
+                    <div class="sign-desc" id="celtic-desc">--</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reference" class="content-section"></div>
+    </div>
+
+    <script>
+        // --- SVG DATA STORAGE ---
+        // We store the full <svg> string in the data object. 
+        // Most use a standard 24x24 viewbox for simplicity.
+
+        const westernZodiac = [
+            { sign: "Capricorn", svg: '<svg viewBox="0 0 24 24"><path d="M2 7h1c1.31 0 2.5.62 3.26 1.69l.53.74c.54.76 1.41 1.31 2.35 1.55V9c0-2.21 1.79-4 4-4s4 1.79 4 4v2.38c1.8-.92 3.61-1.93 3.81-1.24.17.57-1.07 2.55-2.91 5.38C16.5 17.81 14.23 19 12 19c-2.85 0-5.35-1.83-5.88-4.63l-.02-.09c-.14-.72-.22-1.46-.24-2.21-.07-1.79-.72-3.5-1.84-4.94L3.49 6.37C3.13 5.86 2.53 5 2 5V7zM13 9c0-1.1-.9-2-2-2s-2 .9-2 2v2h4V9z"/></svg>', color: "#5F4B8B", start: "01-01", end: "01-19", traits: "Disciplined, ambitious" },
+            { sign: "Aquarius", svg: '<svg viewBox="0 0 24 24"><path d="M2 11h20v2H2v-2zm0 6h20v2H2v-2zm0-12h20v2H2V5z"/></svg>', color: "#009688", start: "01-20", end: "02-18", traits: "Innovative, independent" },
+            { sign: "Pisces", svg: '<svg viewBox="0 0 24 24"><path d="M16 11.1V8.9C19.2 8.1 21.8 5.3 22 2h-2.1c-.3 3.5-3.1 6-6.8 6h-2.2C7.1 8 4.3 5.5 4 2H2c.2 3.3 2.8 6.1 6 6.9v2.2C4.8 11.9 2.2 14.7 2 18h2.1c.3-3.5 3.1-6 6.8-6h2.2c3.8 0 6.6 2.5 6.9 6h2.1c-.2-3.3-2.8-6.1-6-6.9v-2.2h1.8v2.2z"/></svg>', color: "#2196F3", start: "02-19", end: "03-20", traits: "Intuitive, artistic" },
+            { sign: "Aries", svg: '<svg viewBox="0 0 24 24"><path d="M10.5 3.1C8.5 3.5 7 5.1 7 7v10H5v2h14v-2h-2V7c0-1.9-1.5-3.5-3.5-3.9V2h-3v1.1zM12 5c1.1 0 2 .9 2 2v10h-4V7c0-1.1.9-2 2-2z"/></svg>', color: "#F44336", start: "03-21", end: "04-19", traits: "Eager, dynamic" },
+            { sign: "Taurus", svg: '<svg viewBox="0 0 24 24"><path d="M12 2C8 2 4.4 3.8 2 6.7V12h2V6.7C4.8 4.4 8.1 3 12 3c3.9 0 7.2 1.4 10 3.7v5.3h2V6.7C21.6 3.8 18 2 12 2zm0 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"/></svg>', color: "#4CAF50", start: "04-20", end: "05-20", traits: "Strong, dependable" },
+            { sign: "Gemini", svg: '<svg viewBox="0 0 24 24"><path d="M6 2h12v2H6V2zm0 18h12v2H6v-2zm2-14h2v10H8V6zm6 0h2v10h-2V6z"/></svg>', color: "#FFEB3B", start: "05-21", end: "06-20", traits: "Versatile, expressive" },
+            { sign: "Cancer", svg: '<svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-4 7c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm8 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>', color: "#9E9E9E", start: "06-21", end: "07-22", traits: "Intuitive, sentimental" },
+            { sign: "Leo", svg: '<svg viewBox="0 0 24 24"><path d="M12 2C9.8 2 8 3.8 8 6s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm-5 6c0-2.8 2.2-5 5-5s5 2.2 5 5v3H7v-3zm0 5h10v2H7v-2z"/></svg>', color: "#FF9800", start: "07-23", end: "08-22", traits: "Dramatic, outgoing" },
+            { sign: "Virgo", svg: '<svg viewBox="0 0 24 24"><path d="M16 2h2v2h-2V2zm-4 4h2v4h-2V6zm-4 4h2v6H8v-6zm-4 4h2v8H4v-8zm16 0c1.1 0 2 .9 2 2v6h-2v-6c0-1.1-.9-2-2-2h-2v-2h4z"/></svg>', color: "#795548", start: "08-23", end: "09-22", traits: "Practical, loyal" },
+            { sign: "Libra", svg: '<svg viewBox="0 0 24 24"><path d="M2 17h20v2H2v-2zm10-6c-2.8 0-5 2.2-5 5h10c0-2.8-2.2-5-5-5zm0 2c1.7 0 3 1.3 3 3H9c0-1.7 1.3-3 3-3zm-8-7h16v2H4V6zm0-4h16v2H4V2z"/></svg>', color: "#E91E63", start: "09-23", end: "10-22", traits: "Social, fair-minded" },
+            { sign: "Scorpio", svg: '<svg viewBox="0 0 24 24"><path d="M18 2h2v4h-2V2zm-4 4h2v4h-2V6zm-4 4h2v6h-2v-6zm-4 4h2v8H6v-8zm12 4h4v2h-4v-2zm-2 4h6v2h-6v-2z"/></svg>', color: "#000000", start: "10-23", end: "11-21", traits: "Passionate, stubborn" },
+            { sign: "Sagittarius", svg: '<svg viewBox="0 0 24 24"><path d="M22 2L2 22h20V2zm-2 18H4L20 4v16z"/></svg>', color: "#673AB7", start: "11-22", end: "12-21", traits: "Extroverted, funny" },
+            { sign: "Capricorn", svg: '<svg viewBox="0 0 24 24"><path d="M2 7h1c1.31 0 2.5.62 3.26 1.69l.53.74c.54.76 1.41 1.31 2.35 1.55V9c0-2.21 1.79-4 4-4s4 1.79 4 4v2.38c1.8-.92 3.61-1.93 3.81-1.24.17.57-1.07 2.55-2.91 5.38C16.5 17.81 14.23 19 12 19c-2.85 0-5.35-1.83-5.88-4.63l-.02-.09c-.14-.72-.22-1.46-.24-2.21-.07-1.79-.72-3.5-1.84-4.94L3.49 6.37C3.13 5.86 2.53 5 2 5V7zM13 9c0-1.1-.9-2-2-2s-2 .9-2 2v2h4V9z"/></svg>', color: "#5F4B8B", start: "12-22", end: "12-31", traits: "Disciplined, ambitious" }
+        ];
+
+        // Simplified geometric animal heads for Chinese Zodiac
+        const chineseZodiac = [
+            { sign: "Monkey", svg: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-3-8c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg>', color: "#795548", traits: "Sharp, smart, curiosity" }, 
+            { sign: "Rooster", svg: '<svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 4l6 13H6l6-13z"/></svg>', color: "#FF9800", traits: "Observant, hardworking" }, 
+            { sign: "Dog", svg: '<svg viewBox="0 0 24 24"><path d="M21 7h-6c-.55 0-1 .45-1 1v4c0 2.76-2.24 5-5 5s-5-2.24-5-5c0-2.39 1.68-4.38 3.9-4.88.43-.1.74-.5.7-.94-.05-.45-.46-.77-.91-.7C3.79 6.26 1 9.29 1 13c0 4.42 3.58 8 8 8s8-3.58 8-8V8h4c.55 0 1-.45 1-1s-.45-1-1-1z"/></svg>', color: "#607D8B", traits: "Lovely, honest, prudent" }, 
+            { sign: "Pig", svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/></svg>', color: "#E91E63", traits: "Compassionate, generous"

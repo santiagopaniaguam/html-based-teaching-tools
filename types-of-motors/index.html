@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engine Mechanics Encyclopedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mechanical-background"></div>
+    <div class="container">
+        <header>
+            <div class="header-bolts">
+                <div class="bolt"></div>
+                <div class="bolt"></div>
+                <div class="bolt"></div>
+                <div class="bolt"></div>
+            </div>
+            <h1>ENGINE MECHANICS</h1>
+            <div class="subtitle">TECHNICAL ENCYCLOPEDIA</div>
+            <p>Master the mechanics of power generation</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('learn')">
+                <span class="tab-icon">⚙</span> SCHEMATICS
+            </button>
+            <button class="tab-btn" onclick="showTab('quiz')">
+                <span class="tab-icon">⚡</span> ASSESSMENT
+            </button>
+        </div>
+
+        <!-- Learning Section -->
+        <div id="learn-section" class="section active">
+            <div class="engine-grid">
+
+                <!-- Internal Combustion Engine -->
+                <div class="engine-card" onclick="toggleDetails(this)">
+                    <div class="card-header">
+                        <h2>INTERNAL COMBUSTION ENGINE</h2>
+                        <span class="expand-icon">▼</span>
+                    </div>
+
+                    <div class="visual">
+                        <svg viewBox="0 0 300 350" class="engine-svg">
+                            <!-- Cylinder Block -->
+                            <rect x="110" y="80" width="80" height="140" fill="#5a5a5a" stroke="#000" stroke-width="3"/>
+                            <rect x="105" y="75" width="90" height="10" fill="#7a7a7a" stroke="#000" stroke-width="2"/>
+
+                            <!-- Spark Plug -->
+                            <rect x="145" y="50" width="10" height="25" fill="#ff9800" stroke="#000" stroke-width="2"/>
+                            <circle cx="150" cy="75" r="8" fill="#ffc107" stroke="#000" stroke-width="2"/>
+                            <line x1="150" y1="75" x2="150" y2="85" stroke="#ff6b6b" stroke-width="2"/>
+
+                            <!-- Combustion Chamber -->
+                            <ellipse cx="150" cy="100" rx="30" ry="15" fill="#ff6b6b" opacity="0.6"/>
+
+                            <!-- Piston -->
+                            <rect x="120" y="110" width="60" height="30" fill="#9e9e9e" stroke="#000" stroke-width="2"/>
+                            <rect x="115" y="115" width="70" height="5" fill="#bdbdbd"/>
+                            <rect x="115" y="130" width="70" height="5" fill="#bdbdbd"/>
+
+                            <!-- Connecting Rod -->
+                            <line x1="150" y1="140" x2="150" y2="190" stroke="#424242" stroke-width="8"/>
+                            <circle cx="150" cy="142" r="6" fill="#616161" stroke="#000" stroke-width="2"/>
+
+                            <!-- Crankshaft -->
+                            <circle cx="150" cy="195" r="20" fill="#424242" stroke="#000" stroke-width="3"/>
+                            <circle cx="150" cy="195" r="10" fill="#616161" stroke="#000" stroke-width="2"/>
+                            <rect x="170" y="190" width="40" height="10" fill="#424242" stroke="#000" stroke-width="2"/>
+
+                            <!-- Valves -->
+                            <rect x="125" y="75" width="8" height="20" fill="#607d8b" stroke="#000" stroke-width="1.5"/>
+                            <rect x="167" y="75" width="8" height="20" fill="#607d8b" stroke="#000" stroke-width="1.5"/>
+
+                            <!-- Labels -->
+                            <text x="150" y="45" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">SPARK PLUG</text>
+                            <text x="90" y="90" text-anchor="end" font-size="10" fill="#fff">Intake Valve</text>
+                            <text x="210" y="90" text-anchor="start" font-size="10" fill="#fff">Exhaust Valve</text>
+                            <text x="220" y="125" text-anchor="start" font-size="11" fill="#fff" font-weight="bold">PISTON</text>
+                            <text x="220" y="165" text-anchor="start" font-size="10" fill="#fff">Connecting Rod</text>
+                            <text x="220" y="200" text-anchor="start" font-size="11" fill="#fff" font-weight="bold">CRANKSHAFT</text>
+                            <text x="150" y="105" text-anchor="middle" font-size="9" fill="#fff">Combustion</text>
+                        </svg>
+                    </div>
+
+                    <div class="basic-info">
+                        <p><strong>PRINCIPLE:</strong> Converts chemical energy from fuel into mechanical work through controlled combustion inside cylinders.</p>
+                        <p><strong>APPLICATIONS:</strong> Automobiles, motorcycles, generators, lawn equipment</p>
+                    </div>
+
+                    <div class="details">
+                        <div class="detail-section">
+                            <h3>⚙ KEY COMPONENTS</h3>
+                            <ul>
+                                <li><strong>Cylinder Block:</strong> Main housing containing cylinders where combustion occurs</li>
+                                <li><strong>Piston:</strong> Reciprocating component that compresses fuel/air mixture and transmits force</li>
+                                <li><strong>Connecting Rod:</strong> Links piston to crankshaft, converts linear to rotary motion</li>
+                                <li><strong>Crankshaft:</strong> Converts reciprocating motion into rotational power output</li>
+                                <li><strong>Valves:</strong> Control intake of fuel/air mixture and exhaust of combustion gases</li>
+                                <li><strong>Spark Plug (Gasoline) / Fuel Injector (Diesel):</strong> Initiates combustion</li>
+                                <li><strong>Camshaft:</strong> Opens and closes valves at precise timing</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>🔧 ENGINE SUBTYPES</h3>
+                            <div class="subtype">
+                                <h4>Gasoline (Otto Cycle)</h4>
+                                <p>Uses spark ignition. Fuel-air mixture compressed then ignited by spark plug. Higher RPM, lighter weight. Compression ratio: 8:1 to 12:1</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Diesel (Diesel Cycle)</h4>
+                                <p>Uses compression ignition. Air compressed to high temperature, fuel injected and auto-ignites. More efficient, higher torque. Compression ratio: 14:1 to 25:1</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Two-Stroke</h4>
+                                <p>Completes power cycle in two strokes (one crankshaft revolution). Simpler design, higher power-to-weight ratio, used in chainsaws and small engines.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Four-Stroke</h4>
+                                <p>Completes cycle in four strokes: intake, compression, power, exhaust. More efficient, cleaner emissions, standard in automobiles.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>⚡ OPERATION CYCLE (4-Stroke)</h3>
+                            <ol>
+                                <li><strong>Intake:</strong> Piston moves down, intake valve opens, fuel-air mixture enters</li>
+                                <li><strong>Compression:</strong> Both valves close, piston moves up, compresses mixture</li>
+                                <li><strong>Power:</strong> Spark ignites mixture, explosion forces piston down</li>
+                                <li><strong>Exhaust:</strong> Exhaust valve opens, piston moves up, pushes out burnt gases</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Electric Motor -->
+                <div class="engine-card" onclick="toggleDetails(this)">
+                    <div class="card-header">
+                        <h2>ELECTRIC MOTOR</h2>
+                        <span class="expand-icon">▼</span>
+                    </div>
+
+                    <div class="visual">
+                        <svg viewBox="0 0 300 350" class="engine-svg">
+                            <!-- Stator (outer housing) -->
+                            <circle cx="150" cy="175" r="90" fill="#455a64" stroke="#000" stroke-width="3"/>
+                            <circle cx="150" cy="175" r="80" fill="#607d8b" stroke="#000" stroke-width="2"/>
+
+                            <!-- Stator windings -->
+                            <circle cx="150" cy="105" r="12" fill="#ff6b6b" stroke="#000" stroke-width="2"/>
+                            <circle cx="210" cy="145" r="12" fill="#ff6b6b" stroke="#000" stroke-width="2"/>
+                            <circle cx="210" cy="205" r="12" fill="#4a90e2" stroke="#000" stroke-width="2"/>
+                            <circle cx="150" cy="245" r="12" fill="#4a90e2" stroke="#000" stroke-width="2"/>
+                            <circle cx="90" cy="205" r="12" fill="#4a90e2" stroke="#000" stroke-width="2"/>
+                            <circle cx="90" cy="145" r="12" fill="#ff6b6b" stroke="#000" stroke-width="2"/>
+
+                            <!-- Rotor -->
+                            <circle cx="150" cy="175" r="55" fill="#9e9e9e" stroke="#000" stroke-width="3"/>
+                            <circle cx="150" cy="175" r="45" fill="#757575" stroke="#000" stroke-width="2"/>
+
+                            <!-- Rotor bars -->
+                            <rect x="145" y="130" width="10" height="90" fill="#424242" stroke="#000" stroke-width="1"/>
+                            <rect x="120" y="170" width="60" height="10" fill="#424242" stroke="#000" stroke-width="1"/>
+
+                            <!-- Shaft -->
+                            <rect x="142" y="175" width="16" height="80" fill="#616161" stroke="#000" stroke-width="2"/>
+                            <circle cx="150" cy="175" r="8" fill="#424242" stroke="#000" stroke-width="2"/>
+
+                            <!-- Power connections -->
+                            <line x1="150" y1="60" x2="150" y2="85" stroke="#ff6b6b" stroke-width="4"/>
+                            <circle cx="150" cy="55" r="8" fill="#ff6b6b" stroke="#000" stroke-width="2"/>
+                            <text x="150" y="45" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">+ DC</text>
+
+                            <line x1="150" y1="265" x2="150" y2="290" stroke="#4a90e2" stroke-width="4"/>
+                            <circle cx="150" cy="295" r="8" fill="#4a90e2" stroke="#000" stroke-width="2"/>
+                            <text x="150" y="315" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">- DC</text>
+
+                            <!-- Labels -->
+                            <text x="245" y="140" text-anchor="start" font-size="10" fill="#fff">Stator Coils</text>
+                            <text x="245" y="180" text-anchor="start" font-size="11" fill="#fff" font-weight="bold">ROTOR</text>
+                            <text x="170" y="260" text-anchor="start" font-size="10" fill="#fff">Output Shaft</text>
+
+                            <!-- Rotation arrow -->
+                            <path d="M 185 175 A 35 35 0 0 1 150 210" stroke="#ffc107" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#ffc107"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="basic-info">
+                        <p><strong>PRINCIPLE:</strong> Converts electrical energy into mechanical rotation using electromagnetic induction and magnetic field interactions.</p>
+                        <p><strong>APPLICATIONS:</strong> Electric vehicles, industrial machinery, HVAC systems, robotics</p>
+                    </div>
+
+                    <div class="details">
+                        <div class="detail-section">
+                            <h3>⚙ KEY COMPONENTS</h3>
+                            <ul>
+                                <li><strong>Stator:</strong> Stationary outer component with electromagnetic coils that create magnetic field</li>
+                                <li><strong>Rotor:</strong> Rotating inner component that spins within the stator's magnetic field</li>
+                                <li><strong>Windings/Coils:</strong> Copper wire wrapped to create electromagnets when current flows</li>
+                                <li><strong>Commutator (DC):</strong> Switches current direction to maintain rotation</li>
+                                <li><strong>Brushes (DC):</strong> Conduct current to rotating commutator</li>
+                                <li><strong>Shaft:</strong> Output shaft transmitting rotational power</li>
+                                <li><strong>Bearings:</strong> Support shaft rotation with minimal friction</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>🔧 MOTOR SUBTYPES</h3>
+                            <div class="subtype">
+                                <h4>DC Motor (Brushed)</h4>
+                                <p>Uses brushes and commutator. Simple speed control with voltage variation. Requires maintenance due to brush wear. Common in small appliances.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>DC Motor (Brushless - BLDC)</h4>
+                                <p>Electronic commutation, no brushes. Higher efficiency, longer life, higher cost. Used in drones, EVs, computer fans.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>AC Motor (Induction)</h4>
+                                <p>Most common industrial motor. Stator creates rotating magnetic field, rotor follows. Rugged, low maintenance. Powers pumps, compressors.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>AC Motor (Synchronous)</h4>
+                                <p>Rotor speed synchronized with AC frequency. Constant speed regardless of load. Used in clocks, turntables, precision equipment.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Stepper Motor</h4>
+                                <p>Divides rotation into precise steps. Excellent position control without feedback. Used in 3D printers, CNC machines, robotics.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Servo Motor</h4>
+                                <p>Includes feedback system for precise position/speed control. High torque, accurate positioning. Used in robotics, RC vehicles, automation.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>⚡ OPERATION PRINCIPLE</h3>
+                            <ol>
+                                <li><strong>Current Flow:</strong> Electrical current flows through stator windings</li>
+                                <li><strong>Magnetic Field:</strong> Current creates magnetic field in stator coils</li>
+                                <li><strong>Interaction:</strong> Stator field interacts with rotor's magnetic field</li>
+                                <li><strong>Rotation:</strong> Magnetic attraction/repulsion forces rotor to spin</li>
+                                <li><strong>Continuous Motion:</strong> Switching current maintains rotation</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Steam Engine -->
+                <div class="engine-card" onclick="toggleDetails(this)">
+                    <div class="card-header">
+                        <h2>STEAM ENGINE</h2>
+                        <span class="expand-icon">▼</span>
+                    </div>
+
+                    <div class="visual">
+                        <svg viewBox="0 0 300 350" class="engine-svg">
+                            <!-- Boiler -->
+                            <rect x="30" y="80" width="100" height="80" fill="#cd853f" stroke="#000" stroke-width="3" rx="10"/>
+                            <text x="80" y="75" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">BOILER</text>
+
+                            <!-- Fire/Heat -->
+                            <rect x="40" y="165" width="80" height="30" fill="#ff6b6b" stroke="#000" stroke-width="2"/>
+                            <path d="M 50 175 Q 55 165 60 175 Q 65 165 70 175 Q 75 165 80 175" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <path d="M 85 175 Q 90 165 95 175 Q 100 165 105 175 Q 110 165 115 175" stroke="#ffc107" stroke-width="2" fill="none"/>
+
+                            <!-- Water/Steam -->
+                            <circle cx="60" cy="110" r="8" fill="#4a90e2" opacity="0.7"/>
+                            <circle cx="75" cy="120" r="8" fill="#4a90e2" opacity="0.7"/>
+                            <circle cx="90" cy="115" r="8" fill="#4a90e2" opacity="0.7"/>
+
+                            <!-- Steam bubbles -->
+                            <circle cx="70" cy="95" r="6" fill="#e8e8e8"/>
+                            <circle cx="85" cy="90" r="7" fill="#e8e8e8"/>
+                            <circle cx="100" cy="95" r="6" fill="#e8e8e8"/>
+
+                            <!-- Steam pipe -->
+                            <rect x="130" y="95" width="50" height="12" fill="#888" stroke="#000" stroke-width="2"/>
+                            <line x1="135" y1="98" x2="175" y2="98" stroke="#666" stroke-width="1"/>
+                            <line x1="135" y1="104" x2="175" y2="104" stroke="#666" stroke-width="1"/>
+
+                            <!-- Cylinder -->
+                            <rect x="180" y="70" width="80" height="80" fill="#5a5a5a" stroke="#000" stroke-width="3"/>
+                            <text x="220" y="65" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">CYLINDER</text>
+
+                            <!-- Piston -->
+                            <rect x="190" y="100" width="60" height="25" fill="#9e9e9e" stroke="#000" stroke-width="2"/>
+                            <rect x="185" y="105" width="70" height="5" fill="#bdbdbd"/>
+                            <rect x="185" y="115" width="70" height="5" fill="#bdbdbd"/>
+
+                            <!-- Piston rod -->
+                            <line x1="220" y1="125" x2="220" y2="200" stroke="#424242" stroke-width="8"/>
+
+                            <!-- Connecting mechanism -->
+                            <circle cx="220" cy="205" r="15" fill="#616161" stroke="#000" stroke-width="2"/>
+                            <line x1="235" y1="205" x2="150" y2="250" stroke="#424242" stroke-width="6"/>
+
+                            <!-- Flywheel -->
+                            <circle cx="150" cy="250" r="40" fill="#424242" stroke="#000" stroke-width="3"/>
+                            <circle cx="150" cy="250" r="30" fill="#616161" stroke="#000" stroke-width="2"/>
+                            <circle cx="150" cy="250" r="10" fill="#9e9e9e" stroke="#000" stroke-width="2"/>
+                            <line x1="150" y1="220" x2="150" y2="280" stroke="#333" stroke-width="3"/>
+                            <line x1="120" y1="250" x2="180" y2="250" stroke="#333" stroke-width="3"/>
+
+                            <!-- Exhaust -->
+                            <rect x="180" y="85" width="12" height="30" fill="#607d8b" stroke="#000" stroke-width="2"/>
+                            <circle cx="186" cy="75" r="8" fill="#888"/>
+                            <circle cx="186" cy="68" r="6" fill="#e8e8e8"/>
+
+                            <!-- Labels -->
+                            <text x="50" y="185" text-anchor="start" font-size="9" fill="#fff">Heat Source</text>
+                            <text x="220" y="145" text-anchor="middle" font-size="10" fill="#fff">Piston</text>
+                            <text x="220" y="315" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">FLYWHEEL</text>
+                        </svg>
+                    </div>
+
+                    <div class="basic-info">
+                        <p><strong>PRINCIPLE:</strong> Converts thermal energy from steam into mechanical work using pressure differential to move pistons or spin turbines.</p>
+                        <p><strong>APPLICATIONS:</strong> Power generation, historical locomotives, marine propulsion, industrial processes</p>
+                    </div>
+
+                    <div class="details">
+                        <div class="detail-section">
+                            <h3>⚙ KEY COMPONENTS</h3>
+                            <ul>
+                                <li><strong>Boiler:</strong> Pressure vessel that heats water to create steam at high pressure</li>
+                                <li><strong>Heat Source:</strong> Coal, wood, gas, or nuclear reactor providing thermal energy</li>
+                                <li><strong>Cylinder:</strong> Chamber where steam pressure acts on piston</li>
+                                <li><strong>Piston:</strong> Reciprocating component pushed by steam pressure</li>
+                                <li><strong>Piston Rod:</strong> Transfers piston motion to crankshaft</li>
+                                <li><strong>Flywheel:</strong> Stores rotational energy and smooths power delivery</li>
+                                <li><strong>Valve Gear:</strong> Controls steam admission and exhaust timing</li>
+                                <li><strong>Condenser:</strong> Converts exhaust steam back to water for reuse</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>🔧 ENGINE SUBTYPES</h3>
+                            <div class="subtype">
+                                <h4>Reciprocating Steam Engine</h4>
+                                <p>Uses piston-cylinder arrangement. Steam pushes piston back and forth. Common in locomotives and early industrial machinery. Simple but lower efficiency.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Steam Turbine</h4>
+                                <p>Steam jets spin turbine blades. Continuous rotation, higher efficiency, more compact. Used in modern power plants generating 80% of world's electricity.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Compound Engine</h4>
+                                <p>Steam expands through multiple cylinders sequentially. Higher efficiency through staged expansion. Used in large ships and stationary power.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Uniflow Engine</h4>
+                                <p>Steam enters at cylinder ends, exhausts from center. More efficient thermal cycle. Used in some industrial applications.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>⚡ OPERATION CYCLE</h3>
+                            <ol>
+                                <li><strong>Water Heating:</strong> Boiler heats water to create high-pressure steam</li>
+                                <li><strong>Steam Admission:</strong> Valve opens, steam enters cylinder pushing piston</li>
+                                <li><strong>Expansion:</strong> Steam expands as piston moves, doing work</li>
+                                <li><strong>Exhaust:</strong> Spent steam exits cylinder to condenser or atmosphere</li>
+                                <li><strong>Return Stroke:</strong> Momentum/steam on other side returns piston</li>
+                                <li><strong>Condensation:</strong> Exhaust steam cooled back to water, recycled to boiler</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jet Engine -->
+                <div class="engine-card" onclick="toggleDetails(this)">
+                    <div class="card-header">
+                        <h2>JET ENGINE</h2>
+                        <span class="expand-icon">▼</span>
+                    </div>
+
+                    <div class="visual">
+                        <svg viewBox="0 0 300 350" class="engine-svg">
+                            <!-- Engine cowling -->
+                            <ellipse cx="150" cy="175" rx="120" ry="60" fill="#7a7a7a" stroke="#000" stroke-width="3"/>
+
+                            <!-- Inner engine -->
+                            <ellipse cx="150" cy="175" rx="110" ry="50" fill="#9e9e9e" stroke="#000" stroke-width="2"/>
+
+                            <!-- Inlet -->
+                            <ellipse cx="50" cy="175" rx="30" ry="55" fill="#607d8b" stroke="#000" stroke-width="3"/>
+                            <path d="M 50 120 Q 40 110 35 120" stroke="#4a90e2" stroke-width="2" fill="none"/>
+                            <path d="M 50 135 Q 40 125 35 135" stroke="#4a90e2" stroke-width="2" fill="none"/>
+                            <path d="M 50 150 Q 40 140 35 150" stroke="#4a90e2" stroke-width="2" fill="none"/>
+                            <text x="50" y="110" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">AIR INTAKE</text>
+
+                            <!-- Fan blades -->
+                            <circle cx="85" cy="175" r="35" fill="#34495e" stroke="#000" stroke-width="2"/>
+                            <line x1="85" y1="145" x2="85" y2="205" stroke="#555" stroke-width="3"/>
+                            <line x1="55" y1="175" x2="115" y2="175" stroke="#555" stroke-width="3"/>
+                            <line x1="65" y1="155" x2="105" y2="195" stroke="#555" stroke-width="3"/>
+                            <line x1="65" y1="195" x2="105" y2="155" stroke="#555" stroke-width="3"/>
+                            <circle cx="85" cy="175" r="8" fill="#666" stroke="#000" stroke-width="1"/>
+
+                            <!-- Compressor section -->
+                            <rect x="115" y="155" width="40" height="40" fill="#546e7a" stroke="#000" stroke-width="2"/>
+                            <line x1="120" y1="160" x2="150" y2="165" stroke="#666" stroke-width="1.5"/>
+                            <line x1="120" y1="170" x2="150" y2="175" stroke="#666" stroke-width="1.5"/>
+                            <line x1="120" y1="180" x2="150" y2="185" stroke="#666" stroke-width="1.5"/>
+                            <line x1="120" y1="190" x2="150" y2="190" stroke="#666" stroke-width="1.5"/>
+                            <text x="135" y="150" text-anchor="middle" font-size="9" fill="#fff">Compressor</text>
+
+                            <!-- Combustion chamber -->
+                            <rect x="155" y="160" width="35" height="30" fill="#5a5a5a" stroke="#000" stroke-width="2"/>
+                            <circle cx="172" cy="170" r="6" fill="#ff6b6b" opacity="0.8"/>
+                            <circle cx="172" cy="180" r="6" fill="#ff6b6b" opacity="0.8"/>
+                            <path d="M 165 165 Q 172 160 179 165" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <path d="M 165 185 Q 172 190 179 185" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <text x="172" y="155" text-anchor="middle" font-size="9" fill="#fff">Combustor</text>
+
+                            <!-- Turbine -->
+                            <rect x="190" y="155" width="40" height="40" fill="#546e7a" stroke="#000" stroke-width="2"/>
+                            <line x1="195" y1="165" x2="225" y2="160" stroke="#666" stroke-width="1.5"/>
+                            <line x1="195" y1="175" x2="225" y2="170" stroke="#666" stroke-width="1.5"/>
+                            <line x1="195" y1="185" x2="225" y2="180" stroke="#666" stroke-width="1.5"/>
+                            <line x1="195" y1="190" x2="225" y2="190" stroke="#666" stroke-width="1.5"/>
+                            <text x="215" y="150" text-anchor="middle" font-size="9" fill="#fff">Turbine</text>
+
+                            <!-- Exhaust/Nozzle -->
+                            <path d="M 230 155 L 270 145 L 270 205 L 230 195 Z" fill="#7a7a7a" stroke="#000" stroke-width="2"/>
+
+                            <!-- Exhaust flames -->
+                            <path d="M 270 160 L 290 155 L 285 165 Z" fill="#ff6b6b"/>
+                            <path d="M 270 175 L 295 175 L 290 185 Z" fill="#ffc107"/>
+                            <path d="M 270 190 L 290 195 L 285 185 Z" fill="#ff6b6b"/>
+                            <text x="280" y="225" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">THRUST</text>
+
+                            <!-- Central shaft -->
+                            <rect x="85" y="172" width="145" height="6" fill="#424242" stroke="#000" stroke-width="1"/>
+
+                            <!-- Rotation arrows -->
+                            <path d="M 85 145 A 20 20 0 0 1 105 155" stroke="#ffc107" stroke-width="2" fill="none" marker-end="url(#arrow1)"/>
+                            <defs>
+                                <marker id="arrow1" markerWidth="8" markerHeight="8" refX="4" refY="3" orient="auto">
+                                    <polygon points="0 0, 8 3, 0 6" fill="#ffc107"/>
+                                </marker>
+                            </defs>
+
+                            <text x="150" y="240" text-anchor="middle" font-size="10" fill="#fff">Air Flow Direction →</text>
+                        </svg>
+                    </div>
+
+                    <div class="basic-info">
+                        <p><strong>PRINCIPLE:</strong> Generates thrust by accelerating a mass of air rearward through compression, combustion, and expansion.</p>
+                        <p><strong>APPLICATIONS:</strong> Commercial aircraft, military jets, cruise missiles, auxiliary power units</p>
+                    </div>
+
+                    <div class="details">
+                        <div class="detail-section">
+                            <h3>⚙ KEY COMPONENTS</h3>
+                            <ul>
+                                <li><strong>Inlet/Intake:</strong> Captures and directs incoming air into engine</li>
+                                <li><strong>Fan:</strong> Large rotating blades that draw in and accelerate air</li>
+                                <li><strong>Compressor:</strong> Series of rotating blades that compress air to high pressure (12-40:1 ratio)</li>
+                                <li><strong>Combustion Chamber:</strong> Fuel injected and burned with compressed air at temperatures up to 2000°C</li>
+                                <li><strong>Turbine:</strong> Extracts energy from hot gases to drive compressor and fan</li>
+                                <li><strong>Exhaust Nozzle:</strong> Accelerates exhaust gases to produce thrust</li>
+                                <li><strong>Shaft:</strong> Connects turbine to compressor and fan</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>🔧 ENGINE SUBTYPES</h3>
+                            <div class="subtype">
+                                <h4>Turbojet</h4>
+                                <p>All thrust from exhaust gases. Simple design, high speed capability, loud, fuel-inefficient at low speeds. Used in early jets and some military aircraft.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Turbofan</h4>
+                                <p>Large fan bypasses air around core. 50-90% of thrust from fan. Quieter, more efficient, standard for commercial aviation. High bypass = better efficiency.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Turboprop</h4>
+                                <p>Turbine drives propeller instead of producing jet thrust. Efficient at lower speeds (<450 mph). Used in regional aircraft and military transports.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Turboshaft</h4>
+                                <p>Optimized to drive shaft rather than produce thrust. Powers helicopters, tanks, ships, and industrial equipment.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Ramjet</h4>
+                                <p>No moving parts. Compression from forward speed alone. Only works at supersonic speeds. Used in missiles and experimental aircraft.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>⚡ OPERATION CYCLE (Brayton Cycle)</h3>
+                            <ol>
+                                <li><strong>Intake:</strong> Air enters inlet at high velocity, slows slightly increasing pressure</li>
+                                <li><strong>Compression:</strong> Multi-stage compressor raises pressure 12-40 times</li>
+                                <li><strong>Combustion:</strong> Fuel continuously injected and burned, heating compressed air</li>
+                                <li><strong>Expansion:</strong> Hot gases expand through turbine, extracting energy to drive compressor</li>
+                                <li><strong>Exhaust:</strong> Remaining energy accelerates gases through nozzle, creating thrust</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rocket Engine -->
+                <div class="engine-card" onclick="toggleDetails(this)">
+                    <div class="card-header">
+                        <h2>ROCKET ENGINE</h2>
+                        <span class="expand-icon">▼</span>
+                    </div>
+
+                    <div class="visual">
+                        <svg viewBox="0 0 300 350" class="engine-svg">
+                            <!-- Fuel tank -->
+                            <rect x="100" y="50" width="45" height="80" fill="#607d8b" stroke="#000" stroke-width="2" rx="5"/>
+                            <text x="122" y="45" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">FUEL</text>
+                            <rect x="105" y="60" width="35" height="60" fill="#ff9800" opacity="0.5" stroke="#000" stroke-width="1"/>
+
+                            <!-- Oxidizer tank -->
+                            <rect x="155" y="50" width="45" height="80" fill="#607d8b" stroke="#000" stroke-width="2" rx="5"/>
+                            <text x="177" y="45" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">OXIDIZER</text>
+                            <rect x="160" y="60" width="35" height="60" fill="#4a90e2" opacity="0.5" stroke="#000" stroke-width="1"/>
+
+                            <!-- Feed lines -->
+                            <line x1="122" y1="130" x2="122" y2="160" stroke="#444" stroke-width="4"/>
+                            <line x1="177" y1="130" x2="177" y2="160" stroke="#444" stroke="#000" stroke-width="4"/>
+
+                            <!-- Pumps/Valves -->
+                            <rect x="115" y="155" width="14" height="20" fill="#888" stroke="#000" stroke-width="2"/>
+                            <rect x="170" y="155" width="14" height="20" fill="#888" stroke="#000" stroke-width="2"/>
+                            <circle cx="122" cy="165" r="4" fill="#ff6b6b"/>
+                            <circle cx="177" cy="165" r="4" fill="#ff6b6b"/>
+                            <text x="95" y="170" text-anchor="end" font-size="8" fill="#fff">Pump</text>
+
+                            <!-- Injector lines -->
+                            <line x1="122" y1="175" x2="140" y2="185" stroke="#444" stroke-width="3"/>
+                            <line x1="177" y1="175" x2="160" y2="185" stroke="#444" stroke-width="3"/>
+
+                            <!-- Combustion chamber -->
+                            <rect x="120" y="185" width="60" height="50" fill="#5a5a5a" stroke="#000" stroke-width="3" rx="5"/>
+                            <text x="150" y="180" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">COMBUSTION CHAMBER</text>
+
+                            <!-- Combustion visualization -->
+                            <circle cx="135" cy="205" r="8" fill="#ff6b6b" opacity="0.8"/>
+                            <circle cx="150" cy="210" r="10" fill="#ffc107" opacity="0.8"/>
+                            <circle cx="165" cy="205" r="8" fill="#ff6b6b" opacity="0.8"/>
+                            <path d="M 130 200 Q 140 190 150 200 Q 160 190 170 200" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <path d="M 128 215 Q 140 205 150 215 Q 160 205 172 215" stroke="#ffc107" stroke-width="2" fill="none"/>
+
+                            <!-- Throat (narrowest point) -->
+                            <path d="M 120 235 L 140 245 L 140 265 L 120 275" fill="#7a7a7a" stroke="#000" stroke-width="2"/>
+                            <path d="M 180 235 L 160 245 L 160 265 L 180 275" fill="#7a7a7a" stroke="#000" stroke-width="2"/>
+                            <text x="150" y="242" text-anchor="middle" font-size="8" fill="#fff">Throat</text>
+
+                            <!-- Nozzle (divergent section) -->
+                            <path d="M 120 275 L 80 320" stroke="#000" stroke-width="3" fill="none"/>
+                            <path d="M 180 275 L 220 320" stroke="#000" stroke-width="3" fill="none"/>
+                            <path d="M 120 275 L 140 265 L 160 265 L 180 275 L 220 320 L 190 320 L 150 280 L 110 320 L 80 320 Z" fill="#7a7a7a" stroke="#000" stroke-width="3"/>
+                            <text x="240" y="300" text-anchor="start" font-size="10" fill="#fff">Nozzle</text>
+
+                            <!-- Exhaust plume -->
+                            <path d="M 110 320 L 90 350 L 110 340 Z" fill="#ff6b6b" opacity="0.7"/>
+                            <path d="M 130 320 L 120 355 L 140 340 Z" fill="#ffc107" opacity="0.7"/>
+                            <path d="M 150 280 L 150 360 L 165 340 Z" fill="#ff9800" opacity="0.7"/>
+                            <path d="M 170 320 L 180 355 L 160 340 Z" fill="#ffc107" opacity="0.7"/>
+                            <path d="M 190 320 L 210 350 L 190 340 Z" fill="#ff6b6b" opacity="0.7"/>
+
+                            <!-- Pressure indicators -->
+                            <text x="50" y="210" text-anchor="start" font-size="8" fill="#fff">High Pressure</text>
+                            <text x="50" y="255" text-anchor="start" font-size="8" fill="#fff">Sonic Flow</text>
+                            <text x="230" y="340" text-anchor="start" font-size="8" fill="#fff">Supersonic</text>
+
+                            <!-- Thrust arrow -->
+                            <line x1="150" y1="30" x2="150" y2="10" stroke="#4a90e2" stroke-width="5" marker-end="url(#arrow2)"/>
+                            <defs>
+                                <marker id="arrow2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0 0, 10 5, 0 10" fill="#4a90e2"/>
+                                </marker>
+                            </defs>
+                            <text x="150" y="5" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">THRUST ↑</text>
+                        </svg>
+                    </div>
+
+                    <div class="basic-info">
+                        <p><strong>PRINCIPLE:</strong> Generates thrust via Newton's Third Law by expelling high-velocity exhaust gases, carrying own oxidizer for operation in vacuum.</p>
+                        <p><strong>APPLICATIONS:</strong> Space launch vehicles, satellites, spacecraft propulsion, ballistic missiles</p>
+                    </div>
+
+                    <div class="details">
+                        <div class="detail-section">
+                            <h3>⚙ KEY COMPONENTS</h3>
+                            <ul>
+                                <li><strong>Fuel Tank:</strong> Stores combustible propellant (RP-1, liquid hydrogen, hydrazine, etc.)</li>
+                                <li><strong>Oxidizer Tank:</strong> Stores oxidizer (liquid oxygen, nitrogen tetroxide) since no air in space</li>
+                                <li><strong>Turbopump:</strong> High-speed pumps force propellants into combustion chamber at extreme pressures</li>
+                                <li><strong>Injector:</strong> Atomizes and mixes fuel and oxidizer for efficient combustion</li>
+                                <li><strong>Combustion Chamber:</strong> Where fuel and oxidizer burn at 3000°C+ temperatures</li>
+                                <li><strong>Throat:</strong> Narrowest point where gases reach sonic velocity (Mach 1)</li>
+                                <li><strong>Nozzle (De Laval):</strong> Converging-diverging design accelerates exhaust to supersonic speeds (Mach 10+)</li>
+                                <li><strong>Cooling System:</strong> Regenerative cooling using cryogenic fuel to prevent melting</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>🔧 ENGINE SUBTYPES</h3>
+                            <div class="subtype">
+                                <h4>Solid Fuel Rocket</h4>
+                                <p>Fuel and oxidizer pre-mixed as solid propellant. Simple, reliable, cannot be throttled or shut down once ignited. Used in boosters (Space Shuttle SRBs), missiles.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Liquid Fuel Rocket</h4>
+                                <p>Separate liquid fuel and oxidizer. Complex but throttleable, restartable. Higher performance. Used in Saturn V, Falcon 9, most orbital rockets.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Hybrid Rocket</h4>
+                                <p>Solid fuel with liquid oxidizer. Safer than solid, simpler than liquid. Throttleable. Used in SpaceShipOne, experimental vehicles.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Monopropellant</h4>
+                                <p>Single propellant decomposes exothermically. Simple, lower performance. Used for satellite thrusters, attitude control systems.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Ion/Electric Propulsion</h4>
+                                <p>Electrically accelerates ionized gas. Extremely high efficiency, very low thrust. Used for deep space missions, satellite station-keeping.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>⚡ OPERATION PRINCIPLES</h3>
+                            <ol>
+                                <li><strong>Propellant Feed:</strong> Turbopumps force fuel and oxidizer into combustion chamber</li>
+                                <li><strong>Injection & Mixing:</strong> Injector atomizes propellants for efficient mixing</li>
+                                <li><strong>Combustion:</strong> Chemical reaction releases enormous heat energy (3000°C+)</li>
+                                <li><strong>Acceleration:</strong> Hot gases accelerate through converging section to throat</li>
+                                <li><strong>Sonic Transition:</strong> Flow reaches Mach 1 at throat (choked flow)</li>
+                                <li><strong>Supersonic Expansion:</strong> Diverging nozzle accelerates exhaust to Mach 10-15</li>
+                                <li><strong>Thrust Generation:</strong> High-velocity exhaust momentum creates reaction force (thrust)</li>
+                            </ol>
+                            <p><strong>Key Equation:</strong> Thrust = (mass flow rate) × (exhaust velocity) + (exit pressure - ambient pressure) × (exit area)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stirling Engine -->
+                <div class="engine-card" onclick="toggleDetails(this)">
+                    <div class="card-header">
+                        <h2>STIRLING ENGINE</h2>
+                        <span class="expand-icon">▼</span>
+                    </div>
+
+                    <div class="visual">
+                        <svg viewBox="0 0 300 350" class="engine-svg">
+                            <!-- Hot cylinder -->
+                            <rect x="180" y="120" width="70" height="120" fill="#5a5a5a" stroke="#000" stroke-width="3"/>
+                            <rect x="175" y="115" width="80" height="10" fill="#7a7a7a" stroke="#000" stroke-width="2"/>
+                            <text x="220" y="110" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">HOT CYLINDER</text>
+
+                            <!-- Cold cylinder -->
+                            <rect x="50" y="120" width="70" height="120" fill="#5a5a5a" stroke="#000" stroke-width="3"/>
+                            <rect x="45" y="115" width="80" height="10" fill="#7a7a7a" stroke="#000" stroke-width="2"/>
+                            <text x="85" y="110" text-anchor="middle" font-size="11" fill="#fff" fill="#fff" font-weight="bold">COLD CYLINDER</text>
+
+                            <!-- Heat source -->
+                            <rect x="185" y="245" width="60" height="40" fill="#ff6b6b" stroke="#000" stroke-width="2"/>
+                            <path d="M 195 260 Q 200 250 205 260" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <path d="M 210 260 Q 215 250 220 260" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <path d="M 225 260 Q 230 250 235 260" stroke="#ffc107" stroke-width="2" fill="none"/>
+                            <text x="215" y="300" text-anchor="middle" font-size="10" fill="#fff">Heat Source</text>
+
+                            <!-- Heat sink -->
+                            <rect x="55" y="245" width="60" height="40" fill="#4a90e2" stroke="#000" stroke-width="2"/>
+                            <line x1="60" y1="250" x2="60" y2="280" stroke="#6bb6ff" stroke-width="2"/>
+                            <line x1="70" y1="250" x2="70" y2="280" stroke="#6bb6ff" stroke-width="2"/>
+                            <line x1="80" y1="250" x2="80" y2="280" stroke="#6bb6ff" stroke-width="2"/>
+                            <line x1="90" y1="250" x2="90" y2="280" stroke="#6bb6ff" stroke-width="2"/>
+                            <line x1="100" y1="250" x2="100" y2="280" stroke="#6bb6ff" stroke-width="2"/>
+                            <line x1="110" y1="250" x2="110" y2="280" stroke="#6bb6ff" stroke-width="2"/>
+                            <text x="85" y="300" text-anchor="middle" font-size="10" fill="#fff">Heat Sink</text>
+
+                            <!-- Cold piston -->
+                            <rect x="60" y="160" width="50" height="25" fill="#9e9e9e" stroke="#000" stroke-width="2"/>
+                            <rect x="55" y="165" width="60" height="5" fill="#bdbdbd"/>
+                            <rect x="55" y="175" width="60" height="5" fill="#bdbdbd"/>
+                            <circle cx="85" cy="172" r="10" fill="#fff" opacity="0.3"/>
+
+                            <!-- Hot piston -->
+                            <rect x="190" y="180" width="50" height="25" fill="#9e9e9e" stroke="#000" stroke-width="2"/>
+                            <rect x="185" y="185" width="60" height="5" fill="#bdbdbd"/>
+                            <rect x="185" y="195" width="60" height="5" fill="#bdbdbd"/>
+                            <circle cx="215" cy="192" r="10" fill="#ff6b6b" opacity="0.3"/>
+
+                            <!-- Piston rods -->
+                            <line x1="85" y1="145" x2="85" y2="160" stroke="#424242" stroke-width="6"/>
+                            <line x1="215" y1="165" x2="215" y2="180" stroke="#424242" stroke-width="6"/>
+
+                            <!-- Regenerator (heat exchanger) -->
+                            <rect x="120" y="145" width="60" height="40" fill="#607d8b" stroke="#000" stroke-width="2"/>
+                            <line x1="125" y1="150" x2="175" y2="150" stroke="#888" stroke-width="1"/>
+                            <line x1="125" y1="155" x2="175" y2="155" stroke="#888" stroke-width="1"/>
+                            <line x1="125" y1="160" x2="175" y2="160" stroke="#888" stroke-width="1"/>
+                            <line x1="125" y1="165" x2="175" y2="165" stroke="#888" stroke-width="1"/>
+                            <line x1="125" y1="170" x2="175" y2="170" stroke="#888" stroke-width="1"/>
+                            <line x1="125" y1="175" x2="175" y2="175" stroke="#888" stroke-width="1"/>
+                            <line x1="125" y1="180" x2="175" y2="180" stroke="#888" stroke-width="1"/>
+                            <text x="150" y="140" text-anchor="middle" font-size="9" fill="#fff">Regenerator</text>
+
+                            <!-- Connecting tubes -->
+                            <rect x="110" y="160" width="15" height="10" fill="#444" stroke="#000" stroke-width="1"/>
+                            <rect x="175" y="170" width="15" height="10" fill="#444" stroke="#000" stroke-width="1"/>
+
+                            <!-- Linkage mechanism -->
+                            <line x1="85" y1="145" x2="120" y2="95" stroke="#424242" stroke-width="5"/>
+                            <line x1="215" y1="165" x2="180" y2="95" stroke="#424242" stroke-width="5"/>
+
+                            <!-- Crankshaft -->
+                            <circle cx="150" cy="70" r="25" fill="#616161" stroke="#000" stroke-width="3"/>
+                            <circle cx="150" cy="70" r="15" fill="#424242" stroke="#000" stroke-width="2"/>
+                            <circle cx="120" cy="95" r="8" fill="#888" stroke="#000" stroke-width="2"/>
+                            <circle cx="180" cy="95" r="8" fill="#888" stroke="#000" stroke-width="2"/>
+                            <circle cx="150" cy="70" r="5" fill="#9e9e9e"/>
+
+                            <!-- Flywheel -->
+                            <circle cx="150" cy="70" r="35" fill="none" stroke="#424242" stroke-width="8"/>
+                            <line x1="150" y1="40" x2="150" y2="100" stroke="#555" stroke-width="3"/>
+                            <line x1="120" y1="70" x2="180" y2="70" stroke="#555" stroke-width="3"/>
+
+                            <text x="150" y="30" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">FLYWHEEL</text>
+
+                            <!-- Temperature labels -->
+                            <text x="270" y="265" text-anchor="start" font-size="12" fill="#ff6b6b" font-weight="bold">HOT</text>
+                            <text x="10" y="265" text-anchor="start" font-size="12" fill="#4a90e2" font-weight="bold">COLD</text>
+
+                            <!-- Working gas indicator -->
+                            <circle cx="85" cy="200" r="8" fill="#ffc107" opacity="0.6"/>
+                            <circle cx="150" cy="165" r="6" fill="#ffc107" opacity="0.6"/>
+                            <circle cx="215" cy="150" r="8" fill="#ffc107" opacity="0.6"/>
+                            <text x="150" y="320" text-anchor="middle" font-size="9" fill="#fff">Working Gas (Helium/Hydrogen)</text>
+                        </svg>
+                    </div>
+
+                    <div class="basic-info">
+                        <p><strong>PRINCIPLE:</strong> Converts heat into work using cyclic compression and expansion of gas between different temperature levels.</p>
+                        <p><strong>APPLICATIONS:</strong> Solar power generation, submarines, cryogenic cooling, combined heat and power systems</p>
+                    </div>
+
+                    <div class="details">
+                        <div class="detail-section">
+                            <h3>⚙ KEY COMPONENTS</h3>
+                            <ul>
+                                <li><strong>Hot Cylinder:</strong> Chamber exposed to high temperature heat source</li>
+                                <li><strong>Cold Cylinder:</strong> Chamber exposed to low temperature heat sink</li>
+                                <li><strong>Power Piston:</strong> Extracts work from pressure variations</li>
+                                <li><strong>Displacer Piston:</strong> Moves gas between hot and cold spaces (doesn't extract work)</li>
+                                <li><strong>Regenerator:</strong> Heat exchanger that stores and returns heat for efficiency</li>
+                                <li><strong>Crankshaft:</strong> Converts piston motion to rotary output with 90° phase difference</li>
+                                <li><strong>Working Gas:</strong> Sealed gas (helium or hydrogen) that expands/contracts cyclically</li>
+                                <li><strong>Heat Source:</strong> External combustion, solar, waste heat, nuclear, etc.</li>
+                                <li><strong>Heat Sink:</strong> Cooling water, air cooling, or ambient environment</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>🔧 ENGINE SUBTYPES</h3>
+                            <div class="subtype">
+                                <h4>Alpha Configuration</h4>
+                                <p>Two power pistons in separate cylinders, one hot and one cold. High power output, good efficiency. Used in larger installations and research applications.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Beta Configuration</h4>
+                                <p>Single cylinder with power piston and displacer piston. Compact design, common in demonstration models and small power applications.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Gamma Configuration</h4>
+                                <p>Power piston and displacer in separate cylinders connected by pipe. Good mechanical balance, easier to construct. Popular for small-scale applications.</p>
+                            </div>
+                            <div class="subtype">
+                                <h4>Free-Piston Stirling</h4>
+                                <p>No mechanical linkage, pistons move via gas pressure alone. Linear alternator for electricity generation. High reliability, used in space power systems.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>⚡ THERMODYNAMIC CYCLE</h3>
+                            <ol>
+                                <li><strong>Isothermal Expansion (Hot):</strong> Gas in hot space heated at constant temperature, expands, pushes power piston, does work</li>
+                                <li><strong>Constant Volume Transfer:</strong> Displacer moves gas through regenerator to cold space, regenerator captures heat</li>
+                                <li><strong>Isothermal Compression (Cold):</strong> Gas in cold space compressed at constant low temperature, heat rejected to sink</li>
+                                <li><strong>Constant Volume Return:</strong> Displacer moves gas back through regenerator to hot space, regenerator returns stored heat</li>
+                            </ol>
+                            <p><strong>Advantages:</strong> External combustion (any heat source), quiet operation, high theoretical efficiency, long service life, environmentally friendly</p>
+                            <p><strong>Challenges:</strong> Complex sealing, requires temperature differential, slower response to load changes, higher initial cost</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="section">
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span id="question-counter"></span>
+                </div>
+
+                <div id="question-container">
+                    <h2 id="question-text"></h2>
+                    <div id="options-container"></div>
+                </div>
+
+                <div id="result-container" style="display: none;">
+                    <div class="result-badge">
+                        <div class="badge-icon" id="badge-icon"></div>
+                        <h2 id="result-title"></h2>
+                    </div>
+                    <p id="score-text"></p>
+                    <div class="result-details" id="result-details"></div>
+                    <button onclick="restartQuiz()" class="restart-btn">RETRY ASSESSMENT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

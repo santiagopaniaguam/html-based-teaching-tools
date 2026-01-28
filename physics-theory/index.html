@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Explorer: Categories & Examples</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        /* Filter Controls */
+        .controls {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background-color: #e0e0e0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-speed);
+        }
+
+        button:hover, button.active {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .card-description {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .examples-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .examples-list li {
+            background-color: #f9f9f9;
+            margin: 8px 0;
+            padding: 10px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close-btn:hover { color: #333; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Physics Explorer</h1>
+        <p class="subtitle">Discover the fundamental branches of the universe</p>
+    </header>
+
+    <div class="controls" id="filterControls">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="macroscopic">Macroscopic</button>
+        <button data-filter="microscopic">Microscopic</button>
+        <button data-filter="theoretical">Theoretical</button>
+    </div>
+
+    <div class="grid-container" id="physicsGrid">
+        </div>
+
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Title</h2>
+            <p id="modalDesc">Description</p>
+            <h3>Real World Examples:</h3>
+            <ul id="modalExamples"></ul>
+            <div style="margin-top: 20px; font-size: 0.9rem; color: #666;">
+                <strong>Key Equation: </strong> <span id="modalEquation" style="font-family: 'Courier New', monospace; background: #eee; padding: 2px 5px; border-radius: 3px;"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const physicsData = [
+            {
+                id: 1,
+                title: "Classical Mechanics",
+                category: "macroscopic",
+                icon: "??",
+                description: "The study of the motion of bodies under the action of forces.",
+                examples: [
+                    "A pendulum swinging back and forth",
+                    "Planetary orbits around the sun",
+                    "A car braking to a stop",
+                    "Projectile motion of a thrown ball"
+                ],
+                equation: "F = ma (Newton's Second Law)"
+            },
+            {
+                id: 2,
+                title: "Thermodynamics",
+                category: "macroscopic",
+                icon: "??",
+                description: "The branch dealing with heat, work, temperature, and energy.",
+                examples: [
+                    "An engine converting fuel to movement",
+                    "Ice melting into water",
+                    "Heat transfer in a radiator",
+                    "Entropy increasing in a closed room"
+                ],
+                equation: "?U = Q - W (First Law)"
+            },
+            {
+                id: 3,
+                title: "Electromagnetism",
+                category: "macroscopic",
+                icon: "?",
+                description: "The study of the electromagnetic force which occurs between electrically charged particles.",
+                examples: [
+                    "Compass needles pointing North",
+                    "Electric motors and generators",
+                    "Radio waves transmitting music",
+                    "Lightning strikes during a storm"
+                ],
+                equation: "? ú E = ?/e0 (Maxwell's Equation)"
+            },
+            {
+                id: 4,
+                title: "Optics",
+                category: "macroscopic",
+                icon: "??",
+                description: "The study of the behavior and properties of light.",
+                examples: [
+                    "Rainbows forming from refraction",
+                    "Lenses in glasses or telescopes",
+                    "Reflection in a mirror",
+                    "Fiber optic cables for internet"
+                ],
+                equation: "nûsin(?û) = nýsin(?ý) (Snell's Law)"
+            },
+            {
+                id: 5,
+                title: "Quantum Mechanics",
+                category: "microscopic",
+                icon: "??",
+                description: "Physics at the scale of atoms and subatomic particles.",
+                examples: [
+                    "Electron orbitals in an atom",
+                    "Quantum tunneling in transistors",
+                    "Lasers (stimulated emission)",
+                    "Superconductivity at low temps"
+                ],
+                equation: "H? = E? (Schr”dinger Equation)"
+            },
+            {
+                id: 6,
+                title: "Relativity",
+                category: "theoretical",
+                icon: "?",
+                description: "Einstein's theory encompassing Special and General Relativity (gravity and spacetime).",
+                examples: [
+                    "Time dilation in GPS satellites",
+                    "Gravitational lensing around black holes",
+                    "The twin paradox",
+                    "The bending of light by gravity"
+                ],
+                equation: "E = mcý (Mass-Energy Equivalence)"
+            },
+            {
+                id: 7,
+                title: "Nuclear Physics",
+                category: "microscopic",
+                icon: "??",
+                description: "The study of the protons and neutrons that constitute atomic nuclei.",
+                examples: [
+                    "Nuclear fission in power plants",
+                    "Fusion powering the sun",
+                    "Carbon dating of ancient artifacts",
+                    "PET scans in medicine"
+                ],
+                equation: "E_b = (Zm_p + Nm_n - m_nucleus)cý"
+            },
+            {
+                id: 8,
+                title: "Fluid Dynamics",
+                category: "macroscopic",
+                icon: "??",
+                description: "The study of fluids (liquids and gases) in motion.",
+                examples: [
+                    "Blood flow through arteries",
+                    "Aerodynamics of an airplane wing",
+                    "Weather patterns and hurricanes",
+                    "Hydraulic breaks"
+                ],
+                equation: "P + «?vý + ?gh = constant (Bernoulli)"
+            }
+        ];
+
+        const grid = document.getElementById('physicsGrid');
+        const modal = document.getElementById('detailModal');
+        const filterButtons = document.querySelectorAll('.controls button');
+
+        // Initial Render
+        renderCards('all');
+
+        // Filter Logic
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button state
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Render filtered cards
+                const filter = btn.getAttribute('data-filter');
+                renderCards(filter);
+            });
+        });
+
+        function renderCards(filter) {
+            grid.innerHTML = '';
+            
+            const filteredData = filter === 'all' 
+                ? physicsData 
+                : physicsData.filter(item => item.category === filter);
+
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openModal(item);
+
+                // Create a truncated list for the card view (only first 2 items)
+                const previewExamples = item.examples.slice(0, 2).map(ex => `<li>${ex}</li>`).join('');
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span>${item.title}</span>
+                        <span class="card-icon">${item.icon}</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-description">${item.description}</p>
+                        <ul class="examples-list">
+                            ${previewExamples}
+                            <li style="border:none; background:none; padding-left:0; font-size:0.8rem; color:#888;">+ Click to see more...</li>
+                        </ul>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(item) {
+            document.getElementById('modalTitle').innerText = item.title + " " + item.icon;
+            document.getElementById('modalDesc').innerText = item.description;
+            document.getElementById('modalEquation').innerText = item.equation;
+            
+            const list = document.getElementById('modalExamples');
+            list.innerHTML = item.examples.map(ex => `<li>${ex}</li>`).join('');
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

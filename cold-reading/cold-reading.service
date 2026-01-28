@@ -1,0 +1,19 @@
+[Unit]
+Description=Cold Reading Flask Application
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/home/cold-reading
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+
+# Use gunicorn to serve the Flask app
+ExecStart=/usr/bin/gunicorn --workers 3 --bind 127.0.0.1:5000 app:app
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

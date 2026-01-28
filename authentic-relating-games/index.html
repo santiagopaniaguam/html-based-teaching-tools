@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentic Relating Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .game-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+        }
+
+        .game-category {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .game-card h2 {
+            color: #333;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .game-card .section {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .section-content {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .stats {
+            text-align: center;
+            color: #999;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .filter-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Authentic Relating Games</h1>
+            <p class="subtitle">A collection of games to deepen human connection and vulnerability</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search games by name or description...">
+        </div>
+
+        <div class="filter-info" id="filterInfo"></div>
+
+        <div class="games-grid" id="gamesList"></div>
+
+        <div class="stats">
+            <p>Total Games: <strong id="totalCount">0</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const games = [
+            {
+                name: "Eye Gazing / Soul Gazing",
+                category: "Classic Foundation Games",
+                howItWorks: "Silent eye contact for 2-5 minutes. Variations include: with gratitude, with appreciation, with curiosity.",
+                purpose: "Increases trust and intimacy, releases oxytocin (bonding chemical), and allows partners to regulate each other's nervous systems by seeing into their fundamental essence."
+            },
+            {
+                name: "Noticing Game",
+                category: "Classic Foundation Games",
+                howItWorks: "'I notice...' statements about what you observe in your partner. No stories, just present moment observations.",
+                purpose: "Replaces narratives and assumptions with curiosity. Promotes empathy and effective listening while building skill in separating observation from interpretation."
+            },
+            {
+                name: "Hot Seat",
+                category: "Classic Foundation Games",
+                howItWorks: "One person receives curiosity from the group. Questions aimed at deeper understanding.",
+                purpose: "Fosters authentic connections through vulnerability and being witnessed. Creates intensity and helps participants practice receiving attention without deflecting."
+            },
+            {
+                name: "Curiosity Game",
+                category: "Classic Foundation Games",
+                howItWorks: "Take turns asking genuine curious questions. Focus on what you're truly curious about.",
+                purpose: "Encourages authentic interest in others and helps develop deeper understanding through genuine inquiry."
+            },
+            {
+                name: "Boundaries Game",
+                category: "Classic Foundation Games",
+                howItWorks: "Practice saying yes, no, and maybe. Explore edges of comfort zones.",
+                purpose: "Helps participants understand and communicate their boundaries clearly. Builds respect for personal limits and autonomy."
+            },
+            {
+                name: "Context Setting",
+                category: "Classic Foundation Games",
+                howItWorks: "Share what context you're bringing to the interaction. Name what's alive for you right now.",
+                purpose: "Creates clarity and shared understanding. Helps others understand your current state and needs."
+            },
+            {
+                name: "Withholds",
+                category: "Classic Foundation Games",
+                howItWorks: "Share something you've been holding back. Clear unexpressed communications.",
+                purpose: "Releases tension from unspoken thoughts and feelings. Creates authenticity and prevents resentment from building."
+            },
+            {
+                name: "The Acknowledgment Game",
+                category: "Classic Foundation Games",
+                howItWorks: "Deep acknowledgment of what you see in another. 'What I see in you is...'",
+                purpose: "Strengthens interpersonal connections and helps people see positive qualities in themselves that others recognize."
+            },
+            {
+                name: "Three Minute Game",
+                category: "Connection & Intimacy Games",
+                howItWorks: "Person A asks for what they want for 3 minutes. Person B can say yes, no, or counter-offer.",
+                purpose: "Practice asking directly for needs and desires. Builds confidence in expressing wants and honoring boundaries."
+            },
+            {
+                name: "Circling",
+                category: "Connection & Intimacy Games",
+                howItWorks: "Group awareness practice focusing on one person. Sharing impact and present moment experience.",
+                purpose: "Makes it possible to intuitively understand someone else's world. Cultivates presence, vulnerability, and deep connection in group settings."
+            },
+            {
+                name: "T-Group (Training Group)",
+                category: "Connection & Intimacy Games",
+                howItWorks: "Unstructured group process. Focus on here-and-now interactions.",
+                purpose: "Develops interpersonal awareness and group dynamics understanding through experiential learning."
+            },
+            {
+                name: "Empathy Circle",
+                category: "Connection & Intimacy Games",
+                howItWorks: "Structured listening and reflection. Each person speaks and is reflected back.",
+                purpose: "Develops deep listening skills and ensures everyone feels heard and understood."
+            },
+            {
+                name: "Appreciation Bombardment",
+                category: "Connection & Intimacy Games",
+                howItWorks: "One person receives appreciations from everyone. Focus on specific qualities and impacts.",
+                purpose: "Boosts self-esteem and life satisfaction. Allows people to deeply receive appreciation without deflecting."
+            },
+            {
+                name: "Gratitude Circle",
+                category: "Connection & Intimacy Games",
+                howItWorks: "Express specific gratitude to individuals. 'What I'm grateful for about you is...'",
+                purpose: "Cultivates appreciation and positive regard. Strengthens bonds through recognizing contributions and qualities."
+            },
+            {
+                name: "Connection Request",
+                category: "Connection & Intimacy Games",
+                howItWorks: "Ask for specific type of connection. 'I'd like to connect with you around...'",
+                purpose: "Practice being direct about relationship needs and desires. Creates intentional connections."
+            },
+            {
+                name: "Mirroring",
+                category: "Connection & Intimacy Games",
+                howItWorks: "Physical or emotional mirroring exercises. Match body language, energy, or expression.",
+                purpose: "Builds empathy and attunement. Creates felt sense of being seen and understood."
+            },
+            {
+                name: "Fears in a Hat",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Anonymous fears shared and discussed. Group holds space for each fear.",
+                purpose: "Anonymous nature allows honest sharing without fear of judgment. Develops empathy and helps people realize everyone has similar fears."
+            },
+            {
+                name: "If You Really Knew Me",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Complete the sentence with vulnerable shares. Progressive deepening rounds.",
+                purpose: "Creates progressive vulnerability and intimacy. Helps break through surface-level interactions."
+            },
+            {
+                name: "I Am",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Repeatedly answer 'Who are you?' Go deeper with each response.",
+                purpose: "Explores identity and self-concept. Moves beyond surface roles to deeper essence."
+            },
+            {
+                name: "Secrets Game",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Share secrets in graduated levels. Build trust through progressive disclosure.",
+                purpose: "Creates intimacy through controlled vulnerability. Builds trust incrementally."
+            },
+            {
+                name: "Wound Reveal",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Share a formative wound or hurt. Receive witnessing and empathy.",
+                purpose: "Heals through being witnessed. Creates deep compassion and understanding."
+            },
+            {
+                name: "Shadow Work Game",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Explore projections and triggers. 'What I judge in you is...'",
+                purpose: "Increases self-awareness by recognizing what we project onto others. Reclaims disowned parts of self."
+            },
+            {
+                name: "Lifeline",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Share your life story in limited time. Highlight pivotal moments.",
+                purpose: "Helps others understand your journey and formative experiences. Creates context for who you are."
+            },
+            {
+                name: "Death Contemplation",
+                category: "Vulnerability & Depth Games",
+                howItWorks: "Share fears and thoughts about mortality. 'If I had one year to live...'",
+                purpose: "Brings clarity about values and priorities. Deepens appreciation for life and relationships."
+            },
+            {
+                name: "Impact and Story",
+                category: "Communication & Feedback Games",
+                howItWorks: "Separate impact from interpretation. 'The impact on me was... The story I'm telling myself is...'",
+                purpose: "Develops ability to distinguish facts from interpretations. Reduces misunderstandings and assumptions."
+            },
+            {
+                name: "Clean Talk",
+                category: "Communication & Feedback Games",
+                howItWorks: "Observation, feeling, need, request format. Nonviolent communication practice.",
+                purpose: "Creates clear, compassionate communication. Reduces defensiveness and blame."
+            },
+            {
+                name: "Trigger Game",
+                category: "Communication & Feedback Games",
+                howItWorks: "Share what triggers you. Explore patterns and reactions.",
+                purpose: "Increases self-awareness and helps others understand your sensitivities. Reduces reactive patterns."
+            },
+            {
+                name: "Projection Game",
+                category: "Communication & Feedback Games",
+                howItWorks: "Own your projections openly. 'What I'm projecting onto you is...'",
+                purpose: "Takes responsibility for own interpretations. Prevents projections from damaging relationships."
+            },
+            {
+                name: "Feedback Wheel",
+                category: "Communication & Feedback Games",
+                howItWorks: "Structured feedback format. Appreciation, coaching, request.",
+                purpose: "Provides balanced, constructive feedback. Maintains positive regard while addressing growth areas."
+            },
+            {
+                name: "Truth Mandala",
+                category: "Communication & Feedback Games",
+                howItWorks: "Four quadrants: anger, fear, sadness, gratitude. Express from each emotional space.",
+                purpose: "Honors full range of emotions. Provides structure for complete emotional expression."
+            },
+            {
+                name: "Unarguable Truth",
+                category: "Communication & Feedback Games",
+                howItWorks: "Share only sensations and emotions. No interpretations or stories.",
+                purpose: "Grounds communication in undeniable personal experience. Reduces arguments and defensiveness."
+            },
+            {
+                name: "The Clearing",
+                category: "Communication & Feedback Games",
+                howItWorks: "Clear resentments and withholds. Restore connection after conflict.",
+                purpose: "Repairs ruptures and restores trust. Prevents accumulation of resentments."
+            },
+            {
+                name: "Sound and Movement",
+                category: "Playful & Energetic Games",
+                howItWorks: "Express through non-verbal channels. Let body and voice lead.",
+                purpose: "Accesses emotions and expressions beyond words. Engages whole body in communication."
+            },
+            {
+                name: "Yes And...",
+                category: "Playful & Energetic Games",
+                howItWorks: "Improv-based agreement game. Build on each other's offers.",
+                purpose: "Fosters collaboration and creativity. Reduces resistance and increases playfulness."
+            },
+            {
+                name: "Energy Ball",
+                category: "Playful & Energetic Games",
+                howItWorks: "Pass imaginary energy between people. Vary the quality and intensity.",
+                purpose: "Develops energetic awareness and attunement. Creates playful group coherence."
+            },
+            {
+                name: "Gibberish Argument",
+                category: "Playful & Energetic Games",
+                howItWorks: "Argue in nonsense language. Focus on energy and emotion.",
+                purpose: "Explores conflict dynamics without content. Reveals patterns in how we engage conflict."
+            },
+            {
+                name: "Status Play",
+                category: "Playful & Energetic Games",
+                howItWorks: "Explore high and low status dynamics. Switch and play with power.",
+                purpose: "Increases awareness of power dynamics. Develops flexibility in relating across status differences."
+            },
+            {
+                name: "Animal Game",
+                category: "Playful & Energetic Games",
+                howItWorks: "Embody different animals. Interact from those energies.",
+                purpose: "Accesses different aspects of self through archetypal animal energies. Increases expressiveness."
+            },
+            {
+                name: "Dance of Polarities",
+                category: "Playful & Energetic Games",
+                howItWorks: "Embody opposite energies. Masculine/feminine, dark/light, etc.",
+                purpose: "Explores full range of human expression. Integrates opposite qualities within self."
+            },
+            {
+                name: "Playback Theater",
+                category: "Playful & Energetic Games",
+                howItWorks: "Act out someone's story. Offer it back as performance.",
+                purpose: "Provides unique reflection of personal stories. Creates healing through artistic witnessing."
+            },
+            {
+                name: "Consensual Touch",
+                category: "Touch & Somatic Games",
+                howItWorks: "Practice asking for and giving touch. Clear yes, no, maybe.",
+                purpose: "Develops consent skills and comfort with physical connection. Honors boundaries around touch."
+            },
+            {
+                name: "Hand Dance",
+                category: "Touch & Somatic Games",
+                howItWorks: "Silent communication through hands. Leading and following.",
+                purpose: "Builds trust and non-verbal communication. Explores power dynamics gently."
+            },
+            {
+                name: "Back to Back",
+                category: "Touch & Somatic Games",
+                howItWorks: "Sitting back to back breathing. Feel each other's presence.",
+                purpose: "Creates connection through physical presence without eye contact. Develops somatic awareness."
+            },
+            {
+                name: "Leaning Practice",
+                category: "Touch & Somatic Games",
+                howItWorks: "Physical trust exercises. Support and be supported.",
+                purpose: "Builds trust through physical interdependence. Practices giving and receiving support."
+            },
+            {
+                name: "Holding Space",
+                category: "Touch & Somatic Games",
+                howItWorks: "One person emotes, other holds space. No fixing or advice.",
+                purpose: "Develops capacity to be present with difficult emotions. Heals through being witnessed."
+            },
+            {
+                name: "Breath Syncing",
+                category: "Touch & Somatic Games",
+                howItWorks: "Match breathing patterns. Create coherence together.",
+                purpose: "Creates physiological attunement. Builds subtle connection and regulation."
+            },
+            {
+                name: "Weight Sharing",
+                category: "Touch & Somatic Games",
+                howItWorks: "Physical contact improv. Give and take weight.",
+                purpose: "Develops trust and physical awareness. Explores interdependence through movement."
+            },
+            {
+                name: "Proximity Game",
+                category: "Touch & Somatic Games",
+                howItWorks: "Explore comfortable distances. Notice impact of space.",
+                purpose: "Increases awareness of spatial boundaries. Honors different comfort levels with closeness."
+            },
+            {
+                name: "Fishbowl",
+                category: "Group Dynamics Games",
+                howItWorks: "Inner circle practices, outer observes. Switch positions periodically.",
+                purpose: "Provides multiple perspectives on group dynamics. Develops observational skills."
+            },
+            {
+                name: "Speed Dating Format",
+                category: "Group Dynamics Games",
+                howItWorks: "Quick rotations with prompts. Multiple brief connections.",
+                purpose: "Creates opportunities for many connections. Builds comfort with meeting new people."
+            },
+            {
+                name: "Web of Connection",
+                category: "Group Dynamics Games",
+                howItWorks: "Map relationships visually. Use string or movement.",
+                purpose: "Makes group connections visible and tangible. Reveals patterns of relationship."
+            },
+            {
+                name: "Constellation Work",
+                category: "Group Dynamics Games",
+                howItWorks: "Systemic representation. Embody different parts.",
+                purpose: "Reveals hidden dynamics in systems. Provides insight through embodied representation."
+            },
+            {
+                name: "Group Sculpture",
+                category: "Group Dynamics Games",
+                howItWorks: "Create physical representations. Of concepts or dynamics.",
+                purpose: "Externalizes abstract concepts. Creates shared understanding through physical form."
+            },
+            {
+                name: "Sociometry",
+                category: "Group Dynamics Games",
+                howItWorks: "Map social preferences. Physical positioning exercises.",
+                purpose: "Makes group preferences and connections visible. Reveals patterns and dynamics."
+            },
+            {
+                name: "The Milling",
+                category: "Group Dynamics Games",
+                howItWorks: "Walk and encounter freely. Various prompts for interaction.",
+                purpose: "Creates spontaneous encounters. Develops comfort with unstructured social interaction."
+            },
+            {
+                name: "Group Mirror",
+                category: "Group Dynamics Games",
+                howItWorks: "One leads, group follows. Shared movement experience.",
+                purpose: "Builds group coherence. Creates shared embodied experience."
+            },
+            {
+                name: "Conflict Improv",
+                category: "Conflict & Repair Games",
+                howItWorks: "Act out conflicts safely. Explore different outcomes.",
+                purpose: "Provides safe practice with conflict. Expands repertoire of conflict responses."
+            },
+            {
+                name: "Needs Behind Strategies",
+                category: "Conflict & Repair Games",
+                howItWorks: "Identify underlying needs. Separate needs from strategies.",
+                purpose: "Creates understanding of deeper motivations. Opens possibilities for meeting needs in multiple ways."
+            },
+            {
+                name: "Enemy Image Process",
+                category: "Conflict & Repair Games",
+                howItWorks: "Transform enemy images. Humanize the 'other'.",
+                purpose: "Reduces polarization and dehumanization. Creates possibility for connection across differences."
+            },
+            {
+                name: "Restorative Circle",
+                category: "Conflict & Repair Games",
+                howItWorks: "Address harm in community. Focus on repair not punishment.",
+                purpose: "Heals relationships after harm. Creates accountability and restoration."
+            },
+            {
+                name: "The Peace Process",
+                category: "Conflict & Repair Games",
+                howItWorks: "Structured conflict resolution. Multiple perspective taking.",
+                purpose: "Provides framework for resolving conflicts. Ensures all perspectives are heard."
+            },
+            {
+                name: "Assumptions Game",
+                category: "Conflict & Repair Games",
+                howItWorks: "Surface and check assumptions. 'My assumption about you is...'",
+                purpose: "Prevents self-fulfilling prophecies. Allows real connection based on reality rather than projections."
+            },
+            {
+                name: "The Bridge",
+                category: "Conflict & Repair Games",
+                howItWorks: "Build bridges across differences. Find common ground.",
+                purpose: "Creates connection despite differences. Focuses on shared humanity."
+            },
+            {
+                name: "Repair Ritual",
+                category: "Conflict & Repair Games",
+                howItWorks: "Ceremonial reconnection. After rupture or harm.",
+                purpose: "Marks healing and new beginning. Creates closure and fresh start."
+            },
+            {
+                name: "Story Weaving",
+                category: "Creativity & Expression Games",
+                howItWorks: "Co-create stories together. Each person adds a piece.",
+                purpose: "Builds collaborative creativity. Creates shared narrative and meaning."
+            },
+            {
+                name: "Metaphor Game",
+                category: "Creativity & Expression Games",
+                howItWorks: "Express through metaphors. 'You're like a...'",
+                purpose: "Accesses intuitive and poetic knowing. Reveals aspects not easily expressed literally."
+            },
+            {
+                name: "Poetry of Us",
+                category: "Creativity & Expression Games",
+                howItWorks: "Create poems about connection. Capture essence of relating.",
+                purpose: "Honors beauty of connection. Creates artistic expression of relationship."
+            },
+            {
+                name: "Drawing Together",
+                category: "Creativity & Expression Games",
+                howItWorks: "Non-verbal co-creation. Share one drawing surface.",
+                purpose: "Creates collaboration without words. Reveals patterns of relating through art."
+            },
+            {
+                name: "Song Circle",
+                category: "Creativity & Expression Games",
+                howItWorks: "Spontaneous singing together. Call and response format.",
+                purpose: "Creates joyful connection. Accesses voice and emotional expression."
+            },
+            {
+                name: "Movement Conversation",
+                category: "Creativity & Expression Games",
+                howItWorks: "Dialogue through movement. No words allowed.",
+                purpose: "Develops non-verbal communication. Expresses what words cannot."
+            },
+            {
+                name: "Essence Naming",
+                category: "Creativity & Expression Games",
+                howItWorks: "Name each other's essence. Find the perfect word.",
+                purpose: "Sees and names core qualities. Provides profound recognition."
+            },
+            {
+                name: "Gift Giving",
+                category: "Creativity & Expression Games",
+                howItWorks: "Imaginary gifts exchange. Symbolic offerings.",
+                purpose: "Expresses care and understanding. Practices generosity and receiving."
+            },
+            {
+                name: "The Gauntlet",
+                category: "Advanced Practices",
+                howItWorks: "Walk through facing judgments. Receive difficult feedback.",
+                purpose: "Builds resilience to criticism. Practices staying open under pressure."
+            },
+            {
+                name: "The Forum",
+                category: "Advanced Practices",
+                howItWorks: "Deep democracy process. All voices and roles explored.",
+                purpose: "Ensures all perspectives are honored. Creates inclusive decision-making."
+            },
+            {
+                name: "Parts Work",
+                category: "Advanced Practices",
+                howItWorks: "Dialogue with inner parts. Witnessed by others.",
+                purpose: "Integrates internal multiplicity. Heals internal conflicts through witnessing."
+            },
+            {
+                name: "The Sacrifice",
+                category: "Advanced Practices",
+                howItWorks: "What are you willing to give up? For deeper connection.",
+                purpose: "Clarifies values and priorities. Reveals what truly matters."
+            },
+            {
+                name: "Archetypal Play",
+                category: "Advanced Practices",
+                howItWorks: "Embody archetypes together. King, lover, warrior, etc.",
+                purpose: "Accesses universal patterns. Explores different aspects of psyche."
+            },
+            {
+                name: "The Shadow Dance",
+                category: "Advanced Practices",
+                howItWorks: "Dance with disowned parts. Integration through movement.",
+                purpose: "Reclaims rejected aspects of self. Integrates shadow through embodiment."
+            },
+            {
+                name: "Sacred Theater",
+                category: "Advanced Practices",
+                howItWorks: "Ritualized enactment. Of personal or collective themes.",
+                purpose: "Creates transformative experience through dramatic ritual. Makes meaning visible."
+            },
+            {
+                name: "The Ordeal",
+                category: "Advanced Practices",
+                howItWorks: "Structured challenge or initiation. Witnessed by community.",
+                purpose: "Marks transitions and growth. Provides meaningful challenge and recognition."
+            },
+            {
+                name: "Awareness Continuum",
+                category: "Presence & Awareness Games",
+                howItWorks: "Continuous present awareness reporting. 'Now I'm aware of...'",
+                purpose: "Develops present moment awareness. Builds capacity to notice experience."
+            },
+            {
+                name: "Sensation Tracking",
+                category: "Presence & Awareness Games",
+                howItWorks: "Report body sensations. Stay with direct experience.",
+                purpose: "Grounds in somatic experience. Develops body awareness and presence."
+            },
+            {
+                name: "The Pause",
+                category: "Presence & Awareness Games",
+                howItWorks: "Practice strategic pausing. Let silence do the work.",
+                purpose: "Creates space for deeper processing. Slows reactivity and deepens presence."
+            },
+            {
+                name: "Mindful Speech",
+                category: "Presence & Awareness Games",
+                howItWorks: "Slow, deliberate communication. Full presence with words.",
+                purpose: "Brings awareness to speaking. Creates more intentional and authentic expression."
+            },
+            {
+                name: "Attention Game",
+                category: "Presence & Awareness Games",
+                howItWorks: "Direct attention together. Notice where it goes.",
+                purpose: "Develops collective awareness. Reveals patterns of attention and energy."
+            },
+            {
+                name: "The Witness",
+                category: "Presence & Awareness Games",
+                howItWorks: "Practice pure witnessing. No commentary or judgment.",
+                purpose: "Develops non-reactive presence. Creates healing through being seen."
+            },
+            {
+                name: "Reality Check",
+                category: "Presence & Awareness Games",
+                howItWorks: "Distinguish story from reality. What's actually happening?",
+                purpose: "Reduces distortion from interpretation. Grounds in shared observable reality."
+            },
+            {
+                name: "Coming Back",
+                category: "Presence & Awareness Games",
+                howItWorks: "Practice returning to presence. When lost in story.",
+                purpose: "Builds capacity to shift from narrative to presence. Develops meta-awareness."
+            },
+            {
+                name: "Role Reversal",
+                category: "Identity & Roles Games",
+                howItWorks: "Take on each other's positions. Argue from opposite side.",
+                purpose: "Builds empathy through perspective-taking. Loosens rigid positions."
+            },
+            {
+                name: "The Mask",
+                category: "Identity & Roles Games",
+                howItWorks: "Explore personas and masks. What face do you wear?",
+                purpose: "Increases awareness of social roles. Explores authentic self versus performed self."
+            },
+            {
+                name: "Identity Wheel",
+                category: "Identity & Roles Games",
+                howItWorks: "Map different identities. Explore their interactions.",
+                purpose: "Reveals multiplicity of self. Honors different aspects and roles."
+            },
+            {
+                name: "Shedding Skins",
+                category: "Identity & Roles Games",
+                howItWorks: "Release old identities. Make space for new.",
+                purpose: "Supports transformation and growth. Creates ritual for letting go."
+            },
+            {
+                name: "The Multiple",
+                category: "Identity & Roles Games",
+                howItWorks: "Express different selves. Let them dialogue.",
+                purpose: "Integrates internal diversity. Creates conversation between parts."
+            },
+            {
+                name: "Gender Exploration",
+                category: "Identity & Roles Games",
+                howItWorks: "Play with gender expression. Beyond binary constraints.",
+                purpose: "Frees from rigid gender roles. Expands range of expression."
+            },
+            {
+                name: "Age Regression/Progression",
+                category: "Identity & Roles Games",
+                howItWorks: "Embody different ages. Child, adult, elder.",
+                purpose: "Accesses wisdom and energy of different life stages. Heals developmental wounds."
+            },
+            {
+                name: "Cultural Share",
+                category: "Identity & Roles Games",
+                howItWorks: "Share cultural backgrounds. Celebrate differences.",
+                purpose: "Honors diversity and heritage. Builds appreciation for different backgrounds."
+            },
+            {
+                name: "Vision Quest Sharing",
+                category: "Purpose & Meaning Games",
+                howItWorks: "Share life visions. Witness each other's dreams.",
+                purpose: "Supports life purpose and direction. Creates accountability to aspirations."
+            },
+            {
+                name: "Values Clarification",
+                category: "Purpose & Meaning Games",
+                howItWorks: "Identify core values. Share what matters most.",
+                purpose: "Clarifies priorities and decision-making. Reveals what guides your life."
+            },
+            {
+                name: "Legacy Game",
+                category: "Purpose & Meaning Games",
+                howItWorks: "What legacy will you leave? Share with witnesses.",
+                purpose: "Connects to long-term impact. Clarifies what you want to be remembered for."
+            },
+            {
+                name: "Purpose Declaration",
+                category: "Purpose & Meaning Games",
+                howItWorks: "State your life purpose. Receive reflection.",
+                purpose: "Articulates reason for being. Creates commitment witnessed by others."
+            },
+            {
+                name: "The Calling",
+                category: "Purpose & Meaning Games",
+                howItWorks: "What calls to you? Share deepest longings.",
+                purpose: "Honors soul's desires. Creates space for authentic aspiration."
+            },
+            {
+                name: "Future Self",
+                category: "Purpose & Meaning Games",
+                howItWorks: "Dialogue with future self. Receive wisdom.",
+                purpose: "Accesses intuitive guidance. Provides perspective from imagined maturity."
+            },
+            {
+                name: "Bucket List Share",
+                category: "Purpose & Meaning Games",
+                howItWorks: "Share dreams and desires. What must you do?",
+                purpose: "Honors life dreams and aspirations. Creates commitment and support."
+            },
+            {
+                name: "The Gift You Bring",
+                category: "Purpose & Meaning Games",
+                howItWorks: "Name gifts you offer. Receive acknowledgment.",
+                purpose: "Recognizes unique contributions. Builds confidence in what you offer."
+            },
+            {
+                name: "Sacred Witnessing",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Hold sacred space. For another's process.",
+                purpose: "Creates reverent attention. Honors the sacred in human experience."
+            },
+            {
+                name: "Prayer Circle",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Share prayers together. Various traditions welcome.",
+                purpose: "Honors spiritual diversity. Creates sacred communal space."
+            },
+            {
+                name: "Blessing Way",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Offer blessings to one. Mark transitions.",
+                purpose: "Celebrates and supports life transitions. Provides communal blessing."
+            },
+            {
+                name: "The Oracle",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Speak from intuition. Channel wisdom for others.",
+                purpose: "Accesses intuitive knowing. Offers guidance from deeper wisdom."
+            },
+            {
+                name: "Sacred Questions",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Ask spiritually oriented questions. 'What is sacred to you?'",
+                purpose: "Explores spiritual dimensions of life. Creates space for sacred inquiry."
+            },
+            {
+                name: "Meditation Together",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Various forms of group meditation. Shared stillness.",
+                purpose: "Creates collective field of presence. Deepens individual and group meditation."
+            },
+            {
+                name: "Energy Healing Circle",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Share healing energy. Various modalities.",
+                purpose: "Offers energetic support and healing. Creates field of collective care."
+            },
+            {
+                name: "Ritual Creation",
+                category: "Spiritual & Transpersonal Games",
+                howItWorks: "Co-create meaningful rituals. Mark important moments.",
+                purpose: "Creates personalized ceremonies. Honors life transitions and milestones."
+            },
+            {
+                name: "Growth Edge Naming",
+                category: "Learning & Growth Games",
+                howItWorks: "Identify growth edges. Request support.",
+                purpose: "Clarifies development areas. Creates accountability for growth."
+            },
+            {
+                name: "The Teaching",
+                category: "Learning & Growth Games",
+                howItWorks: "Share important teachings. Life lessons learned.",
+                purpose: "Honors wisdom gained through experience. Passes on learning to others."
+            },
+            {
+                name: "Mistake Celebration",
+                category: "Learning & Growth Games",
+                howItWorks: "Celebrate failures and mistakes. Extract learning.",
+                purpose: "Reframes failure as learning. Reduces shame and increases resilience."
+            },
+            {
+                name: "Feedback Request",
+                category: "Learning & Growth Games",
+                howItWorks: "Ask for specific feedback. Growth-oriented focus.",
+                purpose: "Takes agency in receiving feedback. Directs attention to areas of development."
+            },
+            {
+                name: "Challenge By Choice",
+                category: "Learning & Growth Games",
+                howItWorks: "Choose your challenge level. Push your own edges.",
+                purpose: "Honors individual readiness. Supports self-directed growth."
+            },
+            {
+                name: "The Mentor",
+                category: "Learning & Growth Games",
+                howItWorks: "Offer mentoring to another. Share wisdom.",
+                purpose: "Creates teaching relationship. Honors experience and supports others."
+            },
+            {
+                name: "Learning Partners",
+                category: "Learning & Growth Games",
+                howItWorks: "Pair for mutual learning. Support each other's growth.",
+                purpose: "Creates reciprocal learning relationship. Provides ongoing support."
+            },
+            {
+                name: "Practice Partners",
+                category: "Learning & Growth Games",
+                howItWorks: "Commit to practice together. Regular authentic relating.",
+                purpose: "Establishes consistent practice. Deepens skills through repetition."
+            },
+            {
+                name: "Silent Circling",
+                category: "Specialized Variations",
+                howItWorks: "Circling without words. Pure presence and energy.",
+                purpose: "Develops non-verbal attunement. Deepens energetic awareness."
+            },
+            {
+                name: "Online Authentic Relating",
+                category: "Specialized Variations",
+                howItWorks: "Adapted for video calls. Digital presence practices.",
+                purpose: "Brings authentic relating to virtual spaces. Maintains connection across distance."
+            },
+            {
+                name: "Walking Meditation Dialogue",
+                category: "Specialized Variations",
+                howItWorks: "Combine walking with sharing. Moving conversation.",
+                purpose: "Integrates movement with connection. Reduces intensity through walking."
+            },
+            {
+                name: "Nature-Based Relating",
+                category: "Specialized Variations",
+                howItWorks: "Use nature as third party. Outdoor practices.",
+                purpose: "Connects to natural world while relating. Grounds practices in nature."
+            },
+            {
+                name: "Authentic Movement",
+                category: "Specialized Variations",
+                howItWorks: "Witnessed authentic movement. Body wisdom expression.",
+                purpose: "Accesses somatic intelligence. Creates healing through witnessed movement."
+            },
+            {
+                name: "Breathwork Sharing",
+                category: "Specialized Variations",
+                howItWorks: "Various breathing practices. Shared and witnessed.",
+                purpose: "Uses breath as transformative tool. Creates altered states and release."
+            },
+            {
+                name: "Dream Sharing Circle",
+                category: "Specialized Variations",
+                howItWorks: "Share and explore dreams. Group dreamwork.",
+                purpose: "Honors unconscious wisdom. Explores symbolic and collective dimensions."
+            },
+            {
+                name: "Authentic Writing",
+                category: "Specialized Variations",
+                howItWorks: "Write from authentic place. Share with group.",
+                purpose: "Uses writing for self-expression. Shares inner experience through words."
+            },
+            {
+                name: "Food Sharing Ritual",
+                category: "Specialized Variations",
+                howItWorks: "Mindful eating together. Nourishment and connection.",
+                purpose: "Combines sustenance with connection. Creates sacred sharing of food."
+            },
+            {
+                name: "Authentic Relating for Couples",
+                category: "Specialized Variations",
+                howItWorks: "Adapted for intimate partners. Deeper intimacy practices.",
+                purpose: "Strengthens romantic partnerships. Deepens intimacy and understanding."
+            },
+            {
+                name: "Harvest",
+                category: "Closing & Integration Games",
+                howItWorks: "Share what you're taking away. Integration of experience.",
+                purpose: "Consolidates learning and insight. Creates meaning from experience."
+            },
+            {
+                name: "Commitment Game",
+                category: "Closing & Integration Games",
+                howItWorks: "Make commitments witnessed. Accountability to growth.",
+                purpose: "Creates public accountability. Strengthens follow-through on intentions."
+            },
+            {
+                name: "The Bow",
+                category: "Closing & Integration Games",
+                howItWorks: "Honor each other formally. Acknowledgment ritual.",
+                purpose: "Creates formal recognition. Marks respect and appreciation."
+            },
+            {
+                name: "Closing Circle",
+                category: "Closing & Integration Games",
+                howItWorks: "Various closing formats. Complete the experience.",
+                purpose: "Provides proper closure. Honors the time together."
+            },
+            {
+                name: "Check Out",
+                category: "Closing & Integration Games",
+                howItWorks: "Share final thoughts/feelings. Clean completion.",
+                purpose: "Ensures everyone has voice at end. Creates clear ending."
+            },
+            {
+                name: "The Gift of Feedback",
+                category: "Closing & Integration Games",
+                howItWorks: "Final feedback exchange. Growth-oriented closure.",
+                purpose: "Provides parting wisdom. Supports ongoing development."
+            },
+            {
+                name: "Appreciation Shower",
+                category: "Closing & Integration Games",
+                howItWorks: "Final appreciations. Send off with love.",
+                purpose: "Ends on positive note. Creates warm closure."
+            },
+            {
+                name: "Integration Partners",
+                category: "Closing & Integration Games",
+                howItWorks: "Pair for post-event integration. Support ongoing practice.",
+                purpose: "Extends learning beyond event. Provides continued support."
+            },
+            {
+                name: "The Thread",
+                category: "Closing & Integration Games",
+                howItWorks: "Name the thread connecting you. To this group/person.",
+                purpose: "Articulates essence of connection. Creates shared understanding."
+            },
+            {
+                name: "Until We Meet Again",
+                category: "Closing & Integration Games",
+                howItWorks: "Share hopes for future. Connection beyond this moment.",
+                purpose: "Maintains connection across separation. Honors ongoing relationship."
+            },
+            {
+                name: "Council Practice",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Indigenous council formats. Talking stick traditions.",
+                purpose: "Honors traditional wisdom practices. Creates respectful listening space."
+            },
+            {
+                name: "Authentic Relating Kirtan",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Call and response singing. Building group coherence.",
+                purpose: "Uses music for connection. Creates joyful group experience."
+            },
+            {
+                name: "Tea Ceremony Relating",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Mindful tea sharing. Presence and ritual.",
+                purpose: "Brings mindfulness to simple acts. Creates contemplative connection."
+            },
+            {
+                name: "Authentic Tango",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Partner dance as relating. Lead, follow, surrender.",
+                purpose: "Explores relationship dynamics through dance. Develops physical attunement."
+            },
+            {
+                name: "Martial Arts Relating",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Push hands and similar. Energetic dialogue.",
+                purpose: "Uses martial arts for connection. Develops energetic sensitivity."
+            },
+            {
+                name: "Storytelling Traditions",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Various cultural formats. Oral tradition practices.",
+                purpose: "Honors cultural storytelling. Passes on wisdom through narrative."
+            },
+            {
+                name: "Mask Work",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Using actual masks. Persona exploration.",
+                purpose: "Explores different aspects through mask. Frees expression through anonymity."
+            },
+            {
+                name: "Drum Circle Relating",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Rhythmic communication. Non-verbal connection.",
+                purpose: "Creates connection through rhythm. Builds group synchrony."
+            },
+            {
+                name: "Sacred Geometry",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Form geometric patterns. Embody sacred shapes.",
+                purpose: "Explores symbolic forms. Creates aesthetic and spiritual experience."
+            },
+            {
+                name: "Voice Dialogue",
+                category: "Bonus Cultural Variations",
+                howItWorks: "Work with sub-personalities. Facilitated by partner.",
+                purpose: "Explores internal multiplicity. Integrates different aspects of self."
+            }
+        ];
+
+        const gamesList = document.getElementById('gamesList');
+        const searchInput = document.getElementById('searchInput');
+        const totalCount = document.getElementById('totalCount');
+        const filterInfo = document.getElementById('filterInfo');
+
+        function renderGames(filteredGames) {
+            gamesList.innerHTML = '';
+
+            if (filteredGames.length === 0) {
+                gamesList.innerHTML = '<div class="no-results">No games found. Try a different search.</div>';
+                return;
+            }
+
+            filteredGames.forEach((game, index) => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-number">${filteredGames.indexOf(game) + 1}</div>
+                    <div class="game-category">${game.category}</div>
+                    <h2>${game.name}</h2>
+                    <div class="section">
+                        <div class="section-title">How It Works</div>
+                        <div class="section-content">${game.howItWorks}</div>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">Purpose</div>
+                        <div class="section-content">${game.purpose}</div>
+                    </div>
+                `;
+                gamesList.appendChild(card);
+            });
+        }
+
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase();
+            const filtered = games.filter(game =>
+                game.name.toLowerCase().includes(query) ||
+                game.category.toLowerCase().includes(query) ||
+                game.howItWorks.toLowerCase().includes(query) ||
+                game.purpose.toLowerCase().includes(query)
+            );
+
+            renderGames(filtered);
+            totalCount.textContent = filtered.length;
+
+            if (query) {
+                filterInfo.textContent = `Showing ${filtered.length} of ${games.length} games`;
+            } else {
+                filterInfo.textContent = '';
+            }
+        }
+
+        searchInput.addEventListener('input', handleSearch);
+
+        // Initial render
+        totalCount.textContent = games.length;
+        renderGames(games);
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

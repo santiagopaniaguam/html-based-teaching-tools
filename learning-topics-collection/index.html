@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos de Aprendizaje - Carta Diaria</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo oscuro">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+    </button>
+
+    <button class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">EN</button>
+
+    <div class="container">
+        <header>
+            <h1>Conceptos de Aprendizaje</h1>
+            <p class="subtitle">Escoge una carta para explorar un concepto de aprendizaje</p>
+        </header>
+
+        <div class="card-deck">
+            <div class="deck-indicator">
+                <span id="current-card">1</span> / <span id="total-cards">20</span>
+            </div>
+            <button class="shuffle-btn" id="shuffleBtn">Barajar Mazo</button>
+        </div>
+
+        <div class="card-container">
+            <div class="card" id="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">🎴</div>
+                        <h2 class="card-title">Toca para revelar</h2>
+                        <p class="card-hint">Concepto de aprendizaje de hoy</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="concept-header">
+                            <span class="concept-icon" id="conceptIcon">🧠</span>
+                            <h2 id="conceptTitle">Cargando...</h2>
+                        </div>
+                        <div class="concept-content">
+                            <p class="concept-description" id="conceptDescription"></p>
+                            <div class="concept-example" id="conceptExample"></div>
+                            <div class="concept-tip" id="conceptTip"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="nav-btn" id="prevBtn">← Anterior</button>
+            <button class="nav-btn primary" id="nextBtn">Siguiente →</button>
+        </div>
+
+        <div class="progress-dots" id="progressDots"></div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logical Fallacy Explorer & Quiz</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* --- THEME VARIABLES: LIGHT MODE (Light Blue/Cyan) --- */
+        :root {
+            --primary-color: #06b6d4; /* Cyan-600 */
+            --secondary-color: #67e8f9; /* Cyan-300 */
+            --bg-color: #ecfeff; /* Cyan-50 (Lightest background) */
+            --text-color: #1f2937; /* Gray-800 (Dark text) */
+            --card-bg: white;
+            --card-shadow-1: rgba(0, 0, 0, 0.1);
+            --card-shadow-2: rgba(0, 0, 0, 0.06);
+            --input-bg: #f0f9ff; /* Blue-50/100 equivalent */
+            --border-color: #bae6fd; /* Blue-300 equivalent */
+        }
+
+        /* --- THEME VARIABLES: DARK MODE (Dark Blue) --- */
+        .dark-mode {
+            --primary-color: #3b82f6; /* Blue-500 */
+            --secondary-color: #93c5fd; /* Blue-300 */
+            --bg-color: #111827; /* Gray-900 / Dark Blueish Black */
+            --text-color: #d1d5db; /* Gray-300 (Light text) */
+            --card-bg: #1f2937; /* Gray-800 (Dark card background) */
+            --card-shadow-1: rgba(255, 255, 255, 0.1);
+            --card-shadow-2: rgba(255, 255, 255, 0.06);
+            --input-bg: #374151; /* Gray-700 */
+            --border-color: #374151;
+        }
+
+        /* --- GLOBAL BASE STYLES --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Utility overrides for dark mode colors */
+        .dark-mode .text-gray-900, .dark-mode .text-gray-800, .dark-mode .text-gray-700 {
+            color: var(--text-color);
+        }
+        .dark-mode .text-gray-600 {
+            color: #9ca3af; /* Gray-400 */
+        }
+
+        /* New helper classes to map directly to --primary-color for accents */
+        .color-primary-text {
+            color: var(--primary-color);
+        }
+        .border-primary-accent {
+            border-left-color: var(--primary-color);
+        }
+
+        /* --- TAB STYLES --- */
+        .tab-button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .tab-button.active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .dark-mode .border-gray-200 {
+            border-color: var(--border-color);
+        }
+
+        /* --- CARD STYLES --- */
+        .card {
+            box-shadow: 0 4px 6px -1px var(--card-shadow-1), 0 2px 4px -2px var(--card-shadow-2);
+            border-radius: 0.75rem;
+            background-color: var(--card-bg);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .fallacy-header {
+            cursor: pointer;
+        }
+        .fallacy-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            padding-top: 0;
+        }
+        .fallacy-content.expanded {
+            max-height: 1000px;
+            padding-top: 1rem;
+        }
+
+        /* --- QUIZ STYLES --- */
+        .quiz-option {
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+        }
+        .quiz-option:hover:not(.disabled) {
+            border-color: var(--secondary-color);
+            background-color: var(--input-bg);
+        }
+        .dark-mode .quiz-option:hover:not(.disabled) {
+             background-color: #374151;
+        }
+        .quiz-option.correct {
+            background-color: #10b981; /* Green-500 */
+            color: white;
+            border-color: #10b981;
+        }
+        .quiz-option.incorrect {
+            background-color: #f87171; /* Red-400 */
+            color: white;
+            border-color: #f87171;
+        }
+        .p-4.bg-gray-100 { /* Quiz example box */
+            background-color: var(--input-bg);
+            border-left-color: var(--primary-color);
+        }
+        .dark-mode .p-4.bg-gray-100 {
+            background-color: var(--input-bg);
+            border-left-color: var(--primary-color);
+        }
+        .dark-mode .bg-gray-200 { /* Progress bar track */
+            background-color: #374151;
+        }
+        .dark-mode .bg-gray-100 {
+             background-color: var(--input-bg);
+        }
+        
+        /* --- BUTTON STYLES --- */
+        .btn-primary {
+            background-color: var(--primary-color);
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            filter: brightness(0.85); /* Slightly darker on hover */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8 relative">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">The Fallacy Finder</h1>
+            <p class="text-gray-600">Master the art of logical reasoning.</p>
+            <!-- Dark Mode Toggle Button -->
+            <button id="theme-toggle" class="absolute top-0 right-0 p-2 text-xl rounded-full transition-colors focus:outline-none">
+                <span id="theme-icon">☀️</span>
+            </button>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <nav class="flex justify-center border-b border-gray-200 mb-8">
+            <button id="tab-learn" class="tab-button active py-2 px-4 text-lg text-gray-600 focus:outline-none">
+                🧠 Learning Center
+            </button>
+            <button id="tab-quiz" class="tab-button py-2 px-4 text-lg text-gray-600 ml-6 focus:outline-none">
+                📝 Quiz Time
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="content-area">
+            <!-- Content will be injected here by JavaScript -->
+        </main>
+
+    </div>
+
+    <script>
+        // --- DATA: Logical Fallacies ---
+        // Expanded list of 14 common logical fallacies.
+        const FALLACIES = [
+            {
+                id: 1,
+                name: "Ad Hominem",
+                title: "Ad Hominem (Attacking the Person)",
+                definition: "Attacking the character, motive, or other attribute of the person making an argument, rather than attacking the argument itself.",
+                example: "Person A: 'I think we should invest more in solar energy.' Person B: 'Of course you'd say that, you're a failed businessman who never finished college!'",
+                example2: "We can't trust Jane's views on climate policy; she drives a gas-guzzling truck!",
+                example3: "Why should I believe your argument for vegetarianism? You eat chicken sometimes.",
+                type: 'Relevance'
+            },
+            {
+                id: 2,
+                name: "Straw Man",
+                title: "Straw Man",
+                definition: "Misrepresenting someone's argument to make it easier to attack.",
+                example: "Opponent: 'We should allow people to carry concealed weapons.' Response: 'So you want a world where anyone can just walk around with machine guns and terrorize our streets?'",
+                example2: "The Mayor wants to raise taxes to fix roads. He just wants to steal our money and bankrupt the city.",
+                example3: "My opponent argues that we should ban all sugar. I disagree; moderate sugar consumption is fine.",
+                type: 'Relevance'
+            },
+            {
+                id: 3,
+                name: "Appeal to Ignorance",
+                title: "Appeal to Ignorance (Ad Ignorantiam)",
+                definition: "Assuming a claim is true because it has not been proven false, or assuming it is false because it has not been proven true.",
+                example: "No one has ever definitively proven that ghosts don't exist, so they must be real.",
+                example2: "Since scientists haven't found proof of alien life, we can conclude that we are completely alone in the universe.",
+                example3: "You can't prove that I cheated on the test, therefore, I must have passed honestly.",
+                type: 'Insufficient Evidence'
+            },
+            {
+                id: 4,
+                name: "False Cause",
+                title: "False Cause (Post hoc ergo propter hoc)",
+                definition: "Assuming that because one event happened immediately after another, the first event caused the second.",
+                example: "Since the new CEO took over, the company's profits have soared. Clearly, she is the reason for our success.",
+                example2: "After the neighborhood installed speed bumps, crime rates went up. Speed bumps cause crime.",
+                example3: "Every time I wear my lucky socks, my favorite sports team wins. I must wear them for every game.",
+                type: 'Insufficient Evidence'
+            },
+            {
+                id: 5,
+                name: "Hasty Generalization",
+                title: "Hasty Generalization",
+                definition: "Drawing a conclusion based on a small sample size, rather than looking at statistics that are much more representative.",
+                example: "My neighbor's dog barks constantly, and the dog across the street just bit the mailman. All dogs in this town are aggressive.",
+                example2: "I met three engineers, and they were all terrible at public speaking. Engineers are generally bad communicators.",
+                example3: "The first two chapters of this book were boring. The whole book must be boring and not worth reading.",
+                type: 'Insufficient Evidence'
+            },
+            {
+                id: 6,
+                name: "Slippery Slope",
+                title: "Slippery Slope",
+                definition: "Asserting that a relatively small first step inevitably leads to a chain of related events culminating in some significant (usually negative) event.",
+                example: "If we legalize soft drugs, then people will start using hard drugs, and eventually, society will completely collapse into chaos.",
+                example2: "If we allow students to use calculators in class, they will become completely dependent on technology and never learn basic math, leading to a generation of mathematically illiterate citizens.",
+                example3: "If I let you borrow five dollars today, you'll ask for ten tomorrow, and soon you'll expect me to pay all your bills.",
+                type: 'Defective Induction'
+            },
+            {
+                id: 7,
+                name: "Bandwagon",
+                title: "Bandwagon (Ad Populum)",
+                definition: "Appealing to the popularity of a claim as a reason for accepting it.",
+                example: "Millions of people have switched to this new social media platform, so it must be the best one out there.",
+                example2: "Everyone is buying the new 'SmartGlow' phone; it must be the best phone on the market.",
+                example3: "Of course I support the local candidate. All my friends and family are voting for him, so he must be the right choice.",
+                type: 'Relevance'
+            },
+            {
+                id: 8,
+                name: "Appeal to Emotion",
+                title: "Appeal to Emotion",
+                definition: "Attempting to manipulate an emotional response in place of a valid or compelling argument.",
+                example: "The victim of the crime is a poor widow with three young children. If you don't find the defendant guilty, they will surely lose their home.",
+                example2: "Think of the poor animals suffering in the cold! If you don't donate, they might not survive the winter.",
+                example3: "A vote for this law will bring tears of joy to our community, which has suffered so much. It's the only compassionate choice.",
+                type: 'Relevance'
+            },
+            {
+                id: 9,
+                name: "Begging the Question",
+                title: "Begging the Question (Petitio Principii)",
+                definition: "The premises include the claim that the conclusion is true (directly or indirectly). Also known as circular reasoning.",
+                example: "The Bible is the word of God. We know God exists because the Bible says so. Therefore, God exists.",
+                example2: "Free speech is essential because the government cannot restrict the right to speak.",
+                example3: "Ghosts exist because I saw a strange, ghostly figure last night. A ghostly figure is proof of a ghost.",
+                type: 'Presumption'
+            },
+            {
+                id: 10,
+                name: "False Dichotomy",
+                title: "False Dichotomy (Black-or-White Fallacy)",
+                definition: "Presenting only two options or sides when there are actually many. It forces a choice between one of two undesirable extremes.",
+                example: "Either you support the new budget plan, or you hate our country and want to see it fail.",
+                example2: "You either have to be a doctor and save lives, or you'll be useless to society.",
+                example3: "Since you disagree with my political stance, you must be a member of the opposition party.",
+                type: 'Presumption'
+            },
+            // --- New Fallacies Added ---
+            {
+                id: 11,
+                name: "Appeal to Authority",
+                title: "Appeal to Authority (Ad Verecundiam)",
+                definition: "Insisting that a claim is true simply because a valid authority or expert on the issue said it was true, without citing evidence.",
+                example: "My dentist told me that the economy is going to crash next year, so you should sell all your stocks.",
+                example2: "A famous actor claims that this specific brand of vitamin cures the common cold, so it must be true.",
+                example3: "Professor Smith, a Nobel laureate in Physics, supports the candidate, so the candidate's economic plan must be the best.",
+                type: 'Relevance'
+            },
+            {
+                id: 12,
+                name: "Red Herring",
+                title: "Red Herring",
+                definition: "Introducing an irrelevant topic into an argument to divert attention from the original issue.",
+                example: "Debater A: 'Should we increase funding for public schools?' Debater B: 'Why are we talking about schools when there are homeless veterans who need our help?'",
+                example2: "When a politician is asked about their tax plan, they start talking about how well they raised their children.",
+                example3: "Son: 'I know I failed the exam, but what about all the hours I spent helping the community center last month?'",
+                type: 'Relevance'
+            },
+            {
+                id: 13,
+                name: "Tu Quoque",
+                title: "Tu Quoque (You Also)",
+                definition: "Attempting to discredit an opponent's argument by attacking their own inconsistent past actions or hypocrisy instead of the argument itself.",
+                example: "Mother: 'Smoking is unhealthy and dangerous, so you should stop.' Daughter: 'But you smoked a pack a day until last year, so your argument is invalid.'",
+                example2: "You accuse me of speeding, but I saw you run a red light last week. Therefore, I'm not guilty.",
+                example3: "Environmentalist: 'We need stricter limits on industrial pollution.' Opponent: 'You fly on private jets, so why should anyone listen to you about environmental responsibility?'",
+                type: 'Relevance'
+            },
+            {
+                id: 14,
+                name: "No True Scotsman",
+                title: "No True Scotsman",
+                definition: "When a generalization is challenged by a counterexample, the generalization is defended by excluding the counterexample as not belonging to the group in question.",
+                example: "Person A: 'All programmers are good at math.' Person B: 'My friend is a programmer and he failed Calculus.' Person A: 'Well, then he's not a *true* programmer.'",
+                example2: "A: 'No true entrepreneur quits when things get tough.' B: 'I know a successful entrepreneur who took a year off.' A: 'He wasn't a *true* success, then.'",
+                example3: "A: 'All football fans are passionate about their team.' B: 'I know a fan who didn't even watch the final game.' A: 'Then he's not a *true* football fan.'",
+                type: 'Ambiguity'
+            }
+        ];
+
+        // --- GLOBAL STATE ---
+        const state = {
+            currentView: 'learn', // 'learn' or 'quiz'
+            quiz: {
+                questions: [],
+                currentQuestionIndex: 0,
+                score: 0,
+                isAnswered: false,
+                userAnswer: null,
+                correctAnswer: null,
+                isFinished: false
+            }
+        };
+
+        // --- DOM ELEMENTS ---
+        const contentArea = document.getElementById('content-area');
+        const tabLearn = document.getElementById('tab-learn');
+        const tabQuiz = document.getElementById('tab-quiz');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        // --- UTILITY FUNCTIONS ---
+
+        /**
+         * Shuffles an array in place (Fisher-Yates algorithm).
+         * @param {Array} array
+         */
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        /**
+         * Creates an array of unique quiz questions based on the fallacy data,
+         * randomly selecting one of the three examples for each question.
+         * The quiz is limited to 10 questions chosen randomly from the full list of fallacies.
+         * @returns {Array<Object>} An array of quiz questions.
+         */
+        function generateQuizQuestions() {
+            // 1. Shuffle all fallacies
+            const shuffledFallacies = shuffleArray([...FALLACIES]);
+            // 2. Select 10 to be the questions for this quiz session
+            const quizFallacies = shuffledFallacies.slice(0, 10);
+            const questions = [];
+
+            quizFallacies.forEach(fallacy => {
+                const correctOption = fallacy.name;
+                
+                // Randomly select one of the three examples for the quiz question
+                const examples = [fallacy.example, fallacy.example2, fallacy.example3];
+                const example = examples[Math.floor(Math.random() * examples.length)];
+
+                // Get three random wrong answers (distractors) from the *FULL* list of fallacies (14)
+                // This ensures a wide variety of incorrect options.
+                const distractors = shuffleArray(
+                    FALLACIES.filter(f => f.name !== correctOption)
+                )
+                .slice(0, 3)
+                .map(f => f.name);
+
+                const options = shuffleArray([...distractors, correctOption]);
+
+                questions.push({
+                    example: example,
+                    correctAnswer: correctOption,
+                    options: options
+                });
+            });
+
+            return questions;
+        }
+
+        // --- VIEW RENDERING FUNCTIONS ---
+
+        /**
+         * Renders the Learning Center content, showing all three examples.
+         */
+        function renderLearningCenter() {
+            contentArea.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-lg mb-6 text-center text-gray-600">Click on any fallacy to view its definition and multiple examples (Total Fallacies: ${FALLACIES.length}).</p>
+                    ${FALLACIES.map(f => `
+                        <div class="card p-4">
+                            <div class="fallacy-header flex justify-between items-center" data-fallacy-id="${f.id}">
+                                <h3 class="text-xl font-semibold text-gray-900">${f.title}</h3>
+                                <span class="text-2xl text-gray-500 transform transition-transform duration-300">&#x25BC;</span>
+                            </div>
+                            <div class="fallacy-content text-gray-600">
+                                <p class="mb-4"><span class="font-bold color-primary-text">Definition:</span> ${f.definition}</p>
+                                
+                                <p class="mt-4 font-bold text-gray-900">Examples:</p>
+                                <ul class="list-disc list-inside space-y-2 ml-4">
+                                    <li><span class="italic">"${f.example}"</span></li>
+                                    <li><span class="italic">"${f.example2}"</span></li>
+                                    <li><span class="italic">"${f.example3}"</span></li>
+                                </ul>
+
+                                <p class="mt-4 text-sm text-gray-400">Category: ${f.type}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Add event listeners for expanding/collapsing
+            contentArea.querySelectorAll('.fallacy-header').forEach(header => {
+                header.addEventListener('click', toggleFallacyDetail);
+            });
+        }
+
+        /**
+         * Renders the Quiz Time content.
+         */
+        function renderQuizTime() {
+            const quizState = state.quiz;
+
+            if (quizState.isFinished) {
+                renderQuizResults();
+                return;
+            }
+
+            if (quizState.questions.length === 0) {
+                renderQuizStartScreen();
+                return;
+            }
+
+            const currentQ = quizState.questions[quizState.currentQuestionIndex];
+            const qNum = quizState.currentQuestionIndex + 1;
+            const totalQ = quizState.questions.length;
+            const progress = (qNum / totalQ) * 100;
+
+            contentArea.innerHTML = `
+                <div class="card p-6 md:p-10">
+                    <!-- Progress and Score -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm font-medium mb-1 text-gray-600">
+                            <span>Question ${qNum} of ${totalQ}</span>
+                            <span>Score: ${quizState.score}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="h-2.5 rounded-full btn-primary" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question -->
+                    <div class="mb-8">
+                        <h2 class="text-xl md:text-2xl font-bold mb-4 text-gray-900">
+                            Identify the logical fallacy in the following example:
+                        </h2>
+                        <div class="p-4 bg-gray-100 rounded-lg italic text-lg border-l-4 border-primary-accent">
+                            "${currentQ.example}"
+                        </div>
+                    </div>
+
+                    <!-- Options -->
+                    <div id="quiz-options" class="space-y-3">
+                        ${currentQ.options.map((option, index) => `
+                            <button
+                                class="quiz-option w-full text-left p-3 rounded-lg text-gray-800 disabled:opacity-75 ${quizState.isAnswered ? 'disabled' : ''}"
+                                data-option="${option}"
+                                ${quizState.isAnswered ? 'disabled' : ''}
+                            >
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Feedback and Next Button -->
+                    <div id="quiz-feedback" class="mt-6">
+                        ${quizState.isAnswered ? `
+                            <div class="p-4 rounded-lg ${quizState.userAnswer === quizState.correctAnswer ? 'bg-green-100 text-green-700 border-green-400' : 'bg-red-100 text-red-700 border-red-400'} border">
+                                <p class="font-bold mb-1">${quizState.userAnswer === quizState.correctAnswer ? 'Correct!' : 'Incorrect.'}</p>
+                                <p>The correct fallacy is: <span class="font-semibold">${quizState.correctAnswer}</span>.</p>
+                            </div>
+                            <button id="next-q-btn" class="btn-primary mt-4 w-full p-3 text-white rounded-lg font-bold">
+                                ${qNum < totalQ ? 'Next Question &rarr;' : 'Finish Quiz &check;'}
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            // Add event listeners for options or next button
+            if (quizState.isAnswered) {
+                document.getElementById('next-q-btn').addEventListener('click', handleNextQuestion);
+            } else {
+                contentArea.querySelectorAll('.quiz-option').forEach(optionBtn => {
+                    optionBtn.addEventListener('click', handleAnswerSelection);
+                });
+            }
+
+            // Apply answer styles if already answered
+            if (quizState.isAnswered) {
+                applyAnswerStyles();
+            }
+        }
+
+        /**
+         * Renders the starting screen for the quiz.
+         */
+        function renderQuizStartScreen() {
+            contentArea.innerHTML = `
+                <div class="card p-8 text-center">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Test Your Knowledge</h2>
+                    <p class="text-lg text-gray-600 mb-6">You will be presented with 10 questions randomly selected from the ${FALLACIES.length} fallacies. For each question, read the example and select the logical fallacy being committed.</p>
+                    <button id="start-quiz-btn" class="btn-primary px-8 py-3 text-white rounded-lg font-bold text-xl">
+                        Start 10-Question Quiz
+                    </button>
+                </div>
+            `;
+            document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+        }
+
+        /**
+         * Renders the final results screen.
+         */
+        function renderQuizResults() {
+            const quizState = state.quiz;
+            const totalQ = quizState.questions.length;
+            const percentage = Math.round((quizState.score / totalQ) * 100);
+
+            let message = '';
+            if (percentage === 100) {
+                message = "Perfection! You are a master of logic.";
+            } else if (percentage >= 70) {
+                message = "Excellent work! You have a strong grasp of fallacies.";
+            } else if (percentage >= 50) {
+                message = "Good start! Keep practicing to catch all of them.";
+            } else {
+                message = "Review the Learning Center, and try again!";
+            }
+
+            contentArea.innerHTML = `
+                <div class="card p-8 text-center">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Quiz Complete!</h2>
+                    <div class="text-6xl font-extrabold color-primary-text mb-4">${quizState.score}/${totalQ}</div>
+                    <p class="text-4xl font-semibold mb-6 text-gray-700">${percentage}%</p>
+                    <p class="text-xl text-gray-600 mb-8">${message}</p>
+                    <button id="retake-quiz-btn" class="btn-primary px-6 py-3 text-white rounded-lg font-bold text-lg">
+                        Retake Quiz
+                    </button>
+                    <button id="back-to-learn-btn" class="bg-gray-200 text-gray-800 hover:bg-gray-300 px-6 py-3 ml-4 rounded-lg font-bold text-lg transition-colors">
+                        Back to Learning Center
+                    </button>
+                </div>
+            `;
+            document.getElementById('retake-quiz-btn').addEventListener('click', resetQuiz);
+            document.getElementById('back-to-learn-btn').addEventListener('click', () => switchView('learn'));
+        }
+
+        // --- EVENT HANDLERS ---
+
+        /**
+         * Switches the active view (Learn or Quiz).
+         * @param {string} viewName 'learn' or 'quiz'
+         */
+        function switchView(viewName) {
+            state.currentView = viewName;
+
+            // Update tab styles
+            tabLearn.classList.remove('active');
+            tabQuiz.classList.remove('active');
+            if (viewName === 'learn') {
+                tabLearn.classList.add('active');
+                renderLearningCenter();
+            } else {
+                tabQuiz.classList.add('active');
+                renderQuizTime();
+            }
+        }
+
+        /**
+         * Toggles the visibility of a fallacy's details in the Learning Center.
+         * @param {Event} event
+         */
+        function toggleFallacyDetail(event) {
+            const header = event.currentTarget;
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('span');
+
+            const isExpanded = content.classList.contains('expanded');
+
+            // Collapse all others
+            contentArea.querySelectorAll('.fallacy-content.expanded').forEach(item => {
+                if (item !== content) {
+                    item.classList.remove('expanded');
+                    item.previousElementSibling.querySelector('span').classList.remove('rotate-180');
+                }
+            });
+
+            // Toggle current one
+            if (!isExpanded) {
+                content.classList.add('expanded');
+                arrow.classList.add('rotate-180');
+            } else {
+                content.classList.remove('expanded');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        /**
+         * Initializes the quiz state and renders the first question.
+         */
+        function startQuiz() {
+            state.quiz = {
+                questions: generateQuizQuestions(),
+                currentQuestionIndex: 0,
+                score: 0,
+                isAnswered: false,
+                userAnswer: null,
+                correctAnswer: null,
+                isFinished: false
+            };
+            renderQuizTime();
+        }
+
+        /**
+         * Resets and restarts the quiz.
+         */
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        /**
+         * Handles user selection of an answer option.
+         * @param {Event} event
+         */
+        function handleAnswerSelection(event) {
+            if (state.quiz.isAnswered) return;
+
+            const selectedOption = event.currentTarget.dataset.option;
+            const currentQ = state.quiz.questions[state.quiz.currentQuestionIndex];
+
+            state.quiz.isAnswered = true;
+            state.quiz.userAnswer = selectedOption;
+            state.quiz.correctAnswer = currentQ.correctAnswer;
+
+            // Check if correct and update score
+            if (selectedOption === currentQ.correctAnswer) {
+                state.quiz.score++;
+            }
+
+            renderQuizTime();
+        }
+
+        /**
+         * Applies the correct/incorrect CSS classes after an answer is selected.
+         */
+        function applyAnswerStyles() {
+            const options = contentArea.querySelectorAll('.quiz-option');
+            options.forEach(optionBtn => {
+                const optionText = optionBtn.dataset.option;
+                if (optionText === state.quiz.correctAnswer) {
+                    optionBtn.classList.add('correct');
+                } else if (optionText === state.quiz.userAnswer && optionText !== state.quiz.correctAnswer) {
+                    optionBtn.classList.add('incorrect');
+                }
+                optionBtn.disabled = true; // Disable all buttons
+            });
+        }
+
+        /**
+         * Moves to the next question or finishes the quiz.
+         */
+        function handleNextQuestion() {
+            state.quiz.currentQuestionIndex++;
+            if (state.quiz.currentQuestionIndex < state.quiz.questions.length) {
+                state.quiz.isAnswered = false;
+                state.quiz.userAnswer = null;
+                state.quiz.correctAnswer = null;
+                renderQuizTime();
+            } else {
+                state.quiz.isFinished = true;
+                renderQuizResults();
+            }
+        }
+
+        // --- THEME LOGIC ---
+
+        /**
+         * Toggles the dark mode class on the body and saves the preference.
+         */
+        function toggleTheme() {
+            const isDarkMode = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            updateThemeIcon(isDarkMode);
+        }
+
+        /**
+         * Updates the theme icon and button style based on the current mode.
+         * @param {boolean} isDarkMode
+         */
+        function updateThemeIcon(isDarkMode) {
+            themeIcon.textContent = isDarkMode ? '🌙' : '☀️';
+            themeToggleBtn.classList.toggle('bg-gray-200', !isDarkMode);
+            themeToggleBtn.classList.toggle('hover:bg-gray-300', !isDarkMode);
+            themeToggleBtn.classList.toggle('bg-gray-700', isDarkMode);
+            themeToggleBtn.classList.toggle('text-white', isDarkMode);
+            themeToggleBtn.classList.toggle('hover:bg-gray-600', isDarkMode);
+        }
+
+        /**
+         * Loads the saved theme preference or defaults to light mode.
+         */
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            let isDarkMode = false;
+
+            if (savedTheme === 'dark') {
+                isDarkMode = true;
+            } else if (savedTheme === 'light') {
+                isDarkMode = false;
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                // If no preference is saved, use system preference (set to dark here)
+                isDarkMode = true;
+            }
+
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+            }
+            updateThemeIcon(isDarkMode);
+        }
+
+        // --- INITIALIZATION ---
+        // Attach event listener for theme toggle
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', toggleTheme);
+        }
+        
+        // Add event listeners for top-level tabs
+        tabLearn.addEventListener('click', () => switchView('learn'));
+        tabQuiz.addEventListener('click', () => switchView('quiz'));
+
+        // Load theme and start the app on the learning screen
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+            switchView('learn');
+        });
+
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

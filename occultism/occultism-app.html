@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occultism Learning App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 100%);
+            color: #e0d8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(138, 43, 226, 0.3);
+            overflow: hidden;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a148c 0%, #6a1b9a 100%);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 2px solid rgba(138, 43, 226, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #e1bee7;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            color: #ce93d8;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid rgba(138, 43, 226, 0.5);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #ce93d8;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            background: rgba(138, 43, 226, 0.2);
+        }
+
+        .tab.active {
+            background: rgba(138, 43, 226, 0.3);
+            color: #e1bee7;
+            border-bottom: 3px solid #ce93d8;
+        }
+
+        .content {
+            padding: 30px;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lesson {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ce93d8;
+        }
+
+        .lesson h2 {
+            color: #e1bee7;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .lesson h3 {
+            color: #ce93d8;
+            margin: 15px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        .lesson p, .lesson ul {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #d8c8e8;
+        }
+
+        .lesson ul {
+            margin-left: 25px;
+        }
+
+        .lesson li {
+            margin-bottom: 10px;
+        }
+
+        .quiz-question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ce93d8;
+        }
+
+        .quiz-question h3 {
+            color: #e1bee7;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #d8c8e8;
+        }
+
+        .option:hover {
+            background: rgba(138, 43, 226, 0.2);
+            border-color: #ce93d8;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(138, 43, 226, 0.3);
+            border-color: #e1bee7;
+        }
+
+        .option.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+        }
+
+        .option.incorrect {
+            background: rgba(244, 67, 54, 0.3);
+            border-color: #f44336;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #6a1b9a 0%, #8e24aa 100%);
+            color: #e1bee7;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #8e24aa 0%, #ab47bc 100%);
+            transform: scale(1.02);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .score {
+            text-align: center;
+            padding: 30px;
+            background: rgba(138, 43, 226, 0.2);
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #e1bee7;
+        }
+
+        .reset-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto 0;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #ce93d8;
+            border: 2px solid #ce93d8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: rgba(138, 43, 226, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .tab {
+                padding: 15px;
+                font-size: 1em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Occultism Learning App</h1>
+            <p class="subtitle">Explore the Essential Concepts of the Hidden Arts</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('learn')">Learning</button>
+            <button class="tab" onclick="switchTab('quiz')">Quiz</button>
+        </div>
+
+        <div id="learn" class="content active">
+            <div class="lesson">
+                <h2>1. Fundamental Principles</h2>
+
+                <h3>The Principle of Mentalism</h3>
+                <p>"The All is Mind; The Universe is Mental." This principle states that everything in the universe is a mental creation. Reality is fundamentally consciousness, and all manifestation begins in the mind.</p>
+
+                <h3>The Principle of Correspondence</h3>
+                <p>"As above, so below; as below, so above." This ancient axiom teaches that there is harmony, agreement, and correspondence between the physical, mental, and spiritual planes. Patterns repeat across all levels of existence.</p>
+
+                <h3>The Principle of Vibration</h3>
+                <p>"Nothing rests; everything moves; everything vibrates." All things are in constant motion and vibration. The difference between matter, energy, mind, and spirit is primarily the rate of vibration.</p>
+
+                <h3>The Principle of Polarity</h3>
+                <p>"Everything is dual; everything has poles; everything has its pair of opposites." All things have two aspects, and opposites are identical in nature but different in degree. Heat and cold, light and dark, love and hate are manifestations of the same thing at different vibrations.</p>
+            </div>
+
+            <div class="lesson">
+                <h2>2. Energy Work and Visualization</h2>
+
+                <h3>Understanding Subtle Energy</h3>
+                <p>Occult practice recognizes that beyond physical matter exists subtle energy that can be perceived and manipulated through focused intention. This energy goes by many names across traditions: chi, prana, mana, or vital force.</p>
+
+                <h3>Visualization Techniques</h3>
+                <ul>
+                    <li><strong>Mental imagery:</strong> Creating clear, detailed images in the mind's eye</li>
+                    <li><strong>Sensory engagement:</strong> Involving all senses in the visualization (sight, sound, touch, smell, taste)</li>
+                    <li><strong>Emotional charging:</strong> Infusing visualizations with genuine feeling and intent</li>
+                    <li><strong>Sustained focus:</strong> Maintaining concentration on the visualization without distraction</li>
+                </ul>
+
+                <h3>Grounding and Centering</h3>
+                <p>Essential practices for energy work that involve connecting to the earth's energy (grounding) and finding one's center of power and balance (centering). These create stability and prevent energy depletion.</p>
+            </div>
+
+            <div class="lesson">
+                <h2>3. Symbols and Correspondences</h2>
+
+                <h3>The Power of Symbols</h3>
+                <p>Symbols are condensed forms of energy and meaning that bypass the conscious mind to communicate directly with the subconscious. They serve as keys to unlock deeper levels of understanding and power.</p>
+
+                <h3>Major Occult Symbols</h3>
+                <ul>
+                    <li><strong>The Pentagram:</strong> Five-pointed star representing the elements (earth, air, fire, water) united by spirit</li>
+                    <li><strong>The Hexagram:</strong> Six-pointed star symbolizing the union of opposites, the macrocosm and microcosm</li>
+                    <li><strong>The Ankh:</strong> Egyptian symbol of life, representing the union of masculine and feminine</li>
+                    <li><strong>The Ouroboros:</strong> Serpent eating its tail, symbolizing cycles, infinity, and self-renewal</li>
+                </ul>
+
+                <h3>Elemental Correspondences</h3>
+                <ul>
+                    <li><strong>Fire:</strong> Will, passion, transformation, creativity (South)</li>
+                    <li><strong>Water:</strong> Emotions, intuition, healing, dreams (West)</li>
+                    <li><strong>Air:</strong> Intellect, communication, thought, knowledge (East)</li>
+                    <li><strong>Earth:</strong> Stability, manifestation, prosperity, body (North)</li>
+                </ul>
+            </div>
+
+            <div class="lesson">
+                <h2>4. Ritual and Practice</h2>
+
+                <h3>The Purpose of Ritual</h3>
+                <p>Ritual creates sacred space and time, focuses intention, and serves as a bridge between the mundane and spiritual realms. It engages the whole being through symbolic action, creating psychological and energetic shifts.</p>
+
+                <h3>Basic Ritual Components</h3>
+                <ul>
+                    <li><strong>Preparation:</strong> Cleansing, setting intention, gathering tools</li>
+                    <li><strong>Opening:</strong> Creating sacred space, invoking protection and guidance</li>
+                    <li><strong>Working:</strong> The main purpose of the ritual (meditation, spell, invocation)</li>
+                    <li><strong>Closing:</strong> Thanking forces, releasing energy, grounding</li>
+                </ul>
+
+                <h3>Meditation Practices</h3>
+                <p>Central to occult development, meditation trains the mind, develops psychic abilities, and facilitates contact with higher consciousness. Regular practice is essential for progress in any occult discipline.</p>
+            </div>
+
+            <div class="lesson">
+                <h2>5. The Planes of Existence</h2>
+
+                <h3>The Seven Planes</h3>
+                <p>Traditional occult philosophy describes seven planes or levels of reality, each with different degrees of vibration and manifestation:</p>
+                <ul>
+                    <li><strong>Physical Plane:</strong> Material reality, the world of matter and physical sensation</li>
+                    <li><strong>Astral Plane:</strong> Realm of emotions, dreams, and lower psychic phenomena</li>
+                    <li><strong>Mental Plane:</strong> Domain of thought, ideas, and intellectual creation</li>
+                    <li><strong>Spiritual Planes:</strong> Higher planes of consciousness, divine wisdom, and ultimate reality</li>
+                </ul>
+
+                <h3>Consciousness and Awareness</h3>
+                <p>Human consciousness can learn to operate on different planes simultaneously. Occult training develops the ability to shift awareness between planes and bring back knowledge and power from higher realms.</p>
+            </div>
+
+            <div class="lesson">
+                <h2>6. The Path of Personal Transformation</h2>
+
+                <h3>Know Thyself</h3>
+                <p>The foundation of all occult work is self-knowledge. Understanding one's true nature, confronting shadow aspects, and integrating all parts of the self leads to genuine power and wisdom.</p>
+
+                <h3>The Great Work</h3>
+                <p>The ultimate goal of occultism is the transformation of the self from base material into refined spiritual gold. This alchemical process involves:</p>
+                <ul>
+                    <li>Purification of negative patterns and limiting beliefs</li>
+                    <li>Development of latent abilities and higher faculties</li>
+                    <li>Union with the Higher Self or Divine Nature</li>
+                    <li>Service to the evolution of consciousness</li>
+                </ul>
+
+                <h3>Ethics and Responsibility</h3>
+                <p>With knowledge comes responsibility. The occultist must develop discernment, ethical principles, and understanding that all actions have consequences across multiple planes of existence.</p>
+            </div>
+        </div>
+
+        <div id="quiz" class="content">
+            <div id="quiz-container"></div>
+            <button class="submit-btn" id="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+            <div id="score-display"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What does the Principle of Correspondence state?",
+                options: [
+                    "Everything is in constant motion",
+                    "As above, so below; as below, so above",
+                    "The universe is mental",
+                    "Everything has two poles"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which element is associated with emotions, intuition, and healing?",
+                options: [
+                    "Fire",
+                    "Air",
+                    "Water",
+                    "Earth"
+                ],
+                correct: 2
+            },
+            {
+                question: "What is the primary purpose of grounding and centering?",
+                options: [
+                    "To create stability and prevent energy depletion",
+                    "To increase psychic abilities instantly",
+                    "To communicate with spirits",
+                    "To manifest material wealth"
+                ],
+                correct: 0
+            },
+            {
+                question: "The Pentagram represents:",
+                options: [
+                    "The seven planes of existence",
+                    "The union of opposites",
+                    "The five elements united by spirit",
+                    "Infinity and cycles"
+                ],
+                correct: 2
+            },
+            {
+                question: "According to the Principle of Vibration:",
+                options: [
+                    "Only solid matter vibrates",
+                    "Nothing rests; everything moves and vibrates",
+                    "Vibration only affects sound",
+                    "Only living things vibrate"
+                ],
+                correct: 1
+            },
+            {
+                question: "What is the ultimate goal of 'The Great Work' in occultism?",
+                options: [
+                    "Accumulating magical items",
+                    "Gaining power over others",
+                    "Transformation of self and union with Divine Nature",
+                    "Learning to predict the future"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which symbol represents the serpent eating its tail, symbolizing cycles and infinity?",
+                options: [
+                    "The Ankh",
+                    "The Pentagram",
+                    "The Hexagram",
+                    "The Ouroboros"
+                ],
+                correct: 3
+            },
+            {
+                question: "Visualization in occult practice should involve:",
+                options: [
+                    "Only visual imagery",
+                    "All senses and emotional charging",
+                    "Passive daydreaming",
+                    "Complete mental blankness"
+                ],
+                correct: 1
+            },
+            {
+                question: "The Astral Plane is primarily the realm of:",
+                options: [
+                    "Physical matter",
+                    "Pure thought and ideas",
+                    "Emotions and dreams",
+                    "Divine consciousness only"
+                ],
+                correct: 2
+            },
+            {
+                question: "What is the foundational principle stated as 'Know Thyself'?",
+                options: [
+                    "Learning about ancient history",
+                    "Self-knowledge and understanding one's true nature",
+                    "Memorizing occult texts",
+                    "Studying other people's behaviors"
+                ],
+                correct: 1
+            }
+        ];
+
+        let userAnswers = new Array(quizData.length).fill(null);
+        let quizSubmitted = false;
+
+        function switchTab(tabName) {
+            // Hide all content
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+
+            // Initialize quiz if switching to quiz tab
+            if (tabName === 'quiz' && document.getElementById('quiz-container').children.length === 0) {
+                initQuiz();
+            }
+        }
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            userAnswers = new Array(quizData.length).fill(null);
+            quizSubmitted = false;
+            document.getElementById('score-display').innerHTML = '';
+            document.getElementById('submit-quiz').disabled = false;
+
+            quizData.forEach((q, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+
+                const questionTitle = document.createElement('h3');
+                questionTitle.textContent = `Question ${qIndex + 1}: ${q.question}`;
+                questionDiv.appendChild(questionTitle);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                q.options.forEach((option, oIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    optionDiv.textContent = option;
+                    optionDiv.onclick = () => selectOption(qIndex, oIndex, optionDiv);
+                    optionsDiv.appendChild(optionDiv);
+                });
+
+                questionDiv.appendChild(optionsDiv);
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectOption(questionIndex, optionIndex, element) {
+            if (quizSubmitted) return;
+
+            // Remove selected class from all options in this question
+            const questionDiv = element.parentElement.parentElement;
+            questionDiv.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            userAnswers[questionIndex] = optionIndex;
+        }
+
+        function submitQuiz() {
+            if (userAnswers.includes(null)) {
+                alert('Please answer all questions before submitting!');
+                return;
+            }
+
+            quizSubmitted = true;
+            let correct = 0;
+
+            quizData.forEach((q, qIndex) => {
+                const questionDiv = document.querySelectorAll('.quiz-question')[qIndex];
+                const options = questionDiv.querySelectorAll('.option');
+
+                options.forEach((opt, oIndex) => {
+                    if (oIndex === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (oIndex === userAnswers[qIndex] && userAnswers[qIndex] !== q.correct) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (userAnswers[qIndex] === q.correct) {
+                    correct++;
+                }
+            });
+
+            const percentage = (correct / quizData.length * 100).toFixed(0);
+            const scoreDiv = document.getElementById('score-display');
+            scoreDiv.innerHTML = `
+                <div class="score">
+                    <div>Your Score: ${correct} out of ${quizData.length}</div>
+                    <div style="font-size: 1.2em; margin-top: 10px; color: #ce93d8;">${percentage}%</div>
+                    <div style="font-size: 0.9em; margin-top: 15px; color: #d8c8e8;">
+                        ${percentage >= 80 ? 'Excellent! You have a strong understanding of occult principles.' :
+                          percentage >= 60 ? 'Good work! Review the lessons to deepen your knowledge.' :
+                          'Keep studying! The path to wisdom requires dedication.'}
+                    </div>
+                    <button class="reset-btn" onclick="initQuiz()">Retake Quiz</button>
+                </div>
+            `;
+
+            document.getElementById('submit-quiz').disabled = true;
+        }
+    </script>
+</body>
+</html>

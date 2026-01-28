@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem-Solving Skills - Knowledge Map</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Problem-Solving Skills Knowledge Map</h1>
+            <p>Explore the interconnected concepts of effective problem-solving</p>
+        </header>
+
+        <div class="controls">
+            <button id="resetBtn">Reset View</button>
+            <button id="expandBtn">Expand All</button>
+            <button id="collapseBtn">Collapse All</button>
+        </div>
+
+        <div class="map-container">
+            <svg id="knowledgeMap"></svg>
+        </div>
+
+        <div class="info-panel" id="infoPanel">
+            <div class="info-content">
+                <h2 id="infoTitle">Select a concept</h2>
+                <p id="infoDescription">Click on any node to learn more about it</p>
+                <div id="infoExamples"></div>
+                <div id="infoConnections"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

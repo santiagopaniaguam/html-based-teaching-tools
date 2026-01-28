@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFC Technology Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --electric-blue: #00d4ff;
+            --neon-cyan: #00fff7;
+            --deep-navy: #0a0e27;
+            --dark-slate: #1a1f3a;
+            --vibrant-purple: #a855f7;
+            --accent-orange: #ff6b35;
+            --soft-white: #f0f4f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--deep-navy);
+            color: var(--soft-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-cyan), var(--vibrant-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            padding: 0 20px;
+        }
+
+        .tab-btn {
+            font-family: 'Orbitron', sans-serif;
+            background: var(--dark-slate);
+            border: 2px solid var(--electric-blue);
+            color: var(--electric-blue);
+            padding: 15px 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .tab-btn.active {
+            background: var(--electric-blue);
+            color: var(--deep-navy);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--dark-slate), rgba(26, 31, 58, 0.8));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--electric-blue), var(--vibrant-purple), var(--neon-cyan));
+            border-radius: 15px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 0.3;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--vibrant-purple));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .spec-item {
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 3px solid var(--electric-blue);
+            padding: 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .spec-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-left-color: var(--neon-cyan);
+            transform: translateX(5px);
+        }
+
+        .spec-label {
+            color: var(--electric-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spec-value {
+            color: var(--soft-white);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            position: relative;
+            padding-left: 30px;
+            line-height: 1.6;
+        }
+
+        .feature-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--electric-blue);
+            font-size: 1.2rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--electric-blue), var(--vibrant-purple));
+            color: var(--deep-navy);
+            padding: 15px;
+            text-align: left;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .comparison-table td {
+            background: rgba(26, 31, 58, 0.6);
+            padding: 15px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(0, 212, 255, 0.1));
+            border: 2px solid var(--vibrant-purple);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '⚡';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--deep-navy);
+            padding: 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid var(--electric-blue);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 5px;
+            font-weight: 600;
+            color: var(--neon-cyan);
+        }
+
+        .interactive-demo {
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .nfc-wave {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .wave-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--electric-blue);
+            box-shadow: 0 0 30px var(--electric-blue);
+        }
+
+        .wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--neon-cyan);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .nfc-wave.active .wave {
+            animation: waveExpand 2s ease-out infinite;
+        }
+
+        .nfc-wave.active .wave:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .nfc-wave.active .wave:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes waveExpand {
+            0% {
+                width: 60px;
+                height: 60px;
+                opacity: 0.8;
+            }
+            100% {
+                width: 150px;
+                height: 150px;
+                opacity: 0;
+            }
+        }
+
+        .demo-status {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            min-height: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            color: rgba(240, 244, 248, 0.6);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--electric-blue), var(--vibrant-purple));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px var(--electric-blue);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .spec-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NFC Technology</h1>
+            <p class="subtitle">Near Field Communication · Complete Technical Guide</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+            <button class="tab-btn" onclick="showTab('payments')">Payments</button>
+            <button class="tab-btn" onclick="showTab('storage')">Storage & Data</button>
+            <button class="tab-btn" onclick="showTab('speed')">Speed & Range</button>
+            <button class="tab-btn" onclick="showTab('security')">Security</button>
+            <button class="tab-btn" onclick="showTab('applications')">Applications</button>
+        </nav>
+
+        <!-- OVERVIEW SECTION -->
+        <div id="overview" class="content-section active">
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">📡</span>
+                    What is NFC?
+                </h2>
+                <p style="line-height: 1.8; margin-bottom: 20px;">
+                    Near Field Communication (NFC) is a short-range wireless technology that enables communication between devices when they're brought within close proximity (typically 4cm or less). It operates at 13.56 MHz and evolved from RFID (Radio-Frequency Identification) technology.
+                </p>
+
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan); font-size: 1.1rem;">Key Principle:</strong><br>
+                    NFC works through electromagnetic induction between two loop antennas when they enter each other's near field, creating a peer-to-peer network.
+                </div>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Frequency</div>
+                        <div class="spec-value">13.56 MHz</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Typical Range</div>
+                        <div class="spec-value">0-4 cm (up to 10cm max)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Data Rate</div>
+                        <div class="spec-value">106 kbit/s - 424 kbit/s</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Power Consumption</div>
+                        <div class="spec-value">Very Low (passive tags use zero)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🔄</span>
+                    Operating Modes
+                </h2>
+                
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Reader/Writer Mode</div>
+                        <div class="spec-value">NFC device reads data from passive NFC tags (like reading a smart poster or product tag)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Peer-to-Peer Mode</div>
+                        <div class="spec-value">Two active NFC devices exchange data bidirectionally (like Android Beam file sharing)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Card Emulation Mode</div>
+                        <div class="spec-value">NFC device acts as a contactless card (like mobile payments on transit or at stores)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🏷️</span>
+                    NFC Standards & Tag Types
+                </h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Tag Type</th>
+                            <th>Memory</th>
+                            <th>Speed</th>
+                            <th>Security</th>
+                            <th>Common Uses</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Type 1</strong></td>
+                            <td>96 bytes - 2KB</td>
+                            <td>106 kbit/s</td>
+                            <td>Read-only option</td>
+                            <td>Simple tasks, business cards</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Type 2</strong></td>
+                            <td>48 bytes - 2KB</td>
+                            <td>106 kbit/s</td>
+                            <td>Read-only option</td>
+                            <td>Smart posters, tags (most common)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Type 3</strong></td>
+                            <td>Up to 1MB</td>
+                            <td>212 kbit/s</td>
+                            <td>Pre-configured</td>
+                            <td>Complex applications, transit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Type 4</strong></td>
+                            <td>Up to 32KB</td>
+                            <td>106-424 kbit/s</td>
+                            <td>Crypto features</td>
+                            <td>Payments, secure applications</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Type 5</strong></td>
+                            <td>Up to 8KB</td>
+                            <td>26 kbit/s</td>
+                            <td>Variable</td>
+                            <td>Extended range applications</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="interactive-demo">
+                <h3 style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; margin-bottom: 20px;">
+                    NFC Signal Simulation
+                </h3>
+                <p style="margin-bottom: 20px; opacity: 0.8;">Click the device to simulate NFC communication</p>
+                <div class="nfc-wave" onclick="toggleNFC()">
+                    <div class="wave-circle"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+                <div class="demo-status" id="nfcStatus">Tap to activate</div>
+            </div>
+        </div>
+
+        <!-- PAYMENTS SECTION -->
+        <div id="payments" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">💳</span>
+                    NFC Payments
+                </h2>
+                <p style="line-height: 1.8; margin-bottom: 20px;">
+                    NFC payments use card emulation mode to turn your smartphone or smartwatch into a contactless payment card. This technology powers Apple Pay, Google Pay, Samsung Pay, and contactless credit/debit cards.
+                </p>
+
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan); font-size: 1.1rem;">How It Works:</strong><br>
+                    Your device stores encrypted payment credentials in a Secure Element (SE) or Host Card Emulation (HCE). When you tap to pay, the terminal and device perform a cryptographic handshake, generating a one-time transaction code that can't be reused.
+                </div>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Transaction Time</div>
+                        <div class="spec-value">< 0.5 seconds typical</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Maximum Distance</div>
+                        <div class="spec-value">4 cm for reliable payment</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Security Standard</div>
+                        <div class="spec-value">EMV contactless (EMVCo)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Typical Limit (no PIN)</div>
+                        <div class="spec-value">Varies by country ($50-250)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🔐</span>
+                    Payment Security Features
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Tokenization:</strong> Your actual card number is never transmitted. Instead, a unique token is generated for each transaction, making intercepted data useless to attackers.</li>
+                    <li><strong>Dynamic CVV:</strong> Each transaction generates a unique cryptographic code (dynamic CVV/CVC) that changes with every payment, preventing replay attacks.</li>
+                    <li><strong>Secure Element (SE):</strong> A dedicated tamper-resistant chip stores payment credentials separately from the main processor, isolated from the OS and apps.</li>
+                    <li><strong>Biometric Authentication:</strong> Fingerprint, face recognition, or PIN required before payment authorization, adding an extra security layer.</li>
+                    <li><strong>Device-Specific Keys:</strong> Payment credentials are tied to specific device hardware, so stolen credentials can't be used on another device.</li>
+                    <li><strong>Limited Range:</strong> The 4cm range requirement makes it extremely difficult for attackers to intercept communications without physical proximity.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">⚡</span>
+                    Payment Types & Protocols
+                </h2>
+
+                <div style="margin: 20px 0;">
+                    <h4 style="color: var(--electric-blue); margin-bottom: 15px;">Major Payment Protocols:</h4>
+                    <div class="tech-badge">EMV Contactless</div>
+                    <div class="tech-badge">ISO/IEC 14443</div>
+                    <div class="tech-badge">NFC Forum Type 4</div>
+                    <div class="tech-badge">PPSE (Proximity Payment)</div>
+                    <div class="tech-badge">Visa payWave</div>
+                    <div class="tech-badge">Mastercard Contactless</div>
+                </div>
+
+                <table class="comparison-table" style="margin-top: 30px;">
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Storage Method</th>
+                            <th>Advantages</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Secure Element (SE)</strong></td>
+                            <td>Hardware chip in device</td>
+                            <td>Maximum security, works offline, bank-grade protection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Host Card Emulation (HCE)</strong></td>
+                            <td>Software-based, cloud</td>
+                            <td>Easier deployment, more flexible, no special hardware</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SIM-based SE</strong></td>
+                            <td>Secure chip in SIM card</td>
+                            <td>Carrier control, works across devices with SIM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">📊</span>
+                    Payment Transaction Flow
+                </h2>
+                
+                <div style="background: rgba(0, 212, 255, 0.05); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(0, 212, 255, 0.2);">
+                        <strong style="color: var(--electric-blue);">1. Initiation</strong><br>
+                        User authenticates (biometric/PIN) and brings device near terminal
+                    </div>
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(0, 212, 255, 0.2);">
+                        <strong style="color: var(--electric-blue);">2. Handshake</strong><br>
+                        Terminal and device establish NFC connection (~0.1s)
+                    </div>
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(0, 212, 255, 0.2);">
+                        <strong style="color: var(--electric-blue);">3. Data Exchange</strong><br>
+                        Device sends tokenized card data + transaction-specific cryptogram
+                    </div>
+                    <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(0, 212, 255, 0.2);">
+                        <strong style="color: var(--electric-blue);">4. Verification</strong><br>
+                        Terminal validates cryptogram and checks transaction rules
+                    </div>
+                    <div>
+                        <strong style="color: var(--electric-blue);">5. Authorization</strong><br>
+                        Transaction sent to payment network for approval (~0.2-0.3s)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STORAGE SECTION -->
+        <div id="storage" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">💾</span>
+                    NFC Storage Capacity
+                </h2>
+                <p style="line-height: 1.8; margin-bottom: 20px;">
+                    NFC tags have limited storage compared to other wireless technologies, but this is intentional—NFC is designed for small data transfers like URLs, contact information, or configuration commands, not for file storage.
+                </p>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">NTAG213 (Common)</div>
+                        <div class="spec-value">180 bytes usable</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">NTAG215</div>
+                        <div class="spec-value">504 bytes usable</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">NTAG216</div>
+                        <div class="spec-value">888 bytes usable</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">MIFARE Classic 1K</div>
+                        <div class="spec-value">752 bytes usable</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">MIFARE Classic 4K</div>
+                        <div class="spec-value">3,440 bytes usable</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">MIFARE DESFire</div>
+                        <div class="spec-value">2KB - 8KB</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">📝</span>
+                    Data Format: NDEF
+                </h2>
+                <p style="line-height: 1.8; margin-bottom: 20px;">
+                    NFC Data Exchange Format (NDEF) is the standardized format for storing data on NFC tags. It's platform-independent and defines how data should be structured for interoperability.
+                </p>
+
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan);">NDEF Message Structure:</strong><br>
+                    An NDEF message contains one or more NDEF records. Each record has a type, payload, and optional identifier. This structure allows tags to store multiple types of data efficiently.
+                </div>
+
+                <h4 style="color: var(--electric-blue); margin: 30px 0 15px 0;">Common NDEF Record Types:</h4>
+                
+                <ul class="feature-list">
+                    <li><strong>URI (Uniform Resource Identifier):</strong> Web links, the most common use case. Can store URLs up to ~130 characters on a standard tag.</li>
+                    <li><strong>Text:</strong> Plain text messages in any language, useful for displaying information when scanned.</li>
+                    <li><strong>Smart Poster:</strong> Combines URI with title, icon, and action recommendations for rich content presentation.</li>
+                    <li><strong>MIME Type:</strong> Stores data in standard MIME format (images, documents, etc.) though limited by tag capacity.</li>
+                    <li><strong>vCard/vCal:</strong> Contact information and calendar events in standard formats compatible with address books.</li>
+                    <li><strong>External Type:</strong> Custom application-specific data formats for proprietary uses.</li>
+                    <li><strong>Android Application Record (AAR):</strong> Launches specific Android apps when tag is scanned.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🔒</span>
+                    Memory Protection
+                </h2>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Read/Write</div>
+                        <div class="spec-value">Fully rewritable, can update data multiple times. Default state for most tags.</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Read-Only</div>
+                        <div class="spec-value">Permanently locked, data cannot be changed. One-time programmable (OTP) configuration.</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Password Protected</div>
+                        <div class="spec-value">32-bit password required for write access. Prevents unauthorized modifications.</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Sector/Page Locking</div>
+                        <div class="spec-value">Individual memory blocks can be locked independently while others remain writable.</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <strong style="color: var(--neon-cyan);">Memory Endurance:</strong><br>
+                    NFC tags typically support 100,000 write cycles, though read operations are unlimited. This makes them suitable for applications requiring frequent updates like loyalty cards or smart home controls.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">📏</span>
+                    Practical Storage Examples
+                </h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Typical Size</th>
+                            <th>Example Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Short URL</strong></td>
+                            <td>~50 bytes</td>
+                            <td>https://example.com/product/123</td>
+                        </tr>
+                        <tr>
+                            <td><strong>WiFi Credentials</strong></td>
+                            <td>~80 bytes</td>
+                            <td>Network name + password + security type</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contact vCard</strong></td>
+                            <td>~200 bytes</td>
+                            <td>Name, phone, email, company, address</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plain Text Message</strong></td>
+                            <td>Variable</td>
+                            <td>Up to ~140 chars on NTAG213</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bluetooth Pairing</strong></td>
+                            <td>~60 bytes</td>
+                            <td>Device address + connection parameters</td>
+                        </tr>
+                        <tr>
+                            <td><strong>App Launch Data</strong></td>
+                            <td>~100 bytes</td>
+                            <td>App package name + custom parameters</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SPEED & RANGE SECTION -->
+        <div id="speed" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">⚡</span>
+                    Data Transfer Speed
+                </h2>
+                <p style="line-height: 1.8; margin-bottom: 20px;">
+                    NFC supports multiple data rates depending on the tag type and communication mode. While slower than WiFi or Bluetooth, NFC's speed is optimized for its use case: quick, small data transfers at very close range.
+                </p>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Standard Rate</div>
+                        <div class="spec-value">106 kbit/s (13.25 KB/s)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">High Speed</div>
+                        <div class="spec-value">212 kbit/s (26.5 KB/s)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Higher Speed</div>
+                        <div class="spec-value">424 kbit/s (53 KB/s)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Experimental</div>
+                        <div class="spec-value">848 kbit/s (106 KB/s) - rarely used</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <strong style="color: var(--neon-cyan);">Real-World Performance:</strong><br>
+                    Reading a typical NFC tag (180 bytes) takes 0.1-0.2 seconds including connection establishment. A full payment transaction completes in under 0.5 seconds total.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">📡</span>
+                    Communication Range
+                </h2>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Typical Operating Range</div>
+                        <div class="spec-value">0-4 cm (0-1.6 inches)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Maximum Theoretical</div>
+                        <div class="spec-value">Up to 10 cm in ideal conditions</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Practical Payment Range</div>
+                        <div class="spec-value">0-2 cm for reliability</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Reader Detection Range</div>
+                        <div class="spec-value">Can detect tags up to 20 cm away</div>
+                    </div>
+                </div>
+
+                <h4 style="color: var(--electric-blue); margin: 30px 0 15px 0;">Factors Affecting Range:</h4>
+                
+                <ul class="feature-list">
+                    <li><strong>Antenna Size & Design:</strong> Larger antennas in both reader and tag increase range. Phone antennas are typically 3-5 cm diameter.</li>
+                    <li><strong>Power Output:</strong> Readers can be active (powered) or passive. Active readers provide stronger fields, extending range.</li>
+                    <li><strong>Tag Type:</strong> Passive tags (no battery) have shorter range than active/battery-assisted tags.</li>
+                    <li><strong>Environmental Interference:</strong> Metal objects reflect/block RF signals. Water and liquids absorb energy, reducing range.</li>
+                    <li><strong>Orientation:</strong> Parallel antenna alignment provides best coupling. Misalignment reduces effective range by 50%+.</li>
+                    <li><strong>Reader Sensitivity:</strong> Higher quality readers with better RF front-ends can detect weaker signals from farther away.</li>
+                </ul>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <strong style="color: var(--neon-cyan);">Why So Short?</strong><br>
+                    The limited range is a feature, not a bug. It provides inherent security (harder to intercept), prevents accidental activation, ensures user intent, and reduces interference with nearby NFC devices.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">⚖️</span>
+                    NFC vs Other Technologies
+                </h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Range</th>
+                            <th>Speed</th>
+                            <th>Setup Time</th>
+                            <th>Power</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>NFC</strong></td>
+                            <td>0-4 cm</td>
+                            <td>106-424 kbit/s</td>
+                            <td>< 0.1s</td>
+                            <td>Very Low</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bluetooth 5.0</strong></td>
+                            <td>10-100m</td>
+                            <td>1-2 Mbit/s</td>
+                            <td>~6s pairing</td>
+                            <td>Low</td>
+                        </tr>
+                        <tr>
+                            <td><strong>WiFi</strong></td>
+                            <td>50-100m</td>
+                            <td>54 Mbit/s - 9.6 Gbit/s</td>
+                            <td>~3s connection</td>
+                            <td>Medium-High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RFID (UHF)</strong></td>
+                            <td>1-15m</td>
+                            <td>40-640 kbit/s</td>
+                            <td>< 0.1s</td>
+                            <td>Very Low</td>
+                        </tr>
+                        <tr>
+                            <td><strong>QR Code (optical)</strong></td>
+                            <td>Camera dependent</td>
+                            <td>N/A (visual)</td>
+                            <td>~1-2s</td>
+                            <td>N/A</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 30px; padding: 20px; background: rgba(168, 85, 247, 0.1); border-radius: 10px;">
+                    <h4 style="color: var(--vibrant-purple); margin-bottom: 15px;">When to Choose NFC:</h4>
+                    <p style="line-height: 1.8;">
+                        ✓ Instant connection needed (no pairing)<br>
+                        ✓ Security critical (close range requirement)<br>
+                        ✓ Small data transfers (< 1KB typically)<br>
+                        ✓ User intent important (deliberate tap)<br>
+                        ✓ Battery life critical (passive tags)<br>
+                        ✓ Payment/access control scenarios
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">⏱️</span>
+                    Transaction Speed Breakdown
+                </h2>
+
+                <div style="margin: 20px 0;">
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--electric-blue);">Tag Detection</span>
+                            <span>20-50 ms</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--electric-blue);">Anti-Collision Protocol</span>
+                            <span>10-30 ms</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 8%;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--electric-blue);">Data Read/Write</span>
+                            <span>50-150 ms</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--electric-blue);">Processing & Verification</span>
+                            <span>100-200 ms</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--electric-blue); font-weight: 600;">Total Transaction</span>
+                            <span style="font-weight: 600;">180-430 ms</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECURITY SECTION -->
+        <div id="security" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🛡️</span>
+                    NFC Security Overview
+                </h2>
+                <p style="line-height: 1.8; margin-bottom: 20px;">
+                    NFC security relies on a combination of physical security (close proximity requirement), cryptographic protocols, and secure hardware elements. While the short range provides inherent protection, additional measures are essential for sensitive applications like payments.
+                </p>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Physical Security</div>
+                        <div class="spec-value">4cm range makes remote interception very difficult</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Encryption</div>
+                        <div class="spec-value">AES, 3DES, RSA for secure applications</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Authentication</div>
+                        <div class="spec-value">Mutual authentication between devices</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Secure Element</div>
+                        <div class="spec-value">Tamper-resistant hardware for credentials</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">⚠️</span>
+                    Security Threats & Mitigations
+                </h2>
+
+                <h4 style="color: var(--electric-blue); margin: 20px 0 15px 0;">Eavesdropping</h4>
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan);">Threat:</strong> Attackers use sensitive receivers to capture NFC transmissions from a distance.<br><br>
+                    <strong style="color: var(--neon-cyan);">Mitigation:</strong> Short range limits exposure. Encryption of sensitive data. Secure channel establishment. Payment tokenization ensures intercepted data is useless.
+                </div>
+
+                <h4 style="color: var(--electric-blue); margin: 30px 0 15px 0;">Data Corruption/Modification</h4>
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan);">Threat:</strong> Attackers interfere with RF signals to corrupt or modify data during transmission.<br><br>
+                    <strong style="color: var(--neon-cyan);">Mitigation:</strong> Checksums and error detection codes (CRC). Cryptographic integrity checks (MAC/HMAC). Re-transmission protocols on error detection.
+                </div>
+
+                <h4 style="color: var(--electric-blue); margin: 30px 0 15px 0;">Relay Attacks</h4>
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan);">Threat:</strong> Attacker relays communication between victim's card/phone and a remote terminal, bypassing proximity requirement.<br><br>
+                    <strong style="color: var(--neon-cyan);">Mitigation:</strong> Time-bound protocols that detect relay delays. Distance-bounding techniques. Transaction limits and fraud monitoring. Biometric authentication on device.
+                </div>
+
+                <h4 style="color: var(--electric-blue); margin: 30px 0 15px 0;">Unauthorized Tag Reading</h4>
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan);">Threat:</strong> Attackers scan NFC cards/tags in your pocket/bag without your knowledge.<br><br>
+                    <strong style="color: var(--neon-cyan);">Mitigation:</strong> RFID-blocking wallets/sleeves. Password-protected tags. Disabling NFC when not in use. Requiring user authentication before tag activation.
+                </div>
+
+                <h4 style="color: var(--electric-blue); margin: 30px 0 15px 0;">Malicious Tag Injection</h4>
+                <div class="highlight-box">
+                    <strong style="color: var(--neon-cyan);">Threat:</strong> Attackers place malicious NFC tags that launch harmful apps, phishing sites, or exploit vulnerabilities.<br><br>
+                    <strong style="color: var(--neon-cyan);">Mitigation:</strong> OS-level security (sandboxing, permissions). User confirmation before actions. URL/app whitelisting. Regular security updates.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🔐</span>
+                    Cryptographic Security
+                </h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Security Feature</th>
+                            <th>Technology</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Data Encryption</strong></td>
+                            <td>AES-128/256, 3DES</td>
+                            <td>Protect data confidentiality during transmission</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Message Authentication</strong></td>
+                            <td>HMAC, CMAC</td>
+                            <td>Verify data integrity and authenticity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Key Exchange</strong></td>
+                            <td>Diffie-Hellman, RSA</td>
+                            <td>Establish shared secrets securely</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Digital Signatures</strong></td>
+                            <td>RSA, ECDSA</td>
+                            <td>Non-repudiation and authenticity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Secure Messaging</strong></td>
+                            <td>ISO 7816-4 SM</td>
+                            <td>End-to-end encrypted communication</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">✅</span>
+                    Security Best Practices
+                </h2>
+
+                <ul class="feature-list">
+                    <li><strong>Keep NFC Disabled When Not Needed:</strong> Reduces attack surface and prevents accidental activations or unauthorized scanning.</li>
+                    <li><strong>Use Strong Authentication:</strong> Enable biometric or PIN protection for NFC payments and sensitive operations.</li>
+                    <li><strong>Keep Software Updated:</strong> Regular OS and app updates patch security vulnerabilities that could be exploited through NFC.</li>
+                    <li><strong>Be Cautious with Unknown Tags:</strong> Don't scan NFC tags from untrusted sources. Verify URL destinations before opening.</li>
+                    <li><strong>Monitor Transactions:</strong> Regularly check payment history for unauthorized charges. Enable transaction notifications.</li>
+                    <li><strong>Use RFID-Blocking Protection:</strong> For contactless cards, consider RFID-blocking wallets or card sleeves.</li>
+                    <li><strong>Implement Multi-Factor Authentication:</strong> For critical applications, require multiple verification factors beyond NFC.</li>
+                    <li><strong>Secure Physical Access:</strong> The 4cm range means physical security is paramount. Keep devices secure.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🏦</span>
+                    Payment Security Standards
+                </h2>
+
+                <div style="margin: 20px 0;">
+                    <h4 style="color: var(--electric-blue); margin-bottom: 15px;">Industry Compliance:</h4>
+                    <div class="tech-badge">PCI DSS</div>
+                    <div class="tech-badge">EMVCo Specifications</div>
+                    <div class="tech-badge">ISO/IEC 14443</div>
+                    <div class="tech-badge">Global Platform</div>
+                    <div class="tech-badge">Common Criteria EAL4+</div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <strong style="color: var(--neon-cyan);">Security Layers in NFC Payments:</strong><br><br>
+                    <strong>1. Hardware:</strong> Secure Element with tamper detection and key isolation<br>
+                    <strong>2. Software:</strong> Trusted Execution Environment (TEE) for sensitive operations<br>
+                    <strong>3. Network:</strong> End-to-end encryption and TLS for backend communication<br>
+                    <strong>4. User:</strong> Biometric/PIN authentication and transaction limits<br>
+                    <strong>5. Transaction:</strong> One-time codes, tokenization, and fraud detection
+                </div>
+            </div>
+        </div>
+
+        <!-- APPLICATIONS SECTION -->
+        <div id="applications" class="content-section">
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🌐</span>
+                    NFC Applications Overview
+                </h2>
+                <p style="line-height: 1.8; margin-bottom: 20px;">
+                    NFC technology enables a wide range of applications across consumer, industrial, and enterprise sectors. Its combination of security, convenience, and low power consumption makes it ideal for scenarios requiring quick, authenticated interactions.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">💰</span>
+                    Payment & Financial Services
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Contactless Payments:</strong> Credit/debit cards, mobile wallets (Apple Pay, Google Pay), wearable payment devices.</li>
+                    <li><strong>Transit Systems:</strong> Metro cards, bus passes, train tickets with automatic fare calculation and balance management.</li>
+                    <li><strong>Loyalty Programs:</strong> Digital loyalty cards, reward point collection, instant coupon redemption at point of sale.</li>
+                    <li><strong>Banking Services:</strong> ATM cardless cash withdrawal, account linking, quick balance checks.</li>
+                    <li><strong>Peer-to-Peer Payments:</strong> Direct money transfer between devices, split bills, instant payment settlement.</li>
+                    <li><strong>Cryptocurrency Wallets:</strong> Hardware wallet authentication, secure transaction signing, cold storage access.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🔑</span>
+                    Access Control & Security
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Smart Locks:</strong> Hotel room keys, office access cards, residential door locks, car keys with keyless entry.</li>
+                    <li><strong>Event Ticketing:</strong> Concert tickets, sports events, movie theaters with instant validation and anti-counterfeiting.</li>
+                    <li><strong>Time & Attendance:</strong> Employee clock-in/out systems, visitor management, attendance tracking.</li>
+                    <li><strong>Identity Verification:</strong> Digital ID cards, passports with biometric data, secure login to computers/devices.</li>
+                    <li><strong>Healthcare Access:</strong> Patient identification, medical record access, medication dispensing controls.</li>
+                    <li><strong>Parking Systems:</strong> Automated parking lot entry/exit, payment integration, reservation validation.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">📱</span>
+                    Consumer & Lifestyle
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Smart Posters:</strong> Interactive advertisements, product information, instant website access, promotional campaigns.</li>
+                    <li><strong>Gaming:</strong> Toys-to-life platforms (Nintendo Amiibo), collectible card authentication, game progression sync.</li>
+                    <li><strong>Social Sharing:</strong> Quick contact exchange, social media profile sharing, WiFi credential sharing.</li>
+                    <li><strong>Device Pairing:</strong> Bluetooth speaker setup, headphone pairing, IoT device onboarding with simplified configuration.</li>
+                    <li><strong>Smart Home:</strong> Automated routines triggered by NFC tags, appliance control, personalized settings activation.</li>
+                    <li><strong>Wearables:</strong> Fitness tracker data sync, smartwatch payments, health monitoring device pairing.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🏭</span>
+                    Industrial & Enterprise
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Asset Tracking:</strong> Equipment inventory, tool management, location tracking, maintenance scheduling.</li>
+                    <li><strong>Supply Chain:</strong> Product authentication, anti-counterfeiting, shipment tracking, quality control documentation.</li>
+                    <li><strong>Manufacturing:</strong> Work-in-progress tracking, production line control, quality assurance checkpoints.</li>
+                    <li><strong>Retail:</strong> Smart shelves, inventory management, product information displays, price verification.</li>
+                    <li><strong>Logistics:</strong> Package tracking, warehouse management, delivery confirmation, automated sorting.</li>
+                    <li><strong>Authentication:</strong> Product genuineness verification, luxury goods certification, pharmaceutical tracking.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🏥</span>
+                    Healthcare Applications
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Patient Identification:</strong> Wristbands with medical records, allergy information, treatment history access.</li>
+                    <li><strong>Medication Management:</strong> Drug authentication, dosage tracking, prescription verification, expiration monitoring.</li>
+                    <li><strong>Equipment Tracking:</strong> Medical device location, maintenance records, usage logs, calibration schedules.</li>
+                    <li><strong>Sample Tracking:</strong> Laboratory specimen identification, test result linking, chain of custody documentation.</li>
+                    <li><strong>Blood Bank Management:</strong> Blood bag tracking, compatibility verification, inventory management.</li>
+                    <li><strong>Emergency Information:</strong> Critical medical data accessible by first responders, emergency contact information.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🎓</span>
+                    Education & Information
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Student ID Cards:</strong> Library access, meal plan payments, building entry, attendance tracking.</li>
+                    <li><strong>Interactive Learning:</strong> NFC-enabled textbooks, museum exhibits, educational games, supplementary content.</li>
+                    <li><strong>Campus Services:</strong> Laundry payments, vending machines, printing services, exam check-in.</li>
+                    <li><strong>Library Systems:</strong> Book checkout, inventory management, reservation systems, reading history.</li>
+                    <li><strong>Smart Packaging:</strong> Product information, usage instructions, authenticity verification, recycling guides.</li>
+                    <li><strong>Tourism:</strong> Audio guides, location-based information, virtual tours, multilingual content access.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🚗</span>
+                    Automotive Applications
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Digital Car Keys:</strong> Smartphone-based vehicle access, keyless start, remote unlocking, temporary key sharing.</li>
+                    <li><strong>Personalization:</strong> Driver profiles (seat position, mirror settings, climate control), entertainment preferences.</li>
+                    <li><strong>Service & Maintenance:</strong> Diagnostic data access, service history, recall notifications, parts authentication.</li>
+                    <li><strong>Toll Collection:</strong> Automated highway toll payments, parking fees, bridge crossings.</li>
+                    <li><strong>Car Sharing:</strong> Fleet vehicle access, rental car pickup, peer-to-peer vehicle sharing platforms.</li>
+                    <li><strong>Charging Stations:</strong> Electric vehicle authentication, payment processing, charging session management.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">🔮</span>
+                    Emerging Applications
+                </h2>
+                
+                <ul class="feature-list">
+                    <li><strong>Digital Identity:</strong> Government-issued digital IDs, voter registration, border control, citizenship verification.</li>
+                    <li><strong>IoT Integration:</strong> Smart city infrastructure, environmental monitoring, energy management, connected appliances.</li>
+                    <li><strong>Agricultural Tech:</strong> Livestock tracking, crop management, equipment authentication, supply chain transparency.</li>
+                    <li><strong>Circular Economy:</strong> Product lifecycle tracking, return/recycling programs, second-hand verification.</li>
+                    <li><strong>Metaverse/AR:</strong> Physical-to-digital bridges, location-triggered experiences, real-world object interaction.</li>
+                    <li><strong>Web3/Blockchain:</strong> Physical proof of ownership (NFTs), decentralized authentication, smart contract triggers.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <span class="card-icon">📊</span>
+                    Market Adoption Statistics
+                </h2>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Global NFC Market (2024)</div>
+                        <div class="spec-value">$28+ billion</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Smartphones with NFC</div>
+                        <div class="spec-value">~80% of devices worldwide</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Contactless Payment Growth</div>
+                        <div class="spec-value">25%+ year-over-year</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Transit Systems Using NFC</div>
+                        <div class="spec-value">500+ cities globally</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <strong style="color: var(--neon-cyan);">Future Outlook:</strong><br>
+                    NFC adoption continues to accelerate driven by contactless payment preference post-pandemic, IoT device proliferation, smart city initiatives, and integration with blockchain/Web3 technologies. Expected market value: $50+ billion by 2028.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>NFC Technology Guide · Comprehensive Technical Reference</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Designed for developers, engineers, and technology enthusiasts</p>
+        </footer>
+    </div>
+
+    <script>
+        let nfcActive = false;
+        let nfcTimeout;
+
+        function showTab(tabName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleNFC() {
+            const nfcWave = document.querySelector('.nfc-wave');
+            const status = document.getElementById('nfcStatus');
+
+            if (!nfcActive) {
+                nfcWave.classList.add('active');
+                nfcActive = true;
+                
+                // Simulate connection stages
+                status.textContent = 'Detecting device...';
+                
+                setTimeout(() => {
+                    status.textContent = 'Establishing connection...';
+                }, 300);
+                
+                setTimeout(() => {
+                    status.textContent = 'Reading data...';
+                }, 600);
+                
+                setTimeout(() => {
+                    status.textContent = 'Transfer complete! ✓';
+                    status.style.color = 'var(--neon-cyan)';
+                }, 1200);
+
+                // Auto-reset after 3 seconds
+                nfcTimeout = setTimeout(() => {
+                    nfcWave.classList.remove('active');
+                    nfcActive = false;
+                    status.textContent = 'Tap to activate';
+                    status.style.color = 'var(--neon-cyan)';
+                }, 3000);
+            } else {
+                // Manual reset
+                clearTimeout(nfcTimeout);
+                nfcWave.classList.remove('active');
+                nfcActive = false;
+                status.textContent = 'Tap to activate';
+                status.style.color = 'var(--neon-cyan)';
+            }
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                const activeBtn = document.querySelector('.tab-btn.active');
+                const nextBtn = activeBtn.nextElementSibling;
+                if (nextBtn && nextBtn.classList.contains('tab-btn')) {
+                    nextBtn.click();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                const activeBtn = document.querySelector('.tab-btn.active');
+                const prevBtn = activeBtn.previousElementSibling;
+                if (prevBtn && prevBtn.classList.contains('tab-btn')) {
+                    prevBtn.click();
+                }
+            }
+        });
+
+        // Add smooth scroll behavior for internal navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Phenomena Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #475569;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1f3a 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            opacity: 0.9;
+        }
+
+        .search-bar {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .phenomena-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .phenomenon-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phenomenon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .phenomenon-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .phenomenon-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-syntax { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+        .category-semantics { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+        .category-pragmatics { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+        .category-phonology { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .category-morphology { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .category-discourse { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+
+        .phenomenon-title {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .phenomenon-description {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .example-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-top: 8px;
+            color: var(--text-secondary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 100px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 30px;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+            z-index: 10;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-hover);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-box {
+            background: var(--bg-dark);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .example-sentence {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        .example-explanation {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+
+        .interactive-exercise {
+            background: var(--bg-dark);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .exercise-question {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .exercise-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: var(--bg-hover);
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option-btn.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .feedback.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .progress-bar {
+            margin: 20px 0;
+            height: 8px;
+            background: var(--bg-dark);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .phenomena-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 20px;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(99, 102, 241, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .key-points {
+            background: var(--bg-dark);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        .key-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-points li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .key-points li::before {
+            content: '▸';
+            position: absolute;
+            left: 10px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Language Phenomena Explorer</h1>
+            <p class="subtitle">Master the fundamental concepts of linguistics through interactive learning</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalPhenomena">0</div>
+                <div class="stat-label">Total Phenomena</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="categoriesCount">0</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="learnedCount">0</div>
+                <div class="stat-label">Explored</div>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search language phenomena...">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="syntax">Syntax</button>
+            <button class="filter-btn" data-category="semantics">Semantics</button>
+            <button class="filter-btn" data-category="pragmatics">Pragmatics</button>
+            <button class="filter-btn" data-category="phonology">Phonology</button>
+            <button class="filter-btn" data-category="morphology">Morphology</button>
+            <button class="filter-btn" data-category="discourse">Discourse</button>
+        </div>
+
+        <div class="phenomena-grid" id="phenomenaGrid"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeBtn">&times;</button>
+                <span class="category-badge" id="modalCategory"></span>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const languagePhenomena = [
+            {
+                id: 1,
+                name: "Recursion",
+                category: "syntax",
+                description: "The ability to embed phrases within phrases of the same type, creating potentially infinite structures.",
+                examples: [
+                    {
+                        sentence: "The cat that chased the mouse that ate the cheese disappeared.",
+                        explanation: "A relative clause ('that chased the mouse') contains another relative clause ('that ate the cheese'), demonstrating how sentences can be embedded within each other infinitely."
+                    },
+                    {
+                        sentence: "John thinks that Mary believes that Tom knows the answer.",
+                        explanation: "Multiple levels of embedding show how thoughts can be nested within thoughts, a uniquely human linguistic capability."
+                    }
+                ],
+                keyPoints: [
+                    "Allows creation of infinitely long sentences from finite rules",
+                    "Distinguishes human language from animal communication",
+                    "Can occur in noun phrases, verb phrases, and clauses",
+                    "Center-embedded recursion is harder to process than right-branching"
+                ],
+                exercise: {
+                    question: "Which sentence demonstrates recursion?",
+                    options: [
+                        "The dog barked loudly.",
+                        "The student who helped the teacher who wrote the book won an award.",
+                        "She walks to school every day.",
+                        "Birds sing in the morning."
+                    ],
+                    correct: 1,
+                    explanation: "The second sentence shows recursion through nested relative clauses: one relative clause ('who wrote the book') is embedded within another ('who helped the teacher')."
+                }
+            },
+            {
+                id: 2,
+                name: "Ambiguity",
+                category: "semantics",
+                description: "When a word, phrase, or sentence has multiple possible meanings or interpretations.",
+                examples: [
+                    {
+                        sentence: "I saw the man with the telescope.",
+                        explanation: "Structural ambiguity: Did I use a telescope to see the man, or was the man holding a telescope? The sentence structure allows both interpretations."
+                    },
+                    {
+                        sentence: "The bank is across the street.",
+                        explanation: "Lexical ambiguity: 'Bank' could mean a financial institution or the edge of a river. Context usually clarifies the meaning."
+                    },
+                    {
+                        sentence: "Flying planes can be dangerous.",
+                        explanation: "Is the act of flying planes dangerous, or are planes that are currently flying dangerous? The ambiguity arises from whether 'flying' is a verb or an adjective."
+                    }
+                ],
+                keyPoints: [
+                    "Lexical ambiguity: words with multiple meanings (bank, bat, spring)",
+                    "Structural ambiguity: different phrase structures yield different meanings",
+                    "Scope ambiguity: quantifiers and negation can have different ranges",
+                    "Context and pragmatics usually resolve ambiguity"
+                ],
+                exercise: {
+                    question: "What type of ambiguity is in 'She can't bear children'?",
+                    options: [
+                        "Only lexical (word meaning)",
+                        "Only structural (grammar)",
+                        "Both lexical and structural",
+                        "No ambiguity present"
+                    ],
+                    correct: 2,
+                    explanation: "'Bear' is lexically ambiguous (tolerate vs. give birth to), and structurally ambiguous regarding what 'can't' negates. This creates multiple interpretations."
+                }
+            },
+            {
+                id: 3,
+                name: "Deixis",
+                category: "pragmatics",
+                description: "Words whose reference depends on the context of utterance, particularly speaker, time, and location.",
+                examples: [
+                    {
+                        sentence: "I'll meet you here tomorrow.",
+                        explanation: "'I' refers to the speaker, 'you' to the addressee, 'here' to the current location, and 'tomorrow' to the day after speaking. All shift meaning based on who speaks when and where."
+                    },
+                    {
+                        sentence: "This is better than that.",
+                        explanation: "'This' refers to something near the speaker, 'that' to something farther away. Their reference is determined by physical or conceptual distance in context."
+                    }
+                ],
+                keyPoints: [
+                    "Person deixis: I, you, we, they (speaker/addressee reference)",
+                    "Spatial deixis: here, there, this, that (location reference)",
+                    "Temporal deixis: now, then, yesterday, tomorrow (time reference)",
+                    "Discourse deixis: refers to parts of the discourse itself",
+                    "Social deixis: honorifics and status markers"
+                ],
+                exercise: {
+                    question: "In 'Come here now!', which words are deictic?",
+                    options: [
+                        "Only 'here'",
+                        "Only 'now'",
+                        "Both 'here' and 'now'",
+                        "Only 'Come'"
+                    ],
+                    correct: 2,
+                    explanation: "Both 'here' (spatial deixis - location of speaker) and 'now' (temporal deixis - time of utterance) depend on context to determine their reference."
+                }
+            },
+            {
+                id: 4,
+                name: "Presupposition",
+                category: "semantics",
+                description: "Implicit assumptions that must be true for a statement to be meaningful, remaining constant even under negation.",
+                examples: [
+                    {
+                        sentence: "John stopped smoking.",
+                        explanation: "Presupposes that John previously smoked. Even 'John didn't stop smoking' maintains this presupposition—he still must have been a smoker."
+                    },
+                    {
+                        sentence: "The King of France is bald.",
+                        explanation: "Presupposes there exists a King of France. If there isn't one, the statement is neither true nor false but lacks a valid presupposition."
+                    }
+                ],
+                keyPoints: [
+                    "Survives negation (unlike implicature)",
+                    "Existential presupposition: definite descriptions presume existence",
+                    "Factive presupposition: 'know', 'realize' presuppose truth of complement",
+                    "Change-of-state verbs: 'stop', 'begin', 'continue' presuppose prior state",
+                    "Presupposition failure can make statements meaningless"
+                ],
+                exercise: {
+                    question: "What does 'Mary regrets winning the race' presuppose?",
+                    options: [
+                        "Mary is happy",
+                        "Mary won the race",
+                        "Mary didn't win the race",
+                        "Mary likes racing"
+                    ],
+                    correct: 1,
+                    explanation: "'Regret' is a factive verb that presupposes the truth of its complement. The sentence presupposes Mary actually won the race, regardless of her feelings about it."
+                }
+            },
+            {
+                id: 5,
+                name: "Implicature",
+                category: "pragmatics",
+                description: "Meaning implied by an utterance beyond its literal content, following conversational principles and context.",
+                examples: [
+                    {
+                        sentence: "A: 'Do you want to go to the movies?' B: 'I have an exam tomorrow.'",
+                        explanation: "B doesn't literally say 'no', but implies it by providing a reason for declining. This follows Grice's maxims of relevance and quantity."
+                    },
+                    {
+                        sentence: "Some students passed the exam.",
+                        explanation: "Implicates (but doesn't entail) that not all students passed. If all passed, saying 'some' would violate the maxim of quantity (be as informative as required)."
+                    }
+                ],
+                keyPoints: [
+                    "Based on Grice's Cooperative Principle and Maxims",
+                    "Quantity: Be as informative as needed, not more",
+                    "Quality: Don't say what you believe false or lack evidence for",
+                    "Relation: Be relevant",
+                    "Manner: Be clear, brief, and orderly",
+                    "Cancellable: Can be explicitly denied without contradiction"
+                ],
+                exercise: {
+                    question: "A: 'How was the dinner?' B: 'The wine was excellent.' What does B implicate?",
+                    options: [
+                        "The food was also excellent",
+                        "The food was not excellent",
+                        "B doesn't drink wine",
+                        "The dinner was cancelled"
+                    ],
+                    correct: 1,
+                    explanation: "By mentioning only the wine when asked about dinner, B violates the maxim of quantity, implicating that the food wasn't worth mentioning (i.e., not good)."
+                }
+            },
+            {
+                id: 6,
+                name: "Phoneme",
+                category: "phonology",
+                description: "The smallest unit of sound that can distinguish meaning in a language.",
+                examples: [
+                    {
+                        sentence: "/p/ vs /b/: 'pat' vs 'bat'",
+                        explanation: "These sounds differ only in voicing (vocal cord vibration), but this single feature difference creates different words with different meanings."
+                    },
+                    {
+                        sentence: "/r/ vs /l/: 'right' vs 'light'",
+                        explanation: "In English, these are separate phonemes. In Japanese, they're allophones (variants) of the same phoneme, making it difficult for Japanese speakers to distinguish them."
+                    }
+                ],
+                keyPoints: [
+                    "Abstract mental representation of speech sounds",
+                    "Minimal pairs prove phonemic distinction (e.g., 'pit' vs 'bit')",
+                    "Same phoneme may have different allophones (surface realizations)",
+                    "Phonemic inventory varies across languages",
+                    "Can be described by distinctive features (voiced, nasal, etc.)"
+                ],
+                exercise: {
+                    question: "Which pair demonstrates a phonemic contrast in English?",
+                    options: [
+                        "[p] in 'spin' vs [pʰ] in 'pin' (aspiration)",
+                        "/k/ in 'cat' vs /g/ in 'gat'",
+                        "[l] in 'leaf' vs [l̴] in 'feel' (clear vs dark L)",
+                        "[t] in 'writer' vs [t] in 'rider' (flapping)"
+                    ],
+                    correct: 1,
+                    explanation: "/k/ and /g/ are separate phonemes in English, creating meaningful distinctions. The others are allophones—different pronunciations of the same phoneme that don't change word meaning."
+                }
+            },
+            {
+                id: 7,
+                name: "Morpheme",
+                category: "morphology",
+                description: "The smallest meaningful unit in language, including roots, prefixes, suffixes, and inflections.",
+                examples: [
+                    {
+                        sentence: "unbreakable = un- + break + -able",
+                        explanation: "Three morphemes: 'un-' (negation prefix), 'break' (root), '-able' (adjective suffix meaning 'capable of'). Each carries distinct meaning."
+                    },
+                    {
+                        sentence: "cats = cat + -s",
+                        explanation: "Two morphemes: 'cat' (free morpheme - can stand alone) and '-s' (bound morpheme - must attach to another morpheme to indicate plurality)."
+                    }
+                ],
+                keyPoints: [
+                    "Free morphemes: can stand alone (cat, run, happy)",
+                    "Bound morphemes: must attach to other morphemes (-s, -ed, un-)",
+                    "Derivational morphemes: create new words (happy → happiness)",
+                    "Inflectional morphemes: grammatical function (walk → walked)",
+                    "Root: core morpheme carrying primary meaning",
+                    "Allomorphs: variant forms of the same morpheme"
+                ],
+                exercise: {
+                    question: "How many morphemes are in 'unhappiness'?",
+                    options: [
+                        "One",
+                        "Two",
+                        "Three",
+                        "Four"
+                    ],
+                    correct: 2,
+                    explanation: "Three morphemes: 'un-' (negation), 'happy' (root), and '-ness' (nominalizer turning adjective into noun). Each contributes distinct meaning to the word."
+                }
+            },
+            {
+                id: 8,
+                name: "Anaphora",
+                category: "discourse",
+                description: "A linguistic expression that refers back to a previously mentioned element in discourse.",
+                examples: [
+                    {
+                        sentence: "John entered the room. He looked tired.",
+                        explanation: "'He' is an anaphoric pronoun referring back to 'John'. The antecedent (John) appears earlier, and the anaphor (he) points back to it."
+                    },
+                    {
+                        sentence: "If you see Mary, tell her I called.",
+                        explanation: "'Her' anaphorically refers to 'Mary'. This shows how anaphora maintains coherence across discourse without repetition."
+                    }
+                ],
+                keyPoints: [
+                    "Anaphora: refers backward to antecedent",
+                    "Cataphora: refers forward to postcedent",
+                    "Binding principles govern anaphor-antecedent relationships",
+                    "Can use pronouns, definite descriptions, or null elements",
+                    "Critical for discourse coherence and tracking referents",
+                    "Constraints based on c-command and locality"
+                ],
+                exercise: {
+                    question: "In 'Although she was tired, Mary kept working', what is 'she'?",
+                    options: [
+                        "Anaphora",
+                        "Cataphora",
+                        "Deixis",
+                        "Neither anaphora nor cataphora"
+                    ],
+                    correct: 1,
+                    explanation: "'She' is cataphoric because it refers forward to 'Mary', which appears later in the sentence. The pronoun precedes its antecedent."
+                }
+            },
+            {
+                id: 9,
+                name: "Code-Switching",
+                category: "discourse",
+                description: "Alternating between two or more languages or language varieties within a single conversation or utterance.",
+                examples: [
+                    {
+                        sentence: "I'm going to the biblioteca to study.",
+                        explanation: "Switching from English to Spanish ('biblioteca' = library) within a single sentence. Common among bilingual speakers."
+                    },
+                    {
+                        sentence: "We went shopping and compramos mucha ropa. (we bought lots of clothes)",
+                        explanation: "Intersentential code-switching: switching languages at sentence boundaries while maintaining grammaticality in both languages."
+                    }
+                ],
+                keyPoints: [
+                    "Intrasentential: switching within a sentence",
+                    "Intersentential: switching between sentences",
+                    "Tag-switching: inserting tags from another language",
+                    "Governed by grammatical constraints, not random",
+                    "Serves social, pragmatic, and discourse functions",
+                    "Different from borrowing or interference"
+                ],
+                exercise: {
+                    question: "What drives code-switching?",
+                    options: [
+                        "Lack of proficiency in one language only",
+                        "Social identity, emphasis, and discourse functions",
+                        "Random language confusion",
+                        "Inability to express concepts in one language"
+                    ],
+                    correct: 1,
+                    explanation: "Code-switching is a sophisticated linguistic skill serving social functions like identity expression, emphasis, quotation, and relationship management—not a deficit."
+                }
+            },
+            {
+                id: 10,
+                name: "Grammaticalization",
+                category: "morphology",
+                description: "The process by which lexical words evolve into grammatical morphemes over time.",
+                examples: [
+                    {
+                        sentence: "going to → gonna → 'll (future marker)",
+                        explanation: "The full verb phrase 'going to' (indicating movement) has grammaticalized into a future tense marker, becoming phonologically reduced and more grammatical."
+                    },
+                    {
+                        sentence: "Latin 'habere' (have) → Romance future tenses",
+                        explanation: "The Latin verb 'to have' evolved into future tense suffixes in Romance languages (e.g., Spanish 'cantaré' from 'cantar he' = 'sing I-have')."
+                    }
+                ],
+                keyPoints: [
+                    "Unidirectional: lexical → grammatical (not reverse)",
+                    "Involves semantic bleaching (loss of concrete meaning)",
+                    "Phonological reduction often occurs",
+                    "Increased bondedness and obligatoriness",
+                    "Cross-linguistically common pathways",
+                    "Shows how grammar emerges from discourse"
+                ],
+                exercise: {
+                    question: "Which shows grammaticalization?",
+                    options: [
+                        "Creating new slang terms",
+                        "'Will' evolving from 'want/wish' to future marker",
+                        "Borrowing words from other languages",
+                        "Adding new vocabulary through technology"
+                    ],
+                    correct: 1,
+                    explanation: "'Will' originally meant 'want' or 'desire' (lexical verb), but grammaticalized into a pure future tense marker, losing concrete meaning and becoming more abstract/grammatical."
+                }
+            },
+            {
+                id: 11,
+                name: "Metaphor",
+                category: "semantics",
+                description: "Understanding and expressing one conceptual domain in terms of another, fundamental to human cognition and language.",
+                examples: [
+                    {
+                        sentence: "Time is money: 'wasting time', 'saving time', 'spending time'",
+                        explanation: "We conceptualize the abstract domain of TIME using the concrete domain of MONEY, showing how metaphor structures our thinking."
+                    },
+                    {
+                        sentence: "Argument is war: 'defend a position', 'attack an argument', 'win a debate'",
+                        explanation: "We understand the concept of argument through the lens of warfare, using military vocabulary to discuss intellectual exchange."
+                    }
+                ],
+                keyPoints: [
+                    "Conceptual metaphor: systematic mapping between domains",
+                    "Source domain: concrete, well-understood concept",
+                    "Target domain: abstract concept being understood",
+                    "Not just poetic—fundamental to everyday language and thought",
+                    "Cross-cultural variation in metaphorical mappings",
+                    "Embodied cognition: many metaphors based on bodily experience"
+                ],
+                exercise: {
+                    question: "In 'She's at a crossroads in her career', what is the source domain?",
+                    options: [
+                        "Career/Life",
+                        "Journey/Path",
+                        "Decisions",
+                        "Emotions"
+                    ],
+                    correct: 1,
+                    explanation: "The source domain is JOURNEY/PATH (concrete), which we use to understand the target domain of LIFE/CAREER (abstract). 'Crossroads' comes from physical travel."
+                }
+            },
+            {
+                id: 12,
+                name: "Prosody",
+                category: "phonology",
+                description: "The rhythm, stress, and intonation patterns of speech that convey meaning beyond individual sounds.",
+                examples: [
+                    {
+                        sentence: "'REcord (noun) vs reCORD (verb)",
+                        explanation: "Stress placement distinguishes word meaning and grammatical category. First syllable stress indicates noun, second syllable indicates verb."
+                    },
+                    {
+                        sentence: "Rising intonation: 'You're coming?' vs falling: 'You're coming.'",
+                        explanation: "The same words with different intonation patterns create a question (rising) versus a statement (falling), showing prosody's grammatical function."
+                    }
+                ],
+                keyPoints: [
+                    "Stress: relative prominence of syllables",
+                    "Intonation: pitch variation across phrases/sentences",
+                    "Rhythm: timing patterns in speech",
+                    "Tone: pitch used to distinguish word meaning (in tonal languages)",
+                    "Functions: convey emotion, grammatical distinctions, focus",
+                    "Suprasegmental: extends beyond individual phonemes"
+                ],
+                exercise: {
+                    question: "What does prosody NOT include?",
+                    options: [
+                        "Stress patterns",
+                        "Intonation contours",
+                        "Individual consonants and vowels",
+                        "Speech rhythm"
+                    ],
+                    correct: 2,
+                    explanation: "Prosody is suprasegmental—it operates above the level of individual segments (consonants/vowels). It includes stress, intonation, and rhythm across larger units."
+                }
+            },
+            {
+                id: 13,
+                name: "Complementizer",
+                category: "syntax",
+                description: "A word that introduces a subordinate clause, marking it as a complement to a verb, noun, or adjective.",
+                examples: [
+                    {
+                        sentence: "I think that she is right.",
+                        explanation: "'That' is a complementizer introducing the clause 'she is right' as the complement of the verb 'think'. It marks the embedded clause."
+                    },
+                    {
+                        sentence: "She asked if he would come.",
+                        explanation: "'If' is a complementizer introducing an indirect yes/no question as the complement of 'asked'. Different complementizers mark different clause types."
+                    }
+                ],
+                keyPoints: [
+                    "Common complementizers: that, if, whether, for",
+                    "Introduces complement clauses (vs adjunct clauses)",
+                    "Can sometimes be omitted: 'I think (that) she's right'",
+                    "Cross-linguistic variation in complementizer systems",
+                    "Head of CP (Complementizer Phrase) in syntax",
+                    "Indicates clause type: declarative, interrogative, infinitival"
+                ],
+                exercise: {
+                    question: "Identify the complementizer: 'I wonder whether she knows the answer.'",
+                    options: [
+                        "wonder",
+                        "whether",
+                        "knows",
+                        "answer"
+                    ],
+                    correct: 1,
+                    explanation: "'Whether' is the complementizer introducing the embedded clause 'she knows the answer' as the complement of 'wonder'. It marks an indirect question."
+                }
+            },
+            {
+                id: 14,
+                name: "Polysemy",
+                category: "semantics",
+                description: "A single word having multiple related meanings, connected through semantic extension.",
+                examples: [
+                    {
+                        sentence: "'Head': head of person, head of company, head of lettuce, head of bed",
+                        explanation: "Related meanings extending from the prototypical meaning (body part) through metaphorical and metonymic connections (top, leader, front)."
+                    },
+                    {
+                        sentence: "'Bright': bright light, bright student, bright future",
+                        explanation: "From literal brightness to intellectual capability to positive prospects, showing systematic semantic extension from concrete to abstract."
+                    }
+                ],
+                keyPoints: [
+                    "Multiple related meanings vs homonymy (unrelated meanings)",
+                    "Radial category: meanings extend from prototype",
+                    "Systematic polysemy: predictable patterns across words",
+                    "Metonymic extension: part-whole, container-content",
+                    "Metaphorical extension: concrete to abstract domains",
+                    "Context determines which meaning is intended"
+                ],
+                exercise: {
+                    question: "Is 'bank' (financial) vs 'bank' (river) an example of polysemy?",
+                    options: [
+                        "Yes—they're related meanings",
+                        "No—they're homonyms with unrelated origins",
+                        "Yes—both involve storage",
+                        "No—one is literal, one metaphorical"
+                    ],
+                    correct: 1,
+                    explanation: "These are homonyms, not polysemy. They have completely different etymological origins and unrelated meanings that happen to sound the same."
+                }
+            },
+            {
+                id: 15,
+                name: "Speech Act",
+                category: "pragmatics",
+                description: "An utterance that performs an action beyond merely conveying information, as defined by J.L. Austin's theory.",
+                examples: [
+                    {
+                        sentence: "'I hereby pronounce you husband and wife.'",
+                        explanation: "A performative utterance that actually performs the act of marrying (in appropriate context). The saying constitutes the doing."
+                    },
+                    {
+                        sentence: "'Can you pass the salt?' (indirect request)",
+                        explanation: "Literally a question about ability, but functions as a polite request. The illocutionary force (request) differs from literal meaning (question)."
+                    }
+                ],
+                keyPoints: [
+                    "Locutionary act: the actual utterance",
+                    "Illocutionary act: the intended function (promise, request, warn)",
+                    "Perlocutionary act: the effect on hearer",
+                    "Performatives: saying is doing (declare, promise, apologize)",
+                    "Direct vs indirect speech acts",
+                    "Felicity conditions: requirements for successful speech acts"
+                ],
+                exercise: {
+                    question: "What speech act is 'I promise to be there'?",
+                    options: [
+                        "Assertive (stating fact)",
+                        "Directive (requesting action)",
+                        "Commissive (committing to action)",
+                        "Expressive (expressing emotion)"
+                    ],
+                    correct: 2,
+                    explanation: "A commissive speech act commits the speaker to a future action. 'Promise' explicitly performs this commitment when uttered sincerely in appropriate context."
+                }
+            },
+            {
+                id: 16,
+                name: "Assimilation",
+                category: "phonology",
+                description: "A phonological process where a sound becomes more similar to a neighboring sound.",
+                examples: [
+                    {
+                        sentence: "'Input' → [ɪmpʊt] (n becomes m before p)",
+                        explanation: "The alveolar nasal /n/ assimilates to the bilabial place of articulation of the following /p/, becoming [m]. This is place assimilation."
+                    },
+                    {
+                        sentence: "'Ten cups' → [tɛŋ kʌps] (n becomes ŋ before k)",
+                        explanation: "The /n/ becomes velar [ŋ] before the velar consonant /k/, showing how sounds adapt to their phonetic environment for easier articulation."
+                    }
+                ],
+                keyPoints: [
+                    "Progressive: earlier sound influences later sound",
+                    "Regressive: later sound influences earlier sound (more common)",
+                    "Place assimilation: location of articulation",
+                    "Manner assimilation: how sound is produced",
+                    "Voicing assimilation: vocal cord vibration",
+                    "Makes pronunciation more efficient",
+                    "Can lead to historical sound changes"
+                ],
+                exercise: {
+                    question: "What type of assimilation occurs in 'impossible' [ɪmpɑsəbl]?",
+                    options: [
+                        "The n didn't assimilate",
+                        "Voicing assimilation",
+                        "Place assimilation (n → m)",
+                        "Manner assimilation"
+                    ],
+                    correct: 2,
+                    explanation: "Place assimilation: the prefix 'in-' has /n/ that becomes [m] before bilabial /p/, matching its place of articulation for easier pronunciation."
+                }
+            },
+            {
+                id: 17,
+                name: "Agreement",
+                category: "syntax",
+                description: "A grammatical relationship where one element takes features (number, gender, person, case) from another element.",
+                examples: [
+                    {
+                        sentence: "The dog barks vs The dogs bark",
+                        explanation: "Subject-verb agreement: the verb changes form (-s marker) to agree with the subject's number (singular vs plural)."
+                    },
+                    {
+                        sentence: "Spanish: 'La casa blanca' (the house white-FEM) vs 'El libro blanco' (the book white-MASC)",
+                        explanation: "Article-noun-adjective agreement in gender and number, where all elements must match the noun's features."
+                    }
+                ],
+                keyPoints: [
+                    "Subject-verb agreement: person and number",
+                    "Determiner-noun agreement: number, gender, case",
+                    "Adjective-noun agreement: varies by language",
+                    "Controller: element that determines agreement features",
+                    "Target: element that shows agreement",
+                    "Long-distance agreement possible in some languages",
+                    "Agreement errors reveal processing mechanisms"
+                ],
+                exercise: {
+                    question: "In 'She walks quickly', what shows agreement?",
+                    options: [
+                        "quickly",
+                        "walks (verb agrees with subject)",
+                        "She",
+                        "No agreement present"
+                    ],
+                    correct: 1,
+                    explanation: "'Walks' shows subject-verb agreement. The -s suffix marks third person singular, agreeing with the subject 'She'. The adverb 'quickly' doesn't show agreement."
+                }
+            },
+            {
+                id: 18,
+                name: "Scalar Implicature",
+                category: "pragmatics",
+                description: "An implicature arising from using a weaker term on a scale of informativeness, implying the stronger terms don't apply.",
+                examples: [
+                    {
+                        sentence: "'Some students passed' implicates not all passed.",
+                        explanation: "Using 'some' (weaker term) instead of 'all' (stronger term) on the <all, most, many, some> scale implicates that 'all' would be false or unknown."
+                    },
+                    {
+                        sentence: "'It's warm' implicates it's not hot.",
+                        explanation: "On the <hot, warm, cool, cold> scale, choosing 'warm' implicates the speaker wouldn't use the stronger term 'hot', suggesting it's not that warm."
+                    }
+                ],
+                keyPoints: [
+                    "Based on Horn scales: <all, most, some>, <always, often, sometimes>",
+                    "Generalized conversational implicature",
+                    "Follows from Grice's Maxim of Quantity",
+                    "Cancellable: 'Some, in fact all, students passed'",
+                    "Distinguishes logical meaning from pragmatic meaning",
+                    "Processing studies show cognitive reality"
+                ],
+                exercise: {
+                    question: "'Most students attended' most likely implicates:",
+                    options: [
+                        "All students attended",
+                        "Not all students attended",
+                        "No students attended",
+                        "Only one student attended"
+                    ],
+                    correct: 1,
+                    explanation: "'Most' is weaker than 'all' on the quantity scale. Using 'most' implicates the speaker wouldn't use 'all', suggesting not all students attended."
+                }
+            },
+            {
+                id: 19,
+                name: "Cliticization",
+                category: "morphology",
+                description: "A word that is phonologically dependent on a host word but syntactically behaves somewhat independently.",
+                examples: [
+                    {
+                        sentence: "'I'm', 'you're', 'she's' (contracted forms)",
+                        explanation: "The auxiliary verbs 'am', 'are', 'is' reduce to clitics that must attach to a host but retain some syntactic independence."
+                    },
+                    {
+                        sentence: "French: 'je t'aime' (I you-love = I love you)",
+                        explanation: "The object pronoun 't' (te) is a clitic that must attach to the verb but occupies its own syntactic position."
+                    }
+                ],
+                keyPoints: [
+                    "Phonologically bound but syntactically more independent than affixes",
+                    "Proclitics: attach to following word (French je, tu, il)",
+                    "Enclitics: attach to preceding word (English 's, 're, 've)",
+                    "Less selective about hosts than affixes",
+                    "Cross-linguistically common for pronouns and auxiliaries",
+                    "Intermediate between independent words and affixes"
+                ],
+                exercise: {
+                    question: "What makes 's' in 'John's book' a clitic rather than an affix?",
+                    options: [
+                        "It only attaches to proper nouns",
+                        "It can attach to entire phrases: 'the man I saw's book'",
+                        "It changes the word's meaning",
+                        "It's always stressed"
+                    ],
+                    correct: 1,
+                    explanation: "The possessive 's' is a phrasal clitic—it can attach to the end of entire noun phrases, not just individual words, showing syntactic independence unlike typical affixes."
+                }
+            },
+            {
+                id: 20,
+                name: "Wh-Movement",
+                category: "syntax",
+                description: "A syntactic operation moving wh-words (who, what, where, when, why, how) to the front of a clause.",
+                examples: [
+                    {
+                        sentence: "'What did you see ___?' (from 'You saw what')",
+                        explanation: "The wh-word 'what' moves from object position (after 'see') to the beginning of the clause, leaving a trace/gap."
+                    },
+                    {
+                        sentence: "'Who do you think ___ likes Mary?' (long-distance movement)",
+                        explanation: "The wh-word moves from the embedded clause through the matrix clause to sentence-initial position, showing successive-cyclic movement."
+                    }
+                ],
+                keyPoints: [
+                    "Moves wh-phrase to Spec-CP position",
+                    "Leaves trace/copy at original position",
+                    "Obeys island constraints (restrictions on movement)",
+                    "Successive-cyclic: moves through intermediate positions",
+                    "Cross-linguistic variation: some languages use in-situ wh",
+                    "Evidence for hierarchical structure and empty categories",
+                    "Interacts with subject-auxiliary inversion in English"
+                ],
+                exercise: {
+                    question: "Where does 'what' originate in 'What did she buy ___'?",
+                    options: [
+                        "Beginning of sentence",
+                        "After 'did'",
+                        "Object position after 'buy'",
+                        "After 'she'"
+                    ],
+                    correct: 2,
+                    explanation: "'What' originates as the object of 'buy' (she bought what) and moves to the front of the clause through wh-movement, leaving a gap in object position."
+                }
+            },
+            {
+                id: 21,
+                name: "Reduplication",
+                category: "morphology",
+                description: "A morphological process involving repetition of all or part of a word to create grammatical or semantic distinctions.",
+                examples: [
+                    {
+                        sentence: "Indonesian: 'orang' (person) → 'orang-orang' (people/plural)",
+                        explanation: "Full reduplication marks plurality, showing how repetition can function as a grammatical morpheme."
+                    },
+                    {
+                        sentence: "English informal: 'walkie-talkie', 'super-duper', 'teeny-weeny'",
+                        explanation: "Partial reduplication with vowel change creates emphatic or playful forms, though less grammaticalized than in many other languages."
+                    }
+                ],
+                keyPoints: [
+                    "Full reduplication: entire word/root copied",
+                    "Partial reduplication: only part copied (first syllable, CV pattern)",
+                    "Functions: pluralization, intensification, continuity, diminution",
+                    "Very common cross-linguistically",
+                    "Can interact with other morphological processes",
+                    "Template-based: follows language-specific patterns"
+                ],
+                exercise: {
+                    question: "What does reduplication typically NOT express?",
+                    options: [
+                        "Plurality",
+                        "Intensification",
+                        "Past tense (in most languages)",
+                        "Continuity/repetition"
+                    ],
+                    correct: 2,
+                    explanation: "Reduplication commonly expresses plurality, intensification, and continuity across languages, but rarely marks past tense. Tense is typically marked by affixes or auxiliary verbs."
+                }
+            },
+            {
+                id: 22,
+                name: "Topic and Focus",
+                category: "discourse",
+                description: "Information structure distinctions: topic (what the sentence is about) vs focus (new or emphasized information).",
+                examples: [
+                    {
+                        sentence: "A: 'What about the book?' B: 'The book, I haven't read.' (topic-fronting)",
+                        explanation: "'The book' is the topic (established referent under discussion), moved to sentence-initial position for prominence."
+                    },
+                    {
+                        sentence: "A: 'Who ate the cake?' B: 'JOHN ate the cake.' (focus on subject)",
+                        explanation: "'John' receives focus (new information answering the question), marked by stress and potentially different syntax."
+                    }
+                ],
+                keyPoints: [
+                    "Topic: what the sentence is about (given/old information)",
+                    "Focus: new, contrasted, or emphasized information",
+                    "Topic-prominent vs subject-prominent languages",
+                    "Marked by word order, particles, prosody, or morphology",
+                    "Focus types: informational, contrastive, corrective",
+                    "Interacts with definiteness and givenness",
+                    "Critical for discourse coherence"
+                ],
+                exercise: {
+                    question: "In 'As for Mary, she loves jazz', what is 'Mary'?",
+                    options: [
+                        "Focus (new information)",
+                        "Topic (what sentence is about)",
+                        "Neither topic nor focus",
+                        "Both topic and focus"
+                    ],
+                    correct: 1,
+                    explanation: "'Mary' is marked as the topic through the construction 'as for X', indicating she's the established entity the sentence provides information about."
+                }
+            },
+            {
+                id: 23,
+                name: "Argument Structure",
+                category: "syntax",
+                description: "The specification of how many and what types of noun phrases a predicate requires, and their semantic roles.",
+                examples: [
+                    {
+                        sentence: "'Sleep' (intransitive): John sleeps. *John sleeps Mary.",
+                        explanation: "'Sleep' requires only one argument (the sleeper/subject). Adding a direct object is ungrammatical because the verb's argument structure doesn't license it."
+                    },
+                    {
+                        sentence: "'Give' (ditransitive): John gave Mary a book. (Agent-Recipient-Theme)",
+                        explanation: "'Give' requires three arguments with specific semantic roles: who gives (agent), who receives (recipient), what is given (theme)."
+                    }
+                ],
+                keyPoints: [
+                    "Intransitive: one argument (sleep, arrive)",
+                    "Transitive: two arguments (eat, love)",
+                    "Ditransitive: three arguments (give, send)",
+                    "Semantic roles: Agent, Patient, Theme, Experiencer, Goal, etc.",
+                    "Theta roles assigned by predicates to arguments",
+                    "Alternations: causative, passive, dative shift",
+                    "Verbs select arguments with specific properties"
+                ],
+                exercise: {
+                    question: "What is the argument structure of 'put' in 'John put the book on the table'?",
+                    options: [
+                        "Intransitive (one argument)",
+                        "Transitive (two arguments)",
+                        "Ditransitive (three arguments required)",
+                        "Transitive with optional location"
+                    ],
+                    correct: 2,
+                    explanation: "'Put' obligatorily requires three arguments: agent (John), theme (the book), and location (on the table). *'John put the book' is ungrammatical without the location."
+                }
+            },
+            {
+                id: 24,
+                name: "Tense and Aspect",
+                category: "semantics",
+                description: "Tense locates events in time relative to speaking; aspect describes internal temporal structure of events.",
+                examples: [
+                    {
+                        sentence: "Tense: 'walked' (past), 'walk' (present), 'will walk' (future)",
+                        explanation: "Tense marks when the walking occurs relative to the moment of speaking—before, during, or after."
+                    },
+                    {
+                        sentence: "Aspect: 'I walked' (perfective) vs 'I was walking' (progressive/imperfective)",
+                        explanation: "Both past tense, but different aspects: perfective views the event as completed whole, progressive views internal ongoing structure."
+                    }
+                ],
+                keyPoints: [
+                    "Tense: past, present, future (relative to speech time)",
+                    "Absolute tense vs relative tense (prior to another event)",
+                    "Perfective aspect: event as complete whole",
+                    "Imperfective aspect: event's internal structure (ongoing, habitual)",
+                    "Progressive: ongoing activity at reference time",
+                    "Perfect: past event with current relevance",
+                    "Languages vary greatly in tense-aspect systems"
+                ],
+                exercise: {
+                    question: "What does aspect express in 'She had been writing'?",
+                    options: [
+                        "When the writing occurred",
+                        "The internal structure of the writing event (ongoing in past)",
+                        "Who performed the writing",
+                        "Where the writing took place"
+                    ],
+                    correct: 1,
+                    explanation: "The aspect (past perfect progressive) shows the writing was ongoing at a past reference point. It describes the event's internal temporal structure, not just when it occurred."
+                }
+            },
+            {
+                id: 25,
+                name: "Modality",
+                category: "semantics",
+                description: "Expression of possibility, necessity, ability, permission, or obligation rather than factuality.",
+                examples: [
+                    {
+                        sentence: "Epistemic: 'She must be home' (speaker's certainty about truth)",
+                        explanation: "Expresses the speaker's judgment about the likelihood or necessity of the proposition being true."
+                    },
+                    {
+                        sentence: "Deontic: 'You must leave now' (obligation/permission)",
+                        explanation: "Expresses obligation, permission, or prohibition—relates to actions and social rules rather than truth."
+                    }
+                ],
+                keyPoints: [
+                    "Epistemic modality: possibility, probability, certainty of propositions",
+                    "Deontic modality: obligation, permission, prohibition of actions",
+                    "Dynamic modality: ability, volition, disposition",
+                    "Modal verbs: must, may, can, should, ought",
+                    "Modal scope: what is within the range of the modal",
+                    "Possible worlds semantics: modals quantify over worlds",
+                    "Interaction with tense and aspect"
+                ],
+                exercise: {
+                    question: "What type of modality is 'can' in 'You can leave now'?",
+                    options: [
+                        "Epistemic (speaker's certainty)",
+                        "Deontic (permission granted)",
+                        "Neither epistemic nor deontic",
+                        "Both epistemic and deontic simultaneously"
+                    ],
+                    correct: 1,
+                    explanation: "This is deontic modality—granting permission for an action. Epistemic would be about possibility/certainty of a truth (e.g., 'She can be really stubborn')."
+                }
+            },
+            {
+                id: 26,
+                name: "Passive Voice",
+                category: "syntax",
+                description: "A grammatical construction where the object of an active sentence becomes the subject, and the original subject is demoted or omitted.",
+                examples: [
+                    {
+                        sentence: "Active: 'The dog bit the man.' → Passive: 'The man was bitten (by the dog).'",
+                        explanation: "The patient/theme 'the man' becomes subject, the agent 'the dog' is demoted to oblique (by-phrase) or omitted."
+                    },
+                    {
+                        sentence: "'Mistakes were made.' (agentless passive)",
+                        explanation: "The agent is omitted entirely, useful when unknown, obvious, or deliberately obscured—common in bureaucratic language."
+                    }
+                ],
+                keyPoints: [
+                    "Promotes object to subject position",
+                    "Demotes subject to oblique or omits it",
+                    "Requires past participle + auxiliary (be, get)",
+                    "Preserves truth conditions of active",
+                    "Functions: agent defocusing, patient topicalization",
+                    "Not all languages have passive constructions",
+                    "Some verbs resist passivization (unaccusatives)"
+                ],
+                exercise: {
+                    question: "What is the primary syntactic effect of passive?",
+                    options: [
+                        "Changes the verb's tense",
+                        "Promotes object to subject position",
+                        "Makes the sentence negative",
+                        "Adds a new argument"
+                    ],
+                    correct: 1,
+                    explanation: "Passive's core syntactic effect is promoting the object to subject position (and demoting the original subject), changing grammatical relations while preserving semantic roles."
+                }
+            },
+            {
+                id: 27,
+                name: "Definiteness",
+                category: "semantics",
+                description: "The distinction between referring to specific, identifiable entities (definite) versus non-specific ones (indefinite).",
+                examples: [
+                    {
+                        sentence: "'The dog' (definite) vs 'a dog' (indefinite)",
+                        explanation: "'The dog' refers to a specific, identifiable dog both speaker and hearer can identify. 'A dog' introduces a non-specific or new dog."
+                    },
+                    {
+                        sentence: "'I saw a movie. The movie was great.'",
+                        explanation: "First mention uses indefinite article (introducing new referent), second uses definite article (referring to established referent)."
+                    }
+                ],
+                keyPoints: [
+                    "Definite: identifiable to hearer (the, this, that, proper names)",
+                    "Indefinite: not identifiable or new (a, some)",
+                    "Definiteness hierarchy: pronouns > proper names > definite NPs > indefinite specific > non-specific",
+                    "Marked differently across languages (articles, affixes, word order)",
+                    "Interacts with specificity and givenness",
+                    "Uniqueness vs familiarity theories of definiteness"
+                ],
+                exercise: {
+                    question: "When is 'the' used appropriately?",
+                    options: [
+                        "Introducing any new entity",
+                        "When referent is identifiable to hearer",
+                        "Only with plural nouns",
+                        "Only with abstract concepts"
+                    ],
+                    correct: 1,
+                    explanation: "The definite article 'the' is used when the speaker assumes the hearer can identify the specific referent, either from context, previous mention, or shared knowledge."
+                }
+            },
+            {
+                id: 28,
+                name: "Quantification",
+                category: "semantics",
+                description: "Expressions that specify quantity or scope over sets of entities (all, some, every, no, most).",
+                examples: [
+                    {
+                        sentence: "'Every student read a book.' (scope ambiguity)",
+                        explanation: "Ambiguous: does each student read a different book (every > a), or is there one book all read (a > every)? Quantifier scope determines meaning."
+                    },
+                    {
+                        sentence: "'No student answered every question.'",
+                        explanation: "Two interpretations based on quantifier scope: (1) no student got all questions right, or (2) there's no student such that they answered all questions."
+                    }
+                ],
+                keyPoints: [
+                    "Universal quantifiers: all, every, each",
+                    "Existential quantifiers: some, a, several",
+                    "Negative quantifiers: no, none, neither",
+                    "Scope interactions create ambiguity",
+                    "Generalized quantifier theory: quantifiers as relations between sets",
+                    "Monotonicity: upward vs downward entailing contexts",
+                    "Distributes over sets of individuals"
+                ],
+                exercise: {
+                    question: "What makes 'Every student read a book' ambiguous?",
+                    options: [
+                        "Word order variation",
+                        "Quantifier scope interaction (every vs a)",
+                        "The meaning of 'student'",
+                        "Tense marking"
+                    ],
+                    correct: 1,
+                    explanation: "The ambiguity arises from quantifier scope: 'every student' can take wide scope (each student read some book) or 'a book' can take wide scope (there's a book every student read)."
+                }
+            },
+            {
+                id: 29,
+                name: "Ellipsis",
+                category: "syntax",
+                description: "Omission of linguistic material that is recoverable from context, leaving grammatical structure intact.",
+                examples: [
+                    {
+                        sentence: "'John likes coffee and Mary does too.' (VP ellipsis: Mary [likes coffee] too)",
+                        explanation: "The verb phrase 'likes coffee' is elided after 'does' but understood from the first clause. The structure remains, though unpronounced."
+                    },
+                    {
+                        sentence: "'Who left?' 'John.' (Sluicing: 'John [left]')",
+                        explanation: "The verb is elided in the response, but recoverable from the question. Context makes the full meaning clear."
+                    }
+                ],
+                keyPoints: [
+                    "VP-ellipsis: verb phrase deletion ('Mary will [VP] too')",
+                    "Sluicing: wh-word + ellipsis ('Someone left, but I don't know who [left]')",
+                    "Gapping: verb deletion in coordinate structures ('John ate fish and Mary [ate] pasta')",
+                    "Stripping: all but one constituent deleted ('Not John [left, but Mary left]')",
+                    "Requires linguistic antecedent for interpretation",
+                    "Shows that structure persists even when unpronounced"
+                ],
+                exercise: {
+                    question: "What type of ellipsis is in 'Sarah can dance but Tom can't'?",
+                    options: [
+                        "Gapping",
+                        "VP-ellipsis (can't [dance])",
+                        "Sluicing",
+                        "Stripping"
+                    ],
+                    correct: 1,
+                    explanation: "VP-ellipsis: the verb phrase 'dance' is elided after the auxiliary 'can't', recoverable from the first clause. This is the classic VP-ellipsis pattern."
+                }
+            },
+            {
+                id: 30,
+                name: "Binding Theory",
+                category: "syntax",
+                description: "Principles governing the relationship between pronouns, reflexives, and their antecedents in syntactic structure.",
+                examples: [
+                    {
+                        sentence: "'John hurt himself.' vs *'John hurt him.' (where 'him' = John)",
+                        explanation: "Reflexive 'himself' must be bound locally (same clause) by 'John'. Pronoun 'him' cannot refer to 'John' in this local domain."
+                    },
+                    {
+                        sentence: "'John thinks Mary likes him.' (him = John is OK)",
+                        explanation: "Pronoun 'him' can refer to 'John' because they're in different clauses (not local domain). Pronouns must be free locally but can be bound non-locally."
+                    }
+                ],
+                keyPoints: [
+                    "Principle A: Anaphors (reflexives) must be bound locally",
+                    "Principle B: Pronouns must be free locally",
+                    "Principle C: R-expressions must be free everywhere",
+                    "Binding: c-command + coindexation",
+                    "Local domain: typically the minimal clause containing anaphor/pronoun",
+                    "Evidence for abstract syntactic structure",
+                    "Cross-linguistic variation in binding domains"
+                ],
+                exercise: {
+                    question: "Why is 'John likes himself' grammatical but 'Himself likes John' is not?",
+                    options: [
+                        "Word order preference",
+                        "Reflexive must be c-commanded by and bound to antecedent",
+                        "Reflexives can't be subjects",
+                        "Tense agreement"
+                    ],
+                    correct: 1,
+                    explanation: "Binding Theory requires the reflexive 'himself' to be c-commanded by its antecedent 'John'. In subject position, 'himself' can't be c-commanded by a following antecedent."
+                }
+            },
+            {
+                id: 31,
+                name: "Apposition",
+                category: "syntax",
+                description: "Two adjacent noun phrases that refer to the same entity, where the second provides additional information about the first.",
+                examples: [
+                    {
+                        sentence: "My friend Sarah arrived yesterday.",
+                        explanation: "Restrictive apposition: 'Sarah' identifies which friend. No commas are used, and the appositive is necessary to identify the referent."
+                    },
+                    {
+                        sentence: "Barack Obama, the 44th president, gave a speech.",
+                        explanation: "Non-restrictive apposition: 'the 44th president' adds extra information about an already-identified referent (Barack Obama). Commas set it off as supplementary."
+                    },
+                    {
+                        sentence: "The poet Shelley wrote 'Ozymandias'.",
+                        explanation: "Restrictive apposition specifying which poet. Without 'Shelley', we wouldn't know which poet is meant."
+                    }
+                ],
+                keyPoints: [
+                    "Two co-referential noun phrases in sequence",
+                    "Restrictive apposition: identifies/restricts the referent (no commas)",
+                    "Non-restrictive apposition: adds information (set off by commas)",
+                    "Both elements have the same referent in the world",
+                    "Second element typically provides identification, description, or elaboration",
+                    "Can involve proper names, titles, definitions, or exemplifications",
+                    "Appositives can be moved or deleted in non-restrictive cases"
+                ],
+                exercise: {
+                    question: "In 'My sister, a doctor, works at the hospital', what type of apposition is used?",
+                    options: [
+                        "Restrictive (identifies which sister)",
+                        "Non-restrictive (adds extra information)",
+                        "Neither type of apposition",
+                        "Both restrictive and non-restrictive"
+                    ],
+                    correct: 1,
+                    explanation: "Non-restrictive apposition, marked by commas. 'A doctor' adds supplementary information about an already-identified referent ('my sister'). The appositive could be removed without changing who is being discussed."
+                }
+            },
+            {
+                id: 32,
+                name: "Thematic Roles",
+                category: "syntax",
+                description: "Semantic roles that noun phrases play with respect to the action or state described by a verb, such as agent, patient, theme, instrument, and goal.",
+                examples: [
+                    {
+                        sentence: "Sarah kicked the ball.",
+                        explanation: "Sarah is the AGENT (doer of the action), and the ball is the PATIENT (undergoer of the action). These roles are independent of grammatical subject/object."
+                    },
+                    {
+                        sentence: "The key opened the door.",
+                        explanation: "The key is the INSTRUMENT (means by which the action occurs), and the door is the PATIENT (entity affected). Though 'key' is the subject, it's not an agent."
+                    },
+                    {
+                        sentence: "John sent a letter to Mary.",
+                        explanation: "John is AGENT, 'a letter' is THEME (entity moved), and Mary is GOAL (endpoint). Multiple thematic roles can occur in one sentence."
+                    }
+                ],
+                keyPoints: [
+                    "Common roles: Agent, Patient, Theme, Experiencer, Instrument, Goal, Source, Location",
+                    "Theta roles explain relationship between syntax and semantics",
+                    "Each argument receives exactly one theta role from the verb",
+                    "Different verbs assign different theta role configurations",
+                    "Cross-linguistically universal categories",
+                    "First introduced by Gruber and Fillmore in the 1960s"
+                ],
+                exercise: {
+                    question: "In 'The storm destroyed the village', what thematic roles do the noun phrases have?",
+                    options: [
+                        "The storm = INSTRUMENT, the village = PATIENT",
+                        "The storm = AGENT, the village = THEME",
+                        "The storm = EXPERIENCER, the village = GOAL",
+                        "The storm = SOURCE, the village = LOCATION"
+                    ],
+                    correct: 0,
+                    explanation: "The storm is the INSTRUMENT (means of destruction, lacking volition/intention), and the village is the PATIENT (entity undergoing change). Though storms can be metaphorically treated as agents, linguistically they lack volition, making INSTRUMENT more precise."
+                }
+            },
+            {
+                id: 33,
+                name: "Scope",
+                category: "semantics",
+                description: "The semantic domain over which a logical operator has effect. Scope ambiguity occurs when different interpretations arise from different orderings of multiple operators.",
+                examples: [
+                    {
+                        sentence: "Every student read some book.",
+                        explanation: "Ambiguous: (1) Each student read a potentially different book (every > some), or (2) One specific book that all students read (some > every). Different scope orderings create different meanings."
+                    },
+                    {
+                        sentence: "John didn't see many movies.",
+                        explanation: "Either 'the number of movies John saw was not large' (negation > many) or 'there are many movies John didn't see' (many > negation)."
+                    }
+                ],
+                keyPoints: [
+                    "Determines meaning of sentences with multiple quantifiers or operators",
+                    "Surface scope: operators take scope in their appearance order",
+                    "Inverse scope: later operator takes scope over earlier one",
+                    "Scope ambiguities have different truth conditions",
+                    "C-command often determines possible scope relations",
+                    "Languages vary in scope ambiguity freedom"
+                ],
+                exercise: {
+                    question: "'A doctor examined every patient' has two interpretations. Which represents inverse scope?",
+                    options: [
+                        "Each patient was examined by a potentially different doctor",
+                        "There was one doctor who examined all the patients",
+                        "Some doctors examined some patients",
+                        "Every patient examined a doctor"
+                    ],
+                    correct: 1,
+                    explanation: "Surface scope (A) has 'a doctor' over 'every patient' (different doctors possible). Inverse scope (B) has 'every patient' taking scope over 'a doctor', forcing one single doctor for all patients. This is 'inverse' because the syntactically later quantifier takes semantic scope over the earlier one."
+                }
+            },
+            {
+                id: 34,
+                name: "Evidentiality",
+                category: "semantics",
+                description: "A grammatical category indicating the source or nature of evidence for a statement—whether directly witnessed, reported, inferred, or assumed.",
+                examples: [
+                    {
+                        sentence: "Turkish: 'Ahmet geldi' (I saw Ahmet come) vs 'Ahmet gelmiş' (I heard/inferred Ahmet came)",
+                        explanation: "Turkish grammatically marks whether the speaker has direct or indirect evidence. Different verb forms encode evidential distinctions obligatorily."
+                    },
+                    {
+                        sentence: "English: 'apparently', 'allegedly', 'reportedly', 'I saw that...'",
+                        explanation: "English uses lexical evidentials rather than grammatical marking. These words indicate the source of information without being obligatory."
+                    }
+                ],
+                keyPoints: [
+                    "Types: direct/visual, indirect/inferential, quotative/reportative, assumptive",
+                    "Many languages grammatically encode evidentiality (Quechua, Turkish, Korean)",
+                    "English primarily uses lexical evidentials, not grammatical",
+                    "Indicates source of knowledge, not necessarily truth",
+                    "Some languages make evidential marking obligatory",
+                    "Distinct from epistemic modality (certainty) though they interact"
+                ],
+                exercise: {
+                    question: "Which English expression functions as an evidential marker?",
+                    options: [
+                        "definitely",
+                        "reportedly",
+                        "fortunately",
+                        "quickly"
+                    ],
+                    correct: 1,
+                    explanation: "'Reportedly' is an evidential marker indicating quotative/reportative evidence (from a report or hearsay). 'Definitely' expresses epistemic modality (certainty), 'fortunately' is evaluative, and 'quickly' is a manner adverb. Evidentials mark the source of information."
+                }
+            },
+            {
+                id: 35,
+                name: "Case Marking",
+                category: "morphology",
+                description: "A grammatical category marking the syntactic and semantic function of noun phrases, typically through inflectional affixes indicating subject, object, possessive, etc.",
+                examples: [
+                    {
+                        sentence: "Latin: 'Puella puerum amat' (The girl-NOM loves the boy-ACC)",
+                        explanation: "Case endings show grammatical relations: -a marks nominative (subject), -um marks accusative (object). Word order can be flexible because case shows function."
+                    },
+                    {
+                        sentence: "English pronouns: 'She saw him' vs 'He saw her'",
+                        explanation: "English has lost most case marking except on pronouns: she/her, he/him, I/me. Position alone determines function for nouns."
+                    }
+                ],
+                keyPoints: [
+                    "Common cases: nominative (subject), accusative (object), genitive (possessive), dative (indirect object)",
+                    "English largely lost case except on pronouns",
+                    "Rich case systems allow flexible word order",
+                    "Structural case (assigned by position) vs inherent case (lexically determined)",
+                    "Ergative-absolutive systems mark subjects differently than nominative-accusative",
+                    "Central to Government and Binding theory"
+                ],
+                exercise: {
+                    question: "In 'The teacher gave the students their books', which case would 'the students' receive in a language with explicit case?",
+                    options: [
+                        "Nominative",
+                        "Accusative",
+                        "Dative",
+                        "Genitive"
+                    ],
+                    correct: 2,
+                    explanation: "'The students' functions as the indirect object (recipient), which receives dative case in languages like German or Latin. Nominative marks subjects, accusative marks direct objects, and genitive marks possession. English uses word order instead of case morphology."
+                }
+            },
+            {
+                id: 36,
+                name: "Gricean Maxims",
+                category: "pragmatics",
+                description: "Four conversational principles (Quantity, Quality, Relation, Manner) that constitute the Cooperative Principle, explaining how speakers achieve effective communication.",
+                examples: [
+                    {
+                        sentence: "A: 'Where does John live?' B: 'Somewhere in California' (violates Quantity)",
+                        explanation: "The answer provides less information than required, violating the maxim to be appropriately informative. This creates an implicature that the speaker doesn't know more specifically."
+                    },
+                    {
+                        sentence: "'Oh, great weather!' (said sarcastically during a storm)",
+                        explanation: "Deliberately flouting the Quality maxim (be truthful) to create ironic meaning. The literal falsity signals non-literal interpretation."
+                    }
+                ],
+                keyPoints: [
+                    "Quantity: Be as informative as required, not more or less",
+                    "Quality: Don't say what you believe false or lack evidence for",
+                    "Relation: Be relevant to the current exchange",
+                    "Manner: Be clear, avoid obscurity/ambiguity, be brief and orderly",
+                    "Flouting maxims deliberately creates conversational implicatures",
+                    "Culturally variable, not universal"
+                ],
+                exercise: {
+                    question: "'I'm not saying John is a liar, but I wouldn't trust him with the truth.' This primarily flouts which maxim?",
+                    options: [
+                        "Quantity",
+                        "Quality",
+                        "Relation",
+                        "Manner"
+                    ],
+                    correct: 1,
+                    explanation: "This flouts the Quality maxim by saying something insincere (claiming not to call John a liar while essentially doing so). This creates an implicature of dishonesty while maintaining plausible deniability. The speaker is being deliberately indirect about the accusation."
+                }
+            },
+            {
+                id: 37,
+                name: "Phonotactics",
+                category: "phonology",
+                description: "Rules and constraints governing permissible sequences and combinations of phonemes in a language, determining possible sound patterns in syllables and words.",
+                examples: [
+                    {
+                        sentence: "English prohibits word-initial /ŋ/: *'ngap' is impossible",
+                        explanation: "The 'ng' sound can occur at the end of words ('sing') but never at the beginning in English, though other languages like Vietnamese allow it initially."
+                    },
+                    {
+                        sentence: "Japanese: 'strike' → 'sutoraiku' (adds vowels)",
+                        explanation: "Japanese doesn't permit consonant clusters, so loanwords are adapted by inserting vowels to match Japanese phonotactic constraints."
+                    }
+                ],
+                keyPoints: [
+                    "Constraints are highly language-specific",
+                    "Govern syllable structure: onset, nucleus, coda possibilities",
+                    "English permits complex consonant clusters; Japanese permits almost none",
+                    "Phonotactic violations mark words as foreign or unpronounceable",
+                    "Native speakers unconsciously internalize these rules",
+                    "Loanwords adapted to fit phonotactic constraints"
+                ],
+                exercise: {
+                    question: "Which potential English word violates English phonotactics?",
+                    options: [
+                        "blick",
+                        "tlack",
+                        "splink",
+                        "flonk"
+                    ],
+                    correct: 1,
+                    explanation: "'Tlack' violates English phonotactics because /tl-/ is not permissible as a word-initial cluster in English, though the sounds exist individually. The other words follow English phonotactic rules with acceptable onset clusters (/bl-/, /spl-/, /fl-/). Some languages like Nahuatl do allow /tl-/ initially."
+                }
+            },
+            {
+                id: 38,
+                name: "Information Structure",
+                category: "discourse",
+                description: "How information is organized in sentences based on discourse status, including given/new information and topic/comment distinctions.",
+                examples: [
+                    {
+                        sentence: "As for vegetables, I like carrots.",
+                        explanation: "Topic-Comment structure: 'vegetables' is the topic (what's being talked about), 'I like carrots' is the comment (what's said about it)."
+                    },
+                    {
+                        sentence: "I bought a car. The car was expensive.",
+                        explanation: "Given-New: 'car' is given in the second sentence (already introduced), 'expensive' is new information."
+                    },
+                    {
+                        sentence: "MARY saw John (not someone else) vs Mary saw JOHN (not someone else)",
+                        explanation: "Focus (marked by stress) highlights the contrastive or most important element, changing what's being emphasized."
+                    }
+                ],
+                keyPoints: [
+                    "Topic: what the sentence is about; Comment: what's said about it",
+                    "Given information: already in discourse; New: newly introduced",
+                    "Focus: highlights important or contrastive element",
+                    "Marked through word order, intonation, particles, or morphology",
+                    "Crucial for discourse coherence and flow",
+                    "Languages use different strategies (Japanese: 'wa' particle, English: intonation)"
+                ],
+                exercise: {
+                    question: "In 'What did Mary buy?' 'Mary bought a CAR,' what is the focus of the answer?",
+                    options: [
+                        "Mary",
+                        "bought",
+                        "a car",
+                        "The entire sentence"
+                    ],
+                    correct: 2,
+                    explanation: "'A car' is the focus because it provides the new information requested by the question. The question presupposes Mary bought something; 'a car' answers what. 'Mary' and 'bought' are given/presupposed. Focus identifies the informative part that answers the question under discussion."
+                }
+            },
+            {
+                id: 39,
+                name: "Coarticulation",
+                category: "phonology",
+                description: "The phenomenon where articulation of one speech sound is influenced by neighboring sounds, causing sounds to overlap as articulators anticipate or carry over features.",
+                examples: [
+                    {
+                        sentence: "In 'cool', the /k/ is produced with lip rounding",
+                        explanation: "Anticipatory coarticulation: the /k/ anticipates the rounded vowel /u/ that follows, so speakers round their lips early during the /k/ production."
+                    },
+                    {
+                        sentence: "In 'can', the vowel /æ/ becomes nasalized",
+                        explanation: "Anticipatory coarticulation before the nasal /n/. The velum lowers early, causing air to flow through the nose during the vowel."
+                    }
+                ],
+                keyPoints: [
+                    "Two types: anticipatory (regressive) and perseverative (progressive)",
+                    "Anticipatory: planning ahead for upcoming articulatory gestures",
+                    "Perseverative: features continuing from previous sounds",
+                    "Makes speech production more efficient through gesture overlap",
+                    "Universal but varies in degree across languages",
+                    "Can lead to phonologization (systematic sound changes)",
+                    "Shows speech is continuous flow, not discrete segments"
+                ],
+                exercise: {
+                    question: "In 'inconceivable', why might /n/ in 'in-' be pronounced as [ŋ]?",
+                    options: [
+                        "It's a spelling pronunciation",
+                        "Coarticulation with the following velar /k/",
+                        "It's a regional dialect feature",
+                        "It's an example of vowel harmony"
+                    ],
+                    correct: 1,
+                    explanation: "Anticipatory coarticulation (place assimilation): the alveolar nasal /n/ becomes velar [ŋ] anticipating the velar stop /k/. It's more efficient to articulate both at the same place. This nasal place assimilation is common cross-linguistically and not dialect-specific."
+                }
+            },
+            {
+                id: 40,
+                name: "Negation",
+                category: "semantics",
+                description: "The grammatical operation reversing the truth value of a proposition, involving scope, negative polarity items, and interaction with other operators.",
+                examples: [
+                    {
+                        sentence: "'All students didn't leave' - ambiguous",
+                        explanation: "Scope ambiguity: 'No students left' (negation has wide scope over 'all') or 'Not all students left' (negation has narrow scope). Different scope orderings yield different meanings."
+                    },
+                    {
+                        sentence: "'I haven't seen anyone' (anyone requires negation)",
+                        explanation: "Negative polarity item 'anyone' requires a negative context. *'I saw anyone' is ungrammatical. These items are licensed by negation or downward-entailing contexts."
+                    }
+                ],
+                keyPoints: [
+                    "Expressed through adverbs (not), affixes (un-, in-), or negative verbs",
+                    "Scope of negation determines what is being negated",
+                    "Negative polarity items (any, ever, yet) require negative contexts",
+                    "Some languages use double negation for intensification (Slavic)",
+                    "Neg-raising: 'I don't think it will rain' → 'I think it will not rain'",
+                    "Can be constituent-level or sentential"
+                ],
+                exercise: {
+                    question: "In 'I don't think Mary will come', what phenomenon interprets this as 'I think Mary won't come'?",
+                    options: [
+                        "Negative concord",
+                        "Neg-raising",
+                        "Negative polarity",
+                        "Double negation"
+                    ],
+                    correct: 1,
+                    explanation: "Neg-raising: negation in the higher clause (main clause) is interpreted in the lower clause (embedded clause). The sentence syntactically negates 'think' but semantically negates 'come'. This occurs with predicates like 'think', 'believe', 'want', 'seem'."
+                }
+            },
+            {
+                id: 41,
+                name: "Syllable Structure",
+                category: "phonology",
+                description: "The internal organization of syllables consisting of onset (initial consonants), nucleus (vowel), and coda (final consonants), with nucleus and coda forming the rhyme.",
+                examples: [
+                    {
+                        sentence: "'me' /mi/ (CV structure)",
+                        explanation: "Simple syllable with onset /m/ and nucleus /i/, no coda. CV is the most universal syllable type across languages."
+                    },
+                    {
+                        sentence: "'plants' /plænts/ (CCVCC structure)",
+                        explanation: "Complex syllable: onset /pl-/, nucleus /æ/, coda /-nts/. English permits complex syllable structures unlike many languages."
+                    }
+                ],
+                keyPoints: [
+                    "Parts: onset (C), nucleus (V), coda (C); nucleus + coda = rhyme",
+                    "Nearly all languages allow CV syllables",
+                    "English permits complex structures; Japanese prefers simple CV",
+                    "Sonority Sequencing Principle: sonority rises toward nucleus, falls toward margins",
+                    "Relevant for stress assignment, meter in poetry, phonological processes",
+                    "Understanding syllable structure explains epenthesis and deletion"
+                ],
+                exercise: {
+                    question: "In 'spring' /sprɪŋ/, which part represents the rhyme?",
+                    options: [
+                        "/spr/",
+                        "/ɪŋ/",
+                        "/pr/",
+                        "/sp/"
+                    ],
+                    correct: 1,
+                    explanation: "The rhyme consists of nucleus + coda together. In 'spring', /ɪ/ is the nucleus (vowel) and /ŋ/ is the coda, so /ɪŋ/ forms the rhyme. The onset is /spr/. Words rhyme when they share the same rhyme: 'spring', 'ring', 'thing' all share /ɪŋ/."
+                }
+            },
+            {
+                id: 42,
+                name: "Relative Clauses",
+                category: "syntax",
+                description: "Subordinate clauses modifying a noun, providing additional information. Can be restrictive (essential to meaning) or non-restrictive (supplementary information).",
+                examples: [
+                    {
+                        sentence: "Students who study hard succeed. (restrictive)",
+                        explanation: "Identifies which students succeed. The relative clause is essential—removing it changes the meaning. No commas are used."
+                    },
+                    {
+                        sentence: "My sister, who lives in Paris, is visiting. (non-restrictive)",
+                        explanation: "Adds extra information about an already-identified person. The clause could be removed without changing who is visiting. Set off by commas."
+                    }
+                ],
+                keyPoints: [
+                    "Restrictive: identifies/limits the referent (no commas)",
+                    "Non-restrictive: adds supplementary information (commas)",
+                    "English uses: who (people), which (things), that (both), whose (possessive)",
+                    "Subject relatives easier to process than object relatives",
+                    "Some languages use prenominal relatives (Chinese, Japanese)",
+                    "Noun Phrase Accessibility Hierarchy predicts relativization possibilities"
+                ],
+                exercise: {
+                    question: "Which sentence contains a non-restrictive relative clause?",
+                    options: [
+                        "The students who failed must retake the exam",
+                        "My car, which is red, needs repairs",
+                        "I need a phone that has a good camera",
+                        "People who live in glass houses shouldn't throw stones"
+                    ],
+                    correct: 1,
+                    explanation: "Sentence B has a non-restrictive relative clause ('which is red') providing additional, non-essential information. The commas signal it can be removed without changing core meaning. The others have restrictive clauses essential to identifying the referent."
+                }
+            },
+            {
+                id: 43,
+                name: "Head-Directionality",
+                category: "syntax",
+                description: "A parameter classifying languages by whether heads (central phrase elements) precede complements (head-initial) or follow them (head-final).",
+                examples: [
+                    {
+                        sentence: "English (head-initial): 'eat apples', 'in Paris'",
+                        explanation: "Heads come first: verb before object, preposition before noun. English is predominantly head-initial across phrase types."
+                    },
+                    {
+                        sentence: "Japanese (head-final): 'ringo-o taberu' (apples eat), 'Tokyo-de' (Tokyo-in)",
+                        explanation: "Heads come last: object before verb, noun before postposition. Japanese is consistently head-final."
+                    }
+                ],
+                keyPoints: [
+                    "Head-initial (VO): head before complements; head-final (OV): head after",
+                    "Correlates across phrase types: VO languages have prepositions, SVO order",
+                    "OV languages have postpositions, SOV order, prenominal relatives",
+                    "English is predominantly head-initial; Japanese/Korean are head-final",
+                    "Few purely one type; most show mixed patterns",
+                    "Fundamental parameter in Principles and Parameters framework"
+                ],
+                exercise: {
+                    question: "If a language has verbs after objects, relatives before nouns, and postpositions, what is its head-directionality?",
+                    options: [
+                        "Head-initial",
+                        "Head-final",
+                        "Mixed-headedness",
+                        "Non-configurational"
+                    ],
+                    correct: 1,
+                    explanation: "Head-final: objects precede verbs (complement before head), relatives precede nouns (modifier before head), postpositions follow nouns (noun precedes postposition head). Languages like Japanese, Korean, and Turkish show this consistent head-final pattern."
+                }
+            },
+            {
+                id: 44,
+                name: "Word Stress",
+                category: "phonology",
+                description: "Relative prominence given to syllables through increased loudness, length, pitch, and/or vowel quality. Can be lexically determined or predictable by rule.",
+                examples: [
+                    {
+                        sentence: "'PREsent' (noun) vs 'preSENT' (verb)",
+                        explanation: "Stress placement distinguishes meaning and grammatical category in English minimal pairs. Many two-syllable noun-verb pairs follow this pattern."
+                    },
+                    {
+                        sentence: "'PHOtograph', 'phoTOGraphy', 'photoGRAPHic'",
+                        explanation: "Stress shifts based on suffixation, showing morphologically-conditioned stress patterns in English."
+                    }
+                ],
+                keyPoints: [
+                    "Realized through loudness, duration, pitch, vowel quality",
+                    "Lexical stress (unpredictable) vs predictable stress (rule-governed)",
+                    "English has complex lexical stress; Czech has fixed initial stress",
+                    "Some languages use pitch accent instead (Japanese)",
+                    "Can be phonemic (distinguish words) or non-phonemic",
+                    "Crucial for proper pronunciation and meaning"
+                ],
+                exercise: {
+                    question: "What distinguishes the noun 'REcord' from the verb 'reCORD'?",
+                    options: [
+                        "Vowel quality only",
+                        "Stress placement",
+                        "Final consonant voicing",
+                        "Number of syllables"
+                    ],
+                    correct: 1,
+                    explanation: "Stress placement distinguishes these forms: noun has initial stress (REcord), verb has final stress (reCORD). This pattern occurs with many noun-verb pairs: PERmit/perMIT, CONtest/conTEST, demonstrating that stress can be phonemic (meaning-distinctive) in English."
+                }
+            },
+            {
+                id: 45,
+                name: "Linguistic Politeness",
+                category: "pragmatics",
+                description: "Strategies speakers use to maintain social harmony and show respect for face (public self-image), including positive politeness (solidarity) and negative politeness (respecting autonomy).",
+                examples: [
+                    {
+                        sentence: "'Could you possibly help me?' (negative politeness)",
+                        explanation: "Indirect, hedged request minimizing imposition. Respects the hearer's negative face (desire for autonomy and freedom from imposition)."
+                    },
+                    {
+                        sentence: "'Let's grab lunch together!' (positive politeness)",
+                        explanation: "Emphasizes solidarity and friendliness, respecting the hearer's positive face (desire to be liked and approved of)."
+                    }
+                ],
+                keyPoints: [
+                    "Brown & Levinson's theory: positive face (desire to be liked) vs negative face (desire for autonomy)",
+                    "Negative politeness: minimize imposition through indirectness, hedging",
+                    "Positive politeness: emphasize solidarity, common ground",
+                    "Face-threatening acts require politeness strategies",
+                    "Cultures vary in politeness norms and preferences",
+                    "Some languages have grammatical honorific systems (Japanese, Korean)"
+                ],
+                exercise: {
+                    question: "'I hate to bother you, but if you have a moment, would you mind possibly helping?' This exemplifies which strategy?",
+                    options: [
+                        "Positive politeness",
+                        "Negative politeness",
+                        "Bald on-record",
+                        "Off-record hinting"
+                    ],
+                    correct: 1,
+                    explanation: "Negative politeness with multiple mitigation strategies: apologizing ('I hate to bother you'), acknowledging constraints ('if you have a moment'), modal questions ('would you mind'), and hedging ('possibly'). This respects the hearer's negative face by minimizing the imposition."
+                }
+            },
+            {
+                id: 46,
+                name: "Grammatical Voice",
+                category: "syntax",
+                description: "A category describing the relationship between the verb's action and participants. Includes active, passive, middle, and antipassive voice constructions.",
+                examples: [
+                    {
+                        sentence: "Active: 'The cat chased the mouse' vs Passive: 'The mouse was chased by the cat'",
+                        explanation: "Active has agent as subject; passive has patient as subject with agent demoted to oblique or omitted entirely."
+                    },
+                    {
+                        sentence: "Antipassive (Mayan languages): demotes or deletes the object",
+                        explanation: "In ergative languages, antipassive allows the agent to appear in absolutive case by demoting the patient, mirror image of passive."
+                    }
+                ],
+                keyPoints: [
+                    "Active voice: subject is agent/doer",
+                    "Passive voice: subject is patient/undergoer; agent demoted or optional",
+                    "Middle voice (Greek, Sanskrit): subject both agent and patient",
+                    "Antipassive (ergative languages): demotes object, promotes agent",
+                    "Affects syntax (word order, case) and semantics (participant roles)",
+                    "English distinguishes active/passive; some languages have richer systems"
+                ],
+                exercise: {
+                    question: "In ergative languages, what does antipassive voice do?",
+                    options: [
+                        "Promotes the object to subject position",
+                        "Deletes or demotes the object",
+                        "Makes intransitive verbs transitive",
+                        "Eliminates the subject"
+                    ],
+                    correct: 1,
+                    explanation: "Antipassive deletes or demotes the object and promotes the agent to intransitive subject status. This is the mirror of passive (which demotes agent, promotes patient). Common in Mayan, Inuit, and Australian Aboriginal languages with ergative-absolutive case systems."
+                }
+            }
+        ];
+
+        let currentFilter = 'all';
+        let searchTerm = '';
+        let learnedPhenomena = new Set(JSON.parse(localStorage.getItem('learnedPhenomena') || '[]'));
+
+        function renderPhenomena() {
+            const grid = document.getElementById('phenomenaGrid');
+            let filtered = languagePhenomena;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+
+            if (searchTerm) {
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    p.description.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+
+            grid.innerHTML = filtered.map(phenomenon => `
+                <div class="phenomenon-card" onclick="showDetail(${phenomenon.id})">
+                    <span class="category-badge category-${phenomenon.category}">${phenomenon.category}</span>
+                    <h3 class="phenomenon-title">${phenomenon.name}</h3>
+                    <p class="phenomenon-description">${phenomenon.description}</p>
+                    <div>
+                        ${phenomenon.examples.slice(0, 2).map(ex => `
+                            <span class="example-tag">${ex.sentence.substring(0, 30)}...</span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('totalPhenomena').textContent = languagePhenomena.length;
+            document.getElementById('categoriesCount').textContent = new Set(languagePhenomena.map(p => p.category)).size;
+            document.getElementById('learnedCount').textContent = learnedPhenomena.size;
+        }
+
+        function showDetail(id) {
+            const phenomenon = languagePhenomena.find(p => p.id === id);
+            const modal = document.getElementById('modal');
+            const modalCategory = document.getElementById('modalCategory');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            modalCategory.className = `category-badge category-${phenomenon.category}`;
+            modalCategory.textContent = phenomenon.category;
+            modalTitle.textContent = phenomenon.name;
+
+            modalBody.innerHTML = `
+                <div class="section">
+                    <p style="font-size: 1.1em; line-height: 1.8;">${phenomenon.description}</p>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">📝 Key Concepts</h3>
+                    <div class="key-points">
+                        <ul>
+                            ${phenomenon.keyPoints.map(point => `<li>${point}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">💡 Examples</h3>
+                    ${phenomenon.examples.map(example => `
+                        <div class="example-box">
+                            <div class="example-sentence">"${example.sentence}"</div>
+                            <div class="example-explanation">${example.explanation}</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">🎯 Test Your Understanding</h3>
+                    <div class="interactive-exercise">
+                        <div class="exercise-question">${phenomenon.exercise.question}</div>
+                        <div class="exercise-options" id="options-${id}">
+                            ${phenomenon.exercise.options.map((option, index) => `
+                                <button class="option-btn" onclick="checkAnswer(${id}, ${index}, event)">
+                                    ${option}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="feedback-${id}"></div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            learnedPhenomena.add(id);
+            localStorage.setItem('learnedPhenomena', JSON.stringify([...learnedPhenomena]));
+            updateStats();
+        }
+
+        function checkAnswer(phenomenonId, selectedIndex, event) {
+            const phenomenon = languagePhenomena.find(p => p.id === phenomenonId);
+            const correct = selectedIndex === phenomenon.exercise.correct;
+            const feedbackDiv = document.getElementById(`feedback-${phenomenonId}`);
+            const optionsDiv = document.getElementById(`options-${phenomenonId}`);
+
+            // Disable all buttons
+            optionsDiv.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+
+            // Mark the selected button
+            event.target.classList.add(correct ? 'correct' : 'incorrect');
+
+            // Also mark the correct answer if user was wrong
+            if (!correct) {
+                optionsDiv.querySelectorAll('.option-btn')[phenomenon.exercise.correct].classList.add('correct');
+            }
+
+            feedbackDiv.className = `feedback ${correct ? 'correct' : 'incorrect'}`;
+            feedbackDiv.textContent = correct ? '✓ Correct! ' : '✗ Incorrect. ';
+            feedbackDiv.textContent += phenomenon.exercise.explanation;
+        }
+
+        document.getElementById('closeBtn').onclick = () => {
+            document.getElementById('modal').classList.remove('active');
+        };
+
+        document.getElementById('modal').onclick = (e) => {
+            if (e.target.id === 'modal') {
+                document.getElementById('modal').classList.remove('active');
+            }
+        };
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.category;
+                renderPhenomena();
+            };
+        });
+
+        document.getElementById('searchInput').oninput = (e) => {
+            searchTerm = e.target.value;
+            renderPhenomena();
+        };
+
+        renderPhenomena();
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Types Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Database Types Learning Hub</h1>
+        <p>Master the essential database types and design your own schemas with interactive tools</p>
+    </header>
+
+    <nav class="main-nav">
+        <button class="nav-btn active" data-section="overview">Overview</button>
+        <button class="nav-btn" data-section="relational">Relational DB</button>
+        <button class="nav-btn" data-section="document">Document DB</button>
+        <button class="nav-btn" data-section="keyvalue">Key-Value DB</button>
+        <button class="nav-btn" data-section="graph">Graph DB</button>
+        <button class="nav-btn" data-section="designer">Schema Designer</button>
+        <button class="nav-btn" data-section="compare">Compare</button>
+    </nav>
+
+    <main>
+        <!-- Overview Section -->
+        <section id="overview" class="content-section active">
+            <h2>Database Types Overview</h2>
+            <div class="db-grid">
+                <div class="db-card" data-type="relational">
+                    <div class="card-icon">📊</div>
+                    <h3>Relational (SQL)</h3>
+                    <p>Structured data in tables with relationships</p>
+                    <div class="card-examples">Examples: MySQL, PostgreSQL, Oracle</div>
+                    <button class="learn-more" data-target="relational">Learn More</button>
+                </div>
+
+                <div class="db-card" data-type="document">
+                    <div class="card-icon">📄</div>
+                    <h3>Document Store</h3>
+                    <p>JSON-like documents with flexible schemas</p>
+                    <div class="card-examples">Examples: MongoDB, CouchDB</div>
+                    <button class="learn-more" data-target="document">Learn More</button>
+                </div>
+
+                <div class="db-card" data-type="keyvalue">
+                    <div class="card-icon">🔑</div>
+                    <h3>Key-Value Store</h3>
+                    <p>Simple key-value pairs for fast lookups</p>
+                    <div class="card-examples">Examples: Redis, DynamoDB</div>
+                    <button class="learn-more" data-target="keyvalue">Learn More</button>
+                </div>
+
+                <div class="db-card" data-type="graph">
+                    <div class="card-icon">🕸️</div>
+                    <h3>Graph Database</h3>
+                    <p>Nodes and relationships for connected data</p>
+                    <div class="card-examples">Examples: Neo4j, ArangoDB</div>
+                    <button class="learn-more" data-target="graph">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relational Database Section -->
+        <section id="relational" class="content-section">
+            <h2>Relational Database (SQL)</h2>
+            <div class="info-box">
+                <h3>What is it?</h3>
+                <p>Relational databases organize data into tables (relations) with rows and columns. Data is structured and relationships are defined using foreign keys.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <h4>✓ Strengths</h4>
+                    <ul>
+                        <li>ACID compliance (reliable transactions)</li>
+                        <li>Strong data integrity</li>
+                        <li>Complex queries with JOINs</li>
+                        <li>Mature ecosystem</li>
+                    </ul>
+                </div>
+                <div class="feature">
+                    <h4>✗ Limitations</h4>
+                    <ul>
+                        <li>Rigid schema</li>
+                        <li>Vertical scaling challenges</li>
+                        <li>Can be slower for certain workloads</li>
+                        <li>Complex for hierarchical data</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Example Schema</h3>
+                <div class="schema-visual" id="relational-schema">
+                    <div class="table-box">
+                        <div class="table-header">Users</div>
+                        <div class="table-field">id (PK)</div>
+                        <div class="table-field">username</div>
+                        <div class="table-field">email</div>
+                    </div>
+                    <div class="table-box">
+                        <div class="table-header">Orders</div>
+                        <div class="table-field">id (PK)</div>
+                        <div class="table-field">user_id (FK)</div>
+                        <div class="table-field">total</div>
+                        <div class="table-field">date</div>
+                    </div>
+                </div>
+                <div class="code-example">
+                    <pre><code>CREATE TABLE Users (
+    id INT PRIMARY KEY,
+    username VARCHAR(50),
+    email VARCHAR(100)
+);
+
+CREATE TABLE Orders (
+    id INT PRIMARY KEY,
+    user_id INT,
+    total DECIMAL(10,2),
+    date DATE,
+    FOREIGN KEY (user_id) REFERENCES Users(id)
+);</code></pre>
+                </div>
+            </div>
+
+            <div class="use-cases">
+                <h3>Best Use Cases</h3>
+                <div class="use-case-tags">
+                    <span class="tag">E-commerce</span>
+                    <span class="tag">Banking Systems</span>
+                    <span class="tag">ERP Systems</span>
+                    <span class="tag">CRM Applications</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Document Database Section -->
+        <section id="document" class="content-section">
+            <h2>Document Database</h2>
+            <div class="info-box">
+                <h3>What is it?</h3>
+                <p>Document databases store data in JSON-like documents. Each document is self-contained and can have a different structure, providing flexibility.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <h4>✓ Strengths</h4>
+                    <ul>
+                        <li>Flexible schema</li>
+                        <li>Easy to scale horizontally</li>
+                        <li>Natural data representation</li>
+                        <li>Fast for read-heavy workloads</li>
+                    </ul>
+                </div>
+                <div class="feature">
+                    <h4>✗ Limitations</h4>
+                    <ul>
+                        <li>Limited JOIN support</li>
+                        <li>Data duplication possible</li>
+                        <li>Eventual consistency in some cases</li>
+                        <li>Complex transactions harder</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Example Document</h3>
+                <div class="code-example">
+                    <pre><code>{
+    "_id": "user123",
+    "username": "john_doe",
+    "email": "john@example.com",
+    "profile": {
+        "age": 30,
+        "location": "New York"
+    },
+    "orders": [
+        {
+            "orderId": "order456",
+            "total": 99.99,
+            "date": "2025-01-15",
+            "items": ["item1", "item2"]
+        }
+    ],
+    "tags": ["premium", "verified"]
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="use-cases">
+                <h3>Best Use Cases</h3>
+                <div class="use-case-tags">
+                    <span class="tag">Content Management</span>
+                    <span class="tag">User Profiles</span>
+                    <span class="tag">Catalogs</span>
+                    <span class="tag">Real-time Analytics</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key-Value Database Section -->
+        <section id="keyvalue" class="content-section">
+            <h2>Key-Value Database</h2>
+            <div class="info-box">
+                <h3>What is it?</h3>
+                <p>Key-value stores are the simplest NoSQL databases. They store data as a collection of key-value pairs, like a large hash table.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <h4>✓ Strengths</h4>
+                    <ul>
+                        <li>Extremely fast lookups</li>
+                        <li>Simple to use</li>
+                        <li>Highly scalable</li>
+                        <li>Great for caching</li>
+                    </ul>
+                </div>
+                <div class="feature">
+                    <h4>✗ Limitations</h4>
+                    <ul>
+                        <li>No complex queries</li>
+                        <li>Limited search capabilities</li>
+                        <li>No relationships between data</li>
+                        <li>Simple data model only</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Example Data</h3>
+                <div class="kv-visual">
+                    <div class="kv-pair">
+                        <span class="kv-key">user:123:name</span>
+                        <span class="kv-arrow">→</span>
+                        <span class="kv-value">"John Doe"</span>
+                    </div>
+                    <div class="kv-pair">
+                        <span class="kv-key">user:123:email</span>
+                        <span class="kv-arrow">→</span>
+                        <span class="kv-value">"john@example.com"</span>
+                    </div>
+                    <div class="kv-pair">
+                        <span class="kv-key">session:abc123</span>
+                        <span class="kv-arrow">→</span>
+                        <span class="kv-value">{"userId": 123, "expires": "2025-12-13"}</span>
+                    </div>
+                    <div class="kv-pair">
+                        <span class="kv-key">cart:user123</span>
+                        <span class="kv-arrow">→</span>
+                        <span class="kv-value">["item1", "item2", "item3"]</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="use-cases">
+                <h3>Best Use Cases</h3>
+                <div class="use-case-tags">
+                    <span class="tag">Caching</span>
+                    <span class="tag">Session Storage</span>
+                    <span class="tag">Shopping Carts</span>
+                    <span class="tag">Rate Limiting</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Graph Database Section -->
+        <section id="graph" class="content-section">
+            <h2>Graph Database</h2>
+            <div class="info-box">
+                <h3>What is it?</h3>
+                <p>Graph databases use graph structures with nodes, edges, and properties to represent and store data. Perfect for highly connected data.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <h4>✓ Strengths</h4>
+                    <ul>
+                        <li>Fast relationship queries</li>
+                        <li>Intuitive for connected data</li>
+                        <li>Flexible structure</li>
+                        <li>Pattern matching</li>
+                    </ul>
+                </div>
+                <div class="feature">
+                    <h4>✗ Limitations</h4>
+                    <ul>
+                        <li>Learning curve for query language</li>
+                        <li>Not ideal for simple queries</li>
+                        <li>Scaling can be complex</li>
+                        <li>Smaller ecosystem</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Example Graph</h3>
+                <div class="graph-visual" id="graph-canvas">
+                    <svg width="100%" height="300" viewBox="0 0 600 300">
+                        <line x1="150" y1="150" x2="300" y2="80" stroke="#667eea" stroke-width="2"/>
+                        <line x1="150" y1="150" x2="300" y2="220" stroke="#667eea" stroke-width="2"/>
+                        <line x1="300" y1="80" x2="450" y2="150" stroke="#667eea" stroke-width="2"/>
+
+                        <circle cx="150" cy="150" r="40" fill="#764ba2"/>
+                        <text x="150" y="155" text-anchor="middle" fill="white" font-size="14">Alice</text>
+
+                        <circle cx="300" cy="80" r="40" fill="#764ba2"/>
+                        <text x="300" y="85" text-anchor="middle" fill="white" font-size="14">Bob</text>
+
+                        <circle cx="300" cy="220" r="40" fill="#f093fb"/>
+                        <text x="300" y="225" text-anchor="middle" fill="white" font-size="12">Company</text>
+
+                        <circle cx="450" cy="150" r="40" fill="#764ba2"/>
+                        <text x="450" y="155" text-anchor="middle" fill="white" font-size="14">Carol</text>
+
+                        <text x="225" y="110" fill="#667eea" font-size="12">KNOWS</text>
+                        <text x="225" y="190" fill="#667eea" font-size="12">WORKS_AT</text>
+                        <text x="375" y="110" fill="#667eea" font-size="12">FRIEND_OF</text>
+                    </svg>
+                </div>
+                <div class="code-example">
+                    <pre><code>// Create nodes
+CREATE (alice:Person {name: 'Alice', age: 30})
+CREATE (bob:Person {name: 'Bob', age: 28})
+CREATE (company:Company {name: 'TechCorp'})
+
+// Create relationships
+CREATE (alice)-[:KNOWS]->(bob)
+CREATE (alice)-[:WORKS_AT]->(company)
+CREATE (bob)-[:FRIEND_OF]->(carol)</code></pre>
+                </div>
+            </div>
+
+            <div class="use-cases">
+                <h3>Best Use Cases</h3>
+                <div class="use-case-tags">
+                    <span class="tag">Social Networks</span>
+                    <span class="tag">Recommendation Engines</span>
+                    <span class="tag">Fraud Detection</span>
+                    <span class="tag">Knowledge Graphs</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schema Designer Section -->
+        <section id="designer" class="content-section">
+            <h2>Database Schema Designer</h2>
+            <div class="designer-controls">
+                <div class="control-group">
+                    <label>Database Type:</label>
+                    <select id="designer-type">
+                        <option value="relational">Relational (SQL)</option>
+                        <option value="document">Document Store</option>
+                        <option value="keyvalue">Key-Value Store</option>
+                    </select>
+                </div>
+                <button id="add-entity-btn" class="btn-primary">Add Table/Collection</button>
+                <button id="clear-designer-btn" class="btn-secondary">Clear All</button>
+                <button id="export-schema-btn" class="btn-success">Export Schema</button>
+            </div>
+
+            <div class="designer-workspace" id="designer-workspace">
+                <div class="designer-canvas" id="designer-canvas">
+                    <div class="placeholder-text">Click "Add Table/Collection" to start designing</div>
+                </div>
+            </div>
+
+            <div class="schema-output">
+                <h3>Generated Schema</h3>
+                <pre id="schema-code"><code>// Your schema will appear here</code></pre>
+            </div>
+        </section>
+
+        <!-- Compare Section -->
+        <section id="compare" class="content-section">
+            <h2>Database Type Comparison</h2>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Relational</th>
+                            <th>Document</th>
+                            <th>Key-Value</th>
+                            <th>Graph</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Schema</td>
+                            <td class="rating-low">Fixed/Rigid</td>
+                            <td class="rating-high">Flexible</td>
+                            <td class="rating-high">Schema-less</td>
+                            <td class="rating-medium">Flexible</td>
+                        </tr>
+                        <tr>
+                            <td>Scalability</td>
+                            <td class="rating-medium">Vertical</td>
+                            <td class="rating-high">Horizontal</td>
+                            <td class="rating-high">Horizontal</td>
+                            <td class="rating-medium">Complex</td>
+                        </tr>
+                        <tr>
+                            <td>Query Complexity</td>
+                            <td class="rating-high">High (JOINs)</td>
+                            <td class="rating-medium">Medium</td>
+                            <td class="rating-low">Low (Simple)</td>
+                            <td class="rating-high">High (Paths)</td>
+                        </tr>
+                        <tr>
+                            <td>Consistency</td>
+                            <td class="rating-high">ACID</td>
+                            <td class="rating-medium">Eventual</td>
+                            <td class="rating-medium">Eventual</td>
+                            <td class="rating-high">ACID</td>
+                        </tr>
+                        <tr>
+                            <td>Performance</td>
+                            <td class="rating-medium">Good</td>
+                            <td class="rating-high">Excellent</td>
+                            <td class="rating-high">Very Fast</td>
+                            <td class="rating-high">Fast (Relations)</td>
+                        </tr>
+                        <tr>
+                            <td>Data Integrity</td>
+                            <td class="rating-high">Strong</td>
+                            <td class="rating-medium">Medium</td>
+                            <td class="rating-low">Low</td>
+                            <td class="rating-high">Strong</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="decision-helper">
+                <h3>Decision Helper</h3>
+                <p>Choose your primary requirement:</p>
+                <div class="decision-buttons">
+                    <button class="decision-btn" data-need="structured">Structured Data with Relationships</button>
+                    <button class="decision-btn" data-need="flexible">Flexible Schema & Fast Development</button>
+                    <button class="decision-btn" data-need="speed">Maximum Speed & Caching</button>
+                    <button class="decision-btn" data-need="connections">Complex Relationships & Networks</button>
+                </div>
+                <div id="recommendation" class="recommendation"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Database Types Learning Hub | Interactive Schema Designer & Comparison Tool</p>
+</footer>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptCraft Academy</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;       /* Dark Blue/Black Background */
+            --nav-bg: #1e293b;         /* Slightly Lighter for Nav */
+            --container-bg: #1e293b;   /* Card Background */
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;         /* Light Blue Accent */
+            --accent-hover: #0ea5e9;
+            --border: #334155;
+            --success: #22c55e;
+            --error: #ef4444;
+            --code-bg: #020617;        /* Very dark for code blocks */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Top Navigation --- */
+        header {
+            background-color: var(--nav-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            z-index: 10;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            margin-right: 2rem;
+            white-space: nowrap;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            flex: 1;
+            height: 100%;
+            scrollbar-width: none;
+        }
+        nav::-webkit-scrollbar { display: none; }
+
+        nav button {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        nav button:hover { 
+            background-color: rgba(56, 189, 248, 0.1); 
+            color: var(--text-primary); 
+            border-color: rgba(56, 189, 248, 0.2);
+        }
+        
+        nav button.active { 
+            background-color: var(--accent); 
+            color: var(--bg-color); 
+            font-weight: bold; 
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+        
+        /* --- Main Content Area --- */
+        main {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            max-width: 1000px; /* Wider to accommodate containers */
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* --- New Container / Card Styles --- */
+        .section-container {
+            background-color: var(--container-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem; /* Space between containers */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+        h2 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--accent); margin-top: 0; }
+        h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-primary); margin-top: 1.5rem; }
+        .section-container h3:first-child { margin-top: 0; } /* Remove top margin if it's the first item */
+
+        p { line-height: 1.7; color: var(--text-secondary); margin-bottom: 1rem; font-size: 1.05rem; }
+        
+        /* Tags for visual hierarchy */
+        .tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Lists */
+        ul { margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.5rem; }
+        strong { color: var(--text-primary); }
+
+        /* Code & Examples */
+        .example-box {
+            background-color: var(--code-bg);
+            border-left: 4px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            margin: 1.5rem 0;
+            white-space: pre-wrap;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            position: relative;
+        }
+        
+        .example-label {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--border);
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            border-bottom-left-radius: 4px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .bad-example { border-left-color: var(--error); }
+        .good-example { border-left-color: var(--success); }
+
+        /* --- Interactive Lab --- */
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+        }
+        
+        .control-group {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .lab-controls label { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 10px; 
+            cursor: pointer; 
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .lab-controls label:hover { color: var(--text-primary); }
+        .lab-controls input { margin-right: 10px; accent-color: var(--accent); }
+
+        .lab-output { 
+            background: var(--code-bg); 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            border: 1px solid var(--border);
+            min-height: 300px;
+        }
+
+        .highlight { transition: background 0.3s; padding: 2px 4px; border-radius: 4px; }
+        .hl-role { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+        .hl-context { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+        .hl-constraint { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .hl-cot { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+
+        /* --- Quiz Styles --- */
+        .quiz-question {
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .quiz-label {
+            display: block;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .quiz-label:hover { background: rgba(255,255,255,0.1); border-color: var(--border); }
+        .quiz-label input { margin-right: 10px; }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-color);
+            padding: 12px 32px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+        .btn-primary:active { transform: translateY(0); }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        .feedback.correct { background: rgba(34, 197, 94, 0.1); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.2); display: block; }
+        .feedback.incorrect { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.2); display: block; }
+
+        .score-banner {
+            text-align: center;
+            font-size: 1.5rem;
+            padding: 2rem;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: none;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lab-grid { grid-template-columns: 1fr; }
+            header { padding: 0 1rem; }
+            .brand { display: none; } 
+            main { padding: 1rem; }
+            .section-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">🤖 PromptCraft</div>
+    <nav id="nav-menu">
+        </nav>
+</header>
+
+<main id="content-area">
+    </main>
+
+<script>
+    // --- DATA & CURRICULUM ---
+    // Content is now organized into blocks that will be rendered inside .section-container divs
+    const curriculum = [
+        {
+            id: 'intro',
+            title: 'Welcome',
+            content: `
+                <div class="section-container">
+                    <span class="tag">Introduction</span>
+                    <h1>The Art of Prompting</h1>
+                    <p>Prompt Engineering is not about "hacking" the AI. It is about <strong>effective communication</strong>. Large Language Models (LLMs) like GPT, Claude, and Gemini are statistical engines that predict the next word based on probability.</p>
+                    <p>To get the best output, you must guide that prediction path with precision.</p>
+                </div>
+
+                <div class="section-container">
+                    <h2>The Golden Rule</h2>
+                    <p><strong>Garbage In, Garbage Out (GIGO).</strong></p>
+                    <p>If your instructions are vague, the AI will guess (often poorly). If your instructions are specific, structured, and clear, the AI will execute flawlessly.</p>
+                    <ul>
+                        <li><strong>Vague:</strong> "Write something about marketing."</li>
+                        <li><strong>Specific:</strong> "Write a 3-paragraph LinkedIn post about B2B marketing trends in 2025, using a professional but energetic tone."</li>
+                    </ul>
+                </div>
+            `
+        },
+        {
+            id: 'roles',
+            title: 'Roles & Persona',
+            content: `
+                <div class="section-container">
+                    <span class="tag">Technique #1</span>
+                    <h1>Role Prompting</h1>
+                    <p>Assigning a persona helps the AI switch "mindsets". Training data contains everything from Reddit comments to medical textbooks. A role filters this data to a specific domain.</p>
+                </div>
+
+                <div class="section-container">
+                    <h2>The Mechanics</h2>
+                    <p>When you say <em>"Act as a Senior Python Developer,"</em> the model shifts its probability weights to prioritize technical accuracy, code efficiency, and best practices over general explanations.</p>
+                    
+                    <div class="example-box">
+                        <span class="example-label">Formula</span>
+                        <strong>"Act as a [Role]. Your task is to [Task]. You are an expert in [Specific Skill]."</strong>
+                    </div>
+
+                    <h3>Compare the difference:</h3>
+                    <ul>
+                        <li><strong>No Role:</strong> "Explain React." (Generic result)</li>
+                        <li><strong>Role:</strong> "Act as a Senior Frontend Engineer. Explain React's reconciliation process to a Junior dev." (Technical, specific result)</li>
+                    </ul>
+                </div>
+            `
+        },
+        {
+            id: 'fewshot',
+            title: 'Few-Shot',
+            content: `
+                <div class="section-container">
+                    <span class="tag">Technique #2</span>
+                    <h1>Few-Shot Prompting</h1>
+                    <p>This is arguably the most powerful technique for consistent formatting. Instead of telling the AI <em>how</em> to do something, you <strong>show</strong> it examples.</p>
+                </div>
+
+                <div class="section-container">
+                    <h2>Zero vs Few-Shot</h2>
+                    <ul>
+                        <li><strong>Zero-Shot:</strong> Asking without examples. (e.g. "Translate this.")</li>
+                        <li><strong>One-Shot:</strong> Giving one example to set the tone.</li>
+                        <li><strong>Few-Shot:</strong> Giving 3+ examples to establish a robust pattern.</li>
+                    </ul>
+                </div>
+
+                <div class="section-container">
+                    <h2>Example: Sentiment Analysis</h2>
+                    <p>By providing examples, the AI learns exactly what format you want (just the word, no punctuation, etc).</p>
+                    <div class="example-box good-example">
+                        <span class="example-label">Prompt</span>
+Classify the sentiment of these tweets:
+
+Tweet: "I love this product!"
+Sentiment: Positive
+
+Tweet: "I waited an hour and nothing happened."
+Sentiment: Negative
+
+Tweet: "It's okay, I guess."
+Sentiment: Neutral
+
+Tweet: "The UI is confusing but the support is great."
+Sentiment: 
+                    </div>
+                    <p><em>The AI will now fill in the blank with high accuracy because it sees the pattern.</em></p>
+                </div>
+            `
+        },
+        {
+            id: 'cot',
+            title: 'Chain of Thought',
+            content: `
+                <div class="section-container">
+                    <span class="tag">Technique #3</span>
+                    <h1>Chain of Thought (CoT)</h1>
+                    <p>LLMs struggle with math and complex logic if they try to answer immediately. They are predicting one token at a time, not "thinking" in the background.</p>
+                </div>
+
+                <div class="section-container">
+                    <h2>The Magic Phrase</h2>
+                    <p>To improve performance on logic puzzles, math, or coding, simply add:</p>
+                    <div class="example-box good-example">"Let's think step by step."</div>
+                    <p>This forces the AI to generate the reasoning <em>before</em> the final answer, which drastically reduces logic errors.</p>
+                </div>
+            `
+        },
+        {
+            id: 'lore',
+            title: 'Lore & Terms',
+            content: `
+                <div class="section-container">
+                    <span class="tag">Glossary</span>
+                    <h1>Important Terminology</h1>
+                    <p>To speak the language of AI engineers, you need to understand these concepts.</p>
+                </div>
+
+                <div class="section-container">
+                    <h3>👻 Hallucination</h3>
+                    <p>When an AI confidently states a fact that is completely false. This happens because the AI is predicting words, not accessing a database of absolute truth. <strong>Always verify factual claims.</strong></p>
+                </div>
+
+                <div class="section-container">
+                    <h3>🧠 Context Window</h3>
+                    <p>The "short-term memory" of the AI. If a conversation gets too long, the AI forgets the beginning. Modern models have large windows, but they are not infinite.</p>
+                </div>
+
+                <div class="section-container">
+                    <h3>🌡️ Temperature</h3>
+                    <p>A setting that controls randomness in generation.</p>
+                    <ul>
+                        <li><strong>Low (0.0 - 0.3):</strong> Precise, factual, deterministic. (Best for Code/Math)</li>
+                        <li><strong>High (0.7 - 1.0):</strong> Creative, unpredictable. (Best for Writing/Brainstorming)</li>
+                    </ul>
+                </div>
+            `
+        },
+        {
+            id: 'lab',
+            title: '🧪 Prompt Lab',
+            content: `
+                <div class="section-container">
+                    <span class="tag">Interactive</span>
+                    <h1>Prompt Construction Lab</h1>
+                    <p>Select components below to build a "Mega Prompt" and see how the structure comes together.</p>
+                </div>
+                
+                <div class="section-container">
+                    <div class="lab-grid">
+                        <div class="lab-controls">
+                            <div class="control-group">
+                                <h3>1. Define the Role</h3>
+                                <label><input type="radio" name="role" value="none" checked> None (Generic AI)</label>
+                                <label><input type="radio" name="role" value="senior"> Senior JS Developer</label>
+                                <label><input type="radio" name="role" value="teacher"> Kindergarten Teacher</label>
+                            </div>
+
+                            <div class="control-group">
+                                <h3>2. Add Structure</h3>
+                                <label><input type="checkbox" id="opt-context"> Include Context</label>
+                                <label><input type="checkbox" id="opt-constraint"> Negative Constraints</label>
+                                <label><input type="checkbox" id="opt-format"> Enforce Markdown</label>
+                            </div>
+
+                            <div class="control-group">
+                                <h3>3. Advanced Logic</h3>
+                                <label><input type="checkbox" id="opt-cot"> Chain of Thought</label>
+                            </div>
+                        </div>
+
+                        <div class="lab-output">
+                            <h3>Resulting Prompt:</h3>
+                            <div id="prompt-display" style="font-family: monospace; white-space: pre-wrap; font-size: 0.9rem; color: #e2e8f0;">Select options...</div>
+                            <br><hr style="border-color: #334155;"><br>
+                            <h3>AI Analysis:</h3>
+                            <div id="prompt-analysis" style="font-size: 0.9rem; color: var(--accent);"></div>
+                        </div>
+                    </div>
+                </div>
+            `
+        },
+        {
+            id: 'assessment',
+            title: '📝 Assessment',
+            content: `
+                <div class="section-container">
+                    <span class="tag">Quiz</span>
+                    <h1>Knowledge Check</h1>
+                    <p>Test your knowledge of prompt engineering concepts. Can you get a perfect score?</p>
+                </div>
+
+                <div class="section-container">
+                    <div id="score-area" class="score-banner"></div>
+                    <div id="quiz-container"></div>
+                    <button onclick="submitQuiz()" class="btn-primary">Submit Answers</button>
+                </div>
+            `
+        }
+    ];
+
+    // --- QUIZ DATA ---
+    const quizQuestions = [
+        {
+            question: "What is 'Hallucination' in the context of AI?",
+            options: [
+                "When the AI sees ghosts.",
+                "When the AI confidently generates false information.",
+                "When the AI refuses to answer a question.",
+                "When the AI generates an image."
+            ],
+            correct: 1
+        },
+        {
+            question: "Which technique involves giving the AI examples (input -> output) to teach a pattern?",
+            options: [
+                "Zero-Shot Prompting",
+                "Chain of Thought",
+                "Few-Shot Prompting",
+                "Temperature Adjustment"
+            ],
+            correct: 2
+        },
+        {
+            question: "What is the primary purpose of 'Chain of Thought' prompting?",
+            options: [
+                "To make the AI generate shorter answers.",
+                "To force the AI to reason step-by-step for complex logic.",
+                "To make the AI act like a specific character.",
+                "To increase the speed of generation."
+            ],
+            correct: 1
+        },
+        {
+            question: "If you want the AI to be very deterministic and factual (for coding), what Temperature should you use?",
+            options: [
+                "Low Temperature (e.g., 0.2)",
+                "High Temperature (e.g., 0.9)",
+                "Room Temperature",
+                "Temperature doesn't matter for code."
+            ],
+            correct: 0
+        }
+    ];
+
+    // --- APP LOGIC ---
+
+    const navMenu = document.getElementById('nav-menu');
+    const contentArea = document.getElementById('content-area');
+
+    // 1. Render Navigation (Top Bar)
+    function renderNav() {
+        curriculum.forEach(item => {
+            const btn = document.createElement('button');
+            btn.textContent = item.title;
+            btn.onclick = () => loadContent(item.id);
+            btn.id = `nav-${item.id}`;
+            navMenu.appendChild(btn);
+        });
+    }
+
+    // 2. Load Content
+    function loadContent(id) {
+        // Update Active Nav State
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(`nav-${id}`).classList.add('active');
+
+        // Find data
+        const data = curriculum.find(item => item.id === id);
+        
+        // Inject HTML
+        contentArea.innerHTML = data.content;
+        
+        // Initializers based on section
+        if (id === 'lab') initLab();
+        if (id === 'assessment') renderQuiz();
+
+        // Scroll top
+        contentArea.scrollTop = 0;
+    }
+
+    // 3. Lab Logic
+    function initLab() {
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('change', updateLab);
+        });
+        updateLab();
+    }
+
+    function updateLab() {
+        const roleVal = document.querySelector('input[name="role"]:checked').value;
+        const hasContext = document.getElementById('opt-context').checked;
+        const hasConstraint = document.getElementById('opt-constraint').checked;
+        const hasFormat = document.getElementById('opt-format').checked;
+        const hasCot = document.getElementById('opt-cot').checked;
+
+        let text = "";
+        let analysis = [];
+
+        // Build Prompt
+        if (roleVal === 'senior') {
+            text += `<span class="highlight hl-role">Act as a Senior JavaScript Developer with 10 years of experience. Focus on clean code, performance, and modern ES6+ syntax.</span>\n\n`;
+            analysis.push("<strong>Role:</strong> Sets expert expectations and technical vocabulary.");
+        } else if (roleVal === 'teacher') {
+            text += `<span class="highlight hl-role">Act as a friendly, patient kindergarten teacher. Use simple analogies (like apples or toys) to explain concepts.</span>\n\n`;
+            analysis.push("<strong>Role:</strong> Sets a gentle tone and simplifies complexity.");
+        } else {
+            text += "Write a function to calculate Fibonacci numbers.\n\n";
+            analysis.push("<strong>No Role:</strong> The response will be generic.");
+        }
+
+        if (hasContext) {
+            text += `<span class="highlight hl-context">CONTEXT: The user is a beginner student who gets confused by recursion.</span>\n`;
+            analysis.push("<strong>Context:</strong> Helps the AI tailor the explanation level.");
+        }
+        if (hasConstraint) {
+            text += `<span class="highlight hl-constraint">CONSTRAINT: Do NOT use external libraries. Use only vanilla JS. Avoid ternary operators.</span>\n`;
+            analysis.push("<strong>Constraint:</strong> Filters out unwanted solutions.");
+        }
+        if (hasFormat) {
+            text += `<span class="highlight hl-context">OUTPUT: Return a Markdown code block with comments on every line.</span>\n`;
+        }
+        if (hasCot) {
+            text += `<span class="highlight hl-cot">INSTRUCTIONS: Think step-by-step. First explain the logic in plain English, then write the pseudocode, then the actual code.</span>\n`;
+            analysis.push("<strong>Chain of Thought:</strong> Improves logical accuracy by forcing a reasoning plan.");
+        }
+
+        document.getElementById('prompt-display').innerHTML = text || "Select options on the left to build...";
+        document.getElementById('prompt-analysis').innerHTML = analysis.length ? analysis.map(a => `<div style='margin-bottom:8px;'>• ${a}</div>`).join('') : "<em>Add components to see analysis.</em>";
+    }
+
+    // 4. Quiz Logic
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+
+        quizQuestions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-question';
+            
+            let optionsHtml = '';
+            q.options.forEach((opt, optIndex) => {
+                optionsHtml += `
+                    <label class="quiz-label">
+                        <input type="radio" name="q${index}" value="${optIndex}">
+                        ${opt}
+                    </label>
+                `;
+            });
+
+            card.innerHTML = `
+                <h3>${index + 1}. ${q.question}</h3>
+                <div class="quiz-options">${optionsHtml}</div>
+                <div id="feedback-${index}" class="feedback"></div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let allAnswered = true;
+
+        quizQuestions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const feedbackEl = document.getElementById(`feedback-${index}`);
+            
+            feedbackEl.className = 'feedback'; // reset
+            
+            if (!selected) {
+                feedbackEl.textContent = "Please select an answer.";
+                feedbackEl.classList.add('incorrect');
+                allAnswered = false;
+                return;
+            }
+
+            const val = parseInt(selected.value);
+            if (val === q.correct) {
+                score++;
+                feedbackEl.textContent = "✅ Correct!";
+                feedbackEl.classList.add('correct');
+            } else {
+                feedbackEl.textContent = `❌ Incorrect. The correct answer was: ${q.options[q.correct]}`;
+                feedbackEl.classList.add('incorrect');
+            }
+        });
+
+        if(allAnswered) {
+            const scoreBanner = document.getElementById('score-area');
+            scoreBanner.style.display = 'block';
+            scoreBanner.innerHTML = `You scored ${score} / ${quizQuestions.length}`;
+            contentArea.scrollTop = 0;
+        }
+    }
+
+    // Initialize
+    renderNav();
+    loadContent('intro');
+
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

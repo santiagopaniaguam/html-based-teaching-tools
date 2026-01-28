@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Pronunciation Practice</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <style>
+        :root {
+            --bg-gradient-start: #6366f1;
+            --bg-gradient-end: #a855f7;
+            --bg-gradient-mid: #8b5cf6;
+            --container-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --word-color: #6366f1;
+            --info-bg: rgba(248, 250, 252, 0.8);
+            --shadow: rgba(99, 102, 241, 0.12);
+            --shadow-hover: rgba(99, 102, 241, 0.25);
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --border-color: rgba(99, 102, 241, 0.1);
+        }
+
+        body.dark-mode {
+            --bg-gradient-start: #0f172a;
+            --bg-gradient-end: #1e1b4b;
+            --bg-gradient-mid: #1e293b;
+            --container-bg: rgba(30, 41, 59, 0.95);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --word-color: #818cf8;
+            --info-bg: rgba(15, 23, 42, 0.8);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-hover: rgba(99, 102, 241, 0.3);
+            --accent-gradient: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #c084fc 100%);
+            --border-color: rgba(129, 140, 248, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 50%, var(--bg-gradient-end) 100%);
+            transition: background 0.5s ease;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            animation: backgroundPulse 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-5%, -5%) scale(1.1); }
+        }
+
+        .container {
+            background: var(--container-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 32px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px var(--shadow), 0 0 0 1px var(--border-color);
+            text-align: center;
+            max-width: 650px;
+            width: 90%;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 30px 60px -15px var(--shadow-hover), 0 0 0 1px var(--border-color);
+        }
+
+        .sidebar {
+            background: var(--container-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 32px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px var(--shadow), 0 0 0 1px var(--border-color);
+            max-width: 320px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .sidebar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 30px 60px -15px var(--shadow-hover), 0 0 0 1px var(--border-color);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--word-color);
+            border-radius: 4px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar h2 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .clear-all-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+        }
+
+        .clear-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .clear-all-btn:active {
+            transform: translateY(0);
+        }
+
+        .clear-all-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .sidebar-empty {
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .skipped-word {
+            background: var(--info-bg);
+            padding: 0.9rem 1.2rem;
+            margin: 0.6rem 0;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skipped-word:hover {
+            transform: translateX(4px);
+            border-color: var(--word-color);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .skipped-word button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.2rem 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .skipped-word button:hover {
+            color: #f56565;
+            transform: scale(1.2);
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .theme-toggle, .sound-toggle, .auto-advance-toggle {
+            background: var(--info-bg);
+            border: 1px solid var(--border-color);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover, .sound-toggle:hover, .auto-advance-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 6px 20px var(--shadow-hover);
+            border-color: var(--word-color);
+        }
+
+        .sound-toggle.muted, .auto-advance-toggle.disabled {
+            opacity: 0.6;
+            filter: grayscale(50%);
+        }
+
+        h1 {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .header-controls {
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        .word-display {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 2.5rem 0;
+            min-height: 6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: -2px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 4px 20px rgba(99, 102, 241, 0.2));
+        }
+
+        .word-display.pulsing {
+            animation: soundPulse 0.1s ease-in-out;
+        }
+
+        @keyframes soundPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            box-shadow: 0 4px 16px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        button:hover::before {
+            transform: translateX(100%);
+        }
+
+        #recordBtn {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        #recordBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        #recordBtn:active {
+            transform: translateY(0);
+        }
+
+        #recordBtn.recording {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            animation: pulse 1.5s infinite, glowPulse 1.5s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(239, 68, 68, 0.8); }
+        }
+
+        #nextBtn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        #nextBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+        }
+
+        #nextBtn:active {
+            transform: translateY(0);
+        }
+
+        #helpBtn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        #helpBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+        }
+
+        #helpBtn:active {
+            transform: translateY(0);
+        }
+
+        #helpBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            min-height: 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.correct {
+            color: #10b981;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1), celebrate 0.6s ease;
+            text-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .feedback.incorrect {
+            color: #ef4444;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1), shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .word-display.celebrate {
+            animation: celebrateWord 0.6s ease;
+        }
+
+        .heard {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--info-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 0.75rem 1.75rem;
+            font-size: 0.95rem;
+            border: 2px solid var(--border-color);
+            background: var(--info-bg);
+            color: var(--text-primary);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--word-color);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .mode-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(0.95); }
+            75% { transform: scale(1.05); }
+        }
+
+        @keyframes celebrateWord {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.15) rotate(-3deg); }
+            50% { transform: scale(1.1) rotate(3deg); }
+            75% { transform: scale(1.15) rotate(-2deg); }
+        }
+
+        @media (max-width: 1200px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                max-width: 600px;
+                max-height: 300px;
+                order: 2;
+            }
+
+            .container {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .word-display {
+                font-size: 3rem;
+                min-height: 4rem;
+            }
+
+            button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .sidebar {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Modal styles for floating iframe */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--container-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px var(--shadow);
+            width: 90%;
+            max-width: 1000px;
+            height: 80vh;
+            max-height: 700px;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: var(--info-bg);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.8rem;
+            line-height: 1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-weight: 300;
+            padding: 0;
+        }
+
+        .modal-close:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            transform: rotate(90deg) scale(1.1);
+            border-color: transparent;
+        }
+
+        .modal-body {
+            flex: 1;
+            padding: 1rem;
+            overflow: hidden;
+        }
+
+        .pronunciation-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                height: 90vh;
+                max-height: none;
+            }
+
+            .modal-header {
+                padding: 1rem 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Logo Header */
+        .logo-header {
+            text-align: center;
+            padding: 0 0 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo-header a {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-header a:hover {
+            transform: scale(1.05);
+        }
+
+        .header-logo {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.2));
+        }
+
+        body.dark-mode .header-logo {
+            filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-header">
+            <a href="https://amigoslearn.com">
+                <img src="/logo-white.png" alt="Amigos Learn Logo" class="header-logo">
+            </a>
+        </div>
+        <div class="header-controls">
+            <button class="auto-advance-toggle" id="autoAdvanceToggle" title="Auto-advance to next word when correct">⏭️</button>
+            <button class="sound-toggle" id="soundToggle">🔊</button>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+        <h1>Pronunciation Practice</h1>
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="beginner">Beginner</button>
+            <button class="mode-btn" data-mode="intermediate">Intermediate</button>
+            <button class="mode-btn" data-mode="advanced">Advanced</button>
+        </div>
+        <div class="word-display" id="wordDisplay">Click "Next Word" to start</div>
+        <div class="controls">
+            <button id="recordBtn">🎤 Record <span style="opacity: 0.7; font-size: 0.9rem;">(Space)</span></button>
+            <button id="helpBtn" disabled>🔍 How to pronounce?</button>
+            <button id="nextBtn">Next Word <span style="opacity: 0.7; font-size: 0.9rem;">(Enter)</span></button>
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <div class="heard" id="heard"></div>
+        <div class="info">
+            Click the microphone button and say the word. The app will check if you pronounced it correctly.
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Skipped Words</h2>
+            <button class="clear-all-btn" id="clearAllBtn" disabled>Clear All</button>
+        </div>
+        <div id="skippedList" class="sidebar-empty">No words skipped yet</div>
+    </div>
+
+    <!-- Modal for pronunciation help -->
+    <div id="pronunciationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Pronunciation Guide</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pronunciationFrame" class="pronunciation-iframe" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Beginner: IPA keyword examples for common English phonemes
+        const beginnerWords = [
+            'sheep', 'ship', 'beat', 'bit', 'boot', 'book', 'bird', 'bat',
+            'bet', 'but', 'bought', 'boat', 'about', 'father', 'cat', 'caught',
+            'pie', 'boy', 'cow', 'peer', 'pair', 'poor', 'tour', 'pat',
+            'bat', 'tap', 'dip', 'kick', 'gap', 'fan', 'van', 'think',
+            'that', 'sip', 'zip', 'ship', 'measure', 'chip', 'jump', 'map',
+            'nap', 'sing', 'lap', 'rap', 'wet', 'yet', 'hop', 'hello'
+        ];
+
+        // Intermediate: Common difficult words
+        const intermediateWords = [
+            'accessible', 'accidentally', 'accommodate', 'acquire', 'amateur',
+            'anonymous', 'apparently', 'appearance', 'argument', 'beautiful',
+            'beginning', 'believe', 'borough', 'business', 'calendar',
+            'Caribbean', 'cemetery', 'chauffeur', 'colleague', 'colonel',
+            'comfortable', 'committee', 'completely', 'conscience', 'conscientious',
+            'conscious', 'definitely', 'develop', 'difference', 'disappear',
+            'disappoint', 'discipline', 'embarrass', 'environment', 'exaggerate',
+            'exceed', 'excellent', 'existence', 'experience', 'familiar',
+            'fascinate', 'february', 'fiery', 'foreign', 'foreseeable',
+            'forfeit', 'forty', 'gauge', 'generally', 'government',
+            'grammar', 'guarantee', 'guerrilla', 'harass', 'height',
+            'hierarchy', 'humorous', 'hypothesis', 'idiosyncrasy', 'ignorance',
+            'immediate', 'independent', 'indispensable', 'intelligence', 'interesting',
+            'interrupt', 'irresistible', 'jewelry', 'judgment', 'kernel',
+            'knowledge', 'leisure', 'length', 'library', 'license',
+            'lieutenant', 'maintenance', 'maneuver', 'medieval', 'millennium',
+            'miniature', 'minuscule', 'mischievous', 'misspell', 'mortgage',
+            'necessary', 'neighbor', 'neither', 'noticeable', 'occasion',
+            'occasionally', 'occurred', 'occurrence', 'official', 'parliament',
+            'particularly', 'pastime', 'perseverance', 'personnel', 'piece',
+            'playwright', 'possession', 'practically', 'precede', 'principal',
+            'principle', 'privilege', 'probably', 'pronunciation', 'psychiatric',
+            'publicly', 'questionnaire', 'receive', 'recommend', 'reference',
+            'referred', 'relevant', 'repetition', 'restaurant', 'rhyme',
+            'rhythm', 'schedule', 'scissors', 'secretary', 'seize',
+            'separate', 'sergeant', 'similar', 'sincerely', 'sophisticated',
+            'souvenir', 'successful', 'supersede', 'surprise', 'susceptible',
+            'temperature', 'temporary', 'tendency', 'therefore', 'thorough',
+            'thought', 'threshold', 'throughout', 'tomorrow', 'tongue',
+            'truly', 'twelfth', 'tyranny', 'unanimous', 'undoubtedly',
+            'unforeseen', 'unfortunately', 'unique', 'until', 'unusual',
+            'vacuum', 'valuable', 'vegetable', 'vehicle', 'vicious',
+            'visible', 'Wednesday', 'weird', 'wherever', 'wholly',
+            'withhold', 'yacht'
+        ];
+
+        // Advanced: Very difficult and rare words
+        const advancedWords = [
+            'anemone', 'antithesis', 'bourgeois', 'cacophony', 'cavalry',
+            'chiaroscuro', 'choir', 'quinoa', 'colonel', 'connoisseur',
+            'deteriorate', 'epitome', 'espresso', 'etiquette', 'exacerbate',
+            'façade', 'faux', 'genre', 'gnocchi', 'hors',
+            'hyperbole', 'idiosyncrasy', 'ignominious', 'imperceptible', 'innocuous',
+            'isthmus', 'jalapeno', 'juxtapose', 'lackadaisical', 'liable',
+            'liaison', 'lineage', 'mauve', 'mischievous', 'mnemonic',
+            'niece', 'nihilism', 'nuptial', 'obfuscate', 'onomatopoeia',
+            'panacea', 'paradigm', 'philanthropist', 'philosopher', 'plateau',
+            'plethora', 'prerogative', 'prestigious', 'pronunciation', 'proselytize',
+            'protégé', 'pseudonym', 'psychiatrist', 'psychologist', 'quinoa',
+            'rapprochement', 'remuneration', 'rendezvous', 'repertoire', 'restaurant',
+            'rhinoceros', 'sanguine', 'schadenfreude', 'serendipity', 'silhouette',
+            'subtle', 'succinct', 'surgeon', 'synecdoche', 'synonymous',
+            'tertiary', 'thorough', 'tsunami', 'ubiquitous', 'unconscious',
+            'vehement', 'vermilion', 'vicarious', 'victual', 'vivacious',
+            'worcestershire', 'yacht', 'zealous', 'zenith', 'zoology'
+        ];
+
+        const wordSets = {
+            beginner: beginnerWords,
+            intermediate: intermediateWords,
+            advanced: advancedWords
+        };
+
+        let currentMode = 'beginner';
+        let words = wordSets[currentMode];
+        let currentWord = '';
+        let recognition;
+        let remainingWords = [...words];
+        let usedWords = [];
+        let skippedWords = [];
+        let hasAttempted = false;
+        let soundEnabled = true;
+
+        // Check if browser supports speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+        } else {
+            document.getElementById('feedback').textContent = 'Speech recognition not supported in this browser. Try Chrome.';
+            document.getElementById('recordBtn').disabled = true;
+        }
+
+        const recordBtn = document.getElementById('recordBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const helpBtn = document.getElementById('helpBtn');
+        const wordDisplay = document.getElementById('wordDisplay');
+        const feedback = document.getElementById('feedback');
+        const heard = document.getElementById('heard');
+        const skippedList = document.getElementById('skippedList');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const modal = document.getElementById('pronunciationModal');
+        const closeModal = document.getElementById('closeModal');
+        const pronunciationFrame = document.getElementById('pronunciationFrame');
+
+        function updateSkippedList() {
+            if (skippedWords.length === 0) {
+                skippedList.innerHTML = '<div class="sidebar-empty">No words skipped yet</div>';
+                clearAllBtn.disabled = true;
+            } else {
+                skippedList.innerHTML = skippedWords.map(word => `
+                    <div class="skipped-word">
+                        <span>${word}</span>
+                        <button onclick="removeSkipped('${word}')" title="Remove">×</button>
+                    </div>
+                `).join('');
+                clearAllBtn.disabled = false;
+            }
+        }
+
+        window.removeSkipped = (word) => {
+            skippedWords = skippedWords.filter(w => w !== word);
+            updateSkippedList();
+        };
+
+        clearAllBtn.addEventListener('click', () => {
+            skippedWords = [];
+            updateSkippedList();
+        });
+
+        // Mode selection
+        const modeBtns = document.querySelectorAll('.mode-btn');
+        modeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                modeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Change mode
+                currentMode = btn.dataset.mode;
+                words = wordSets[currentMode];
+
+                // Reset everything
+                remainingWords = [...words];
+                usedWords = [];
+                skippedWords = [];
+                currentWord = '';
+                hasAttempted = false;
+
+                // Clear UI
+                wordDisplay.textContent = 'Click "Next Word" to start';
+                feedback.textContent = '';
+                feedback.className = 'feedback';
+                heard.textContent = '';
+                helpBtn.disabled = true;
+                updateSkippedList();
+            });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            // If moving to next word without correct pronunciation, mark as skipped
+            if (currentWord && currentWord !== 'Click "Next Word" to start') {
+                const wasCorrect = feedback.classList.contains('correct');
+                if (!wasCorrect && !skippedWords.includes(currentWord)) {
+                    skippedWords.push(currentWord);
+                    updateSkippedList();
+                }
+            }
+
+            // Reset attempt flag
+            hasAttempted = false;
+
+            // Reset if all words have been used
+            if (remainingWords.length === 0) {
+                remainingWords = [...words];
+                usedWords = [];
+            }
+
+            // Pick a random word from remaining words
+            const randomIndex = Math.floor(Math.random() * remainingWords.length);
+            currentWord = remainingWords[randomIndex];
+
+            // Move word from remaining to used
+            remainingWords.splice(randomIndex, 1);
+            usedWords.push(currentWord);
+
+            wordDisplay.textContent = currentWord;
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            heard.textContent = '';
+
+            // Enable help button when word is selected
+            helpBtn.disabled = false;
+        });
+
+        // Help button opens pronunciation in new tab
+        helpBtn.addEventListener('click', () => {
+            if (currentWord && currentWord !== 'Click "Next Word" to start') {
+                // Use Google Dictionary search URL for pronunciation
+                const searchUrl = `https://www.google.com/search?igu=1&q=pronunciation+of+${encodeURIComponent(currentWord)}`;
+
+                // Alternative options you can use:
+                // Merriam-Webster: `https://www.merriam-webster.com/dictionary/${encodeURIComponent(currentWord)}`
+                // Cambridge Dictionary: `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(currentWord)}`
+                // Forvo: `https://forvo.com/word/${encodeURIComponent(currentWord)}/`
+
+                window.open(searchUrl, '_blank');
+            }
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            pronunciationFrame.src = ''; // Clear iframe when closing
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.classList.remove('active');
+                pronunciationFrame.src = '';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                pronunciationFrame.src = '';
+            }
+        });
+
+        let audioContext;
+        let analyser;
+        let microphone;
+        let animationId;
+
+        recordBtn.addEventListener('click', () => {
+            if (!currentWord || currentWord === 'Click "Next Word" to start') {
+                feedback.textContent = 'Please click "Next Word" first!';
+                return;
+            }
+
+            // Prevent double-clicking
+            if (recordBtn.classList.contains('recording')) {
+                return;
+            }
+
+            feedback.textContent = '';
+            heard.textContent = '';
+            recordBtn.classList.add('recording');
+            recordBtn.textContent = '🎤 Listening...';
+
+            // Start recognition with error handling
+            try {
+                recognition.start();
+            } catch (err) {
+                console.log('Recognition start error:', err);
+                recordBtn.classList.remove('recording');
+                recordBtn.textContent = '🎤 Record';
+            }
+        });
+
+        function visualizeSound() {
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+            function animate() {
+                analyser.getByteFrequencyData(dataArray);
+                const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
+
+                if (average > 20) {
+                    wordDisplay.classList.add('pulsing');
+                    setTimeout(() => wordDisplay.classList.remove('pulsing'), 100);
+                }
+
+                if (recordBtn.classList.contains('recording')) {
+                    animationId = requestAnimationFrame(animate);
+                }
+            }
+
+            animate();
+        }
+
+        function stopVisualization() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+            if (microphone) {
+                microphone.disconnect();
+                microphone.mediaStream.getTracks().forEach(track => track.stop());
+            }
+            if (audioContext) {
+                audioContext.close();
+            }
+        }
+
+        // Create success sound using Web Audio API
+        function playSuccessSound() {
+            if (!soundEnabled) return;
+
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(503.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(639.25, audioContext.currentTime + 0.1); // E5
+            oscillator.frequency.setValueAtTime(763.99, audioContext.currentTime + 0.2); // G5
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.4);
+        }
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript.toLowerCase().trim();
+            heard.textContent = `I heard: "${transcript}"`;
+            hasAttempted = true;
+
+            if (transcript === currentWord.toLowerCase()) {
+                feedback.textContent = '✓ Correct!';
+                feedback.className = 'feedback correct';
+
+                // Trigger celebration animation
+                wordDisplay.classList.add('celebrate');
+                setTimeout(() => wordDisplay.classList.remove('celebrate'), 600);
+
+                // Play success sound
+                playSuccessSound();
+
+                // Auto-advance to next word if enabled
+                if (autoAdvanceEnabled) {
+                    setTimeout(() => {
+                        nextBtn.click();
+                    }, 1500);
+                }
+
+                // Remove from skipped list if it was there
+                if (skippedWords.includes(currentWord)) {
+                    skippedWords = skippedWords.filter(w => w !== currentWord);
+                    updateSkippedList();
+                }
+            } else {
+                feedback.textContent = '✗ Try again';
+                feedback.className = 'feedback incorrect';
+            }
+        };
+
+        recognition.onend = () => {
+            recordBtn.classList.remove('recording');
+            recordBtn.textContent = '🎤 Record';
+        };
+
+        recognition.onerror = (event) => {
+            recordBtn.classList.remove('recording');
+            recordBtn.textContent = '🎤 Record';
+
+            // Don't show error for "no-speech" or "aborted" - these are common on mobile
+            if (event.error === 'no-speech') {
+                feedback.textContent = 'No speech detected. Try again.';
+                feedback.className = 'feedback';
+            } else if (event.error === 'aborted') {
+                feedback.textContent = '';
+            } else if (event.error === 'not-allowed') {
+                feedback.textContent = 'Microphone access denied. Please enable it in your browser settings.';
+                feedback.className = 'feedback incorrect';
+            } else {
+                feedback.textContent = 'Error: ' + event.error;
+                feedback.className = 'feedback incorrect';
+            }
+        };
+
+        // Sound toggle
+        const soundToggle = document.getElementById('soundToggle');
+        const savedSound = localStorage.getItem('sound');
+
+        if (savedSound === 'off') {
+            soundEnabled = false;
+            soundToggle.textContent = '🔇';
+            soundToggle.classList.add('muted');
+        }
+
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+            soundToggle.classList.toggle('muted');
+            localStorage.setItem('sound', soundEnabled ? 'on' : 'off');
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme');
+
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Auto-advance toggle
+        const autoAdvanceToggle = document.getElementById('autoAdvanceToggle');
+        let autoAdvanceEnabled = localStorage.getItem('autoAdvance') === 'on';
+
+        if (!autoAdvanceEnabled) {
+            autoAdvanceToggle.classList.add('disabled');
+        }
+
+        autoAdvanceToggle.addEventListener('click', () => {
+            autoAdvanceEnabled = !autoAdvanceEnabled;
+            autoAdvanceToggle.classList.toggle('disabled');
+            localStorage.setItem('autoAdvance', autoAdvanceEnabled ? 'on' : 'off');
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Don't trigger shortcuts when modal is open
+            if (modal.classList.contains('active')) {
+                return;
+            }
+            
+            if (e.key === ' ' || e.code === 'Space') {
+                e.preventDefault();
+                recordBtn.click();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                nextBtn.click();
+            }
+        });
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

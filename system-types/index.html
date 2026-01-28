@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Types Encyclopedia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>System Types Encyclopedia</h1>
+            <p class="subtitle">A comprehensive guide to understanding different types of systems</p>
+        </header>
+
+        <nav class="category-nav">
+            <button class="category-btn active" data-category="all">All Systems</button>
+            <button class="category-btn" data-category="computer">Computer Systems</button>
+            <button class="category-btn" data-category="biological">Biological Systems</button>
+            <button class="category-btn" data-category="social">Social Systems</button>
+            <button class="category-btn" data-category="mechanical">Mechanical Systems</button>
+            <button class="category-btn" data-category="economic">Economic Systems</button>
+            <button class="category-btn" data-category="ecological">Ecological Systems</button>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search systems..." class="search-input">
+        </div>
+
+        <main class="systems-grid" id="systemsGrid">
+            <!-- Systems will be dynamically inserted here -->
+        </main>
+    </div>
+
+    <!-- Modal for detailed view -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

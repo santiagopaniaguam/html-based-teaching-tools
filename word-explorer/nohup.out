@@ -1,0 +1,17 @@
+✓ Loaded 2863 words (3-5 letters) from dictionary_common.txt
+✓ Loaded 30 pre-generated letter sets
+
+============================================================
+Starting Word Explorer Server (Development Mode)
+============================================================
+Dictionary: 2863 words (3-5 letters)
+Letter Sets: 30 pre-generated sets
+============================================================
+⚠️  Development server - not for production use
+⚠️  For production, run: ./start_server.sh
+============================================================
+
+ * Serving Flask app 'server'
+ * Debug mode: on
+Address already in use
+Port 5001 is in use by another program. Either identify and stop that program, or start the server with a different port.

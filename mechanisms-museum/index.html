@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum of Mechanisms v4</title>
+    <style>
+        :root {
+            --bg-color: #1a1e23;
+            --panel-color: #252a30;
+            --accent-color: #4da6ff;
+            --secondary-accent: #ff5c5c;
+            --gold: #ffcc00;
+            --text-color: #e0e6ed;
+            --blueprint-grid: rgba(77, 166, 255, 0.05);
+            --border-color: #36404a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 30, 35, 0.9);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        h1 { font-size: 1.5rem; letter-spacing: 1px; color: var(--accent-color); text-transform: uppercase; }
+        .subtitle { font-size: 0.8rem; opacity: 0.7; }
+
+        /* Layout */
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 260px;
+            background: var(--panel-color);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background 0.2s, padding-left 0.2s;
+            opacity: 0.7;
+        }
+
+        .nav-item:hover { background: #2f3640; opacity: 1; padding-left: 1.2rem; }
+        .nav-item.active {
+            background: #2f3640;
+            border-left: 4px solid var(--accent-color);
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        .nav-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Main Display Area */
+        main {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            overflow-y: auto;
+        }
+
+        .info-panel {
+            background: var(--panel-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        h2 { margin-bottom: 0.5rem; color: var(--accent-color); }
+        p { line-height: 1.6; font-size: 0.95rem; margin-bottom: 1rem; }
+        
+        /* Highlighting keywords */
+        strong { color: var(--gold); }
+
+        /* Simulation Stage */
+        .simulation-stage {
+            background: #15181c;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            height: 400px;
+            min-height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            user-select: none;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: var(--panel-color);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+        button:active { transform: scale(0.95); }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        label { font-size: 0.9rem; font-weight: bold; white-space: nowrap; }
+
+        /* --- MOTION FUNDAMENTALS STYLES --- */
+        .motion-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 90%; height: 90%;
+        }
+        .motion-card {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);
+            border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 10px; text-align: center;
+        }
+        .motion-card h3 { color: var(--accent-color); font-size: 1rem; margin-bottom: 10px; }
+        .motion-card p { font-size: 0.8rem; color: #aaa; margin-top: 5px; margin-bottom: 0;}
+        .motion-icon { width: 60px; height: 60px; border: 2px solid #fff; position: relative; margin: 10px; }
+
+        @keyframes rot { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes lin { 0% { transform: translateX(-30px); } 100% { transform: translateX(30px); } }
+        @keyframes rec { 0% { transform: translateY(-20px); } 50% { transform: translateY(20px); } 100% { transform: translateY(-20px); } }
+        @keyframes osc { 0% { transform: rotate(-45deg); } 50% { transform: rotate(45deg); } 100% { transform: rotate(-45deg); } }
+
+        .anim-rotary { border-radius: 50%; border-style: dashed; animation: rot 4s linear infinite; }
+        .anim-linear { width: 30px; height: 30px; background: var(--secondary-accent); border: none; animation: lin 2s linear infinite alternate; }
+        .anim-recip { width: 30px; height: 30px; background: var(--accent-color); border: none; animation: rec 2s ease-in-out infinite; }
+        .anim-osc { 
+            width: 4px; height: 60px; background: #fff; border: none; transform-origin: top center; 
+            animation: osc 2s ease-in-out infinite; 
+        }
+        .anim-osc::after { content:''; width: 20px; height: 20px; background: var(--secondary-accent); border-radius: 50%; position: absolute; bottom: 0; left: -8px; }
+
+
+        /* --- MECHANISM STYLES --- */
+        
+        /* Shared */
+        .pivot { width: 10px; height: 10px; background: #fff; border-radius: 50%; position: absolute; z-index: 5; }
+
+        /* Lever */
+        .plank { width: 300px; height: 10px; background: #a0a0a0; position: absolute; transform-origin: 50% 50%; }
+        .fulcrum { width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-bottom: 30px solid var(--accent-color); position: absolute; top: 55%; }
+        .load-box { width: 50px; height: 50px; background: var(--secondary-accent); position: absolute; display: grid; place-items: center; font-weight: bold; color: white; border: 2px solid #fff; }
+
+        /* Gears */
+        .gear-container { position: relative; width: 100%; height: 100%; }
+        .gear { position: absolute; background: #555; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 4px dashed #888; }
+        .gear.big { width: 120px; height: 120px; left: 35%; top: 35%; border-width: 8px; }
+        .gear.small { width: 60px; height: 60px; left: 58%; top: 45%; border-width: 6px; background: #666; }
+        
+        /* Piston/Locomotive */
+        .cylinder { width: 60px; height: 160px; border: 4px solid #888; border-top: none; position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.05); }
+        .piston-head { width: 52px; height: 40px; background: var(--accent-color); position: absolute; left: 0; bottom: 0; }
+        .connecting-rod { width: 10px; height: 140px; background: #ccc; position: absolute; transform-origin: top center; z-index: 2; border: 1px solid #444; }
+        .crank-wheel { width: 80px; height: 80px; border: 4px solid #555; border-radius: 50%; position: absolute; }
+        .crank-pin { width: 10px; height: 10px; background: #fff; border-radius: 50%; position: absolute; top: 10px; left: 35px; }
+
+        /* Locomotive Specifics */
+        .loco-wheel {
+            width: 100px; height: 100px; border-radius: 50%; border: 6px solid #444; background: #222;
+            position: absolute; display: flex; justify-content: center; align-items: center;
+        }
+        .loco-wheel::before { content:''; width: 80%; height: 80%; border: 1px dashed #666; border-radius: 50%; position: absolute; }
+        .coupling-rod { height: 12px; background: #a0a0a0; position: absolute; transform-origin: center; border-radius: 6px; z-index: 3; border: 1px solid #000; }
+        .loco-chassis { position: absolute; top: 120px; left: 100px; width: 400px; height: 40px; background: #333; border-bottom: 4px solid var(--accent-color); z-index: 1; }
+        .track { position: absolute; bottom: 80px; width: 100%; height: 5px; background: #555; }
+
+        /* Automaton / Hammer */
+        .auto-base { width: 200px; height: 20px; background: #444; position: absolute; bottom: 50px; }
+        .auto-post { width: 20px; height: 150px; background: #444; position: absolute; bottom: 70px; left: 180px; }
+        .hammer-arm { width: 180px; height: 12px; background: #ccc; position: absolute; top: 180px; left: 30px; transform-origin: 160px 50%; }
+        .hammer-head { width: 40px; height: 60px; background: #777; position: absolute; left: -10px; top: -20px; }
+        .anvil { width: 50px; height: 40px; background: #222; position: absolute; bottom: 70px; left: 40px; border-top: 4px solid var(--secondary-accent); }
+        .cam-large { width: 80px; height: 80px; background: var(--gold); border-radius: 50%; position: absolute; bottom: 100px; left: 220px; opacity: 0.8; transform-origin: 40% 50%; border: 2px solid #fff; }
+        .cam-follower-stick { width: 8px; height: 100px; background: #fff; position: absolute; bottom: 150px; left: 240px; }
+
+        /* Geneva */
+        .geneva-driver { width: 80px; height: 80px; border-radius: 50%; background: #5cff85; position: absolute; left: 35%; top: 40%; display: flex; align-items: center; justify-content: center; }
+        .geneva-wheel { width: 120px; height: 120px; background: var(--accent-color); border-radius: 50%; position: absolute; left: 55%; top: 35%; clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%, 45% 45%, 55% 45%, 55% 55%, 45% 55%); }
+
+        /* Rack */
+        .rack-track { width: 300px; height: 40px; background: #333; position: absolute; top: 60%; border-top: 2px solid #666; overflow: hidden; }
+        .rack-bar { width: 100%; height: 100%; background: repeating-linear-gradient(90deg, #444 0px, #444 10px, #222 10px, #222 20px); position: absolute; left: 0; }
+        .pinion-gear { width: 60px; height: 60px; border-radius: 50%; background: #666; border: 3px dashed #999; position: absolute; top: 46%; left: 50%; transform: translateX(-50%); display: flex; justify-content: center; align-items: center; z-index: 2; }
+        
+        /* Pulley */
+        .pulley-wheel { width: 40px; height: 40px; border-radius: 50%; border: 4px solid #888; background: #222; position: absolute; z-index: 2; display: flex; justify-content: center; align-items: center; }
+        .pulley-wheel::after { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Museum of Mechanisms</h1>
+        <div class="subtitle">Interactive Engineering History</div>
+    </div>
+    <div style="font-size: 0.8rem; color: #aaa;">v4.0</div>
+</header>
+
+<div class="container">
+    <aside id="nav-list">
+        </aside>
+
+    <main>
+        <div class="info-panel">
+            <h2 id="mech-title">Select a Mechanism</h2>
+            <p id="mech-desc">Choose a device from the sidebar to explore its mechanics.</p>
+        </div>
+
+        <div class="simulation-stage" id="stage">
+            <p style="color: #555;">(Visualization Area)</p>
+        </div>
+
+        <div class="controls" id="controls-area" style="display:none;">
+            </div>
+    </main>
+</div>
+
+<script>
+    // --- MECHANISM DEFINITIONS ---
+    const mechanisms = [
+        // --- 1. FUNDAMENTALS ---
+        {
+            id: 'basics',
+            title: 'Motion Fundamentals',
+            category: '00. Introduction',
+            desc: 'Mechanisms convert one type of motion into another. There are four primary types: <strong>Rotary</strong> (circular), <strong>Linear</strong> (straight), <strong>Reciprocating</strong> (back-and-forth linear), and <strong>Oscillating</strong> (back-and-forth arc).',
+            setup: (stage, controls) => {
+                stage.innerHTML = `
+                    <div class="motion-grid">
+                        <div class="motion-card"><div class="motion-icon anim-rotary"></div><h3>Rotary</h3><p>(Wheels)</p></div>
+                        <div class="motion-card"><div class="motion-icon anim-linear"></div><h3>Linear</h3><p>(Conveyors)</p></div>
+                        <div class="motion-card"><div class="motion-icon anim-recip"></div><h3>Reciprocating</h3><p>(Pistons)</p></div>
+                        <div class="motion-card"><div class="motion-icon anim-osc"></div><h3>Oscillating</h3><p>(Pendulums)</p></div>
+                    </div>
+                `;
+                controls.innerHTML = `<p style="opacity:0.6;">(Animations running automatically)</p>`;
+            }
+        },
+        // --- 2. SIMPLE MACHINES ---
+        {
+            id: 'lever',
+            title: 'The Lever',
+            category: '01. Simple Machines',
+            desc: 'A lever amplifies force. Moving the <strong>Fulcrum</strong> changes the Mechanical Advantage. <br><em>Key Concept: Torque = Force × Distance.</em>',
+            setup: (stage, controls) => {
+                stage.innerHTML = `
+                    <div class="load-box" style="left: 100px; top: 160px;">Load</div>
+                    <div class="plank" id="plank" style="left: 100px; top: 210px;"></div>
+                    <div class="fulcrum" id="fulcrum" style="left: 240px;"></div>
+                    <div class="force-point" id="force" style="left: 370px; top: 170px;">↓</div>
+                `;
+                controls.innerHTML = `<label>Fulcrum Pos:</label><input type="range" id="fulcrum-slider" min="0" max="100" value="50">`;
+
+                const slider = document.getElementById('fulcrum-slider');
+                const fulcrum = document.getElementById('fulcrum');
+                const plank = document.getElementById('plank');
+                const load = document.querySelector('.load-box');
+                const force = document.querySelector('.force-point');
+
+                slider.addEventListener('input', (e) => {
+                    const val = parseInt(e.target.value);
+                    const offset = (val / 100) * 260 + 20; 
+                    fulcrum.style.left = (100 + offset - 15) + 'px';
+                    const d1 = offset; const d2 = 300 - offset;
+                    const rotation = (val - 50) / 2; 
+                    plank.style.transform = `rotate(${rotation}deg)`;
+                    const rad = rotation * (Math.PI/180);
+                    load.style.transform = `translateY(${Math.sin(rad) * -d1}px)`;
+                    force.style.transform = `translateY(${Math.sin(rad) * d2}px)`;
+                });
+            }
+        },
+        {
+            id: 'pulley',
+            title: 'Block & Tackle',
+            category: '01. Simple Machines',
+            desc: 'Uses multiple wheels and ropes to trade distance for force. Pulling 2m of rope lifts the load 1m, halving the effort required.',
+            setup: (stage, controls) => {
+                stage.innerHTML = `
+                    <div style="width:100px; height:10px; background:#555; position:absolute; top:50px; left:50%; transform:translateX(-50%);"></div>
+                    <svg style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
+                        <line id="rope1" x1="0" y1="0" x2="0" y2="0" stroke="#ccc" stroke-width="4" />
+                        <line id="rope2" x1="0" y1="0" x2="0" y2="0" stroke="#ccc" stroke-width="4" />
+                        <line id="rope3" x1="0" y1="0" x2="0" y2="0" stroke="#ccc" stroke-width="4" />
+                    </svg>
+                    <div class="pulley-wheel" id="fixed-pulley" style="top:60px; left:50%; transform: translateX(-50%);"></div>
+                    <div class="pulley-wheel" id="moving-pulley" style="top:200px; left:50%; transform: translateX(-50%);"></div>
+                    <div class="load-box" id="pulley-load" style="top:240px; left:50%; transform: translateX(-50%); background:#ff5c5c;">10kg</div>
+                `;
+                controls.innerHTML = `<label>Pull Rope:</label><input type="range" id="rope-slider" min="0" max="100" value="0">`;
+                const slider = document.getElementById('rope-slider');
+                const movingPulley = document.getElementById('moving-pulley');
+                const load = document.getElementById('pulley-load');
+                const [r1, r2, r3] = [1,2,3].map(i => document.getElementById('rope'+i));
+                const cx = stage.offsetWidth / 2;
+                const update = () => {
+                    const pull = parseInt(slider.value);
+                    const loadY = 200 - (pull * 1.5); 
+                    movingPulley.style.top = `${loadY}px`;
+                    load.style.top = `${loadY + 40}px`; 
+                    const fY = 80; const mY = loadY + 20; 
+                    r1.setAttribute('x1', cx - 15); r1.setAttribute('y1', 60); r1.setAttribute('x2', cx - 15); r1.setAttribute('y2', mY);
+                    r2.setAttribute('x1', cx + 15); r2.setAttribute('y1', mY); r2.setAttribute('x2', cx - 15); r2.setAttribute('y2', fY);
+                    r3.setAttribute('x1', cx + 15); r3.setAttribute('y1', fY); r3.setAttribute('x2', cx + 15 + (pull/2)); r3.setAttribute('y2', fY + 100 + pull); 
+                }
+                slider.addEventListener('input', update); setTimeout(update, 10);
+            }
+        },
+        // --- 3. MECHANISMS ---
+        {
+            id: 'rackpinion',
+            title: 'Rack and Pinion',
+            category: '02. Mechanisms',
+            desc: 'Converts <strong>Rotary</strong> motion (Pinion gear) into <strong>Linear</strong> motion (Rack). This is used in most car steering systems.',
+            setup: (stage, controls) => {
+                stage.innerHTML = `
+                    <div class="pinion-gear" id="pinion"><div style="width:6px;height:6px;background:#4da6ff;border-radius:50%;position:absolute;top:5px;"></div></div>
+                    <div class="rack-track"><div class="rack-bar" id="rack"></div></div>
+                `;
+                controls.innerHTML = `<label>Steer:</label><input type="range" id="steer-slider" min="-180" max="180" value="0">`;
+                const s = document.getElementById('steer-slider');
+                const p = document.getElementById('pinion');
+                const r = document.getElementById('rack');
+                s.addEventListener('input', (e) => {
+                    const ang = parseInt(e.target.value);
+                    p.style.transform = `translateX(-50%) rotate(${ang}deg)`;
+                    r.style.transform = `translateX(${ang * 0.5}px)`;
+                });
+            }
+        },
+        {
+            id: 'gears',
+            title: 'Spur Gears',
+            category: '02. Mechanisms',
+            desc: 'Transmits <strong>Rotary</strong> motion and torque. Small gear driving large gear = more torque, less speed.',
+            setup: (stage, controls) => {
+                stage.innerHTML = `<div class="gear-container"><div class="gear big" id="g1"></div><div class="gear small" id="g2"></div></div>`;
+                controls.innerHTML = `<button id="btn">Start</button><label>Speed:</label><input type="range" id="spd" min="1" max="20" value="5">`;
+                let run=false, ang=0, spd=5, raf;
+                const update = () => { if(run) { ang+=spd*0.5; document.getElementById('g1').style.transform=`rotate(${ang}deg)`; document.getElementById('g2').style.transform=`rotate(${ang*-2}deg)`; raf=requestAnimationFrame(update); }};
+                document.getElementById('btn').onclick = (e) => { run=!run; e.target.innerText=run?"Stop":"Start"; if(run) update(); else cancelAnimationFrame(raf); };
+                document.getElementById('spd').oninput = (e) => spd=parseInt(e.target.value);
+            }
+        },
+        {
+            id: 'geneva',
+            title: 'Geneva Drive',
+            category: '02. Mechanisms',
+            desc: 'Translates continuous rotation into intermittent (stop-start) motion. Used in old film projectors and mechanical watches.',
+            setup: (stage, controls) => {
+                stage.innerHTML = `<div class="geneva-wheel" id="gw"></div><div class="geneva-driver" id="gd"><div class="geneva-pin"></div></div>`;
+                controls.innerHTML = `<label>Rotate:</label><input type="range" id="g-sl" min="0" max="360" value="0">`;
+                document.getElementById('g-sl').oninput = (e) => {
+                    const v = parseInt(e.target.value);
+                    document.getElementById('gd').style.transform=`rotate(${v}deg)`;
+                    const steps = v/90, i=Math.floor(steps), d=steps-i;
+                    let c=0; if(d>0.7) c=(d-0.7)*3.33;
+                    document.getElementById('gw').style.transform=`rotate(${-(i*90 + c*90)}deg)`;
+                }
+            }
+        },
+        // --- 4. INTEGRATED SYSTEMS ---
+        {
+            id: 'locomotive',
+            title: 'Steam Locomotive',
+            category: '03. Integrated Systems',
+            desc: '<strong>Integration:</strong> Piston (Slider-Crank) + Parallel Linkage + Rotary.<br>The piston drives the rear wheel. The "Coupling Rod" connects the wheels so they turn together. This turns linear pressure into vehicle motion.',
+            setup: (stage, controls) => {
+                stage.innerHTML = `
+                    <div class="track"></div>
+                    <div class="loco-chassis"></div>
+                    
+                    <div style="position:absolute; bottom:120px; left:20px; width:80px; height:40px; background:#444; border:2px solid #666;"></div>
+                    <div id="loco-piston-arm" style="position:absolute; bottom:135px; left:100px; width:100px; height:10px; background:#ccc; transform-origin: left center;"></div>
+                    
+                    <div class="loco-wheel" id="wheel1" style="bottom:85px; left:180px;">
+                        <div class="pivot" style="top:25px; left:50%; transform:translateX(-50%); background:#fff;"></div>
+                    </div>
+                    <div class="loco-wheel" id="wheel2" style="bottom:85px; left:320px;">
+                        <div class="pivot" style="top:25px; left:50%; transform:translateX(-50%); background:#fff;"></div>
+                    </div>
+
+                    <div class="coupling-rod" id="coupling" style="width:140px; bottom:130px; left:230px;"></div>
+                    <div class="coupling-rod" id="main-rod" style="width:160px; height:8px; background:#ddd; bottom:130px; left:100px; transform-origin: left center;"></div>
+                `;
+                
+                controls.innerHTML = `<button id="loco-btn">Run Train</button><label>Speed:</label><input type="range" id="loco-spd" min="1" max="10" value="3">`;
+
+                let running = false, angle = 0, speed = 3, raf;
+                const w1 = document.getElementById('wheel1');
+                const w2 = document.getElementById('wheel2');
+                const cRod = document.getElementById('coupling');
+                const mRod = document.getElementById('main-rod');
+                const pArm = document.getElementById('loco-piston-arm');
+
+                const animate = () => {
+                    if(!running) return;
+                    angle = (angle - speed) % 360; // Negative for forward motion visually
+
+                    // Rotate Wheels
+                    w1.style.transform = `rotate(${angle}deg)`;
+                    w2.style.transform = `rotate(${angle}deg)`;
+
+                    // Coupling rod logic (Circular translation)
+                    // The pivot is at radius 25px (since wheel is 100px, pivot top:25 means r=25 from center)
+                    // Wait, center is 50, top is 25, so r=25.
+                    const rad = angle * (Math.PI / 180);
+                    const r = 25; 
+                    
+                    // Pivot position relative to wheel center
+                    const dx = Math.sin(rad) * r; // X offset due to rotation (using sin cause top is 0 deg visually here?)
+                    // Actually let's assume standard math:
+                    // CSS Rotate starts 12 o'clock? usually. 
+                    // Let's just create circular offset
+                    
+                    // Correct linkage visual:
+                    // Rod moves in a circle of radius r around the center point between wheels.
+                    // Visual Hack: Translate the rod by (r*sin(a), r*cos(a))
+                    // Note: Rotate transform rotates axes too. Better to use Top/Left or Translate.
+                    
+                    // Easier way: The Rod stays horizontal but moves in a circle
+                    const xOff = Math.sin(-rad) * 25; // Negative rad for direction
+                    const yOff = Math.cos(-rad) * 25;
+                    
+                    // Coupling rod moves with the pivots
+                    // Base Left is 230 (midpoint wheel 1 center + radius?)
+                    // Wheel 1 center: 180+50 = 230. Wheel 2 center: 320+50 = 370.
+                    // Pivots are offset. 
+                    
+                    // Just move the rod based on circle
+                    // We need to offset the rod from its "center" position.
+                    // Center height: bottom 135px (center of wheel + radius 25? no center is 85+50=135)
+                    // Pivot is at radius 25. So varies 110 to 160.
+                    
+                    // Rod translation
+                    cRod.style.transform = `translate(${xOff}px, ${-yOff}px)`; // -yOff because UP is negative Y in CSS Translate usually, but positive here relative
+                    
+                    // Main Rod (Piston to Wheel 1 Pivot)
+                    // Piston end is fixed Y (center of wheel), moving X.
+                    // Wheel end is moving circle.
+                    // Let's simplify: piston moves purely horizontal.
+                    const pistonX = xOff; // Piston moves same X amount as the wheel pin
+                    
+                    // Update Piston Arm (Slide in/out)
+                    pArm.style.width = (100 + pistonX) + 'px'; // Simple visual stretch
+                    
+                    // Main Drive Rod (connects Piston tip to Wheel Pin)
+                    // This is complex Trig (Law of Cosines).
+                    // Visual approximation:
+                    // Anchor Left: Piston Tip. Anchor Right: Wheel Pin.
+                    // We just rotate/stretch a div.
+                    // Let's skip complex trig and just stick the rod to the wheel pin and piston
+                    // Actually, simpler: The Coupling rod works great.
+                    // The Main Rod connects Piston (Left) to Wheel 1 Pin.
+                    // Wheel 1 Pin is at (230 + xOff, 135 - yOff).
+                    // Piston Tip is at (100 + pistonX, 135).
+                    
+                    // Angle of Main Rod:
+                    const dy = -yOff;
+                    const dxRod = (230 + xOff) - (100 + pistonX); // Horizontal distance
+                    const rodAngle = Math.atan2(dy, dxRod) * (180/Math.PI);
+                    
+                    mRod.style.width = Math.sqrt(dxRod*dxRod + dy*dy) + 'px';
+                    mRod.style.transform = `rotate(${rodAngle}deg)`;
+                    
+                    // Shift Piston Arm
+                    pArm.style.transform = `translateX(${pistonX}px)`;
+
+                    raf = requestAnimationFrame(animate);
+                };
+
+                document.getElementById('loco-btn').onclick = (e) => {
+                    running = !running;
+                    e.target.innerText = running ? "Stop Train" : "Run Train";
+                    if(running) animate(); else cancelAnimationFrame(raf);
+                };
+                document.getElementById('loco-spd').oninput = (e) => speed = parseInt(e.target.value);
+            }
+        },
+        {
+            id: 'automaton',
+            title: 'The Automaton',
+            category: '03. Integrated Systems',
+            desc: '<strong>Integration:</strong> Cam + Lever.<br>A "Programme" (the Cam shape) dictates the motion. As the Cam rotates, it lifts the follower lever, raising the hammer. Gravity drops it when the cam falls away.',
+            setup: (stage, controls) => {
+                stage.innerHTML = `
+                    <div class="auto-base"></div>
+                    <div class="anvil"></div>
+                    <div class="auto-post"></div>
+                    <div class="hammer-arm" id="hammer">
+                        <div class="hammer-head"></div>
+                    </div>
+                    <div class="cam-large" id="auto-cam">
+                        <div style="position:absolute;top:50%;left:50%;width:10px;height:10px;background:#000;border-radius:50%;transform:translate(-50%,-50%);"></div>
+                    </div>
+                    <div class="cam-follower-stick" id="follower"></div>
+                `;
+                
+                controls.innerHTML = `<button id="auto-btn">Operate</button>`;
+
+                let running = false, angle = 0, raf;
+                const cam = document.getElementById('auto-cam');
+                const hammer = document.getElementById('hammer');
+                const follower = document.getElementById('follower');
+
+                const animate = () => {
+                    if(!running) return;
+                    angle = (angle + 2) % 360;
+
+                    // Rotate Cam
+                    // Origin is 40% 50% (eccentric)
+                    cam.style.transform = `rotate(${angle}deg)`;
+
+                    // Calculate Lift
+                    // Simply use sine wave for eccentric lift
+                    const rad = angle * (Math.PI/180);
+                    // Eccentric offset causes lift.
+                    // Max lift when angle is roughly 180 (fat part up)
+                    // Let's simplify: lift = max(0, sin(angle)) ? No, eccentric is continuous.
+                    
+                    // Simple eccentric formula approx:
+                    const lift = (Math.sin(rad) * 20) + 20; // 0 to 40px lift
+                    
+                    // Move Follower Stick
+                    follower.style.transform = `translateY(${-lift}px)`;
+                    
+                    // Rotate Hammer (Lever)
+                    // Lift of 40px at contact point rotates arm.
+                    // Arm length approx 100px from pivot to contact?
+                    // Angle = atan(lift / dist). 
+                    // Visual approx:
+                    const hammerAngle = -lift * 0.8; // Scale factor
+                    
+                    // Add "Drop" impact visual
+                    // If lift drops sharply (it doesn't in sine wave), but let's simulate a "drop" cam (snail cam)
+                    // Snail cam: Linear rise then drop.
+                    
+                    // Let's implement Snail Cam Logic for better "Hammering"
+                    // 0 to 300 deg: Rise. 300 to 360: Drop.
+                    let camH = 0;
+                    const normAng = angle;
+                    if(normAng < 300) {
+                        camH = (normAng / 300) * 40; // Rise to 40
+                    } else {
+                        camH = 0; // Drop!
+                    }
+                    
+                    // Override the sine wave visual for the stick
+                    follower.style.transform = `translateY(${-camH}px)`;
+                    hammer.style.transform = `rotate(${-camH * 0.8}deg)`;
+
+                    raf = requestAnimationFrame(animate);
+                };
+
+                document.getElementById('auto-btn').onclick = (e) => {
+                    running = !running;
+                    e.target.innerText = running ? "Stop" : "Operate";
+                    if(running) animate(); else cancelAnimationFrame(raf);
+                };
+            }
+        }
+    ];
+
+    // --- MAIN APP LOGIC ---
+    const navList = document.getElementById('nav-list');
+    const stage = document.getElementById('stage');
+    const controlsArea = document.getElementById('controls-area');
+    const titleEl = document.getElementById('mech-title');
+    const descEl = document.getElementById('mech-desc');
+
+    function renderNav() {
+        navList.innerHTML = '';
+        mechanisms.forEach((mech, index) => {
+            const div = document.createElement('div');
+            div.className = 'nav-item';
+            div.innerHTML = `<div class="nav-category">${mech.category}</div><div>${mech.title}</div>`;
+            div.onclick = () => loadMechanism(index);
+            navList.appendChild(div);
+        });
+    }
+
+    function loadMechanism(index) {
+        const m = mechanisms[index];
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        navList.children[index].classList.add('active');
+        titleEl.innerText = m.title;
+        descEl.innerHTML = m.desc;
+        controlsArea.style.display = 'flex';
+        stage.innerHTML = '';
+        controlsArea.innerHTML = '';
+        m.setup(stage, controlsArea);
+    }
+
+    renderNav();
+    loadMechanism(0);
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

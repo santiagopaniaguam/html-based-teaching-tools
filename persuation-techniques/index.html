@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persuasion Techniques Encyclopedia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Persuasion Techniques</h1>
+            <p class="subtitle">A comprehensive guide to influence and persuasion</p>
+            <p class="description">Explore techniques used in marketing, sales, politics, negotiation, psychology, leadership, advertising, public relations, and everyday communication. Understanding these principles helps you recognize influence attempts and communicate more effectively.</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search techniques..." autocomplete="off">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="cialdini">Cialdini's Principles</button>
+                <button class="filter-btn" data-category="classical">Classical Rhetoric</button>
+                <button class="filter-btn" data-category="cognitive">Cognitive</button>
+                <button class="filter-btn" data-category="social">Social</button>
+                <button class="filter-btn" data-category="behavioral">Behavioral</button>
+                <button class="filter-btn" data-category="emotional">Emotional</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <span id="techniqueCount">0</span> techniques
+        </div>
+
+        <div id="techniquesGrid" class="techniques-grid"></div>
+
+        <footer>
+            <p>Data sourced from academic research and Wikipedia</p>
+</footer>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalCategory" class="modal-category"></div>
+            <p id="modalDescription"></p>
+            <div id="modalExample" class="example-box"></div>
+            <div id="modalApplication" class="application-box"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

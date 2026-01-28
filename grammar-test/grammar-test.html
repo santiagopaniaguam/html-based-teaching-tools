@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Test - A1 to C1</title>
+    <style>
+        :root {
+            --primary-blue: #2196F3;
+            --primary-blue-dark: #1976D2;
+            --primary-blue-light: #42A5F5;
+            --accent-blue: #03A9F4;
+            --bg-gradient-start: #1e3c72;
+            --bg-gradient-end: #2a5298;
+            --container-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --question-bg: #f8f9fa;
+            --question-border: #2196F3;
+            --option-bg: #ffffff;
+            --option-border: #e0e0e0;
+            --option-hover-bg: #e3f2fd;
+            --option-hover-border: #2196F3;
+            --progress-bg: #ffffff;
+            --progress-text: #2196F3;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --badge-bg: #2196F3;
+            --correct-color: #4CAF50;
+            --incorrect-color: #f44336;
+            --correct-bg: #e8f5e9;
+            --incorrect-bg: #ffebee;
+        }
+
+        body.dark-theme {
+            --bg-gradient-start: #0a1929;
+            --bg-gradient-end: #1a2332;
+            --container-bg: #1e2936;
+            --text-primary: #e1e8f0;
+            --text-secondary: #b0bec5;
+            --question-bg: #263547;
+            --question-border: #42A5F5;
+            --option-bg: #2c3e50;
+            --option-border: #455a64;
+            --option-hover-bg: #1a3a52;
+            --option-hover-border: #42A5F5;
+            --progress-bg: #1e2936;
+            --progress-text: #42A5F5;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --badge-bg: #42A5F5;
+            --correct-color: #66BB6A;
+            --incorrect-color: #EF5350;
+            --correct-bg: #1b4d1f;
+            --incorrect-bg: #4d1f1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            padding: 20px;
+            min-height: 100vh;
+            transition: background 0.3s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px var(--shadow-color);
+            padding: 40px;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            transition: color 0.3s ease;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .link-card {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.08) 0%,
+                        rgba(66, 165, 245, 0.08) 100%);
+            border: 1px solid rgba(33, 150, 243, 0.2);
+            border-radius: 16px;
+            padding: 32px 28px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            min-height: 140px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.12) 0%,
+                        rgba(66, 165, 245, 0.12) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .link-card:hover::before {
+            opacity: 1;
+        }
+
+        .link-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--primary-blue);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                        0 0 60px rgba(33, 150, 243, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .link-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.2) 0%,
+                        rgba(33, 150, 243, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(33, 150, 243, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-card h2 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            z-index: 1;
+        }
+
+        .link-card p {
+            font-size: 0.95em;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            z-index: 1;
+        }
+
+        .link-card .arrow {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            width: 24px;
+            height: 24px;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            z-index: 1;
+            fill: var(--primary-blue);
+        }
+
+        .link-card:hover .arrow {
+            opacity: 1;
+            transform: translate(4px, -4px);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--container-bg);
+            border-radius: 50%;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px var(--shadow-color);
+        }
+
+        .theme-toggle svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--primary-blue);
+            transition: fill 0.3s ease;
+        }
+
+        .theme-toggle .moon {
+            display: none;
+        }
+
+        body.dark-theme .theme-toggle .sun {
+            display: none;
+        }
+
+        body.dark-theme .theme-toggle .moon {
+            display: block;
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--progress-bg);
+            box-shadow: 0 8px 30px var(--shadow-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .progress-bar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px var(--shadow-color);
+        }
+
+        .progress-fill {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .progress-text {
+            position: relative;
+            z-index: 2;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--progress-text);
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+
+        .progress-label {
+            position: relative;
+            z-index: 2;
+            font-size: 0.7em;
+            color: var(--text-secondary);
+            margin-top: -5px;
+            transition: color 0.3s ease;
+        }
+
+        .progress-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--progress-bg);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .question {
+            background: var(--question-bg);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--question-border);
+            transition: all 0.3s ease;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        .level-badge {
+            background: var(--badge-bg);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: var(--option-bg);
+            border: 2px solid var(--option-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: var(--option-hover-border);
+            background: var(--option-hover-bg);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-blue);
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1em;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.3);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+        }
+
+        .score-label {
+            font-size: 1.2em;
+            margin-top: 5px;
+        }
+
+        .results-details {
+            background: var(--question-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .results-details h3 {
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .level-results {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .level-card {
+            background: var(--option-bg);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            min-width: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .level-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .level-score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--option-bg);
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .feedback h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .feedback p {
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .restart-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .question.correct {
+            border-left: 5px solid var(--correct-color);
+            background: var(--correct-bg);
+        }
+
+        .question.incorrect {
+            border-left: 5px solid var(--incorrect-color);
+            background: var(--incorrect-bg);
+        }
+
+        .option.correct-answer {
+            background: var(--correct-bg);
+            border-color: var(--correct-color);
+        }
+
+        .option.wrong-answer {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-color);
+        }
+
+        .option.user-selected {
+            font-weight: bold;
+        }
+
+        .answer-explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: var(--option-bg);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .answer-explanation p {
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .answer-explanation .correct-label {
+            color: var(--correct-color);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .answer-explanation .incorrect-label {
+            color: var(--incorrect-color);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .view-answers-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-right: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .view-answers-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .progress-bar.hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .question {
+                padding: 15px;
+            }
+
+            .progress-bar {
+                width: 80px;
+                height: 80px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .progress-content {
+                width: 66px;
+                height: 66px;
+            }
+
+            .progress-text {
+                font-size: 1.1em;
+            }
+
+            .progress-label {
+                font-size: 0.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/>
+        </svg>
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.977 6.977 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/>
+        </svg>
+    </div>
+
+    <!-- Floating Progress Circle -->
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-content">
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="progress-label">Complete</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="links-grid">
+            <a class="link-card" href="https://amigoslearn.com/grammar-test/">
+                <div class="icon">📝</div>
+                <h2>Grammar Test</h2>
+                <p>Test your English grammar skills from A1 to C1 level</p>
+                <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z"/>
+                </svg>
+            </a>
+        </div>
+
+        <h1>English Grammar Test</h1>
+        <p class="subtitle">Complete test covering levels A1 to C1</p>
+
+        <form id="grammarTest">
+            <!-- A1 Level Questions -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 1</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Choose the correct form of "to be": She ___ a teacher.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">am</label></div>
+                    <div class="option"><input type="radio" name="q1" value="b" id="q1b"><label for="q1b">is</label></div>
+                    <div class="option"><input type="radio" name="q1" value="c" id="q1c"><label for="q1c">are</label></div>
+                    <div class="option"><input type="radio" name="q1" value="d" id="q1d"><label for="q1d">be</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 2</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which is a descriptive adjective?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">quickly</label></div>
+                    <div class="option"><input type="radio" name="q2" value="b" id="q2b"><label for="q2b">beautiful</label></div>
+                    <div class="option"><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">run</label></div>
+                    <div class="option"><input type="radio" name="q2" value="d" id="q2d"><label for="q2d">and</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 3</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which adverb shows frequency?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q3" value="a" id="q3a"><label for="q3a">quickly</label></div>
+                    <div class="option"><input type="radio" name="q3" value="b" id="q3b"><label for="q3b">always</label></div>
+                    <div class="option"><input type="radio" name="q3" value="c" id="q3c"><label for="q3c">here</label></div>
+                    <div class="option"><input type="radio" name="q3" value="d" id="q3d"><label for="q3d">well</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 4</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Complete: I ___ going to visit my friend tomorrow.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">is</label></div>
+                    <div class="option"><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">am</label></div>
+                    <div class="option"><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">are</label></div>
+                    <div class="option"><input type="radio" name="q4" value="d" id="q4d"><label for="q4d">be</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 5</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which is a countable noun?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">water</label></div>
+                    <div class="option"><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">information</label></div>
+                    <div class="option"><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">apple</label></div>
+                    <div class="option"><input type="radio" name="q5" value="d" id="q5d"><label for="q5d">music</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 6</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Complete: ___ apples do you want?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q6" value="a" id="q6a"><label for="q6a">How much</label></div>
+                    <div class="option"><input type="radio" name="q6" value="b" id="q6b"><label for="q6b">How many</label></div>
+                    <div class="option"><input type="radio" name="q6" value="c" id="q6c"><label for="q6c">How often</label></div>
+                    <div class="option"><input type="radio" name="q6" value="d" id="q6d"><label for="q6d">How long</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 7</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which modal verb expresses ability?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q7" value="a" id="q7a"><label for="q7a">must</label></div>
+                    <div class="option"><input type="radio" name="q7" value="b" id="q7b"><label for="q7b">should</label></div>
+                    <div class="option"><input type="radio" name="q7" value="c" id="q7c"><label for="q7c">can</label></div>
+                    <div class="option"><input type="radio" name="q7" value="d" id="q7d"><label for="q7d">might</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 8</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which is an imperative sentence?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q8" value="a" id="q8a"><label for="q8a">She is running.</label></div>
+                    <div class="option"><input type="radio" name="q8" value="b" id="q8b"><label for="q8b">Close the door!</label></div>
+                    <div class="option"><input type="radio" name="q8" value="c" id="q8c"><label for="q8c">I like pizza.</label></div>
+                    <div class="option"><input type="radio" name="q8" value="d" id="q8d"><label for="q8d">Is he happy?</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 9</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which is an intensifier adverb?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q9" value="a" id="q9a"><label for="q9a">slowly</label></div>
+                    <div class="option"><input type="radio" name="q9" value="b" id="q9b"><label for="q9b">very</label></div>
+                    <div class="option"><input type="radio" name="q9" value="c" id="q9c"><label for="q9c">always</label></div>
+                    <div class="option"><input type="radio" name="q9" value="d" id="q9d"><label for="q9d">here</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 10</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Complete: They ___ to school every day. (Simple Present)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q10" value="a" id="q10a"><label for="q10a">goes</label></div>
+                    <div class="option"><input type="radio" name="q10" value="b" id="q10b"><label for="q10b">go</label></div>
+                    <div class="option"><input type="radio" name="q10" value="c" id="q10c"><label for="q10c">going</label></div>
+                    <div class="option"><input type="radio" name="q10" value="d" id="q10d"><label for="q10d">gone</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 11</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">What shows possession?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q11" value="a" id="q11a"><label for="q11a">John car</label></div>
+                    <div class="option"><input type="radio" name="q11" value="b" id="q11b"><label for="q11b">John's car</label></div>
+                    <div class="option"><input type="radio" name="q11" value="c" id="q11c"><label for="q11c">Johns car</label></div>
+                    <div class="option"><input type="radio" name="q11" value="d" id="q11d"><label for="q11d">John is car</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 12</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which preposition shows location?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q12" value="a" id="q12a"><label for="q12a">before</label></div>
+                    <div class="option"><input type="radio" name="q12" value="b" id="q12b"><label for="q12b">during</label></div>
+                    <div class="option"><input type="radio" name="q12" value="c" id="q12c"><label for="q12c">on</label></div>
+                    <div class="option"><input type="radio" name="q12" value="d" id="q12d"><label for="q12d">because</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 13</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Complete: She ___ reading a book right now. (Present Continuous)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q13" value="a" id="q13a"><label for="q13a">am</label></div>
+                    <div class="option"><input type="radio" name="q13" value="b" id="q13b"><label for="q13b">is</label></div>
+                    <div class="option"><input type="radio" name="q13" value="c" id="q13c"><label for="q13c">are</label></div>
+                    <div class="option"><input type="radio" name="q13" value="d" id="q13d"><label for="q13d">be</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 14</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which is an object pronoun?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q14" value="a" id="q14a"><label for="q14a">I</label></div>
+                    <div class="option"><input type="radio" name="q14" value="b" id="q14b"><label for="q14b">me</label></div>
+                    <div class="option"><input type="radio" name="q14" value="c" id="q14c"><label for="q14c">my</label></div>
+                    <div class="option"><input type="radio" name="q14" value="d" id="q14d"><label for="q14d">mine</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 15</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Complete: ___ are three books on the table.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q15" value="a" id="q15a"><label for="q15a">There</label></div>
+                    <div class="option"><input type="radio" name="q15" value="b" id="q15b"><label for="q15b">Their</label></div>
+                    <div class="option"><input type="radio" name="q15" value="c" id="q15c"><label for="q15c">They're</label></div>
+                    <div class="option"><input type="radio" name="q15" value="d" id="q15d"><label for="q15d">This</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 16</span>
+                    <span class="level-badge">A1</span>
+                </div>
+                <div class="question-text">Which sentence asks for permission?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q16" value="a" id="q16a"><label for="q16a">I can swim.</label></div>
+                    <div class="option"><input type="radio" name="q16" value="b" id="q16b"><label for="q16b">Can I use your phone?</label></div>
+                    <div class="option"><input type="radio" name="q16" value="c" id="q16c"><label for="q16c">You must go.</label></div>
+                    <div class="option"><input type="radio" name="q16" value="d" id="q16d"><label for="q16d">She will come.</label></div>
+                </div>
+            </div>
+
+            <!-- A2 Level Questions -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 17</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Which is an adverbial phrase of time?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q17" value="a" id="q17a"><label for="q17a">in the park</label></div>
+                    <div class="option"><input type="radio" name="q17" value="b" id="q17b"><label for="q17b">at 3 o'clock</label></div>
+                    <div class="option"><input type="radio" name="q17" value="c" id="q17c"><label for="q17c">very quickly</label></div>
+                    <div class="option"><input type="radio" name="q17" value="d" id="q17d"><label for="q17d">with my friend</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 18</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Choose the correct article: She is ___ honest person.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q18" value="a" id="q18a"><label for="q18a">a</label></div>
+                    <div class="option"><input type="radio" name="q18" value="b" id="q18b"><label for="q18b">an</label></div>
+                    <div class="option"><input type="radio" name="q18" value="c" id="q18c"><label for="q18c">the</label></div>
+                    <div class="option"><input type="radio" name="q18" value="d" id="q18d"><label for="q18d">no article</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 19</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete with "will": I ___ call you tomorrow.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q19" value="a" id="q19a"><label for="q19a">am</label></div>
+                    <div class="option"><input type="radio" name="q19" value="b" id="q19b"><label for="q19b">will</label></div>
+                    <div class="option"><input type="radio" name="q19" value="c" id="q19c"><label for="q19c">going to</label></div>
+                    <div class="option"><input type="radio" name="q19" value="d" id="q19d"><label for="q19d">shall</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 20</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">What is a phrasal verb?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q20" value="a" id="q20a"><label for="q20a">run</label></div>
+                    <div class="option"><input type="radio" name="q20" value="b" id="q20b"><label for="q20b">give up</label></div>
+                    <div class="option"><input type="radio" name="q20" value="c" id="q20c"><label for="q20c">quickly</label></div>
+                    <div class="option"><input type="radio" name="q20" value="d" id="q20d"><label for="q20d">happy</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 21</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Which is a prepositional phrase?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q21" value="a" id="q21a"><label for="q21a">running fast</label></div>
+                    <div class="option"><input type="radio" name="q21" value="b" id="q21b"><label for="q21b">in the morning</label></div>
+                    <div class="option"><input type="radio" name="q21" value="c" id="q21c"><label for="q21c">very tall</label></div>
+                    <div class="option"><input type="radio" name="q21" value="d" id="q21d"><label for="q21d">she sings</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 22</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: I'm ___ my grandmother next week. (future arrangement)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q22" value="a" id="q22a"><label for="q22a">visit</label></div>
+                    <div class="option"><input type="radio" name="q22" value="b" id="q22b"><label for="q22b">visiting</label></div>
+                    <div class="option"><input type="radio" name="q22" value="c" id="q22c"><label for="q22c">visited</label></div>
+                    <div class="option"><input type="radio" name="q22" value="d" id="q22d"><label for="q22d">visits</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 23</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Which coordinating conjunction shows contrast?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q23" value="a" id="q23a"><label for="q23a">and</label></div>
+                    <div class="option"><input type="radio" name="q23" value="b" id="q23b"><label for="q23b">but</label></div>
+                    <div class="option"><input type="radio" name="q23" value="c" id="q23c"><label for="q23c">or</label></div>
+                    <div class="option"><input type="radio" name="q23" value="d" id="q23d"><label for="q23d">so</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 24</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Which is a stative verb?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q24" value="a" id="q24a"><label for="q24a">run</label></div>
+                    <div class="option"><input type="radio" name="q24" value="b" id="q24b"><label for="q24b">know</label></div>
+                    <div class="option"><input type="radio" name="q24" value="c" id="q24c"><label for="q24c">jump</label></div>
+                    <div class="option"><input type="radio" name="q24" value="d" id="q24d"><label for="q24d">write</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 25</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: You ___ wear a seatbelt. (obligation)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q25" value="a" id="q25a"><label for="q25a">can</label></div>
+                    <div class="option"><input type="radio" name="q25" value="b" id="q25b"><label for="q25b">must</label></div>
+                    <div class="option"><input type="radio" name="q25" value="c" id="q25c"><label for="q25c">might</label></div>
+                    <div class="option"><input type="radio" name="q25" value="d" id="q25d"><label for="q25d">would</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 26</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: If it rains, I ___ stay home. (first conditional)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q26" value="a" id="q26a"><label for="q26a">will</label></div>
+                    <div class="option"><input type="radio" name="q26" value="b" id="q26b"><label for="q26b">would</label></div>
+                    <div class="option"><input type="radio" name="q26" value="c" id="q26c"><label for="q26c">had</label></div>
+                    <div class="option"><input type="radio" name="q26" value="d" id="q26d"><label for="q26d">have</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 27</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: ___ wants ice cream?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q27" value="a" id="q27a"><label for="q27a">Someone</label></div>
+                    <div class="option"><input type="radio" name="q27" value="b" id="q27b"><label for="q27b">Anyone</label></div>
+                    <div class="option"><input type="radio" name="q27" value="c" id="q27c"><label for="q27c">No one</label></div>
+                    <div class="option"><input type="radio" name="q27" value="d" id="q27d"><label for="q27d">Everyone</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 28</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: I need ___ to drink. (indefinite pronoun)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q28" value="a" id="q28a"><label for="q28a">something</label></div>
+                    <div class="option"><input type="radio" name="q28" value="b" id="q28b"><label for="q28b">someone</label></div>
+                    <div class="option"><input type="radio" name="q28" value="c" id="q28c"><label for="q28c">somewhere</label></div>
+                    <div class="option"><input type="radio" name="q28" value="d" id="q28d"><label for="q28d">sometime</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 29</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: My car is ___ yours. (similarity)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q29" value="a" id="q29a"><label for="q29a">similar to</label></div>
+                    <div class="option"><input type="radio" name="q29" value="b" id="q29b"><label for="q29b">different from</label></div>
+                    <div class="option"><input type="radio" name="q29" value="c" id="q29c"><label for="q29c">better than</label></div>
+                    <div class="option"><input type="radio" name="q29" value="d" id="q29d"><label for="q29d">worse than</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 30</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Which is a demonstrative adjective?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q30" value="a" id="q30a"><label for="q30a">beautiful</label></div>
+                    <div class="option"><input type="radio" name="q30" value="b" id="q30b"><label for="q30b">this</label></div>
+                    <div class="option"><input type="radio" name="q30" value="c" id="q30c"><label for="q30c">happy</label></div>
+                    <div class="option"><input type="radio" name="q30" value="d" id="q30d"><label for="q30d">quickly</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 31</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: I ___ live in Paris when I was young.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q31" value="a" id="q31a"><label for="q31a">used to</label></div>
+                    <div class="option"><input type="radio" name="q31" value="b" id="q31b"><label for="q31b">use to</label></div>
+                    <div class="option"><input type="radio" name="q31" value="c" id="q31c"><label for="q31c">using to</label></div>
+                    <div class="option"><input type="radio" name="q31" value="d" id="q31d"><label for="q31d">uses to</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 32</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">Complete: Let ___ go to the park. (third person imperative)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q32" value="a" id="q32a"><label for="q32a">he</label></div>
+                    <div class="option"><input type="radio" name="q32" value="b" id="q32b"><label for="q32b">him</label></div>
+                    <div class="option"><input type="radio" name="q32" value="c" id="q32c"><label for="q32c">his</label></div>
+                    <div class="option"><input type="radio" name="q32" value="d" id="q32d"><label for="q32d">himself</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 33</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">What is the subject in: "The cat sat on the mat"?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q33" value="a" id="q33a"><label for="q33a">The cat</label></div>
+                    <div class="option"><input type="radio" name="q33" value="b" id="q33b"><label for="q33b">sat</label></div>
+                    <div class="option"><input type="radio" name="q33" value="c" id="q33c"><label for="q33c">on the mat</label></div>
+                    <div class="option"><input type="radio" name="q33" value="d" id="q33d"><label for="q33d">the mat</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 34</span>
+                    <span class="level-badge">A2</span>
+                </div>
+                <div class="question-text">What is the correct word order in English?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q34" value="a" id="q34a"><label for="q34a">Object-Verb-Subject</label></div>
+                    <div class="option"><input type="radio" name="q34" value="b" id="q34b"><label for="q34b">Subject-Verb-Object</label></div>
+                    <div class="option"><input type="radio" name="q34" value="c" id="q34c"><label for="q34c">Verb-Subject-Object</label></div>
+                    <div class="option"><input type="radio" name="q34" value="d" id="q34d"><label for="q34d">Subject-Object-Verb</label></div>
+                </div>
+            </div>
+
+            <!-- B1 Level Questions -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 35</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Which connecting word shows cause and effect?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q35" value="a" id="q35a"><label for="q35a">although</label></div>
+                    <div class="option"><input type="radio" name="q35" value="b" id="q35b"><label for="q35b">because</label></div>
+                    <div class="option"><input type="radio" name="q35" value="c" id="q35c"><label for="q35c">while</label></div>
+                    <div class="option"><input type="radio" name="q35" value="d" id="q35d"><label for="q35d">unless</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 36</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: This time tomorrow, I ___ on the beach. (Future Continuous)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q36" value="a" id="q36a"><label for="q36a">will relax</label></div>
+                    <div class="option"><input type="radio" name="q36" value="b" id="q36b"><label for="q36b">will be relaxing</label></div>
+                    <div class="option"><input type="radio" name="q36" value="c" id="q36c"><label for="q36c">am relaxing</label></div>
+                    <div class="option"><input type="radio" name="q36" value="d" id="q36d"><label for="q36d">relax</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 37</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Which modal is used in context for advice?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q37" value="a" id="q37a"><label for="q37a">must</label></div>
+                    <div class="option"><input type="radio" name="q37" value="b" id="q37b"><label for="q37b">should</label></div>
+                    <div class="option"><input type="radio" name="q37" value="c" id="q37c"><label for="q37c">can</label></div>
+                    <div class="option"><input type="radio" name="q37" value="d" id="q37d"><label for="q37d">will</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 38</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: I ___ here for three years. (Present Perfect)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q38" value="a" id="q38a"><label for="q38a">live</label></div>
+                    <div class="option"><input type="radio" name="q38" value="b" id="q38b"><label for="q38b">lived</label></div>
+                    <div class="option"><input type="radio" name="q38" value="c" id="q38c"><label for="q38c">have lived</label></div>
+                    <div class="option"><input type="radio" name="q38" value="d" id="q38d"><label for="q38d">am living</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 39</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">When do we use Present Perfect instead of Simple Past?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q39" value="a" id="q39a"><label for="q39a">For a specific time in the past</label></div>
+                    <div class="option"><input type="radio" name="q39" value="b" id="q39b"><label for="q39b">For an unfinished time period</label></div>
+                    <div class="option"><input type="radio" name="q39" value="c" id="q39c"><label for="q39c">For yesterday</label></div>
+                    <div class="option"><input type="radio" name="q39" value="d" id="q39d"><label for="q39d">For last week</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 40</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">When do we use "will" instead of "be going to"?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q40" value="a" id="q40a"><label for="q40a">For planned actions</label></div>
+                    <div class="option"><input type="radio" name="q40" value="b" id="q40b"><label for="q40b">For spontaneous decisions</label></div>
+                    <div class="option"><input type="radio" name="q40" value="c" id="q40c"><label for="q40c">For intentions</label></div>
+                    <div class="option"><input type="radio" name="q40" value="d" id="q40d"><label for="q40d">For predictions with evidence</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 41</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: When I arrived, she ___ already left. (Past Perfect)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q41" value="a" id="q41a"><label for="q41a">has</label></div>
+                    <div class="option"><input type="radio" name="q41" value="b" id="q41b"><label for="q41b">had</label></div>
+                    <div class="option"><input type="radio" name="q41" value="c" id="q41c"><label for="q41c">have</label></div>
+                    <div class="option"><input type="radio" name="q41" value="d" id="q41d"><label for="q41d">having</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 42</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: I've been ___ for two hours. (Present Perfect Continuous)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q42" value="a" id="q42a"><label for="q42a">study</label></div>
+                    <div class="option"><input type="radio" name="q42" value="b" id="q42b"><label for="q42b">studied</label></div>
+                    <div class="option"><input type="radio" name="q42" value="c" id="q42c"><label for="q42c">studying</label></div>
+                    <div class="option"><input type="radio" name="q42" value="d" id="q42d"><label for="q42d">studies</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 43</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: The book ___ by millions. (Passive Voice)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q43" value="a" id="q43a"><label for="q43a">reads</label></div>
+                    <div class="option"><input type="radio" name="q43" value="b" id="q43b"><label for="q43b">is read</label></div>
+                    <div class="option"><input type="radio" name="q43" value="c" id="q43c"><label for="q43c">reading</label></div>
+                    <div class="option"><input type="radio" name="q43" value="d" id="q43d"><label for="q43d">read</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 44</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: I enjoy ___ books. (Gerund)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q44" value="a" id="q44a"><label for="q44a">read</label></div>
+                    <div class="option"><input type="radio" name="q44" value="b" id="q44b"><label for="q44b">reading</label></div>
+                    <div class="option"><input type="radio" name="q44" value="c" id="q44c"><label for="q44c">to read</label></div>
+                    <div class="option"><input type="radio" name="q44" value="d" id="q44d"><label for="q44d">reads</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 45</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: The man ___ is wearing a hat is my uncle. (Relative Clause)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q45" value="a" id="q45a"><label for="q45a">which</label></div>
+                    <div class="option"><input type="radio" name="q45" value="b" id="q45b"><label for="q45b">who</label></div>
+                    <div class="option"><input type="radio" name="q45" value="c" id="q45c"><label for="q45c">where</label></div>
+                    <div class="option"><input type="radio" name="q45" value="d" id="q45d"><label for="q45d">when</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 46</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Which modal shows possibility/deduction?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q46" value="a" id="q46a"><label for="q46a">must (certainty)</label></div>
+                    <div class="option"><input type="radio" name="q46" value="b" id="q46b"><label for="q46b">can (ability)</label></div>
+                    <div class="option"><input type="radio" name="q46" value="c" id="q46c"><label for="q46c">will (future)</label></div>
+                    <div class="option"><input type="radio" name="q46" value="d" id="q46d"><label for="q46d">should (advice)</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 47</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Which is a reflexive pronoun?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q47" value="a" id="q47a"><label for="q47a">me</label></div>
+                    <div class="option"><input type="radio" name="q47" value="b" id="q47b"><label for="q47b">myself</label></div>
+                    <div class="option"><input type="radio" name="q47" value="c" id="q47c"><label for="q47c">my</label></div>
+                    <div class="option"><input type="radio" name="q47" value="d" id="q47d"><label for="q47d">mine</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 48</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Which is a participial adjective?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q48" value="a" id="q48a"><label for="q48a">boring</label></div>
+                    <div class="option"><input type="radio" name="q48" value="b" id="q48b"><label for="q48b">red</label></div>
+                    <div class="option"><input type="radio" name="q48" value="c" id="q48c"><label for="q48c">tall</label></div>
+                    <div class="option"><input type="radio" name="q48" value="d" id="q48d"><label for="q48d">happy</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 49</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: I'm interested ___ learning Spanish. (Dependent Preposition)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q49" value="a" id="q49a"><label for="q49a">on</label></div>
+                    <div class="option"><input type="radio" name="q49" value="b" id="q49b"><label for="q49b">in</label></div>
+                    <div class="option"><input type="radio" name="q49" value="c" id="q49c"><label for="q49c">at</label></div>
+                    <div class="option"><input type="radio" name="q49" value="d" id="q49d"><label for="q49d">for</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 50</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">What's the difference between Present Perfect and Past Perfect?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q50" value="a" id="q50a"><label for="q50a">Past Perfect is further back in the past</label></div>
+                    <div class="option"><input type="radio" name="q50" value="b" id="q50b"><label for="q50b">They are the same</label></div>
+                    <div class="option"><input type="radio" name="q50" value="c" id="q50c"><label for="q50c">Present Perfect is older</label></div>
+                    <div class="option"><input type="radio" name="q50" value="d" id="q50d"><label for="q50d">Past Perfect is for present</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 51</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">Complete: I ___ love chocolate! (Emphasis with Auxiliary)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q51" value="a" id="q51a"><label for="q51a">am</label></div>
+                    <div class="option"><input type="radio" name="q51" value="b" id="q51b"><label for="q51b">do</label></div>
+                    <div class="option"><input type="radio" name="q51" value="c" id="q51c"><label for="q51c">can</label></div>
+                    <div class="option"><input type="radio" name="q51" value="d" id="q51d"><label for="q51d">will</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 52</span>
+                    <span class="level-badge">B1</span>
+                </div>
+                <div class="question-text">In "She gave me a book," what type of object is "me"?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q52" value="a" id="q52a"><label for="q52a">Direct object</label></div>
+                    <div class="option"><input type="radio" name="q52" value="b" id="q52b"><label for="q52b">Indirect object</label></div>
+                    <div class="option"><input type="radio" name="q52" value="c" id="q52c"><label for="q52c">Subject</label></div>
+                    <div class="option"><input type="radio" name="q52" value="d" id="q52d"><label for="q52d">Complement</label></div>
+                </div>
+            </div>
+
+            <!-- B2 Level Questions -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 53</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: She said she ___ come. (Reported Speech)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q53" value="a" id="q53a"><label for="q53a">will</label></div>
+                    <div class="option"><input type="radio" name="q53" value="b" id="q53b"><label for="q53b">would</label></div>
+                    <div class="option"><input type="radio" name="q53" value="c" id="q53c"><label for="q53c">can</label></div>
+                    <div class="option"><input type="radio" name="q53" value="d" id="q53d"><label for="q53d">must</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 54</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: By next year, I ___ this course. (Future Perfect)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q54" value="a" id="q54a"><label for="q54a">will finish</label></div>
+                    <div class="option"><input type="radio" name="q54" value="b" id="q54b"><label for="q54b">will have finished</label></div>
+                    <div class="option"><input type="radio" name="q54" value="c" id="q54c"><label for="q54c">finish</label></div>
+                    <div class="option"><input type="radio" name="q54" value="d" id="q54d"><label for="q54d">have finished</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 55</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: If I had known, I ___ helped. (Third Conditional)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q55" value="a" id="q55a"><label for="q55a">will have</label></div>
+                    <div class="option"><input type="radio" name="q55" value="b" id="q55b"><label for="q55b">would have</label></div>
+                    <div class="option"><input type="radio" name="q55" value="c" id="q55c"><label for="q55c">would</label></div>
+                    <div class="option"><input type="radio" name="q55" value="d" id="q55d"><label for="q55d">will</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 56</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: He ___ have taken the keys. (Speculation - Perfect Modal)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q56" value="a" id="q56a"><label for="q56a">can</label></div>
+                    <div class="option"><input type="radio" name="q56" value="b" id="q56b"><label for="q56b">must</label></div>
+                    <div class="option"><input type="radio" name="q56" value="c" id="q56c"><label for="q56c">should</label></div>
+                    <div class="option"><input type="radio" name="q56" value="d" id="q56d"><label for="q56d">will</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 57</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">What are narrative tenses used for?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q57" value="a" id="q57a"><label for="q57a">Giving orders</label></div>
+                    <div class="option"><input type="radio" name="q57" value="b" id="q57b"><label for="q57b">Telling stories</label></div>
+                    <div class="option"><input type="radio" name="q57" value="c" id="q57c"><label for="q57c">Making predictions</label></div>
+                    <div class="option"><input type="radio" name="q57" value="d" id="q57d"><label for="q57d">Expressing wishes</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 58</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: The woman ___ car is red is my neighbor. (Relative Clause)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q58" value="a" id="q58a"><label for="q58a">who</label></div>
+                    <div class="option"><input type="radio" name="q58" value="b" id="q58b"><label for="q58b">whose</label></div>
+                    <div class="option"><input type="radio" name="q58" value="c" id="q58c"><label for="q58c">which</label></div>
+                    <div class="option"><input type="radio" name="q58" value="d" id="q58d"><label for="q58d">that</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 59</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: I wish I ___ studied harder. (Regret)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q59" value="a" id="q59a"><label for="q59a">have</label></div>
+                    <div class="option"><input type="radio" name="q59" value="b" id="q59b"><label for="q59b">had</label></div>
+                    <div class="option"><input type="radio" name="q59" value="c" id="q59c"><label for="q59c">would</label></div>
+                    <div class="option"><input type="radio" name="q59" value="d" id="q59d"><label for="q59d">could</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 60</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">What's the difference between "would" and "used to"?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q60" value="a" id="q60a"><label for="q60a">"Would" can't describe states</label></div>
+                    <div class="option"><input type="radio" name="q60" value="b" id="q60b"><label for="q60b">They are identical</label></div>
+                    <div class="option"><input type="radio" name="q60" value="c" id="q60c"><label for="q60c">"Used to" is for future</label></div>
+                    <div class="option"><input type="radio" name="q60" value="d" id="q60d"><label for="q60d">"Would" is for states only</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 61</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: She said she ___ help me. (Future from the past)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q61" value="a" id="q61a"><label for="q61a">will</label></div>
+                    <div class="option"><input type="radio" name="q61" value="b" id="q61b"><label for="q61b">would</label></div>
+                    <div class="option"><input type="radio" name="q61" value="c" id="q61c"><label for="q61c">can</label></div>
+                    <div class="option"><input type="radio" name="q61" value="d" id="q61d"><label for="q61d">could</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 62</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: I had my car ___. (Causative)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q62" value="a" id="q62a"><label for="q62a">repair</label></div>
+                    <div class="option"><input type="radio" name="q62" value="b" id="q62b"><label for="q62b">repaired</label></div>
+                    <div class="option"><input type="radio" name="q62" value="c" id="q62c"><label for="q62c">repairing</label></div>
+                    <div class="option"><input type="radio" name="q62" value="d" id="q62d"><label for="q62d">repairs</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 63</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Complete: ___ the door, she noticed the mess. (Participle Clause)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q63" value="a" id="q63a"><label for="q63a">Open</label></div>
+                    <div class="option"><input type="radio" name="q63" value="b" id="q63b"><label for="q63b">Opening</label></div>
+                    <div class="option"><input type="radio" name="q63" value="c" id="q63c"><label for="q63c">Opened</label></div>
+                    <div class="option"><input type="radio" name="q63" value="d" id="q63d"><label for="q63d">Opens</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 64</span>
+                    <span class="level-badge">B2</span>
+                </div>
+                <div class="question-text">Which sentence uses the subjunctive mood?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q64" value="a" id="q64a"><label for="q64a">He is happy.</label></div>
+                    <div class="option"><input type="radio" name="q64" value="b" id="q64b"><label for="q64b">I suggest he be careful.</label></div>
+                    <div class="option"><input type="radio" name="q64" value="c" id="q64c"><label for="q64c">Close the door!</label></div>
+                    <div class="option"><input type="radio" name="q64" value="d" id="q64d"><label for="q64d">She runs fast.</label></div>
+                </div>
+            </div>
+
+            <!-- C1 Level Questions -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 65</span>
+                    <span class="level-badge">C1</span>
+                </div>
+                <div class="question-text">Complete: Never ___ such a beautiful sunset. (Inversion with negative adverbial)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q65" value="a" id="q65a"><label for="q65a">I have seen</label></div>
+                    <div class="option"><input type="radio" name="q65" value="b" id="q65b"><label for="q65b">have I seen</label></div>
+                    <div class="option"><input type="radio" name="q65" value="c" id="q65c"><label for="q65c">I saw</label></div>
+                    <div class="option"><input type="radio" name="q65" value="d" id="q65d"><label for="q65d">did I saw</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 66</span>
+                    <span class="level-badge">C1</span>
+                </div>
+                <div class="question-text">What are narrative tenses for experience used for at C1 level?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q66" value="a" id="q66a"><label for="q66a">Simple storytelling</label></div>
+                    <div class="option"><input type="radio" name="q66" value="b" id="q66b"><label for="q66b">Complex narrative with background and foreground events</label></div>
+                    <div class="option"><input type="radio" name="q66" value="c" id="q66c"><label for="q66c">Future predictions</label></div>
+                    <div class="option"><input type="radio" name="q66" value="d" id="q66d"><label for="q66d">Giving commands</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 67</span>
+                    <span class="level-badge">C1</span>
+                </div>
+                <div class="question-text">Complete the passive: The document ___ by the committee tomorrow. (advanced)</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q67" value="a" id="q67a"><label for="q67a">will be reviewing</label></div>
+                    <div class="option"><input type="radio" name="q67" value="b" id="q67b"><label for="q67b">will be being reviewed</label></div>
+                    <div class="option"><input type="radio" name="q67" value="c" id="q67c"><label for="q67c">is reviewed</label></div>
+                    <div class="option"><input type="radio" name="q67" value="d" id="q67d"><label for="q67d">reviews</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 68</span>
+                    <span class="level-badge">C1</span>
+                </div>
+                <div class="question-text">What is a cleft sentence?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q68" value="a" id="q68a"><label for="q68a">A sentence with two verbs</label></div>
+                    <div class="option"><input type="radio" name="q68" value="b" id="q68b"><label for="q68b">A sentence split to emphasize a part (e.g., "It was John who...")</label></div>
+                    <div class="option"><input type="radio" name="q68" value="c" id="q68c"><label for="q68c">A conditional sentence</label></div>
+                    <div class="option"><input type="radio" name="q68" value="d" id="q68d"><label for="q68d">A passive sentence</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 69</span>
+                    <span class="level-badge">C1</span>
+                </div>
+                <div class="question-text">What is an adverb clause?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q69" value="a" id="q69a"><label for="q69a">A clause that functions as an adverb</label></div>
+                    <div class="option"><input type="radio" name="q69" value="b" id="q69b"><label for="q69b">A single adverb</label></div>
+                    <div class="option"><input type="radio" name="q69" value="c" id="q69c"><label for="q69c">A noun phrase</label></div>
+                    <div class="option"><input type="radio" name="q69" value="d" id="q69d"><label for="q69d">A verb phrase</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 70</span>
+                    <span class="level-badge">C1</span>
+                </div>
+                <div class="question-text">Which is a discourse marker?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q70" value="a" id="q70a"><label for="q70a">beautiful</label></div>
+                    <div class="option"><input type="radio" name="q70" value="b" id="q70b"><label for="q70b">Furthermore</label></div>
+                    <div class="option"><input type="radio" name="q70" value="c" id="q70c"><label for="q70c">run</label></div>
+                    <div class="option"><input type="radio" name="q70" value="d" id="q70d"><label for="q70d">quickly</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 71</span>
+                    <span class="level-badge">C1</span>
+                </div>
+                <div class="question-text">What is hedging in language?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q71" value="a" id="q71a"><label for="q71a">Making definitive statements</label></div>
+                    <div class="option"><input type="radio" name="q71" value="b" id="q71b"><label for="q71b">Softening statements to be less direct (e.g., "perhaps", "tends to")</label></div>
+                    <div class="option"><input type="radio" name="q71" value="c" id="q71c"><label for="q71c">Using imperatives</label></div>
+                    <div class="option"><input type="radio" name="q71" value="d" id="q71d"><label for="q71d">Using passive voice only</label></div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Test</button>
+        </form>
+
+        <div class="results" id="results">
+            <h2>Test Results</h2>
+            <div class="score-circle">
+                <div class="score-number" id="scoreNumber">0%</div>
+                <div class="score-label">Overall Score</div>
+            </div>
+
+            <div class="results-details">
+                <h3>Correct Answers: <span id="correctAnswers">0</span> / 71</h3>
+
+                <div class="level-results">
+                    <div class="level-card">
+                        <h3>A1 Level</h3>
+                        <div class="level-score" id="a1Score">0/16</div>
+                    </div>
+                    <div class="level-card">
+                        <h3>A2 Level</h3>
+                        <div class="level-score" id="a2Score">0/18</div>
+                    </div>
+                    <div class="level-card">
+                        <h3>B1 Level</h3>
+                        <div class="level-score" id="b1Score">0/18</div>
+                    </div>
+                    <div class="level-card">
+                        <h3>B2 Level</h3>
+                        <div class="level-score" id="b2Score">0/12</div>
+                    </div>
+                    <div class="level-card">
+                        <h3>C1 Level</h3>
+                        <div class="level-score" id="c1Score">0/7</div>
+                    </div>
+                </div>
+
+                <div class="feedback" id="feedback">
+                    <h3>Feedback</h3>
+                    <p id="feedbackText"></p>
+                </div>
+
+                <button class="view-answers-btn" id="viewAnswersBtn">View Detailed Answers</button>
+                <button class="restart-btn" onclick="location.reload()">Take Test Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-theme');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            const theme = body.classList.contains('dark-theme') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+
+            // Update progress circle gradient for current progress
+            updateProgress();
+        });
+
+        // Answer key (correct answers)
+        const answers = {
+            q1: 'b', q2: 'b', q3: 'b', q4: 'b', q5: 'c', q6: 'b', q7: 'c', q8: 'b',
+            q9: 'b', q10: 'b', q11: 'b', q12: 'c', q13: 'b', q14: 'b', q15: 'a', q16: 'b',
+            q17: 'b', q18: 'b', q19: 'b', q20: 'b', q21: 'b', q22: 'b', q23: 'b', q24: 'b',
+            q25: 'b', q26: 'a', q27: 'b', q28: 'a', q29: 'a', q30: 'b', q31: 'a', q32: 'b',
+            q33: 'a', q34: 'b', q35: 'b', q36: 'b', q37: 'b', q38: 'c', q39: 'b', q40: 'b',
+            q41: 'b', q42: 'c', q43: 'b', q44: 'b', q45: 'b', q46: 'a', q47: 'b', q48: 'a',
+            q49: 'b', q50: 'a', q51: 'b', q52: 'b', q53: 'b', q54: 'b', q55: 'b', q56: 'b',
+            q57: 'b', q58: 'b', q59: 'b', q60: 'a', q61: 'b', q62: 'b', q63: 'b', q64: 'b',
+            q65: 'b', q66: 'b', q67: 'b', q68: 'b', q69: 'a', q70: 'b', q71: 'b'
+        };
+
+        // Explanations for each question
+        const explanations = {
+            q1: 'The correct answer is "is" because the subject is "she" (third person singular).',
+            q2: '"Beautiful" is a descriptive adjective that describes qualities of nouns.',
+            q3: '"Always" is a frequency adverb showing how often something happens.',
+            q4: 'Use "am" with "I" in the "be going to" future structure.',
+            q5: '"Apple" is a countable noun - you can count individual apples.',
+            q6: 'Use "How many" with countable nouns like "apples".',
+            q7: '"Can" is the modal verb that expresses ability.',
+            q8: 'Imperatives are commands, and "Close the door!" is a direct command.',
+            q9: '"Very" is an intensifier adverb that strengthens adjectives or adverbs.',
+            q10: 'With "they" in Simple Present, use the base form "go" (no -s).',
+            q11: 'Use apostrophe + s (\'s) to show possession: "John\'s car".',
+            q12: '"On" is a preposition showing location/position.',
+            q13: 'Use "is" with "she" in Present Continuous (is + verb-ing).',
+            q14: '"Me" is an object pronoun, used as the object of a verb or preposition.',
+            q15: 'Use "There" to indicate existence: "There are three books..."',
+            q16: '"Can I use your phone?" is asking for permission.',
+            q17: '"At 3 o\'clock" is an adverbial phrase indicating a specific time.',
+            q18: 'Use "an" before words starting with vowel sounds, like "honest".',
+            q19: 'Use "will" for future promises and spontaneous decisions.',
+            q20: 'A phrasal verb combines a verb with a particle: "give up".',
+            q21: '"In the morning" is a prepositional phrase (preposition + object).',
+            q22: 'Present Continuous (am/is/are + verb-ing) is used for future arrangements.',
+            q23: '"But" is a coordinating conjunction showing contrast between ideas.',
+            q24: '"Know" is a stative verb describing a mental state (not an action).',
+            q25: '"Must" expresses strong obligation or necessity.',
+            q26: 'First conditional uses will in the main clause: "If + present, ... will ..."',
+            q27: '"Anyone" is used in questions: "Does anyone want ice cream?"',
+            q28: '"Something" refers to an indefinite thing, perfect for "need ___ to drink".',
+            q29: '"Similar to" is the correct phrase for showing similarity.',
+            q30: '"This" is a demonstrative adjective pointing to a specific noun.',
+            q31: '"Used to" describes past habits or states (note: not "use to").',
+            q32: 'Third person imperatives use "Let + object pronoun": "Let him go..."',
+            q33: 'The subject is who/what performs the action - "The cat" does the sitting.',
+            q34: 'English follows Subject-Verb-Object word order in standard sentences.',
+            q35: '"Because" shows cause and effect relationships between clauses.',
+            q36: 'Future Continuous uses "will be + verb-ing" for actions in progress at a future time.',
+            q37: '"Should" is the modal used to give advice or recommendations.',
+            q38: 'Present Perfect uses "have/has + past participle" for unfinished time periods.',
+            q39: 'Use Present Perfect for unfinished time periods (like "for three years").',
+            q40: 'Use "will" for spontaneous decisions made at the moment of speaking.',
+            q41: 'Past Perfect uses "had + past participle" for actions before another past action.',
+            q42: 'Present Perfect Continuous uses "have/has been + verb-ing".',
+            q43: 'Passive Voice uses "be + past participle": "is read".',
+            q44: 'After "enjoy" use a gerund (verb-ing): "enjoy reading".',
+            q45: 'Use "who" for people in relative clauses: "the man who..."',
+            q46: '"Must" expresses strong deduction or certainty about something.',
+            q47: '"Myself" is a reflexive pronoun, referring back to the subject.',
+            q48: '"Boring" is a participial adjective (present participle used as adjective).',
+            q49: '"Interested in" is the correct dependent preposition combination.',
+            q50: 'Past Perfect refers to a time further back than Present Perfect.',
+            q51: 'Use auxiliary "do" for emphasis: "I do love chocolate!"',
+            q52: '"Me" is the indirect object (receives the direct object "book").',
+            q53: 'In Reported Speech, "will" changes to "would": "She said she would come".',
+            q54: 'Future Perfect uses "will have + past participle" for completion before a future time.',
+            q55: 'Third conditional uses "would have + past participle" in the main clause.',
+            q56: '"Must have" expresses strong speculation about the past.',
+            q57: 'Narrative tenses are combinations of past tenses used for storytelling.',
+            q58: '"Whose" shows possession in relative clauses: "whose car".',
+            q59: 'For past regrets, use "wish + past perfect": "I wish I had studied".',
+            q60: '"Would" cannot describe states, only repeated actions; "used to" can do both.',
+            q61: 'Future from the past uses "would" to express future from a past perspective.',
+            q62: 'Causative "have" uses past participle: "had my car repaired".',
+            q63: 'Participle clauses use -ing form: "Opening the door, she..."',
+            q64: 'Subjunctive mood uses base form: "I suggest he be careful" (not "is").',
+            q65: 'Negative adverbials cause inversion: "Never have I seen..."',
+            q66: 'At C1 level, narrative tenses create complex backgrounds and foreground events.',
+            q67: 'Advanced passive with continuous: "will be being reviewed".',
+            q68: 'Cleft sentences split information for emphasis: "It was John who did it".',
+            q69: 'An adverb clause is a dependent clause functioning as an adverb.',
+            q70: '"Furthermore" is a discourse marker connecting and organizing ideas.',
+            q71: 'Hedging softens claims with words like "perhaps", "tends to", "might".'
+        };
+
+        // Level ranges
+        const levels = {
+            a1: { start: 1, end: 16 },
+            a2: { start: 17, end: 34 },
+            b1: { start: 35, end: 52 },
+            b2: { start: 53, end: 64 },
+            c1: { start: 65, end: 71 }
+        };
+
+        // Update progress bar as user answers
+        const form = document.getElementById('grammarTest');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            const totalQuestions = Object.keys(answers).length;
+            let answered = 0;
+
+            for (let key in answers) {
+                if (form.querySelector(`input[name="${key}"]:checked`)) {
+                    answered++;
+                }
+            }
+
+            const progress = Math.round((answered / totalQuestions) * 100);
+            progressText.textContent = progress + '%';
+
+            // Use different colors based on theme
+            const isDark = body.classList.contains('dark-theme');
+            const primaryColor = isDark ? '#42A5F5' : '#2196F3';
+            const secondaryColor = isDark ? '#1976D2' : '#1565C0';
+            const emptyColor = isDark ? '#455a64' : '#e0e0e0';
+
+            progressFill.style.background = `conic-gradient(
+                ${primaryColor} 0%,
+                ${secondaryColor} ${progress}%,
+                ${emptyColor} ${progress}%
+            )`;
+        }
+
+        form.addEventListener('change', updateProgress);
+
+        // Store user answers for review
+        let userAnswers = {};
+
+        // Handle form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            let totalCorrect = 0;
+            let levelScores = {
+                a1: 0, a2: 0, b1: 0, b2: 0, c1: 0
+            };
+
+            // Check answers and store user responses
+            for (let key in answers) {
+                const userAnswer = form.querySelector(`input[name="${key}"]:checked`);
+                userAnswers[key] = userAnswer ? userAnswer.value : null;
+
+                if (userAnswer && userAnswer.value === answers[key]) {
+                    totalCorrect++;
+
+                    // Determine level
+                    const qNum = parseInt(key.substring(1));
+                    if (qNum >= levels.a1.start && qNum <= levels.a1.end) levelScores.a1++;
+                    else if (qNum >= levels.a2.start && qNum <= levels.a2.end) levelScores.a2++;
+                    else if (qNum >= levels.b1.start && qNum <= levels.b1.end) levelScores.b1++;
+                    else if (qNum >= levels.b2.start && qNum <= levels.b2.end) levelScores.b2++;
+                    else if (qNum >= levels.c1.start && qNum <= levels.c1.end) levelScores.c1++;
+                }
+            }
+
+            // Calculate percentage
+            const percentage = Math.round((totalCorrect / Object.keys(answers).length) * 100);
+
+            // Display results
+            document.getElementById('scoreNumber').textContent = percentage + '%';
+            document.getElementById('correctAnswers').textContent = totalCorrect;
+            document.getElementById('a1Score').textContent = `${levelScores.a1}/16`;
+            document.getElementById('a2Score').textContent = `${levelScores.a2}/18`;
+            document.getElementById('b1Score').textContent = `${levelScores.b1}/18`;
+            document.getElementById('b2Score').textContent = `${levelScores.b2}/12`;
+            document.getElementById('c1Score').textContent = `${levelScores.c1}/7`;
+
+            // Feedback
+            let feedback = '';
+            if (percentage >= 90) {
+                feedback = 'Excellent! You have a strong command of English grammar across all levels.';
+            } else if (percentage >= 75) {
+                feedback = 'Great job! You have a good understanding of English grammar with room for minor improvements.';
+            } else if (percentage >= 60) {
+                feedback = 'Good effort! You have a solid foundation but should review some grammar topics.';
+            } else if (percentage >= 40) {
+                feedback = 'Keep practicing! Focus on strengthening your understanding of intermediate grammar topics.';
+            } else {
+                feedback = 'Don\'t give up! Consider reviewing fundamental grammar concepts and practicing regularly.';
+            }
+
+            document.getElementById('feedbackText').textContent = feedback;
+
+            // Hide form and show results
+            form.style.display = 'none';
+            document.getElementById('results').classList.add('show');
+
+            // Hide progress bar
+            progressBar.classList.add('hidden');
+
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // View detailed answers
+        document.getElementById('viewAnswersBtn').addEventListener('click', () => {
+            // Show the form again
+            form.style.display = 'block';
+
+            // Scroll to top of form
+            form.scrollIntoView({ behavior: 'smooth' });
+
+            // Disable all inputs
+            const allInputs = form.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(input => input.disabled = true);
+
+            // Mark each question
+            const questions = form.querySelectorAll('.question');
+            questions.forEach((questionDiv, index) => {
+                const qNum = index + 1;
+                const qKey = 'q' + qNum;
+                const correctAnswer = answers[qKey];
+                const userAnswer = userAnswers[qKey];
+
+                // Mark question as correct or incorrect
+                if (userAnswer === correctAnswer) {
+                    questionDiv.classList.add('correct');
+                } else {
+                    questionDiv.classList.add('incorrect');
+                }
+
+                // Highlight the options
+                const options = questionDiv.querySelectorAll('.option');
+                options.forEach(option => {
+                    const input = option.querySelector('input[type="radio"]');
+                    const inputValue = input.value;
+
+                    // Highlight correct answer
+                    if (inputValue === correctAnswer) {
+                        option.classList.add('correct-answer');
+                    }
+
+                    // Highlight user's wrong answer
+                    if (userAnswer && inputValue === userAnswer && userAnswer !== correctAnswer) {
+                        option.classList.add('wrong-answer', 'user-selected');
+                    }
+
+                    // Mark user's correct answer
+                    if (userAnswer && inputValue === userAnswer && userAnswer === correctAnswer) {
+                        option.classList.add('user-selected');
+                    }
+                });
+
+                // Add explanation
+                const explanation = document.createElement('div');
+                explanation.className = 'answer-explanation';
+
+                if (userAnswer === correctAnswer) {
+                    explanation.innerHTML = `
+                        <div class="correct-label">✓ Correct!</div>
+                        <p>${explanations[qKey]}</p>
+                    `;
+                } else {
+                    explanation.innerHTML = `
+                        <div class="incorrect-label">✗ Incorrect</div>
+                        <p>${explanations[qKey]}</p>
+                    `;
+                }
+
+                questionDiv.appendChild(explanation);
+            });
+
+            // Hide the view answers button
+            document.getElementById('viewAnswersBtn').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

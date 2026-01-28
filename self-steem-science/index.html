@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology of Self-Esteem Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Merriweather', serif;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Rogers Venn Diagram */
+        .circle {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            mix-blend-mode: multiply;
+        }
+
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            margin-top: -8px; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        /* Gauge for Sociometer */
+        .gauge-needle {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: bottom center;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-indigo-900 text-white shadow-lg flex-none z-10">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-brain text-2xl text-indigo-300"></i>
+                <div>
+                    <h1 class="text-xl font-bold">Psyche<span class="text-indigo-300">Models</span></h1>
+                    <p class="text-xs text-indigo-200 uppercase tracking-wider">The Science of Self-Esteem</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('info-modal').classList.remove('hidden')" class="text-indigo-200 hover:text-white transition">
+                <i class="fas fa-info-circle text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <nav class="w-20 md:w-64 bg-white border-r border-slate-200 flex-none flex flex-col overflow-y-auto">
+            <div class="p-4 space-y-2">
+                <p class="hidden md:block text-xs font-bold text-slate-400 uppercase mb-2 px-2">Perspectives</p>
+                
+                <button onclick="switchTab('james')" id="btn-james" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-indigo-50 transition flex items-center gap-3 text-slate-600 group active-nav">
+                    <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <span class="hidden md:block font-medium">William James</span>
+                </button>
+
+                <button onclick="switchTab('rogers')" id="btn-rogers" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-emerald-50 transition flex items-center gap-3 text-slate-600 group">
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <span class="hidden md:block font-medium">Carl Rogers</span>
+                </button>
+
+                <button onclick="switchTab('cooley')" id="btn-cooley" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-blue-50 transition flex items-center gap-3 text-slate-600 group">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+                        <i class="fas fa-mirror"></i>
+                    </div>
+                    <span class="hidden md:block font-medium">Looking Glass</span>
+                </button>
+
+                <button onclick="switchTab('sociometer')" id="btn-sociometer" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-orange-50 transition flex items-center gap-3 text-slate-600 group">
+                    <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <span class="hidden md:block font-medium">Sociometer</span>
+                </button>
+                
+                <button onclick="switchTab('branden')" id="btn-branden" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-purple-50 transition flex items-center gap-3 text-slate-600 group">
+                    <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
+                        <i class="fas fa-columns"></i>
+                    </div>
+                    <span class="hidden md:block font-medium">Six Pillars</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-slate-50 p-4 md:p-8 relative">
+            
+            <!-- Welcome Screen (Hidden after selection) -->
+            <div id="welcome-screen" class="max-w-2xl mx-auto text-center py-12">
+                <div class="inline-block p-4 rounded-full bg-white shadow-lg mb-6">
+                    <i class="fas fa-fingerprint text-5xl text-indigo-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">How do we define our worth?</h2>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                    Psychology offers multiple lenses to understand self-esteem. It's not just "feeling good." It's a complex mix of cognitive ratios, social feedback, and internal alignment.
+                </p>
+                <p class="text-sm text-slate-500">Select a perspective from the sidebar to begin.</p>
+            </div>
+
+            <!-- William James Content -->
+            <div id="james" class="tab-content max-w-4xl mx-auto hidden">
+                <div class="flex flex-col md:flex-row gap-8 mb-8 items-start">
+                    <div class="flex-1">
+                        <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold tracking-wide mb-2">THE FORMULA (1890)</span>
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">The Ratio of Success</h2>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            William James, the father of American psychology, proposed one of the earliest definitions of self-esteem. He viewed it as a mathematical ratio.
+                        </p>
+                        <div class="bg-white p-4 rounded-lg border-l-4 border-indigo-500 shadow-sm italic text-slate-700">
+                            "Self-esteem = Success / Pretensions"
+                        </div>
+                        <p class="text-slate-600 mt-4 text-sm">
+                            <b>Pretensions</b> are your expectations or goals. According to James, you can raise self-esteem by increasing success <i>OR</i> by lowering expectations.
+                        </p>
+                    </div>
+                    <div class="flex-1 bg-white p-6 rounded-xl shadow-lg border border-slate-100 w-full">
+                        <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2">
+                            <i class="fas fa-flask text-indigo-500"></i> Simulator
+                        </h3>
+                        
+                        <!-- Success Slider -->
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-semibold text-slate-600">Successes</label>
+                                <span id="james-success-val" class="text-sm font-mono text-indigo-600">50</span>
+                            </div>
+                            <input type="range" min="1" max="100" value="50" id="james-success" class="w-full">
+                            <div class="text-xs text-slate-400 mt-1">Achievements, skills, realities</div>
+                        </div>
+
+                        <div class="text-center text-slate-300 font-bold text-xl my-2">÷</div>
+
+                        <!-- Pretensions Slider -->
+                        <div class="mb-8">
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-semibold text-slate-600">Pretensions (Expectations)</label>
+                                <span id="james-pretension-val" class="text-sm font-mono text-indigo-600">50</span>
+                            </div>
+                            <input type="range" min="1" max="100" value="50" id="james-pretension" class="w-full">
+                            <div class="text-xs text-slate-400 mt-1">Goals, ideals, requirements</div>
+                        </div>
+
+                        <!-- Result -->
+                        <div class="bg-slate-50 rounded-lg p-4 text-center">
+                            <div class="text-xs font-bold text-slate-400 uppercase mb-1">Estimated Self-Esteem</div>
+                            <div id="james-result" class="text-4xl font-black text-indigo-600 transition-all duration-300">1.00</div>
+                            <div id="james-feedback" class="text-sm font-medium mt-2 text-slate-500">Balanced</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carl Rogers Content -->
+            <div id="rogers" class="tab-content max-w-4xl mx-auto hidden">
+                <div class="flex flex-col md:flex-row gap-8 mb-8">
+                    <div class="flex-1">
+                        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold tracking-wide mb-2">HUMANISTIC PSYCHOLOGY</span>
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Congruence</h2>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Carl Rogers believed self-worth depends on the distance between your <b>Real Self</b> (who you actually are) and your <b>Ideal Self</b> (who you want to be).
+                        </p>
+                        <ul class="space-y-3 mt-4">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                                <span class="text-sm text-slate-600"><b>High Overlap (Congruence):</b> Leads to self-actualization and peace.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times-circle text-red-400 mt-1"></i>
+                                <span class="text-sm text-slate-600"><b>Large Gap (Incongruence):</b> Leads to anxiety, defensiveness, and low self-worth.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex-1 bg-white p-6 rounded-xl shadow-lg border border-slate-100 w-full">
+                        <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <i class="fas fa-sliders-h text-emerald-500"></i> Adjust the Gap
+                        </h3>
+                        
+                        <div class="relative h-64 bg-slate-50 rounded-lg overflow-hidden border border-slate-200 mb-6 flex items-center justify-center">
+                            <!-- Real Self -->
+                            <div class="absolute w-32 h-32 bg-blue-500 rounded-full opacity-60 flex items-center justify-center text-white font-bold shadow-lg z-10 circle" style="transform: translateX(-30px)">
+                                Real
+                            </div>
+                            <!-- Ideal Self -->
+                            <div id="rogers-ideal" class="absolute w-32 h-32 bg-yellow-400 rounded-full opacity-60 flex items-center justify-center text-white font-bold shadow-lg z-10 circle" style="transform: translateX(30px)">
+                                Ideal
+                            </div>
+                            
+                            <!-- Intersection Text -->
+                            <div id="rogers-status" class="absolute bottom-2 left-0 right-0 text-center text-xs font-bold uppercase tracking-widest text-slate-400">
+                                Partial Overlap
+                            </div>
+                        </div>
+
+                        <label class="text-sm font-semibold text-slate-600 mb-2 block">Distance from Ideal</label>
+                        <input type="range" min="0" max="150" value="60" id="rogers-slider" class="w-full mb-2">
+                        <p id="rogers-desc" class="text-xs text-center text-slate-500 mt-2">
+                            Move slider to bring the ideal self closer or further.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cooley/Looking Glass Content -->
+            <div id="cooley" class="tab-content max-w-4xl mx-auto hidden">
+                 <div class="mb-6">
+                    <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold tracking-wide mb-2">SOCIAL PSYCHOLOGY (1902)</span>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">The Looking-Glass Self</h2>
+                    <p class="text-slate-600 max-w-2xl">
+                        Charles Horton Cooley argued that "I am not what I think I am, and I am not what you think I am. I am what I think you think I am." We build our self-esteem by internalizing the perceptions of others.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- The Mirror -->
+                    <div class="relative mx-auto w-full max-w-xs aspect-[3/4] bg-slate-800 rounded-[3rem] p-4 shadow-2xl border-4 border-slate-300">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-1 bg-slate-400 rounded-b-lg"></div>
+                        <div class="h-full w-full bg-gradient-to-br from-slate-700 to-black rounded-[2.5rem] relative overflow-hidden flex items-center justify-center p-6 text-center">
+                            <!-- Reflection -->
+                            <div id="mirror-reflection" class="text-slate-300 font-serif text-lg italic transition-all duration-500 opacity-100 transform translate-y-0">
+                                "I am waiting for input..."
+                            </div>
+                            <!-- Shine effect -->
+                            <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactions -->
+                    <div class="flex flex-col justify-center gap-4">
+                        <h3 class="font-bold text-slate-700">Simulate Social Feedback:</h3>
+                        
+                        <button onclick="updateMirror('positive')" class="p-4 bg-white border border-green-200 rounded-xl shadow-sm hover:shadow-md hover:bg-green-50 transition text-left flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center group-hover:scale-110 transition">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800">Validation</div>
+                                <div class="text-xs text-slate-500">"Great job on that project!"</div>
+                            </div>
+                        </button>
+
+                        <button onclick="updateMirror('neutral')" class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md hover:bg-slate-50 transition text-left flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center group-hover:scale-110 transition">
+                                <i class="fas fa-meh"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800">Indifference</div>
+                                <div class="text-xs text-slate-500">"Oh, you were there? I didn't notice."</div>
+                            </div>
+                        </button>
+
+                        <button onclick="updateMirror('negative')" class="p-4 bg-white border border-red-200 rounded-xl shadow-sm hover:shadow-md hover:bg-red-50 transition text-left flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center group-hover:scale-110 transition">
+                                <i class="fas fa-frown"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800">Criticism</div>
+                                <div class="text-xs text-slate-500">"Why did you do it like that?"</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sociometer Content -->
+            <div id="sociometer" class="tab-content max-w-4xl mx-auto hidden">
+                <div class="flex flex-col md:flex-row gap-8 items-center mb-8">
+                    <div class="flex-1">
+                        <span class="inline-block px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold tracking-wide mb-2">EVOLUTIONARY PSYCHOLOGY (1995)</span>
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">Mark Leary's Sociometer</h2>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            This theory argues that self-esteem is not an end in itself, but a <b>gauge</b> (like a fuel gauge) that monitors our relational value.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm bg-orange-50 p-3 rounded-lg border border-orange-100">
+                            <b>Evolutionary Purpose:</b> To warn us when we are at risk of social rejection, prompting us to reconnect with the tribe to survive.
+                        </p>
+                    </div>
+
+                    <div class="flex-1 w-full flex flex-col items-center justify-center bg-slate-800 rounded-2xl p-8 relative overflow-hidden shadow-2xl">
+                        <!-- Gauge UI -->
+                        <div class="relative w-64 h-32 bg-slate-700 rounded-t-full overflow-hidden mb-4 border-4 border-slate-600">
+                            <!-- Color zones -->
+                            <div class="absolute bottom-0 left-0 w-full h-full">
+                                <div class="w-full h-full rounded-t-full bg-gradient-to-r from-red-500 via-yellow-400 to-green-500 opacity-20"></div>
+                            </div>
+                            <!-- Ticks -->
+                            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90%] h-[90%] border-t-[20px] border-slate-600/50 rounded-t-full border-l-[20px] border-r-[20px] box-border"></div>
+                            
+                            <!-- Needle -->
+                            <div id="gauge-needle" class="absolute bottom-0 left-1/2 w-1 h-28 bg-white origin-bottom gauge-needle" style="transform: rotate(-90deg)"></div>
+                            <div class="absolute bottom-0 left-1/2 -translate-x-2 w-4 h-4 bg-slate-200 rounded-full"></div>
+                        </div>
+                        
+                        <div id="gauge-text" class="text-2xl font-mono text-green-400 font-bold mb-6">STATUS: LOW</div>
+
+                        <div class="grid grid-cols-2 gap-2 w-full">
+                            <button onclick="updateGauge(-45)" class="py-2 px-4 bg-red-600 hover:bg-red-500 text-white rounded text-sm font-bold transition">
+                                Rejected
+                            </button>
+                            <button onclick="updateGauge(-10)" class="py-2 px-4 bg-orange-600 hover:bg-orange-500 text-white rounded text-sm font-bold transition">
+                                Ignored
+                            </button>
+                            <button onclick="updateGauge(30)" class="py-2 px-4 bg-yellow-600 hover:bg-yellow-500 text-white rounded text-sm font-bold transition">
+                                Included
+                            </button>
+                            <button onclick="updateGauge(90)" class="py-2 px-4 bg-green-600 hover:bg-green-500 text-white rounded text-sm font-bold transition">
+                                Valued
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branden Content -->
+            <div id="branden" class="tab-content max-w-5xl mx-auto hidden">
+                <div class="text-center mb-8">
+                    <span class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold tracking-wide mb-2">CLINICAL PRACTICE</span>
+                    <h2 class="text-3xl font-bold text-slate-900">The Six Pillars</h2>
+                    <p class="text-slate-600 mt-2">Nathaniel Branden defined self-esteem as the immune system of consciousness. It is a practice, not just a feeling.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Pillar 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition group hover:-translate-y-1 duration-300">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-2">1. Living Consciously</h3>
+                        <p class="text-sm text-slate-500">Being present to what you are doing. Seeking to understand the world around you rather than remaining oblivious.</p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition group hover:-translate-y-1 duration-300">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-2">2. Self-Acceptance</h3>
+                        <p class="text-sm text-slate-500">Owning your thoughts, feelings, and actions without denial or evasion. "I am what I am."</p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition group hover:-translate-y-1 duration-300">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-2">3. Self-Responsibility</h3>
+                        <p class="text-sm text-slate-500">Realizing that you are the author of your choices and actions. No one is coming to save you.</p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition group hover:-translate-y-1 duration-300">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-2">4. Self-Assertiveness</h3>
+                        <p class="text-sm text-slate-500">Honoring your wants, needs, and values and seeking appropriate forms of expression in reality.</p>
+                    </div>
+
+                    <!-- Pillar 5 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition group hover:-translate-y-1 duration-300">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-2">5. Living Purposefully</h3>
+                        <p class="text-sm text-slate-500">Identifying goals and taking action to achieve them. Utilizing your powers to attain success.</p>
+                    </div>
+
+                    <!-- Pillar 6 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition group hover:-translate-y-1 duration-300">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-2">6. Personal Integrity</h3>
+                        <p class="text-sm text-slate-500">The integration of ideals, convictions, standards, beliefs, and behavior. Walking your talk.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="info-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 relative">
+            <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="font-bold text-lg mb-2">About this App</h3>
+            <p class="text-sm text-slate-600 mb-4">
+                This educational tool simplifies complex psychological theories into interactive models. It is built using pure HTML, Tailwind CSS, and Vanilla JavaScript.
+            </p>
+            <p class="text-xs text-slate-400">
+                Concepts derived from the works of William James, Carl Rogers, Charles H. Cooley, Mark Leary, and Nathaniel Branden.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('welcome-screen').style.display = 'none';
+            
+            // Show selected
+            const selected = document.getElementById(tabId);
+            if(selected) selected.classList.add('active');
+
+            // Update button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-100', 'ring-2', 'ring-indigo-100');
+            });
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if(activeBtn) activeBtn.classList.add('bg-slate-100', 'ring-2', 'ring-indigo-100');
+        }
+
+        // --- William James Logic ---
+        const jSuccess = document.getElementById('james-success');
+        const jPretension = document.getElementById('james-pretension');
+        const jResult = document.getElementById('james-result');
+        const jFeedback = document.getElementById('james-feedback');
+        
+        function updateJames() {
+            const s = parseInt(jSuccess.value);
+            const p = parseInt(jPretension.value);
+            
+            document.getElementById('james-success-val').innerText = s;
+            document.getElementById('james-pretension-val').innerText = p;
+
+            let ratio = (s / p).toFixed(2);
+            jResult.innerText = ratio;
+
+            // Visual feedback based on ratio
+            if (ratio < 0.8) {
+                jResult.className = "text-4xl font-black text-red-500 transition-all duration-300";
+                jFeedback.innerText = "Low Self-Esteem (Expectations exceed reality)";
+            } else if (ratio >= 0.8 && ratio <= 1.2) {
+                jResult.className = "text-4xl font-black text-indigo-600 transition-all duration-300";
+                jFeedback.innerText = "Healthy / Balanced";
+            } else {
+                jResult.className = "text-4xl font-black text-emerald-500 transition-all duration-300";
+                jFeedback.innerText = "High Self-Esteem (Success exceeds expectations)";
+            }
+        }
+
+        jSuccess.addEventListener('input', updateJames);
+        jPretension.addEventListener('input', updateJames);
+
+        // --- Rogers Logic ---
+        const rSlider = document.getElementById('rogers-slider');
+        const rIdeal = document.getElementById('rogers-ideal');
+        const rStatus = document.getElementById('rogers-status');
+        const rDesc = document.getElementById('rogers-desc');
+
+        rSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            // Move the ideal circle. Real circle is at -30px (center offset)
+            // Ideal circle moves from 30px to further right.
+            
+            // Base offset is 30px. Max slider adds distance.
+            // But to show overlap, we want 0 distance to be full overlap.
+            
+            // Let's say slider 0 = fully overlapping (0px apart).
+            // Slider 100 = far apart.
+            
+            const realPos = 0;
+            const idealPos = val; 
+            
+            // Update CSS
+            // We'll keep one static and move the other for simplicity in logic
+            // Actually let's move both away from center
+            const offset = val / 2;
+            
+            rIdeal.style.transform = `translateX(${offset}px)`;
+            document.querySelector('.circle:first-child').style.transform = `translateX(-${offset}px)`;
+
+            if (val < 40) {
+                rStatus.innerText = "CONGRUENT";
+                rStatus.className = "absolute bottom-2 left-0 right-0 text-center text-xs font-bold uppercase tracking-widest text-emerald-600";
+                rDesc.innerText = "High overlap: Authenticity and self-actualization.";
+            } else if (val < 90) {
+                rStatus.innerText = "PARTIAL OVERLAP";
+                rStatus.className = "absolute bottom-2 left-0 right-0 text-center text-xs font-bold uppercase tracking-widest text-yellow-600";
+                rDesc.innerText = "Normal psychological state. Some room for growth.";
+            } else {
+                rStatus.innerText = "INCONGRUENT";
+                rStatus.className = "absolute bottom-2 left-0 right-0 text-center text-xs font-bold uppercase tracking-widest text-red-500";
+                rDesc.innerText = "High anxiety: The 'Ideal' is too far from the 'Real'.";
+            }
+        });
+
+        // --- Looking Glass Logic ---
+        function updateMirror(type) {
+            const reflection = document.getElementById('mirror-reflection');
+            
+            // Fade out
+            reflection.style.opacity = '0';
+            reflection.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                if (type === 'positive') {
+                    reflection.innerText = "\"I am capable. I am valued.\"";
+                    reflection.className = "text-green-200 font-serif text-2xl italic transition-all duration-500 opacity-0 transform translate-y-10 shadow-black drop-shadow-lg";
+                } else if (type === 'neutral') {
+                    reflection.innerText = "\"I am unnoticed. Am I visible?\"";
+                    reflection.className = "text-slate-400 font-serif text-lg italic transition-all duration-500 opacity-0 transform translate-y-10";
+                } else {
+                    reflection.innerText = "\"I am flawed. I did something wrong.\"";
+                    reflection.className = "text-red-300 font-serif text-xl italic transition-all duration-500 opacity-0 transform translate-y-10";
+                }
+                
+                // Fade in
+                setTimeout(() => {
+                    reflection.style.opacity = '1';
+                    reflection.style.transform = 'translateY(0)';
+                }, 50);
+            }, 300);
+        }
+
+        // --- Sociometer Logic ---
+        function updateGauge(angle) {
+            const needle = document.getElementById('gauge-needle');
+            const text = document.getElementById('gauge-text');
+            
+            // -90deg is empty (left), 90deg is full (right)
+            needle.style.transform = `rotate(${angle}deg)`;
+            
+            if (angle < -30) {
+                text.innerText = "STATUS: CRITICAL";
+                text.className = "text-2xl font-mono text-red-500 font-bold mb-6 animate-pulse";
+            } else if (angle < 20) {
+                text.innerText = "STATUS: WARNING";
+                text.className = "text-2xl font-mono text-orange-400 font-bold mb-6";
+            } else {
+                text.innerText = "STATUS: OPTIMAL";
+                text.className = "text-2xl font-mono text-green-400 font-bold mb-6";
+            }
+        }
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

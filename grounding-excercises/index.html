@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grounding Exercises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #6366F1;
+            --primary-dark: #4338CA;
+            --secondary: #8B5CF6;
+            --accent: #EC4899;
+            --bg-gradient-start: #0F172A;
+            --bg-gradient-end: #1E293B;
+            --card-bg: #FFFFFF;
+            --card-bg-secondary: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+            --text-muted: #94A3B8;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-lg: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .app-wrapper {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .app-header h1 {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .app-header .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 48px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        }
+
+        h1 {
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            color: var(--text-primary);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .menu {
+            display: none;
+        }
+
+        .menu.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .category-section {
+            margin-bottom: 32px;
+        }
+
+        .category-title {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .exercise-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 24px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .exercise-card:hover::before {
+            opacity: 1;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(79, 70, 229, 0.4);
+        }
+
+        .exercise-card.secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #A78BFA 100%);
+        }
+
+        .exercise-card.accent {
+            background: linear-gradient(135deg, var(--accent) 0%, #F472B6 100%);
+        }
+
+        .exercise-card.teal {
+            background: linear-gradient(135deg, #14B8A6 0%, #2DD4BF 100%);
+        }
+
+        .exercise-card.amber {
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+        }
+
+        .exercise-card.emerald {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+        }
+
+        .exercise-content {
+            display: none;
+        }
+
+        .exercise-content.active {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-btn {
+            background: var(--card-bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateX(-2px);
+        }
+
+        .exercise-step {
+            background: var(--card-bg-secondary);
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .exercise-step:hover {
+            box-shadow: 0 4px 12px var(--shadow);
+            transform: translateX(4px);
+        }
+
+        .exercise-item {
+            background: var(--card-bg-secondary);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .exercise-item:hover {
+            background: white;
+            border-left-color: var(--primary);
+            transform: translateX(4px);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .step-number {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 32px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .step-instruction {
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .input-area {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .input-area:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .breath-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 20px 60px rgba(79, 70, 229, 0.3);
+            position: relative;
+        }
+
+        .breath-circle::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .breath-circle.breathing {
+            animation: breathe 16s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            12.5% { transform: scale(1.4); }
+            25% { transform: scale(1.4); }
+            37.5% { transform: scale(1); }
+            50% { transform: scale(0.9); }
+            62.5% { transform: scale(0.9); }
+            75% { transform: scale(1); }
+        }
+
+        .breath-count {
+            font-size: 48px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .start-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 24px auto;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .start-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+        }
+
+        .exercise-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--card-bg-secondary);
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            margin-bottom: 24px;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .scrollable-content {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .scrollable-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-track {
+            background: var(--card-bg-secondary);
+            border-radius: 4px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 16px;
+            }
+
+            .app-header {
+                margin-bottom: 24px;
+            }
+
+            .app-header h1 {
+                font-size: 36px;
+            }
+
+            .app-header .subtitle {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="app-header">
+            <h1>Grounding Exercises</h1>
+            <p class="subtitle">Evidence-based techniques to help you feel present, calm, and centered</p>
+        </div>
+
+        <div class="container">
+            <div id="menu" class="menu active">
+                <input type="text" id="searchBox" class="search-box" placeholder="Search exercises..." onkeyup="filterExercises()">
+
+            <div class="scrollable-content">
+                <div class="category-section">
+                    <div class="category-title">Quick Emergency Techniques</div>
+                    <div class="exercise-grid">
+                        <button class="exercise-card accent" onclick="showExercise('54321')">5-4-3-2-1 Technique</button>
+                        <button class="exercise-card accent" onclick="showExercise('quick-grounding')">Quick Grounding</button>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-title">Breathing Exercises</div>
+                    <div class="exercise-grid">
+                        <button class="exercise-card" onclick="showExercise('box-breathing')">Box Breathing</button>
+                        <button class="exercise-card" onclick="showExercise('478-breathing')">4-7-8 Breathing</button>
+                        <button class="exercise-card" onclick="showExercise('breathing-techniques')">All Breathing Techniques</button>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-title">Physical & Movement</div>
+                    <div class="exercise-grid">
+                        <button class="exercise-card secondary" onclick="showExercise('body-scan')">Body Scan</button>
+                        <button class="exercise-card secondary" onclick="showExercise('progressive-relaxation')">Progressive Muscle Relaxation</button>
+                        <button class="exercise-card secondary" onclick="showExercise('physical-grounding')">Physical Grounding</button>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-title">Sensory Grounding</div>
+                    <div class="exercise-grid">
+                        <button class="exercise-card teal" onclick="showExercise('visual-grounding')">Visual Exercises</button>
+                        <button class="exercise-card teal" onclick="showExercise('auditory-grounding')">Auditory Exercises</button>
+                        <button class="exercise-card teal" onclick="showExercise('tactile-grounding')">Tactile Exercises</button>
+                        <button class="exercise-card teal" onclick="showExercise('smell-grounding')">Olfactory Exercises</button>
+                        <button class="exercise-card teal" onclick="showExercise('taste-grounding')">Gustatory Exercises</button>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-title">Mental & Cognitive</div>
+                    <div class="exercise-grid">
+                        <button class="exercise-card amber" onclick="showExercise('categories')">Category Game</button>
+                        <button class="exercise-card amber" onclick="showExercise('mental-exercises')">Mental Exercises</button>
+                        <button class="exercise-card amber" onclick="showExercise('present-moment')">Present Moment Awareness</button>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-title">Creative & Expressive</div>
+                    <div class="exercise-grid">
+                        <button class="exercise-card emerald" onclick="showExercise('artistic-activities')">Artistic Activities</button>
+                        <button class="exercise-card emerald" onclick="showExercise('writing-exercises')">Writing Exercises</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-4-3-2-1 Technique -->
+        <div id="exercise-54321" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>5-4-3-2-1 Technique</h2>
+            </div>
+            <span class="tag">Emergency Grounding</span>
+            <p class="exercise-description">
+                This technique uses your five senses to ground you in the present moment.
+                Take your time with each step and really notice the details.
+            </p>
+
+            <div class="scrollable-content">
+                <div class="exercise-step">
+                    <div class="step-number">5</div>
+                    <div class="step-instruction">Name 5 things you can SEE around you</div>
+                    <textarea class="input-area" placeholder="Example: A blue mug, a plant on the desk, my laptop, a picture frame, the door handle..."></textarea>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-number">4</div>
+                    <div class="step-instruction">Name 4 things you can TOUCH or FEEL</div>
+                    <textarea class="input-area" placeholder="Example: The chair beneath me, my feet on the floor, my watch on my wrist, the fabric of my shirt..."></textarea>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-number">3</div>
+                    <div class="step-instruction">Name 3 things you can HEAR</div>
+                    <textarea class="input-area" placeholder="Example: Birds chirping outside, traffic in the distance, the hum of the refrigerator..."></textarea>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-number">2</div>
+                    <div class="step-instruction">Name 2 things you can SMELL</div>
+                    <textarea class="input-area" placeholder="Example: Coffee brewing, fresh air from the window..."></textarea>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-number">1</div>
+                    <div class="step-instruction">Name 1 thing you can TASTE</div>
+                    <textarea class="input-area" placeholder="Example: Mint from my toothpaste, or just the taste in my mouth right now..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Grounding -->
+        <div id="exercise-quick-grounding" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Quick Grounding Techniques</h2>
+            </div>
+            <span class="tag">Emergency Response</span>
+            <p class="exercise-description">
+                Use these techniques when you need to ground yourself quickly in moments of anxiety or overwhelm.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">Hold onto a grounding object (stone, keychain, or anything in your pocket)</div>
+                <div class="exercise-item">State your name and age out loud</div>
+                <div class="exercise-item">Touch various objects around you and name them aloud</div>
+                <div class="exercise-item">Stamp your feet on the ground firmly</div>
+                <div class="exercise-item">Clap your hands and notice the sensation and sound</div>
+                <div class="exercise-item">Change positions - stand if sitting, sit if standing</div>
+                <div class="exercise-item">Step outside briefly for fresh air</div>
+                <div class="exercise-item">Turn on bright lights or change the lighting</div>
+                <div class="exercise-item">Change temperature - use a fan, put on a sweater, splash water on your face</div>
+                <div class="exercise-item">Check the time and say it aloud</div>
+                <div class="exercise-item">Orient to your location - say where you are out loud</div>
+                <div class="exercise-item">Name the day and date</div>
+                <div class="exercise-item">Hold something cold or warm in your hands</div>
+                <div class="exercise-item">Focus on one sense completely for 30 seconds</div>
+                <div class="exercise-item">Do a quick body shake - shake your arms, legs, and whole body</div>
+            </div>
+        </div>
+
+        <!-- Box Breathing -->
+        <div id="exercise-box-breathing" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Box Breathing</h2>
+            </div>
+            <span class="tag">Breathing Exercise</span>
+            <p class="exercise-description">
+                Follow the rhythm: Breathe in for 4 counts, hold for 4, breathe out for 4, hold for 4.
+                This calming technique is used by Navy SEALs, athletes, and first responders.
+            </p>
+
+            <div id="breath-circle-box" class="breath-circle">
+                <span id="breath-text-box">Click Start</span>
+                <span id="breath-count-box" class="breath-count"></span>
+            </div>
+            <button class="start-btn" onclick="startBoxBreathing()">Start Exercise</button>
+        </div>
+
+        <!-- 4-7-8 Breathing -->
+        <div id="exercise-478-breathing" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>4-7-8 Breathing</h2>
+            </div>
+            <span class="tag">Sleep & Relaxation</span>
+            <p class="exercise-description">
+                This technique helps calm the nervous system. Breathe in for 4 counts, hold for 7, and exhale for 8.
+                Developed by Dr. Andrew Weil, this is particularly effective for falling asleep.
+            </p>
+
+            <div id="breath-circle-478" class="breath-circle">
+                <span id="breath-text-478">Click Start</span>
+                <span id="breath-count-478" class="breath-count"></span>
+            </div>
+            <button class="start-btn" onclick="start478Breathing()">Start Exercise</button>
+        </div>
+
+        <!-- All Breathing Techniques -->
+        <div id="exercise-breathing-techniques" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Breathing Techniques</h2>
+            </div>
+            <span class="tag">Comprehensive Guide</span>
+            <p class="exercise-description">
+                A collection of powerful breathing techniques to help regulate your nervous system and promote calm.
+            </p>
+            <div class="scrollable-content">
+                <h3>Basic Techniques</h3>
+                <div class="exercise-item">Box breathing (4-4-4-4 count) - equal inhale, hold, exhale, hold</div>
+                <div class="exercise-item">Triangle breathing (3-3-3) - inhale, hold, exhale in equal parts</div>
+                <div class="exercise-item">4-7-8 breathing - inhale for 4, hold for 7, exhale for 8</div>
+                <div class="exercise-item">Belly breathing - place hand on stomach and breathe deeply into your belly</div>
+                <div class="exercise-item">Take three deep cleansing breaths - full inhales and exhales</div>
+                <div class="exercise-item">Breathe in through nose, out through mouth - slowly and deliberately</div>
+
+                <h3>Advanced Techniques</h3>
+                <div class="exercise-item">Alternate nostril breathing - close one nostril, breathe through the other, alternate</div>
+                <div class="exercise-item">Lion's breath - inhale deeply, exhale forcefully with tongue out and a "ha" sound</div>
+                <div class="exercise-item">Cooling breath through pursed lips - inhale normally, exhale slowly through pursed lips</div>
+                <div class="exercise-item">Humming breath - hum on the exhale to create vibrations in your chest</div>
+                <div class="exercise-item">Count breaths backwards from 100 - count down on each exhale</div>
+                <div class="exercise-item">Diaphragmatic breathing lying down - lie flat and breathe deeply into your diaphragm</div>
+                <div class="exercise-item">Coherent breathing - 5 breaths per minute (6 seconds in, 6 seconds out)</div>
+                <div class="exercise-item">Breath retention exercises - practice holding breath comfortably after inhale</div>
+            </div>
+        </div>
+
+        <!-- Body Scan -->
+        <div id="exercise-body-scan" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Body Scan Meditation</h2>
+            </div>
+            <span class="tag">Physical Awareness</span>
+            <p class="exercise-description">
+                Slowly bring awareness to each part of your body, noticing any sensations without judgment.
+                This helps you reconnect with your physical presence and release tension.
+            </p>
+
+            <div class="scrollable-content">
+                <div class="exercise-step">
+                    <div class="step-instruction">Find a comfortable position, either sitting or lying down. Close your eyes or soften your gaze.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Take three deep, cleansing breaths. Breathe in through your nose, out through your mouth.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Bring your awareness to your feet. Notice any sensations - temperature, pressure, tingling. Wiggle your toes.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Move your attention to your ankles and calves. Notice the weight of your legs, any tension or relaxation.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Shift focus to your knees and thighs. Feel the surface beneath them. Allow any tension to release.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Notice your hips and lower back. Observe any sensations without trying to change them.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Feel your belly and chest rising and falling with each breath. Place a hand here if helpful.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Bring awareness to your hands and fingers. Open and close them gently, noticing the movement.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Notice your arms from fingertips to shoulders. Feel the weight of your arms.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Relax your shoulders. Let them drop away from your ears. Roll them gently if needed.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Notice your neck and throat. Gently turn your head side to side if comfortable.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Soften your jaw - let it hang loose. Relax your tongue.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Smooth your forehead. Let go of any furrowed brows.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Soften your eyes, even if they're closed.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Take a moment to notice your whole body. You are here. You are present. You are safe.</div>
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">Take three more deep breaths before opening your eyes and returning to your day.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progressive Muscle Relaxation -->
+        <div id="exercise-progressive-relaxation" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Progressive Muscle Relaxation</h2>
+            </div>
+            <span class="tag">Tension Release</span>
+            <p class="exercise-description">
+                Systematically tense and release each muscle group. This technique helps identify where you hold stress and teaches your body to relax deeply.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Feet:</strong> Curl your toes tightly for 5 seconds, then release and notice the difference.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Calves:</strong> Point your toes toward your head, tense your calves, hold for 5 seconds, release.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Thighs:</strong> Squeeze your thigh muscles tightly, hold, then let go completely.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Buttocks:</strong> Clench your buttocks, hold for 5 seconds, release.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Stomach:</strong> Tighten your abdominal muscles, hold, release and breathe.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Hands:</strong> Make tight fists, squeeze hard, hold, then open your hands and spread your fingers wide.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Arms:</strong> Tense your biceps and forearms, hold, then let them go completely limp.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Shoulders:</strong> Raise your shoulders up toward your ears, hold the tension, drop them down.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Neck:</strong> Gently press your head back, hold briefly, then return to neutral.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction"><strong>Face:</strong> Scrunch all facial muscles together (squeeze eyes, wrinkle nose, clench jaw), hold, release everything.</div>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction">Take a moment to scan your whole body. Notice the sensation of complete relaxation.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Physical Grounding -->
+        <div id="exercise-physical-grounding" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Physical Grounding Exercises</h2>
+            </div>
+            <span class="tag">Body Awareness</span>
+            <p class="exercise-description">
+                Physical movements and sensations to anchor you in your body and the present moment.
+            </p>
+            <div class="scrollable-content">
+                <h3>Standing & Movement</h3>
+                <div class="exercise-item">Press your feet firmly into the floor and notice the sensation of stability</div>
+                <div class="exercise-item">Stand on your tiptoes, then rock back on your heels - repeat slowly</div>
+                <div class="exercise-item">Do wall push-ups focusing on muscle engagement</div>
+                <div class="exercise-item">Do jumping jacks or run in place for 30 seconds</div>
+                <div class="exercise-item">Strike a power pose and hold for 2 minutes</div>
+                <div class="exercise-item">Balance on one foot, then switch - notice the micro-adjustments</div>
+                <div class="exercise-item">Walk barefoot on different textures (carpet, wood, tile, grass)</div>
+                <div class="exercise-item">Lie flat on the floor and feel your body weight pressing down</div>
+
+                <h3>Hand & Arm Exercises</h3>
+                <div class="exercise-item">Push your palms together firmly for 10 seconds</div>
+                <div class="exercise-item">Clench and release your fists repeatedly - notice the contrast</div>
+                <div class="exercise-item">Roll your shoulders backward and forward slowly</div>
+                <div class="exercise-item">Squeeze a stress ball or putty</div>
+                <div class="exercise-item">Give yourself a hand massage - press into your palms</div>
+                <div class="exercise-item">Rub your arms and legs vigorously to stimulate circulation</div>
+                <div class="exercise-item">Gently pinch the skin between your thumb and forefinger</div>
+                <div class="exercise-item">Tap your arms, legs, and torso rhythmically</div>
+
+                <h3>Temperature & Sensation</h3>
+                <div class="exercise-item">Hold an ice cube until it melts - focus on the cold sensation</div>
+                <div class="exercise-item">Take a cold or warm shower, focusing on water sensation</div>
+                <div class="exercise-item">Splash cold water on your face</div>
+                <div class="exercise-item">Place a cool washcloth on your neck</div>
+                <div class="exercise-item">Roll a tennis ball under your feet</div>
+                <div class="exercise-item">Stretch each part of your body slowly and mindfully</div>
+                <div class="exercise-item">Wiggle your toes inside your shoes</div>
+            </div>
+        </div>
+
+        <!-- Visual Grounding -->
+        <div id="exercise-visual-grounding" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Visual Grounding Exercises</h2>
+            </div>
+            <span class="tag">Sight Focus</span>
+            <p class="exercise-description">
+                Use your sense of sight to anchor yourself in the present moment.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">Name 5 things you can see in detail - describe colors, shapes, textures</div>
+                <div class="exercise-item">Count all items of a specific color in the room</div>
+                <div class="exercise-item">Describe an object as if to someone who can't see it</div>
+                <div class="exercise-item">Watch clouds move and change shape</div>
+                <div class="exercise-item">Focus on a candle flame or fireplace</div>
+                <div class="exercise-item">Look at photos that bring happy memories</div>
+                <div class="exercise-item">Observe a piece of art, noting all details</div>
+                <div class="exercise-item">Watch fish in an aquarium</div>
+                <div class="exercise-item">Trace patterns in wallpaper, fabric, or carpet</div>
+                <div class="exercise-item">Study the lines in your palm</div>
+                <div class="exercise-item">Watch a lava lamp or snow globe</div>
+                <div class="exercise-item">Look out a window and describe the view in detail</div>
+                <div class="exercise-item">Focus on a mandala or kaleidoscope</div>
+                <div class="exercise-item">Notice shadows and how they fall across surfaces</div>
+                <div class="exercise-item">Observe a plant's leaves and structure closely</div>
+                <div class="exercise-item">Watch birds or insects move</div>
+                <div class="exercise-item">Study your face in a mirror - notice details you usually miss</div>
+                <div class="exercise-item">Look at optical illusions</div>
+                <div class="exercise-item">Watch slow-motion videos</div>
+                <div class="exercise-item">Observe water flowing - faucet, fountain, or stream</div>
+            </div>
+        </div>
+
+        <!-- Auditory Grounding -->
+        <div id="exercise-auditory-grounding" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Auditory Grounding Exercises</h2>
+            </div>
+            <span class="tag">Sound Focus</span>
+            <p class="exercise-description">
+                Engage your sense of hearing to ground yourself in the present.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">List 5 sounds you can hear right now, from nearest to furthest</div>
+                <div class="exercise-item">Listen to nature sounds or white noise</div>
+                <div class="exercise-item">Focus on instrumental music without lyrics</div>
+                <div class="exercise-item">Hum or sing a familiar song</div>
+                <div class="exercise-item">Listen to binaural beats</div>
+                <div class="exercise-item">Pay attention to your heartbeat - place hand on chest</div>
+                <div class="exercise-item">Create rhythm by tapping or drumming on a surface</div>
+                <div class="exercise-item">Listen to ASMR videos</div>
+                <div class="exercise-item">Ring a bell and follow the sound until it fades to silence</div>
+                <div class="exercise-item">Focus on a clock ticking</div>
+                <div class="exercise-item">Listen to rain or ocean sounds</div>
+                <div class="exercise-item">Identify the furthest sound you can hear</div>
+                <div class="exercise-item">Play a musical instrument</div>
+                <div class="exercise-item">Listen to guided meditation</div>
+                <div class="exercise-item">Focus intently on someone's voice</div>
+                <div class="exercise-item">Notice the silence between sounds</div>
+                <div class="exercise-item">Listen to singing bowls or sound baths</div>
+                <div class="exercise-item">Play with a rain stick</div>
+                <div class="exercise-item">Shake a maraca or tambourine</div>
+                <div class="exercise-item">Listen to wind chimes</div>
+            </div>
+        </div>
+
+        <!-- Tactile Grounding -->
+        <div id="exercise-tactile-grounding" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Tactile Grounding Exercises</h2>
+            </div>
+            <span class="tag">Touch Focus</span>
+            <p class="exercise-description">
+                Use your sense of touch to connect with physical sensations and the present moment.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">Hold items of different temperatures - compare hot and cold</div>
+                <div class="exercise-item">Feel different fabric textures - silk, cotton, wool, denim</div>
+                <div class="exercise-item">Play with kinetic sand or slime</div>
+                <div class="exercise-item">Pet an animal, focusing on the texture of their fur</div>
+                <div class="exercise-item">Run your hands through rice, beans, or a sensory bin</div>
+                <div class="exercise-item">Feel tree bark or leaves outside</div>
+                <div class="exercise-item">Hold smooth stones or crystals</div>
+                <div class="exercise-item">Wrap yourself in a weighted blanket</div>
+                <div class="exercise-item">Feel the sun or breeze on your skin</div>
+                <div class="exercise-item">Touch something fuzzy or soft - blanket, stuffed animal, pet</div>
+                <div class="exercise-item">Run your fingers through your hair</div>
+                <div class="exercise-item">Feel different paper textures - cardstock, tissue, sandpaper</div>
+                <div class="exercise-item">Play with fidget toys, spinners, or cubes</div>
+                <div class="exercise-item">Squeeze bubble wrap</div>
+                <div class="exercise-item">Touch something rough then something smooth - notice the contrast</div>
+                <div class="exercise-item">Feel water running over your hands - adjust temperature</div>
+                <div class="exercise-item">Hold a warm mug and feel the heat transfer to your palms</div>
+                <div class="exercise-item">Touch cool metal surfaces</div>
+                <div class="exercise-item">Feel grass between your toes</div>
+                <div class="exercise-item">Manipulate clay or playdough</div>
+            </div>
+        </div>
+
+        <!-- Smell Grounding -->
+        <div id="exercise-smell-grounding" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Olfactory Grounding Exercises</h2>
+            </div>
+            <span class="tag">Scent Focus</span>
+            <p class="exercise-description">
+                Engage your sense of smell to trigger calm and presence. Scent is powerfully linked to memory and emotion.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">Smell essential oils - lavender for calm, peppermint for alertness</div>
+                <div class="exercise-item">Sniff coffee grounds or tea leaves</div>
+                <div class="exercise-item">Smell fresh flowers or herbs from your garden</div>
+                <div class="exercise-item">Light a scented candle and focus on the aroma</div>
+                <div class="exercise-item">Smell fresh laundry - the scent of clean fabrics</div>
+                <div class="exercise-item">Use an aromatherapy diffuser</div>
+                <div class="exercise-item">Smell spices from your kitchen - cinnamon, vanilla, basil</div>
+                <div class="exercise-item">Notice the scent after rain (petrichor)</div>
+                <div class="exercise-item">Smell fresh cut grass</div>
+                <div class="exercise-item">Focus on your perfume or cologne</div>
+                <div class="exercise-item">Smell citrus peels - orange, lemon, lime</div>
+                <div class="exercise-item">Breathe in fresh air deeply through your nose</div>
+                <div class="exercise-item">Smell vanilla extract</div>
+                <div class="exercise-item">Notice food aromas while cooking</div>
+                <div class="exercise-item">Smell your favorite soap or shampoo</div>
+            </div>
+        </div>
+
+        <!-- Taste Grounding -->
+        <div id="exercise-taste-grounding" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Gustatory Grounding Exercises</h2>
+            </div>
+            <span class="tag">Taste Focus</span>
+            <p class="exercise-description">
+                Mindfully engage your sense of taste to anchor yourself in physical sensation.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">Eat something mindfully - chew slowly, noting all flavors and textures</div>
+                <div class="exercise-item">Suck on ice chips and feel them melt</div>
+                <div class="exercise-item">Taste something sour like lemon - notice your body's reaction</div>
+                <div class="exercise-item">Eat dark chocolate slowly, letting it melt on your tongue</div>
+                <div class="exercise-item">Chew mint gum and focus on the cooling sensation</div>
+                <div class="exercise-item">Drink herbal tea mindfully - notice temperature and flavor</div>
+                <div class="exercise-item">Taste something spicy - notice the heat spreading</div>
+                <div class="exercise-item">Eat a crunchy food, focusing on texture and sound</div>
+                <div class="exercise-item">Suck on hard candy</div>
+                <div class="exercise-item">Taste something sweet then something salty - notice the contrast</div>
+                <div class="exercise-item">Drink cold water slowly, feeling it travel down</div>
+                <div class="exercise-item">Eat frozen grapes</div>
+                <div class="exercise-item">Focus on the aftertaste of something you ate</div>
+                <div class="exercise-item">Try a new flavor you've never experienced</div>
+                <div class="exercise-item">Eat a comfort food mindfully, without distractions</div>
+            </div>
+        </div>
+
+        <!-- Category Game -->
+        <div id="exercise-categories" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Category Game</h2>
+            </div>
+            <span class="tag">Mental Distraction</span>
+            <p class="exercise-description">
+                Choose a category and list as many items as you can. This mental exercise helps distract
+                from anxiety and brings your focus to the present moment.
+            </p>
+
+            <div class="scrollable-content">
+                <div class="exercise-step">
+                    <div class="step-instruction">Pick a category below or create your own:</div>
+                    <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button onclick="setCategory('Animals')" style="padding: 8px 16px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: 500;">Animals</button>
+                        <button onclick="setCategory('Colors')" style="padding: 8px 16px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: 500;">Colors</button>
+                        <button onclick="setCategory('Countries')" style="padding: 8px 16px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: 500;">Countries</button>
+                        <button onclick="setCategory('Foods')" style="padding: 8px 16px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: 500;">Foods</button>
+                        <button onclick="setCategory('Movies')" style="padding: 8px 16px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: 500;">Movies</button>
+                    </div>
+                    <input type="text" id="categoryInput" class="input-area" placeholder="Or enter your own category..." style="min-height: 40px; margin-top: 12px;">
+                </div>
+
+                <div class="exercise-step">
+                    <div class="step-instruction">List as many items in that category as you can think of:</div>
+                    <textarea class="input-area" placeholder="Take your time and list items one by one..." rows="12"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mental Exercises -->
+        <div id="exercise-mental-exercises" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Mental Grounding Exercises</h2>
+            </div>
+            <span class="tag">Cognitive Focus</span>
+            <p class="exercise-description">
+                Engage your mind with these cognitive exercises to redirect anxious thoughts.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">Count backwards from 100 by 7s (100, 93, 86, 79...)</div>
+                <div class="exercise-item">Name all states or countries alphabetically</div>
+                <div class="exercise-item">Recite multiplication tables (7 x 1 = 7, 7 x 2 = 14...)</div>
+                <div class="exercise-item">List items in a category - all the animals, colors, or foods you can think of</div>
+                <div class="exercise-item">Spell your full name backwards</div>
+                <div class="exercise-item">Think of words starting with each letter of the alphabet</div>
+                <div class="exercise-item">Recall lyrics to your favorite songs</div>
+                <div class="exercise-item">Remember a favorite recipe step by step</div>
+                <div class="exercise-item">Count tiles on the floor or ceiling</div>
+                <div class="exercise-item">Do simple math problems in your head</div>
+                <div class="exercise-item">Create mental categories and sort objects around you</div>
+                <div class="exercise-item">Play word association games with yourself</div>
+                <div class="exercise-item">Recite a poem or passage from memory</div>
+                <div class="exercise-item">Think of three things for each of your five senses</div>
+                <div class="exercise-item">Plan your ideal vacation in detail</div>
+                <div class="exercise-item">List your favorite movies or books in order</div>
+                <div class="exercise-item">Recall phone numbers you know by heart</div>
+                <div class="exercise-item">Think through your morning routine step by step</div>
+                <div class="exercise-item">Name all your teachers from school</div>
+                <div class="exercise-item">List birthdays you remember</div>
+            </div>
+        </div>
+
+        <!-- Present Moment Awareness -->
+        <div id="exercise-present-moment" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Present Moment Awareness</h2>
+            </div>
+            <span class="tag">Orientation</span>
+            <p class="exercise-description">
+                Orient yourself to the here and now by answering these grounding questions.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-step">
+                    <div class="step-instruction">What is today's date, time, and your current location?</div>
+                    <textarea class="input-area" placeholder="Example: It's Monday, January 15th, 2024. It's 3:30 PM. I'm in my bedroom..."></textarea>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction">Describe your current surroundings in detail</div>
+                    <textarea class="input-area" placeholder="What do you see around you? What's the lighting like? Temperature?"></textarea>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction">What are you wearing right now?</div>
+                    <textarea class="input-area" placeholder="Describe your clothes, their colors, textures..."></textarea>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction">What have you eaten today?</div>
+                    <textarea class="input-area" placeholder="List your meals and snacks..."></textarea>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction">List three things you're grateful for right now</div>
+                    <textarea class="input-area" placeholder="They can be small or large..."></textarea>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction">What emotion are you feeling right now? (No judgment, just notice)</div>
+                    <textarea class="input-area" placeholder="Anxious, calm, tired, restless..."></textarea>
+                </div>
+                <div class="exercise-step">
+                    <div class="step-instruction">What are your plans for the rest of the day?</div>
+                    <textarea class="input-area" placeholder="List what you plan to do..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Artistic Activities -->
+        <div id="exercise-artistic-activities" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Artistic Grounding Activities</h2>
+            </div>
+            <span class="tag">Creative Expression</span>
+            <p class="exercise-description">
+                Use creative activities to ground yourself and express what you're feeling without words.
+            </p>
+            <div class="scrollable-content">
+                <div class="exercise-item">Draw patterns or doodles - no artistic skill needed</div>
+                <div class="exercise-item">Color in an adult coloring book</div>
+                <div class="exercise-item">Paint with watercolors - focus on colors blending</div>
+                <div class="exercise-item">Sculpt with clay or playdough</div>
+                <div class="exercise-item">Make a collage from magazine cutouts</div>
+                <div class="exercise-item">Practice calligraphy or hand lettering</div>
+                <div class="exercise-item">Sketch what you see in front of you</div>
+                <div class="exercise-item">Create zentangle art - repetitive patterns</div>
+                <div class="exercise-item">Make origami - follow folding instructions</div>
+                <div class="exercise-item">Draw with your non-dominant hand</div>
+                <div class="exercise-item">Finger paint without worrying about the outcome</div>
+                <div class="exercise-item">Draw in sand or dirt with a stick</div>
+                <div class="exercise-item">Create digital art on a tablet or phone</div>
+                <div class="exercise-item">Make friendship bracelets</div>
+                <div class="exercise-item">Build with blocks or Legos</div>
+            </div>
+        </div>
+
+        <!-- Writing Exercises -->
+        <div id="exercise-writing-exercises" class="exercise-content">
+            <div class="nav-header">
+                <button class="back-btn" onclick="showMenu()">← Back</button>
+                <h2>Writing Grounding Exercises</h2>
+            </div>
+            <span class="tag">Expressive Writing</span>
+            <p class="exercise-description">
+                Use writing to process emotions, express gratitude, and anchor yourself in the present.
+            </p>
+            <div class="scrollable-content">
+                <h3>Reflection & Processing</h3>
+                <div class="exercise-item">Write about your day - what happened, how you felt</div>
+                <div class="exercise-item">Journal about your current feelings without censoring</div>
+                <div class="exercise-item">Describe a happy memory in vivid detail</div>
+                <div class="exercise-item">Document your dreams upon waking</div>
+
+                <h3>Gratitude & Positivity</h3>
+                <div class="exercise-item">List things you're thankful for (aim for 10+)</div>
+                <div class="exercise-item">Write affirmations - "I am capable, I am strong..."</div>
+                <div class="exercise-item">Create lists of your favorite things (foods, places, people, songs)</div>
+                <div class="exercise-item">Write a letter to your future self</div>
+                <div class="exercise-item">Write thank you notes to people who've helped you</div>
+                <div class="exercise-item">Write letters to loved ones (you don't have to send them)</div>
+
+                <h3>Creative Expression</h3>
+                <div class="exercise-item">Write poetry or haikus about what you're experiencing</div>
+                <div class="exercise-item">Write short fiction stories - let your imagination wander</div>
+                <div class="exercise-item">Create word clouds of feelings or thoughts</div>
+                <div class="exercise-item">Write song lyrics</div>
+                <div class="exercise-item">Keep a nature journal - describe what you observe outside</div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+
+    <script>
+        let breathingInterval = null;
+        let breathingActive = false;
+        let currentBreathingType = null;
+
+        function showMenu() {
+            document.querySelectorAll('.exercise-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('menu').classList.add('active');
+            document.querySelector('.app-header').style.display = 'block';
+            stopAllBreathing();
+        }
+
+        function showExercise(exerciseName) {
+            document.getElementById('menu').classList.remove('active');
+            document.querySelectorAll('.exercise-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('exercise-' + exerciseName).classList.add('active');
+            document.querySelector('.app-header').style.display = 'none';
+            stopAllBreathing();
+        }
+
+        function stopAllBreathing() {
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+                breathingInterval = null;
+            }
+            breathingActive = false;
+            currentBreathingType = null;
+
+            const circles = ['breath-circle-box', 'breath-circle-478'];
+            circles.forEach(id => {
+                const circle = document.getElementById(id);
+                if (circle) circle.classList.remove('breathing');
+            });
+
+            const texts = ['breath-text-box', 'breath-text-478'];
+            texts.forEach(id => {
+                const text = document.getElementById(id);
+                if (text) text.textContent = 'Click Start';
+            });
+
+            const counts = ['breath-count-box', 'breath-count-478'];
+            counts.forEach(id => {
+                const count = document.getElementById(id);
+                if (count) count.textContent = '';
+            });
+        }
+
+        function startBoxBreathing() {
+            if (breathingActive && currentBreathingType === 'box') {
+                stopAllBreathing();
+                event.target.textContent = 'Start Exercise';
+                return;
+            }
+
+            stopAllBreathing();
+            currentBreathingType = 'box';
+            const circle = document.getElementById('breath-circle-box');
+            const textEl = document.getElementById('breath-text-box');
+            const countEl = document.getElementById('breath-count-box');
+            const btn = event.target;
+
+            breathingActive = true;
+            circle.classList.add('breathing');
+            btn.textContent = 'Stop';
+
+            const phases = [
+                { text: 'Breathe In', duration: 4 },
+                { text: 'Hold', duration: 4 },
+                { text: 'Breathe Out', duration: 4 },
+                { text: 'Hold', duration: 4 }
+            ];
+            let currentPhase = 0;
+            let countdown = phases[0].duration;
+
+            textEl.textContent = phases[0].text;
+            countEl.textContent = countdown;
+
+            breathingInterval = setInterval(() => {
+                countdown--;
+                if (countdown > 0) {
+                    countEl.textContent = countdown;
+                } else {
+                    currentPhase = (currentPhase + 1) % phases.length;
+                    countdown = phases[currentPhase].duration;
+                    textEl.textContent = phases[currentPhase].text;
+                    countEl.textContent = countdown;
+                }
+            }, 1000);
+        }
+
+        function start478Breathing() {
+            if (breathingActive && currentBreathingType === '478') {
+                stopAllBreathing();
+                event.target.textContent = 'Start Exercise';
+                return;
+            }
+
+            stopAllBreathing();
+            currentBreathingType = '478';
+            const circle = document.getElementById('breath-circle-478');
+            const textEl = document.getElementById('breath-text-478');
+            const countEl = document.getElementById('breath-count-478');
+            const btn = event.target;
+
+            breathingActive = true;
+            circle.classList.add('breathing');
+            btn.textContent = 'Stop';
+
+            const phases = [
+                { text: 'Breathe In', duration: 4 },
+                { text: 'Hold', duration: 7 },
+                { text: 'Breathe Out', duration: 8 }
+            ];
+            let currentPhase = 0;
+            let countdown = phases[0].duration;
+
+            textEl.textContent = phases[0].text;
+            countEl.textContent = countdown;
+
+            breathingInterval = setInterval(() => {
+                countdown--;
+                if (countdown > 0) {
+                    countEl.textContent = countdown;
+                } else {
+                    currentPhase = (currentPhase + 1) % phases.length;
+                    countdown = phases[currentPhase].duration;
+                    textEl.textContent = phases[currentPhase].text;
+                    countEl.textContent = countdown;
+                }
+            }, 1000);
+        }
+
+        function setCategory(category) {
+            document.getElementById('categoryInput').value = category;
+        }
+
+        function filterExercises() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const cards = document.querySelectorAll('.exercise-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

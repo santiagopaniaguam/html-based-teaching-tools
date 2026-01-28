@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management Approaches</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Product Management Learning Hub</h1>
+            <p class="subtitle">Master different product management methodologies</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="agile">Agile</button>
+            <button class="tab-btn" data-tab="waterfall">Waterfall</button>
+            <button class="tab-btn" data-tab="lean">Lean</button>
+            <button class="tab-btn" data-tab="design-thinking">Design Thinking</button>
+            <button class="tab-btn" data-tab="okr">OKRs</button>
+            <button class="tab-btn quiz-tab" data-tab="quiz">Quiz</button>
+        </nav>
+
+        <main class="content">
+            <!-- Agile Section -->
+            <section id="agile" class="tab-content active">
+                <h2>Agile Product Management</h2>
+                <div class="approach-card">
+                    <h3>Overview</h3>
+                    <p>Agile is an iterative approach to product management that emphasizes flexibility, collaboration, and customer feedback. Products are built incrementally through short cycles called sprints.</p>
+
+                    <h3>Key Principles</h3>
+                    <ul>
+                        <li>Iterative development in sprints (1-4 weeks)</li>
+                        <li>Continuous customer feedback</li>
+                        <li>Cross-functional team collaboration</li>
+                        <li>Adaptability to changing requirements</li>
+                        <li>Working software over comprehensive documentation</li>
+                    </ul>
+
+                    <h3>When to Use</h3>
+                    <p>Best for projects with evolving requirements, need for quick market feedback, and complex products requiring frequent iterations.</p>
+
+                    <h3>Common Frameworks</h3>
+                    <ul>
+                        <li><strong>Scrum:</strong> Sprint-based with defined roles (Product Owner, Scrum Master, Team)</li>
+                        <li><strong>Kanban:</strong> Continuous flow with visual workflow management</li>
+                        <li><strong>XP (Extreme Programming):</strong> Engineering-focused with practices like pair programming</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Waterfall Section -->
+            <section id="waterfall" class="tab-content">
+                <h2>Waterfall Product Management</h2>
+                <div class="approach-card">
+                    <h3>Overview</h3>
+                    <p>Waterfall is a sequential, linear approach where each phase must be completed before the next begins. It follows a structured path from requirements to deployment.</p>
+
+                    <h3>Key Phases</h3>
+                    <ul>
+                        <li><strong>Requirements:</strong> Gather and document all requirements upfront</li>
+                        <li><strong>Design:</strong> Create detailed system and software design</li>
+                        <li><strong>Implementation:</strong> Develop the product according to design</li>
+                        <li><strong>Verification:</strong> Test the complete product</li>
+                        <li><strong>Maintenance:</strong> Deploy and maintain the product</li>
+                    </ul>
+
+                    <h3>When to Use</h3>
+                    <p>Ideal for projects with well-defined requirements, regulatory constraints, or when changes are costly (e.g., hardware, construction).</p>
+
+                    <h3>Advantages & Challenges</h3>
+                    <div class="two-column">
+                        <div>
+                            <h4>Advantages</h4>
+                            <ul>
+                                <li>Clear structure and milestones</li>
+                                <li>Easy to understand and manage</li>
+                                <li>Well-documented process</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Challenges</h4>
+                            <ul>
+                                <li>Inflexible to changes</li>
+                                <li>Late discovery of issues</li>
+                                <li>Long time to market</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lean Section -->
+            <section id="lean" class="tab-content">
+                <h2>Lean Product Management</h2>
+                <div class="approach-card">
+                    <h3>Overview</h3>
+                    <p>Lean focuses on maximizing customer value while minimizing waste. It emphasizes learning through experimentation and validated learning over detailed upfront planning.</p>
+
+                    <h3>Core Principles</h3>
+                    <ul>
+                        <li><strong>Build-Measure-Learn:</strong> Rapid iteration cycle</li>
+                        <li><strong>Minimum Viable Product (MVP):</strong> Launch with minimal features to test hypotheses</li>
+                        <li><strong>Validated Learning:</strong> Use data to validate or invalidate assumptions</li>
+                        <li><strong>Pivot or Persevere:</strong> Make strategic changes based on learnings</li>
+                        <li><strong>Eliminate Waste:</strong> Remove anything that doesn't add customer value</li>
+                    </ul>
+
+                    <h3>When to Use</h3>
+                    <p>Perfect for startups, new product launches, or when testing new market opportunities with high uncertainty.</p>
+
+                    <h3>Key Metrics</h3>
+                    <ul>
+                        <li>Customer acquisition cost (CAC)</li>
+                        <li>Lifetime value (LTV)</li>
+                        <li>Activation rate</li>
+                        <li>Retention rate</li>
+                        <li>Revenue per user</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Design Thinking Section -->
+            <section id="design-thinking" class="tab-content">
+                <h2>Design Thinking</h2>
+                <div class="approach-card">
+                    <h3>Overview</h3>
+                    <p>Design Thinking is a human-centered approach that emphasizes empathy, creativity, and iterative problem-solving to create innovative solutions.</p>
+
+                    <h3>Five Phases</h3>
+                    <ul>
+                        <li><strong>Empathize:</strong> Understand users through research and observation</li>
+                        <li><strong>Define:</strong> Synthesize insights to define the core problem</li>
+                        <li><strong>Ideate:</strong> Generate creative solutions through brainstorming</li>
+                        <li><strong>Prototype:</strong> Build quick, low-fidelity prototypes</li>
+                        <li><strong>Test:</strong> Gather feedback and iterate on solutions</li>
+                    </ul>
+
+                    <h3>When to Use</h3>
+                    <p>Best for solving complex problems, improving user experience, and fostering innovation in established or new products.</p>
+
+                    <h3>Key Techniques</h3>
+                    <ul>
+                        <li>User interviews and shadowing</li>
+                        <li>Journey mapping</li>
+                        <li>Brainstorming sessions</li>
+                        <li>Rapid prototyping</li>
+                        <li>Usability testing</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- OKR Section -->
+            <section id="okr" class="tab-content">
+                <h2>OKRs (Objectives and Key Results)</h2>
+                <div class="approach-card">
+                    <h3>Overview</h3>
+                    <p>OKRs is a goal-setting framework that helps organizations align and track measurable goals. It combines qualitative objectives with quantitative key results.</p>
+
+                    <h3>Structure</h3>
+                    <ul>
+                        <li><strong>Objectives:</strong> Qualitative, inspirational goals (What you want to achieve)</li>
+                        <li><strong>Key Results:</strong> Quantitative metrics (How you'll measure success)</li>
+                    </ul>
+
+                    <h3>Example OKR</h3>
+                    <div class="example-box">
+                        <p><strong>Objective:</strong> Become the most user-friendly project management tool</p>
+                        <p><strong>Key Results:</strong></p>
+                        <ul>
+                            <li>Increase NPS score from 45 to 65</li>
+                            <li>Reduce average onboarding time from 2 hours to 30 minutes</li>
+                            <li>Achieve 4.5+ rating on app stores with 1000+ reviews</li>
+                        </ul>
+                    </div>
+
+                    <h3>Best Practices</h3>
+                    <ul>
+                        <li>Set 3-5 objectives per quarter</li>
+                        <li>Each objective should have 3-5 key results</li>
+                        <li>Make objectives ambitious but achievable</li>
+                        <li>Review and update regularly (weekly/monthly)</li>
+                        <li>Ensure alignment across teams</li>
+                    </ul>
+
+                    <h3>When to Use</h3>
+                    <p>Effective for aligning teams, maintaining focus, and measuring progress in fast-growing companies or complex organizations.</p>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="tab-content">
+                <h2>Test Your Knowledge</h2>
+                <div class="quiz-container">
+                    <div id="quiz-start" class="quiz-start">
+                        <p>Ready to test what you've learned? This quiz covers all five product management approaches.</p>
+                        <button id="start-quiz-btn" class="btn-primary">Start Quiz</button>
+                    </div>
+
+                    <div id="quiz-questions" class="quiz-questions" style="display: none;">
+                        <div class="quiz-progress">
+                            <span id="question-number">Question 1 of 10</span>
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <div id="question-container">
+                            <!-- Questions will be inserted here by JavaScript -->
+                        </div>
+
+                        <div class="quiz-navigation">
+                            <button id="next-btn" class="btn-primary" style="display: none;">Next Question</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-results" class="quiz-results" style="display: none;">
+                        <h3>Quiz Complete!</h3>
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <span id="score-percentage">0%</span>
+                            </div>
+                            <p id="score-text">You got <span id="correct-answers">0</span> out of <span id="total-questions">10</span> correct!</p>
+                        </div>
+                        <div id="score-message"></div>
+                        <button id="retake-btn" class="btn-primary">Retake Quiz</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built to help aspiring product managers learn different methodologies</p>
+</footer>
+    </div>
+
+    <script src="app.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Verses</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="theme-toggle">
+        <button id="themeToggle" aria-label="Toggle dark mode">
+            <span class="sun-icon">☀️</span>
+            <span class="moon-icon">🌙</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <h1>Bible Verses</h1>
+
+        <div class="controls">
+            <label for="searchInput">Search Verses:</label>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for verses or book names...">
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <label for="bookSelect">Or Select Book:</label>
+            <select id="bookSelect">
+                <option value="">Choose a book...</option>
+            </select>
+        </div>
+
+        <div class="random-verse-section">
+            <button id="randomVerseBtn" class="random-verse-btn">Get Random Verse</button>
+        </div>
+
+        <div id="versesContainer" class="verses-container">
+            <p class="placeholder">Select a book to view verses</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

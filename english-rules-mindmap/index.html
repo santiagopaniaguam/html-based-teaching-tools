@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Rules - Mind Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .mindmap {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            height: 900px;
+        }
+
+        .node {
+            position: absolute;
+            background: #e8f4f8;
+            border: 2px solid #4a90e2;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            z-index: 10;
+            color: #1e3c72;
+        }
+
+        .node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 12px rgba(74, 144, 226, 0.4);
+            z-index: 20;
+            border-color: #2874d0;
+        }
+
+        .node.center {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border: 3px solid #5d9cec;
+            color: white;
+            font-size: 18px;
+            padding: 20px 30px;
+        }
+
+        .node.category {
+            background: linear-gradient(135deg, #4a90e2 0%, #5d9cec 100%);
+            border: 2px solid #2874d0;
+            color: white;
+            font-size: 16px;
+        }
+
+        .tooltip {
+            position: fixed;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #5d9cec;
+            font-size: 13px;
+            font-weight: normal;
+            max-width: 250px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 100;
+            line-height: 1.5;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .node.active .tooltip-mobile {
+            display: block;
+        }
+
+        .tooltip-mobile {
+            display: none;
+            position: absolute;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #5d9cec;
+            font-size: 12px;
+            font-weight: normal;
+            max-width: 200px;
+            z-index: 101;
+            line-height: 1.4;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 5px;
+            white-space: normal;
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        line {
+            stroke: rgba(93, 156, 236, 0.4);
+            stroke-width: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="mindmap" id="mindmap">
+        <svg id="connections"></svg>
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        const rules = {
+            center: {
+                text: "English Grammar Rules",
+                x: 50, y: 50,
+                explanation: "Core principles governing the English language"
+            },
+            categories: {
+                syntax: {
+                    text: "Syntax",
+                    x: 25, y: 15,
+                    explanation: "Rules for sentence structure and word order",
+                    children: [
+                        { text: "Subject-Verb Agreement", explanation: "Subjects and verbs must agree in number (singular/plural)" },
+                        { text: "Word Order", explanation: "Standard order: Subject + Verb + Object (SVO)" },
+                        { text: "Modifier Placement", explanation: "Place modifiers next to the words they modify" },
+                        { text: "Clauses", explanation: "Independent and dependent clauses" },
+                        { text: "Phrases", explanation: "Groups of words without subject-verb pairs" }
+                    ]
+                },
+                punctuation: {
+                    text: "Punctuation",
+                    x: 75, y: 15,
+                    explanation: "Marks that clarify meaning and structure",
+                    children: [
+                        { text: "Comma Usage", explanation: "Separate items, clauses, and introductory elements" },
+                        { text: "Apostrophes", explanation: "Show possession or contractions" },
+                        { text: "Quotation Marks", explanation: "Enclose direct speech and quotations" },
+                        { text: "Periods & Question Marks", explanation: "End statements and questions" },
+                        { text: "Semicolons & Colons", explanation: "Connect related ideas and introduce lists" }
+                    ]
+                },
+                grammar: {
+                    text: "Parts of Speech",
+                    x: 20, y: 85,
+                    explanation: "Categories of words based on function",
+                    children: [
+                        { text: "Nouns", explanation: "Person, place, thing, or idea" },
+                        { text: "Verbs", explanation: "Action or state of being" },
+                        { text: "Adjectives", explanation: "Describe or modify nouns" },
+                        { text: "Adverbs", explanation: "Modify verbs, adjectives, or other adverbs" },
+                        { text: "Pronouns", explanation: "Replace nouns (I, you, he, she, it, they)" },
+                        { text: "Prepositions", explanation: "Show relationships (in, on, at, by, with)" },
+                        { text: "Conjunctions", explanation: "Connect words and clauses (and, but, or)" },
+                        { text: "Interjections", explanation: "Express emotion (wow, oh, hey)" }
+                    ]
+                },
+                tenses: {
+                    text: "Verb Tenses",
+                    x: 80, y: 85,
+                    explanation: "Time-based verb forms",
+                    children: [
+                        { text: "Simple Present", explanation: "Regular actions or facts (I work, she works)" },
+                        { text: "Present Continuous", explanation: "Actions happening now (I am working)" },
+                        { text: "Simple Past", explanation: "Completed actions (I worked)" },
+                        { text: "Past Continuous", explanation: "Ongoing past actions (I was working)" },
+                        { text: "Simple Future", explanation: "Actions that will happen (I will work)" },
+                        { text: "Present Perfect", explanation: "Past actions relevant now (I have worked)" },
+                        { text: "Past Perfect", explanation: "Actions before another past action (I had worked)" },
+                        { text: "Future Perfect", explanation: "Actions completed by a future time (I will have worked)" }
+                    ]
+                },
+                mechanics: {
+                    text: "Mechanics",
+                    x: 15, y: 50,
+                    explanation: "Technical writing conventions",
+                    children: [
+                        { text: "Capitalization", explanation: "Capitalize proper nouns and sentence starts" },
+                        { text: "Spelling", explanation: "Correct letter arrangement in words" },
+                        { text: "Abbreviations", explanation: "Shortened forms of words or phrases" },
+                        { text: "Numbers", explanation: "When to write out vs use numerals" }
+                    ]
+                },
+                modals: {
+                    text: "Modal Verbs",
+                    x: 50, y: 30,
+                    explanation: "Auxiliary verbs expressing possibility, necessity, permission",
+                    children: [
+                        { text: "Can / Could", explanation: "Ability and possibility (I can swim, I could help)" },
+                        { text: "May / Might", explanation: "Permission and possibility (May I go? It might rain)" },
+                        { text: "Must / Have to", explanation: "Necessity and obligation (You must study, I have to work)" },
+                        { text: "Should / Ought to", explanation: "Advice and recommendation (You should rest)" },
+                        { text: "Will / Would", explanation: "Future and conditional (I will go, I would if I could)" }
+                    ]
+                },
+                style: {
+                    text: "Style & Clarity",
+                    x: 85, y: 50,
+                    explanation: "Effective communication principles",
+                    children: [
+                        { text: "Parallelism", explanation: "Use consistent grammatical structure in series" },
+                        { text: "Active Voice", explanation: "Subject performs the action (preferred)" },
+                        { text: "Conciseness", explanation: "Express ideas clearly and briefly" }
+                    ]
+                }
+            }
+        };
+
+        const mindmap = document.getElementById('mindmap');
+        const svg = document.getElementById('connections');
+        const tooltip = document.getElementById('tooltip');
+        const nodes = [];
+
+        // Create center node
+        const centerNode = createNode(rules.center.text, rules.center.x, rules.center.y, 'center', rules.center.explanation);
+        nodes.push({ element: centerNode, x: rules.center.x, y: rules.center.y });
+
+        // Create category nodes and their children
+        Object.entries(rules.categories).forEach(([key, category]) => {
+            const catNode = createNode(category.text, category.x, category.y, 'category', category.explanation);
+            nodes.push({ element: catNode, x: category.x, y: category.y, parent: centerNode });
+
+            // Create child nodes radially around parent
+            const childCount = category.children.length;
+            const radius = 15; // Distance from parent in percentage units
+            const startAngle = -90; // Start from top
+            const angleStep = 360 / childCount;
+
+            category.children.forEach((child, index) => {
+                const angle = (startAngle + (index * angleStep)) * Math.PI / 180;
+                const childX = category.x + radius * Math.cos(angle);
+                const childY = category.y + radius * Math.sin(angle);
+
+                const childNode = createNode(child.text, childX, childY, 'child', child.explanation);
+                nodes.push({ element: childNode, x: childX, y: childY, parent: catNode });
+            });
+        });
+
+        function createNode(text, xPercent, yPercent, type, explanation) {
+            const node = document.createElement('div');
+            node.className = `node ${type}`;
+            node.textContent = text;
+            node.style.left = xPercent + '%';
+            node.style.top = yPercent + '%';
+            node.style.transform = 'translate(-50%, -50%)';
+
+            // Create mobile tooltip
+            const mobileTooltip = document.createElement('div');
+            mobileTooltip.className = 'tooltip-mobile';
+            mobileTooltip.textContent = explanation;
+            node.appendChild(mobileTooltip);
+
+            // Desktop hover events
+            node.addEventListener('mouseenter', (e) => {
+                tooltip.textContent = explanation;
+                tooltip.style.opacity = '1';
+                updateTooltipPosition(e);
+            });
+
+            node.addEventListener('mousemove', (e) => {
+                updateTooltipPosition(e);
+            });
+
+            node.addEventListener('mouseleave', () => {
+                tooltip.style.opacity = '0';
+            });
+
+            // Touch events for mobile
+            node.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                // Remove active class from all nodes
+                document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+                // Add active class to current node
+                node.classList.add('active');
+            });
+
+            mindmap.appendChild(node);
+            return node;
+        }
+
+        function updateTooltipPosition(e) {
+            const offsetX = 2;
+            const offsetY = 2;
+            tooltip.style.left = (e.clientX + offsetX) + 'px';
+            tooltip.style.top = (e.clientY + offsetY) + 'px';
+        }
+
+        // Close mobile tooltips when tapping outside
+        document.addEventListener('touchstart', (e) => {
+            if (!e.target.classList.contains('node') && !e.target.closest('.node')) {
+                document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+            }
+        });
+
+        // Draw connections
+        function drawConnections() {
+            svg.innerHTML = '';
+            const rect = mindmap.getBoundingClientRect();
+
+            nodes.forEach(node => {
+                if (node.parent) {
+                    const parentRect = node.parent.getBoundingClientRect();
+                    const childRect = node.element.getBoundingClientRect();
+
+                    const x1 = parentRect.left + parentRect.width / 2 - rect.left;
+                    const y1 = parentRect.top + parentRect.height / 2 - rect.top;
+                    const x2 = childRect.left + childRect.width / 2 - rect.left;
+                    const y2 = childRect.top + childRect.height / 2 - rect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', x1);
+                    line.setAttribute('y1', y1);
+                    line.setAttribute('x2', x2);
+                    line.setAttribute('y2', y2);
+                    svg.appendChild(line);
+                }
+            });
+        }
+
+        drawConnections();
+        window.addEventListener('resize', drawConnections);
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

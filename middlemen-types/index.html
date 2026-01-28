@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Middleman Intelligence Hub</title>
+    <style>
+        :root {
+            --bg-app: #f8f9fa;
+            --bg-panel: #ffffff;
+            --primary: #2d3436;
+            --text-muted: #636e72;
+            --accent-supply: #0984e3; /* Blue */
+            --accent-finance: #00b894; /* Green */
+            --accent-digital: #6c5ce7; /* Purple */
+            --accent-estate: #e17055; /* Orange */
+            --border: #dfe6e9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--primary);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Prevent body scroll, handle inside containers */
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            flex-shrink: 0;
+        }
+
+        .brand { font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .brand span { color: var(--text-muted); font-weight: 400; font-size: 0.9rem; }
+        
+        /* --- MAIN LAYOUT --- */
+        .app-container {
+            display: flex;
+            height: calc(100vh - 70px);
+            overflow: hidden;
+        }
+
+        /* --- LEFT SIDE: THE NAV GRID --- */
+        .sidebar {
+            width: 400px;
+            background-color: var(--bg-app);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .filter-bar {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .pill {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #e9ecef;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .pill:hover { background: #dee2e6; }
+        .pill.active { background: var(--primary); color: white; }
+
+        .role-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .role-card {
+            background: var(--bg-panel);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .role-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-color: #b2bec3;
+        }
+
+        .role-card.active {
+            border: 2px solid var(--primary);
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .role-icon-sm {
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            background: #f1f2f6;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .role-info h3 { font-size: 1rem; margin-bottom: 2px; }
+        .role-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* --- RIGHT SIDE: THE INSPECTOR --- */
+        .inspector {
+            flex: 1;
+            background-color: var(--bg-panel);
+            padding: 3rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Content Styling */
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tag-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .big-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .big-icon {
+            font-size: 4rem;
+            background: var(--bg-app);
+            padding: 1rem;
+            border-radius: 20px;
+            line-height: 1;
+        }
+
+        .title-group h1 { font-size: 3rem; margin-bottom: 0.5rem; letter-spacing: -1px; }
+        .title-group p { font-size: 1.25rem; color: var(--text-muted); font-weight: 300; }
+
+        .detail-section { margin-bottom: 2.5rem; }
+        .detail-section h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 1rem; }
+        .detail-section p { font-size: 1.15rem; line-height: 1.7; color: var(--primary); }
+
+        .example-box {
+            background: #f1f2f6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+        .example-box strong { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; }
+
+        /* Animation */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Color Themes based on Category */
+        .theme-supply .tag-badge { background: rgba(9, 132, 227, 0.1); color: var(--accent-supply); }
+        .theme-supply .big-icon { color: var(--accent-supply); }
+        
+        .theme-finance .tag-badge { background: rgba(0, 184, 148, 0.1); color: var(--accent-finance); }
+        .theme-finance .big-icon { color: var(--accent-finance); }
+
+        .theme-digital .tag-badge { background: rgba(108, 92, 231, 0.1); color: var(--accent-digital); }
+        .theme-digital .big-icon { color: var(--accent-digital); }
+
+        .theme-estate .tag-badge { background: rgba(225, 112, 85, 0.1); color: var(--accent-estate); }
+        .theme-estate .big-icon { color: var(--accent-estate); }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 900px) {
+            .app-container { flex-direction: column; overflow-y: auto; height: auto; }
+            .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 1rem; }
+            .inspector { min-height: 60vh; padding: 1.5rem; }
+            .role-list { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            body { overflow: auto; }
+            header { padding: 1rem; }
+            .big-header { flex-direction: column; gap: 10px; }
+            .title-group h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">Middleman<span>Hub</span></div>
+    <div style="font-size: 0.8rem; color: #aaa;">Interactive Learning System</div>
+</header>
+
+<div class="app-container">
+    <div class="sidebar">
+        <div class="filter-bar">
+            <button class="pill active" onclick="filterList('All')">All Roles</button>
+            <button class="pill" onclick="filterList('Supply Chain')">Supply Chain</button>
+            <button class="pill" onclick="filterList('Finance')">Finance</button>
+            <button class="pill" onclick="filterList('Digital')">Digital</button>
+        </div>
+        <div class="role-list" id="role-list-container">
+            </div>
+    </div>
+
+    <div class="inspector" id="inspector-panel">
+        </div>
+</div>
+
+<script>
+    // --- DATA ---
+    const middlemenData = [
+        {
+            id: 1,
+            title: "Wholesaler",
+            category: "Supply Chain",
+            theme: "theme-supply",
+            icon: "📦",
+            shortDesc: "Buys bulk, sells smaller.",
+            fullDesc: "Wholesalers are the heavy lifters of commerce. They purchase massive quantities of goods directly from manufacturers. Crucially, they <strong>take title</strong> to the goods—meaning they own the risk if the product doesn't sell. They break these massive shipments down into smaller pallets for retailers.",
+            example: "<strong>Costco Business Center:</strong> Buys truckloads of ketchup to sell to local restaurants.<br><strong>McKesson:</strong> Buys all drugs from Pfizer to distribute to local pharmacies."
+        },
+        {
+            id: 2,
+            title: "Retailer",
+            category: "Supply Chain",
+            theme: "theme-supply",
+            icon: "🛒",
+            shortDesc: "The final connection.",
+            fullDesc: "The retailer is the interface between the supply chain and the human consumer. Their value add is <strong>convenience and curation</strong>. They buy from wholesalers or distributors and sell individual units (breaking bulk) at a markup to cover rent, staff, and display costs.",
+            example: "<strong>Walmart, 7-Eleven, The Gap:</strong> Any physical or digital store where you buy a single item for personal use."
+        },
+        {
+            id: 3,
+            title: "Investment Banker",
+            category: "Finance",
+            theme: "theme-finance",
+            icon: "💼",
+            shortDesc: "Raises capital for giants.",
+            fullDesc: "Investment bankers are the bridge between companies who need money to grow and investors who have money to lend. They handle IPOs (Initial Public Offerings), mergers, and acquisitions. They don't lend their own money; they find people willing to lend it.",
+            example: "<strong>Goldman Sachs, Morgan Stanley:</strong> Helping a tech startup go public on the stock market."
+        },
+        {
+            id: 4,
+            title: "Underwriter",
+            category: "Finance",
+            theme: "theme-finance",
+            icon: "🛡️",
+            shortDesc: "Pricing and taking risk.",
+            fullDesc: "Underwriters are financial gatekeepers. Whether for insurance or stock issuance, they analyze the risk profile of a client and determine the price. In an IPO, they might guarantee the sale of stocks, taking on the risk if nobody buys them.",
+            example: "<strong>Geico (Underwriting Dept):</strong> Deciding your car insurance premium based on your age and driving history."
+        },
+        {
+            id: 5,
+            title: "Aggregator",
+            category: "Digital",
+            theme: "theme-digital",
+            icon: "📱",
+            shortDesc: "Organizes the market.",
+            fullDesc: "Aggregators don't usually own the supply. Instead, they build a brand and a user interface that is so good, customers go to them first. They Commoditize the suppliers (drivers, hotels) and own the customer relationship.",
+            example: "<strong>Uber:</strong> Owns no cars, but aggregates drivers.<br><strong>Airbnb:</strong> Owns no houses, but aggregates hosts."
+        },
+        {
+            id: 6,
+            title: "Affiliate",
+            category: "Digital",
+            theme: "theme-digital",
+            icon: "🔗",
+            shortDesc: "Marketing for commission.",
+            fullDesc: "An affiliate is a pure marketing middleman. They do not touch the product, handle shipping, or deal with customer service. They simply refer a customer to a seller via a tracked link. If the customer buys, the affiliate gets a cut.",
+            example: "<strong>NerdWallet:</strong> Recommends credit cards and gets paid when you sign up.<br><strong>YouTubers:</strong> 'Link in description' to buy a camera."
+        },
+        {
+            id: 7,
+            title: "Distributor",
+            category: "Supply Chain",
+            theme: "theme-supply",
+            icon: "🚚",
+            shortDesc: "Manufacturer's partner.",
+            fullDesc: "Unlike a wholesaler who might sell anything, a distributor often has an exclusive contract with a manufacturer. They act as the manufacturer's sales and logistics arm in a specific territory. They manage the relationship with retailers.",
+            example: "<strong>Southern Glazer's:</strong> The exclusive company that trucks Jack Daniels to liquor stores in your state."
+        },
+        {
+            id: 8,
+            title: "Broker",
+            category: "Real Estate",
+            theme: "theme-estate",
+            icon: "🤝",
+            shortDesc: "The matchmaker.",
+            fullDesc: "Brokers bring buyers and sellers together but <strong>never own the asset</strong>. Their entire business model is based on information asymmetry (knowing who is selling what) and relationship management. They earn a success fee (commission) only when a deal closes.",
+            example: "<strong>Real Estate Agents:</strong> Helping you buy a house.<br><strong>Freight Brokers:</strong> Connecting a truck driver with a company needing cargo moved."
+        }
+    ];
+
+    // --- DOM ELEMENTS ---
+    const listContainer = document.getElementById('role-list-container');
+    const inspectorPanel = document.getElementById('inspector-panel');
+    const pills = document.querySelectorAll('.pill');
+
+    // --- STATE ---
+    let currentCategory = 'All';
+    let selectedId = 1;
+
+    // --- FUNCTIONS ---
+
+    function renderList() {
+        listContainer.innerHTML = '';
+        
+        const filteredData = currentCategory === 'All' 
+            ? middlemenData 
+            : middlemenData.filter(item => item.category === currentCategory);
+
+        filteredData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = `role-card ${item.id === selectedId ? 'active' : ''}`;
+            card.onclick = () => selectRole(item.id);
+            
+            card.innerHTML = `
+                <div class="role-icon-sm">${item.icon}</div>
+                <div class="role-info">
+                    <h3>${item.title}</h3>
+                    <p>${item.shortDesc}</p>
+                </div>
+            `;
+            listContainer.appendChild(card);
+        });
+    }
+
+    function selectRole(id) {
+        selectedId = id;
+        renderList(); // Re-render list to update active highlight
+        renderInspector();
+    }
+
+    function renderInspector() {
+        const item = middlemenData.find(d => d.id === selectedId);
+        if (!item) return;
+
+        // Reset animation
+        inspectorPanel.innerHTML = '';
+        
+        setTimeout(() => {
+            inspectorPanel.innerHTML = `
+                <div class="content-wrapper ${item.theme}">
+                    <span class="tag-badge">${item.category}</span>
+                    
+                    <div class="big-header">
+                        <div class="big-icon">${item.icon}</div>
+                        <div class="title-group">
+                            <h1>${item.title}</h1>
+                            <p>${item.shortDesc}</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>How it Works</h2>
+                        <p>${item.fullDesc}</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>Real World Examples</h2>
+                        <div class="example-box">
+                            ${item.example}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }, 10);
+    }
+
+    function filterList(category) {
+        currentCategory = category;
+        
+        // Update pill styling
+        pills.forEach(pill => {
+            if(pill.innerText.includes(category) || (category === 'All' && pill.innerText === 'All Roles')) {
+                pill.classList.add('active');
+            } else {
+                pill.classList.remove('active');
+            }
+        });
+
+        // If current selection is hidden by filter, select first visible
+        const filtered = category === 'All' ? middlemenData : middlemenData.filter(d => d.category === category);
+        if (filtered.length > 0) {
+            // Check if currently selected ID is in the new list
+            const stillVisible = filtered.find(d => d.id === selectedId);
+            if (!stillVisible) {
+                selectedId = filtered[0].id;
+            }
+        }
+
+        renderList();
+        renderInspector();
+    }
+
+    // --- INITIALIZE ---
+    renderList();
+    renderInspector();
+
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

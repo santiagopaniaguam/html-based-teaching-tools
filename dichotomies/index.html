@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dichotomy Engine (Random Start)</title>
+    <style>
+        :root {
+            /* Default theme colors, updated dynamically by JS */
+            --left-color: #2c3e50;
+            --right-color: #e74c3c;
+            --text-color: #ecf0f1; 
+            --bg-color: #1a1a1a;
+            --transition-speed: 0.1s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation / Control Bar */
+        header {
+            height: 50px;
+            background: #111;
+            color: #888;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        h1 {
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        h1:hover {
+            color: #fff;
+        }
+
+        h1 span {
+            font-size: 0.7em;
+            color: #555;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+        .controls-help {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .key-hint {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        kbd {
+            background-color: #333;
+            border-radius: 3px;
+            border: 1px solid #555;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+            color: #ddd;
+            display: inline-block;
+            font-size: .85em;
+            font-weight: 700;
+            line-height: 1;
+            padding: 2px 4px;
+            white-space: nowrap;
+        }
+
+        /* Main Split Container */
+        .container {
+            position: relative;
+            flex-grow: 1;
+            width: 100%;
+            display: flex;
+            cursor: col-resize; 
+        }
+
+        .split {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: width var(--transition-speed) ease-out, background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .split.left {
+            left: 0;
+            background-color: var(--left-color);
+            background-image: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .split.right {
+            right: 0;
+            background-color: var(--right-color);
+            background-image: linear-gradient(-135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .content {
+            pointer-events: none; 
+            opacity: 0.7;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .split h2 {
+            font-size: 5vw; 
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            line-height: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .split p {
+            font-size: 1.3rem;
+            max-width: 650px;
+            line-height: 1.5;
+            opacity: 0; 
+            transform: translateY(30px);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-weight: 300;
+        }
+
+        .split.active p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .split.active .content {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* Mobile Navigation Controls */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            z-index: 200;
+            border-top: 1px solid #333;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .mobile-nav button {
+            background: #333;
+            border: 1px solid #555;
+            color: #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 80px;
+            touch-action: manipulation;
+        }
+
+        .mobile-nav button:active {
+            background: #555;
+            transform: scale(0.95);
+        }
+
+        .mobile-nav button.shuffle {
+            background: #4834d4;
+            border-color: #5f52d4;
+            flex-grow: 1;
+            max-width: 200px;
+        }
+
+        .mobile-nav button.shuffle:active {
+            background: #5f52d4;
+        }
+
+        @media (max-width: 768px) {
+            .split h2 { font-size: 10vw; }
+            .split p {
+                font-size: 0.9rem;
+                padding: 0 1rem;
+                max-width: 90%;
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+            }
+            header {
+                font-size: 0.8rem;
+                padding: 0 10px;
+                height: 45px;
+            }
+            header h1 {
+                font-size: 0.85rem;
+            }
+            header h1 span {
+                display: none;
+            }
+            .controls-help {
+                display: none;
+            }
+            .split {
+                padding: 1rem;
+                padding-bottom: 80px;
+            }
+            .mobile-nav {
+                display: flex;
+            }
+            .container {
+                cursor: default;
+            }
+        }
+        
+        .separator {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255,255,255,0.3);
+            z-index: 50;
+            pointer-events: none;
+            transition: left var(--transition-speed) ease-out;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 onclick="window.location.reload()" title="Click to Reload Page">The Dichotomy Engine <span>(Click to Reload)</span></h1>
+        <div class="controls-help">
+            <div class="key-hint"><kbd>←</kbd><kbd>→</kbd> Change</div>
+            <div class="key-hint"><kbd>S</kbd> Shuffle</div>
+        </div>
+    </header>
+
+    <div class="container" id="container">
+        <div class="separator" id="separator"></div>
+
+        <div class="split left" id="leftSplit">
+            <div class="content">
+                <h2 id="leftWord">Chaos</h2>
+                <p id="leftDesc">Complete disorder and confusion.</p>
+            </div>
+        </div>
+
+        <div class="split right" id="rightSplit">
+            <div class="content">
+                <h2 id="rightWord">Order</h2>
+                <p id="rightDesc">The arrangement or disposition of people or things in relation to each other.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <button onclick="prevDichotomy()" aria-label="Previous">← Prev</button>
+        <button class="shuffle" onclick="randomDichotomy()" aria-label="Shuffle">🔀 Shuffle</button>
+        <button onclick="nextDichotomy()" aria-label="Next">Next →</button>
+    </div>
+
+    <script>
+        // DATA COLLECTION
+        const data = [
+            // --- Philosophy & Existence ---
+            { pair: ["Chaos", "Order"], desc: ["Complete disorder and confusion; unpredictable.", "Arrangement according to a particular sequence, pattern, or method."], colors: ["#2c3e50", "#e74c3c"] },
+            { pair: ["Free Will", "Determinism"], desc: ["The power of acting without the constraint of necessity or fate.", "The doctrine that all events, including human action, are ultimately determined by causes regarded as external to the will."], colors: ["#8e44ad", "#F79F1F"] },
+            { pair: ["Mind", "Body"], desc: ["The element of a person that enables them to be aware of the world and their experiences.", "The physical structure of a person or an animal, including the bones, flesh, and organs."], colors: ["#0652DD", "#EA2027"] },
+            { pair: ["Apollonian", "Dionysian"], desc: ["Relating to the rational, ordered, and self-disciplined aspects of human nature.", "Relating to the sensual, spontaneous, and emotional aspects of human nature."], colors: ["#f1f2f6", "#b33939"], textColorOverride: "#2d3436" },
+            { pair: ["Subjective", "Objective"], desc: ["Based on or influenced by personal feelings, tastes, or opinions.", "Not influenced by personal feelings or opinions in considering and representing facts."], colors: ["#D980FA", "#5758BB"] },
+            { pair: ["Intrinsic", "Extrinsic"], desc: ["Belonging naturally; essential (internal value).", "Not part of the essential nature; operating from the outside (external value)."], colors: ["#009432", "#FFC312"] },
+            { pair: ["Idealism", "Materialism"], desc: ["Any of various systems of thought in which the objects of knowledge are held to be in some way dependent on the mind.", "The doctrine that nothing exists except matter and its movements and modifications."], colors: ["#a29bfe", "#636e72"] },
+            { pair: ["Utopian", "Dystopian"], desc: ["Modeled on or aiming for a state in which everything is perfect.", "Relating to an imagined state or society where there is great suffering or injustice."], colors: ["#74b9ff", "#2d3436"] },
+            { pair: ["Absolutism", "Relativism"], desc: ["The acceptance of or belief in absolute principles in political, philosophical, ethical, or theological matters.", "The doctrine that knowledge, truth, and morality exist in relation to culture, society, or historical context, and are not absolute."], colors: ["#000000", "#b2bec3"] },
+            { pair: ["Immanence", "Transcendence"], desc: ["The state of being contained within or remaining within the boundaries of a person, the world, or the mind.", "Existence or experience beyond the normal or physical level."], colors: ["#574b90", "#f78fb3"] },
+
+            // --- Science & Nature ---
+            { pair: ["Nature", "Nurture"], desc: ["The basic or inherent features of something, especially when seen as characteristic of it.", "The process of caring for and encouraging the growth or development of someone or something."], colors: ["#218c74", "#f3a683"] },
+            { pair: ["Particle", "Wave"], desc: ["A minute portion of matter.", "A propagating dynamic disturbance (change from equilibrium) of one or more quantities."], colors: ["#30336b", "#4834d4"] },
+            { pair: ["Matter", "Antimatter"], desc: ["Physical substance in general, as distinct from mind and spirit; (in physics) that which occupies space and possesses rest mass.", "Molecules formed by atoms consisting of antiprotons, antineutrons, and positrons."], colors: ["#95a5a6", "#2c2c54"] },
+            { pair: ["Potential", "Kinetic"], desc: ["Latent qualities or abilities that may be developed and lead to future success or usefulness (stored energy).", "Relating to or resulting from motion (energy of motion)."], colors: ["#6D214F", "#B33771"] },
+            { pair: ["Symbiosis", "Parasitism"], desc: ["Interaction between two different organisms living in close physical association, typically to the advantage of both.", "The practice of living as a parasite in or on another organism."], colors: ["#badc58", "#eb4d4b"] },
+            { pair: ["Evolution", "Creation"], desc: ["The process by which different kinds of living organisms are thought to have developed and diversified from earlier forms.", "The action or process of bringing something into existence."], colors: ["#44bd32", "#f39c12"], textColorOverride: "#2c3e50" },
+            { pair: ["Microcosm", "Macrocosm"], desc: ["A community, place, or situation regarded as encapsulating in miniature the characteristic qualities or features of something much larger.", "The whole of a complex structure, especially the world or universe, contrasted with a small or representative part of it."], colors: ["#0652DD", "#12CBC4"] },
+
+            // --- Human Condition & Psychology ---
+            { pair: ["Introvert", "Extrovert"], desc: ["A shy, reticent person occupying themselves with their own thoughts.", "An outgoing, overtly expressive person."], colors: ["#3B3B98", "#F97F51"] },
+            { pair: ["Optimist", "Pessimist"], desc: ["A person who tends to be hopeful and confident about the future or the success of something.", "A person who tends to see the worst aspect of things or believe that the worst will happen."], colors: ["#f9ca24", "#535c68"] },
+            { pair: ["Conscious", "Subconscious"], desc: ["Aware of and responding to one's surroundings; awake.", "Of or concerning the part of the mind of which one is not fully aware but which influences one's actions and feelings."], colors: ["#ffcccc", "#1a1a2e"] },
+            { pair: ["Id", "Superego"], desc: ["The part of the mind in which innate instinctive impulses and primary processes are manifest.", "The part of a person's mind that acts as a self-critical conscience, reflecting social standards learned from parents and teachers."], colors: ["#c0392b", "#2c3e50"] },
+            { pair: ["Emotion", "Reason"], desc: ["A strong feeling deriving from one's circumstances, mood, or relationships.", "The power of the mind to think, understand, and form judgments by a process of logic."], colors: ["#fd79a8", "#0984e3"] },
+            { pair: ["Guilt", "Shame"], desc: ["A feeling of having done wrong or failed in an obligation.", "A painful feeling of humiliation or distress caused by the consciousness of wrong or foolish behavior."], colors: ["#574b90", "#7f8c8d"] },
+
+             // --- Concepts & Society ---
+            { pair: ["Theory", "Practice"], desc: ["A supposition or a system of ideas intended to explain something.", "The actual application or use of an idea, belief, or method."], colors: ["#6c5ce7", "#e17055"] },
+            { pair: ["Qualitative", "Quantitative"], desc: ["Relating to, measuring, or measured by the quality of something rather than its quantity.", "Relating to, measuring, or measured by the quantity of something rather than its quality."], colors: ["#10ac84", "#54a0ff"] },
+            { pair: ["Public", "Private"], desc: ["Of or concerning the people as a whole.", "Belonging to or for the use of one particular person or group of people only."], colors: ["#5758BB", "#9980FA"] },
+            { pair: ["War", "Peace"], desc: ["A state of armed conflict between different nations or states.", "Freedom from disturbance; tranquility."], colors: ["#c23616", "#00d2d3"] },
+            { pair: ["Sacred", "Profane"], desc: ["Connected with God (or the gods) or dedicated to a religious purpose and so deserving veneration.", "Relating or devoted to that which is not sacred or biblical; secular rather than religious."], colors: ["#f1c40f", "#7f8c8d"] },
+            { pair: ["Innovation", "Tradition"], desc: ["The action or process of innovating; a new method, idea, or product.", "The transmission of customs or beliefs from generation to generation, or the fact of being passed on in this way."], colors: ["#00d2d3", "#8395a7"] },
+            { pair: ["Individualism", "Collectivism"], desc: ["The habit or principle of being independent and self-reliant.", "The practice or principle of giving a group priority over each individual in it."], colors: ["#e84393", "#0984e3"] },
+            { pair: ["Liberty", "Security"], desc: ["The state of being free within society from oppressive restrictions.", "The state of being free from danger or threat."], colors: ["#f0932b", "#130f40"] },
+
+            // --- Aesthetics & Art ---
+            { pair: ["Form", "Function"], desc: ["The visible shape or configuration of something.", "An activity or purpose natural to or intended for a person or thing."], colors: ["#2c3e50", "#bdc3c7"] },
+            { pair: ["Comedy", "Tragedy"], desc: ["Professional entertainment consisting of jokes and satirical sketches, intended to make an audience laugh.", "A play dealing with tragic events and having an unhappy ending, especially one concerning the downfall of the main character."], colors: ["#f39c12", "#2c2c54"] },
+            { pair: ["Protagonist", "Antagonist"], desc: ["The leading character or one of the major characters in a drama, movie, novel, or other fictional text.", "A person who actively opposes or is hostile to someone or something; an adversary."], colors: ["#009432", "#EE5A24"] },
+            { pair: ["Abstract", "Concrete"], desc: ["Existing in thought or as an idea but not having a physical or concrete existence.", "Existing in a material or physical form; not abstract."], colors: ["#A3CB38", "#1289A7"] },
+            { pair: ["Minimalism", "Maximalism"], desc: ["A style in art, design, and music that uses the smallest range of materials and colors, and only very simple shapes or forms.", "An aesthetic of excess; the philosophy of 'more is more'."], colors: ["#dfe6e9", "#ff7675"], textColorOverride: "#636e72" },
+
+             // --- Technology ---
+            { pair: ["Hardware", "Software"], desc: ["The machines, wiring, and other physical components of a computer or other electronic system.", "The programs and other operating information used by a computer."], colors: ["#2f3640", "#00a8ff"] },
+            { pair: ["Analog", "Digital"], desc: ["Relating to or using signals or information represented by a continuously variable physical quantity.", "Signals expressed as series of the digits 0 and 1, typically represented by values of a physical quantity such as voltage or magnetic polarization."], colors: ["#b33939", "#34ace0"] },
+            { pair: ["Virtual", "Real"], desc: ["Not physically existing as such but made by software to appear to do so.", "Actually existing as a thing or occurring in fact; not imagined or supposed."], colors: ["#9c88ff", "#4cd137"] },
+
+             // --- Simple / Elemental ---
+            { pair: ["Light", "Darkness"], desc: ["The natural agent that stimulates sight and makes things visible.", "The partial or total absence of light."], colors: ["#f5f6fa", "#1e272e"], textColorOverride: "#353b48" },
+            { pair: ["Life", "Death"], desc: ["The condition that distinguishes animals and plants from inorganic matter.", "The action or fact of dying or being killed; the end of the life of a person or organism."], colors: ["#2ecc71", "#000000"] },
+            { pair: ["Finite", "Infinite"], desc: ["Having limits or bounds.", "Limitless or endless in space, extent, or size; impossible to measure or calculate."], colors: ["#4b6584", "#8854d0"] },
+            { pair: ["Active", "Passive"], desc: ["Engaging or ready to engage in physically energetic pursuits.", "Accepting or allowing what happens or what others do, without active response or resistance."], colors: ["#FFC312", "#C4E538"] },
+            { pair: ["Cause", "Effect"], desc: ["A person or thing that gives rise to an action, phenomenon, or condition.", "A change which is a result or consequence of an action or other cause."], colors: ["#e55039", "#4a69bd"] },
+            { pair: ["Pro", "Con"], desc: ["An argument or consideration in favor of something.", "An argument or consideration in opposition to something."], colors: ["#78e08f", "#eb2f06"] }
+        ];
+
+        // --- APP LOGIC ---
+
+        // STARTUP LOGIC: Calculate random index immediately
+        let currentIndex = Math.floor(Math.random() * data.length); 
+        
+        const container = document.getElementById('container');
+        const leftSplit = document.getElementById('leftSplit');
+        const rightSplit = document.getElementById('rightSplit');
+        const separator = document.getElementById('separator');
+        
+        const leftWord = document.getElementById('leftWord');
+        const rightWord = document.getElementById('rightWord');
+        const leftDesc = document.getElementById('leftDesc');
+        const rightDesc = document.getElementById('rightDesc');
+
+        // Initialize
+        function loadDichotomy(index) {
+            const item = data[index];
+            
+            // Text Content
+            leftWord.innerText = item.pair[0];
+            rightWord.innerText = item.pair[1];
+            leftDesc.innerText = item.desc[0];
+            rightDesc.innerText = item.desc[1];
+
+            // Theme Colors
+            document.documentElement.style.setProperty('--left-color', item.colors[0]);
+            document.documentElement.style.setProperty('--right-color', item.colors[1]);
+
+            // Handle Text Color Overrides
+            if (item.textColorOverride) {
+                document.documentElement.style.setProperty('--text-color', item.textColorOverride);
+            } else {
+                document.documentElement.style.setProperty('--text-color', '#ecf0f1');
+            }
+
+            // Reset visual balance
+            resetBalance();
+        }
+
+        function resetBalance() {
+            leftSplit.style.width = '50%';
+            rightSplit.style.width = '50%';
+            separator.style.left = '50%';
+            leftSplit.classList.remove('active');
+            rightSplit.classList.remove('active');
+        }
+
+        // Navigation
+        function nextDichotomy() {
+            currentIndex = (currentIndex + 1) % data.length;
+            loadDichotomy(currentIndex);
+        }
+
+        function prevDichotomy() {
+            currentIndex = (currentIndex - 1 + data.length) % data.length;
+            loadDichotomy(currentIndex);
+        }
+
+        function randomDichotomy() {
+            // Animation cue
+            container.style.opacity = '0.5';
+            setTimeout(() => {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * data.length);
+                } while (newIndex === currentIndex && data.length > 1);
+                currentIndex = newIndex;
+                loadDichotomy(currentIndex);
+                container.style.opacity = '1';
+            }, 200);
+        }
+
+        // Keyboard Controls
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+            switch(e.key) {
+                case "ArrowLeft":
+                    prevDichotomy();
+                    break;
+                case "ArrowRight":
+                    nextDichotomy();
+                    break;
+                case "s":
+                case "S":
+                case " ": 
+                    randomDichotomy();
+                    break;
+            }
+        });
+
+        // Detect mobile device
+        const isMobile = window.innerWidth <= 768;
+
+        // Mouse/Touch Handling
+        if (!isMobile) {
+            container.addEventListener('mousemove', (e) => handleInputMove(e.clientX));
+            container.addEventListener('touchmove', (e) => handleInputMove(e.touches[0].clientX));
+        }
+
+        function handleInputMove(clientX) {
+            const width = window.innerWidth;
+            let percentage = (clientX / width) * 100;
+            percentage = Math.max(0, Math.min(100, percentage));
+
+            leftSplit.style.width = `${percentage}%`;
+            rightSplit.style.width = `${100 - percentage}%`;
+            separator.style.left = `${percentage}%`;
+
+            const threshold = 65;
+            if (percentage > threshold) {
+                leftSplit.classList.add('active');
+                rightSplit.classList.remove('active');
+            } else if (percentage < (100 - threshold)) {
+                rightSplit.classList.add('active');
+                leftSplit.classList.remove('active');
+            } else {
+                leftSplit.classList.remove('active');
+                rightSplit.classList.remove('active');
+            }
+        }
+
+        // Swipe Gestures for Mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        container.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swiped left - go to next
+                    nextDichotomy();
+                } else {
+                    // Swiped right - go to previous
+                    prevDichotomy();
+                }
+            }
+        }
+
+        // Run initial load
+        loadDichotomy(currentIndex);
+
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Lore Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #e94560, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-tab:hover {
+            background: rgba(233, 69, 96, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Category Filter */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: #feca57;
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .lore-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lore-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .lore-card .category-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .lore-card .category-tag.football { background: #27ae60; }
+        .lore-card .category-tag.basketball { background: #e67e22; }
+        .lore-card .category-tag.baseball { background: #3498db; }
+        .lore-card .category-tag.hockey { background: #9b59b6; }
+        .lore-card .category-tag.general { background: #e94560; }
+
+        .lore-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #feca57;
+        }
+
+        .lore-card p {
+            color: #c0c0c0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .lore-card .example {
+            margin-top: 12px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            font-style: italic;
+            color: #a0d2db;
+            font-size: 0.9rem;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560, #feca57);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .score-display {
+            font-size: 1rem;
+            color: #a0a0a0;
+        }
+
+        .score-display span {
+            color: #feca57;
+            font-weight: 600;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #e94560;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        .option:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .option.selected {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.2);
+        }
+
+        .option.correct {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background: rgba(39, 174, 96, 0.2);
+            color: #2ecc71;
+        }
+
+        .feedback.incorrect {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .next-btn, .start-btn, .restart-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: #fff;
+            margin-top: 20px;
+        }
+
+        .next-btn:hover, .start-btn:hover, .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Results */
+        .results-container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+        }
+
+        .results-container h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .results-score {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #e94560, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .results-message {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+        }
+
+        /* Quiz Start Screen */
+        .quiz-start {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+        }
+
+        .quiz-start h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .quiz-start p {
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .difficulty-select {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 12px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .difficulty-btn:hover, .difficulty-btn.active {
+            border-color: #feca57;
+            background: rgba(254, 202, 87, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sports Lore Academy</h1>
+            <p>Master the language of sports fans and become a true aficionado</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="learn">Learn</button>
+            <button class="nav-tab" data-tab="quiz">Quiz</button>
+        </nav>
+
+        <!-- Learn Section -->
+        <section id="learn" class="section active">
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="football">Football</button>
+                <button class="filter-btn" data-category="basketball">Basketball</button>
+                <button class="filter-btn" data-category="baseball">Baseball</button>
+                <button class="filter-btn" data-category="hockey">Hockey</button>
+                <button class="filter-btn" data-category="general">General</button>
+            </div>
+            <div class="cards-grid" id="loreCards"></div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div class="quiz-container">
+                <div id="quizStart" class="quiz-start">
+                    <h2>Test Your Sports Knowledge</h2>
+                    <p>Answer questions about sports terminology and lore</p>
+                    <div class="difficulty-select">
+                        <button class="difficulty-btn active" data-questions="5">Quick (5)</button>
+                        <button class="difficulty-btn" data-questions="10">Standard (10)</button>
+                        <button class="difficulty-btn" data-questions="15">Challenge (15)</button>
+                    </div>
+                    <button class="start-btn" id="startQuiz">Start Quiz</button>
+                </div>
+
+                <div id="quizActive" style="display: none;">
+                    <div class="quiz-header">
+                        <h2>Sports Lore Quiz</h2>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="score-display">
+                            Score: <span id="currentScore">0</span> / <span id="totalQuestions">10</span>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-number" id="questionNumber">Question 1</div>
+                        <div class="question-text" id="questionText"></div>
+                        <div class="options" id="optionsContainer"></div>
+                        <div class="feedback" id="feedback" style="display: none;"></div>
+                    </div>
+                    <button class="next-btn" id="nextBtn" disabled>Next Question</button>
+                </div>
+
+                <div id="quizResults" class="results-container" style="display: none;">
+                    <h2>Quiz Complete!</h2>
+                    <div class="results-score" id="finalScore">0%</div>
+                    <p class="results-message" id="resultsMessage"></p>
+                    <button class="restart-btn" id="restartQuiz">Try Again</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Sports Lore Data
+        const sportsLore = [
+            // Football
+            {
+                term: "Hail Mary",
+                category: "football",
+                definition: "A long, desperate pass thrown at the end of a game when a team needs a touchdown to win. Named after the Catholic prayer.",
+                example: "\"With 5 seconds left, the QB threw a Hail Mary into the end zone!\""
+            },
+            {
+                term: "Pick Six",
+                category: "football",
+                definition: "An interception (pick) that is returned for a touchdown (six points). One of the most exciting defensive plays.",
+                example: "\"The cornerback jumped the route and took it back for a pick six!\""
+            },
+            {
+                term: "Red Zone",
+                category: "football",
+                definition: "The area from the 20-yard line to the goal line. Teams focus heavily on scoring when they reach this zone.",
+                example: "\"They've been great in the red zone, converting 80% of their trips into touchdowns.\""
+            },
+            {
+                term: "Gridiron",
+                category: "football",
+                definition: "A nickname for the football field, referring to the grid-like pattern created by the yard lines.",
+                example: "\"He's been dominating on the gridiron for over a decade.\""
+            },
+            {
+                term: "Blitz",
+                category: "football",
+                definition: "A defensive strategy where extra players rush the quarterback to disrupt the play.",
+                example: "\"The defense sent an all-out blitz and got to the QB before he could throw.\""
+            },
+            {
+                term: "Audible",
+                category: "football",
+                definition: "When the quarterback changes the play at the line of scrimmage after reading the defense.",
+                example: "\"Manning was famous for calling audibles at the line.\""
+            },
+
+            // Basketball
+            {
+                term: "Brick",
+                category: "basketball",
+                definition: "A badly missed shot that clangs loudly off the rim or backboard, resembling throwing a brick.",
+                example: "\"He threw up a brick from three-point range.\""
+            },
+            {
+                term: "Ankle Breaker",
+                category: "basketball",
+                definition: "A crossover dribble so effective that it causes the defender to stumble or fall.",
+                example: "\"Iverson's ankle breaker sent the defender to the floor!\""
+            },
+            {
+                term: "Triple-Double",
+                category: "basketball",
+                definition: "When a player records double digits in three statistical categories (points, rebounds, assists, steals, or blocks) in a single game.",
+                example: "\"Westbrook averaged a triple-double for the entire season.\""
+            },
+            {
+                term: "Sixth Man",
+                category: "basketball",
+                definition: "The first substitute off the bench who provides significant minutes and production.",
+                example: "\"He won Sixth Man of the Year for his incredible bench scoring.\""
+            },
+            {
+                term: "And-One",
+                category: "basketball",
+                definition: "When a player makes a basket while being fouled and gets an extra free throw attempt.",
+                example: "\"He drove to the basket, got the and-one, and flexed to the crowd!\""
+            },
+            {
+                term: "Poster",
+                category: "basketball",
+                definition: "A spectacular dunk over a defender, implying the image could be put on a poster.",
+                example: "\"LeBron put him on a poster with that monster dunk!\""
+            },
+
+            // Baseball
+            {
+                term: "Walk-Off",
+                category: "baseball",
+                definition: "A game-ending play by the home team that immediately wins the game, causing the away team to 'walk off' the field.",
+                example: "\"He hit a walk-off home run in the bottom of the ninth!\""
+            },
+            {
+                term: "Grand Slam",
+                category: "baseball",
+                definition: "A home run hit with all three bases loaded, scoring four runs at once.",
+                example: "\"With the bases juiced, he crushed a grand slam to put them ahead!\""
+            },
+            {
+                term: "Southpaw",
+                category: "baseball",
+                definition: "A left-handed pitcher. The term comes from old ballpark orientations where lefties faced south.",
+                example: "\"They're bringing in their best southpaw from the bullpen.\""
+            },
+            {
+                term: "No-Hitter",
+                category: "baseball",
+                definition: "A complete game where the pitcher allows no hits. One of baseball's most impressive achievements.",
+                example: "\"He threw a no-hitter, retiring 27 batters in a row!\""
+            },
+            {
+                term: "Clutch",
+                category: "baseball",
+                definition: "Performing exceptionally well in high-pressure situations.",
+                example: "\"He's the most clutch hitter in the playoffs.\""
+            },
+            {
+                term: "Wheelhouse",
+                category: "baseball",
+                definition: "A batter's favorite zone where they hit best, usually belt-high over the middle of the plate.",
+                example: "\"That pitch was right in his wheelhouse!\""
+            },
+
+            // Hockey
+            {
+                term: "Hat Trick",
+                category: "hockey",
+                definition: "When a player scores three goals in a single game. Fans traditionally throw hats onto the ice.",
+                example: "\"He completed the hat trick with a top-shelf snipe!\""
+            },
+            {
+                term: "Five-Hole",
+                category: "hockey",
+                definition: "The space between a goalie's legs. One of five 'holes' shooters target.",
+                example: "\"He beat the goalie right through the five-hole!\""
+            },
+            {
+                term: "Gordie Howe Hat Trick",
+                category: "hockey",
+                definition: "When a player records a goal, an assist, and gets in a fight all in the same game.",
+                example: "\"He completed the Gordie Howe hat trick in the second period.\""
+            },
+            {
+                term: "Top Shelf",
+                category: "hockey",
+                definition: "The upper part of the goal net. A 'top shelf' goal goes high into the net.",
+                example: "\"He went top shelf, glove side for the game-winner!\""
+            },
+            {
+                term: "Biscuit",
+                category: "hockey",
+                definition: "Slang term for the puck.",
+                example: "\"Get the biscuit in the basket!\""
+            },
+            {
+                term: "Sin Bin",
+                category: "hockey",
+                definition: "Slang for the penalty box where players serve time after a penalty.",
+                example: "\"He's heading to the sin bin for two minutes.\""
+            },
+
+            // General
+            {
+                term: "GOAT",
+                category: "general",
+                definition: "Greatest Of All Time. Used to describe the best player ever in a sport.",
+                example: "\"The GOAT debate between Jordan and LeBron will never end.\""
+            },
+            {
+                term: "Cinderella Story",
+                category: "general",
+                definition: "An underdog team that makes an unexpected deep run in a tournament.",
+                example: "\"This small school is this year's Cinderella story in March Madness.\""
+            },
+            {
+                term: "Dynasty",
+                category: "general",
+                definition: "A team that dominates their sport over multiple seasons, winning several championships.",
+                example: "\"The Patriots built a dynasty with six Super Bowl wins.\""
+            },
+            {
+                term: "Rivalry",
+                category: "general",
+                definition: "An intense, long-standing competition between two teams with historical significance.",
+                example: "\"Yankees vs. Red Sox is one of sports' greatest rivalries.\""
+            },
+            {
+                term: "Upset",
+                category: "general",
+                definition: "When a heavily favored team loses to an underdog.",
+                example: "\"It's the biggest upset in tournament history!\""
+            },
+            {
+                term: "Garbage Time",
+                category: "general",
+                definition: "The final minutes of a game where the outcome is already decided, often featuring bench players.",
+                example: "\"Those stats don't count - they were all in garbage time.\""
+            }
+        ];
+
+        // Quiz Questions
+        const quizQuestions = [
+            {
+                question: "What is a 'Hail Mary' in football?",
+                options: ["A short screen pass", "A desperate long pass at the end of a game", "A running play up the middle", "A fake punt"],
+                correct: 1
+            },
+            {
+                question: "What does 'brick' mean in basketball?",
+                options: ["A solid defensive play", "A badly missed shot", "A hard foul", "A blocked shot"],
+                correct: 1
+            },
+            {
+                question: "What is a 'walk-off' in baseball?",
+                options: ["When a batter walks to first base", "A game-ending hit by the home team", "When a player leaves the game early", "A strikeout looking"],
+                correct: 1
+            },
+            {
+                question: "What is a 'hat trick' in hockey?",
+                options: ["Scoring one goal", "Making three saves in a row", "Scoring three goals in one game", "Winning three fights"],
+                correct: 2
+            },
+            {
+                question: "What does 'GOAT' stand for in sports?",
+                options: ["Good Overall Athletic Talent", "Greatest Of All Time", "Game Over All Together", "Great Outstanding Achievement Trophy"],
+                correct: 1
+            },
+            {
+                question: "What is a 'pick six' in football?",
+                options: ["Selecting the 6th draft pick", "An interception returned for a touchdown", "A six-point field goal", "Picking up 6 yards"],
+                correct: 1
+            },
+            {
+                question: "What is an 'ankle breaker' in basketball?",
+                options: ["A dangerous foul", "A crossover that makes defenders stumble", "An ankle injury", "A defensive stance"],
+                correct: 1
+            },
+            {
+                question: "What is a 'grand slam' in baseball?",
+                options: ["Hitting four singles in a game", "A home run with bases loaded", "Winning all four major tournaments", "Striking out four times"],
+                correct: 1
+            },
+            {
+                question: "What is the 'five-hole' in hockey?",
+                options: ["The top corner of the net", "The space between a goalie's legs", "A penalty for five players", "The fifth line on the ice"],
+                correct: 1
+            },
+            {
+                question: "What is a 'Cinderella Story' in sports?",
+                options: ["A team with glass slippers", "An underdog making an unexpected run", "A player who retires early", "A franchise relocating"],
+                correct: 1
+            },
+            {
+                question: "What is the 'red zone' in football?",
+                options: ["The area behind the end zone", "The 20-yard line to the goal line", "The penalty area", "The sideline area"],
+                correct: 1
+            },
+            {
+                question: "What is a 'triple-double' in basketball?",
+                options: ["Scoring 30 points", "Double digits in 3 statistical categories", "Three consecutive baskets", "Playing three quarters"],
+                correct: 1
+            },
+            {
+                question: "What does 'southpaw' mean in baseball?",
+                options: ["A catcher", "A left-handed pitcher", "A right-handed batter", "A third baseman"],
+                correct: 1
+            },
+            {
+                question: "What is 'top shelf' in hockey?",
+                options: ["The upper part of the goal net", "The bench area", "The penalty box", "The blue line"],
+                correct: 0
+            },
+            {
+                question: "What is 'garbage time' in sports?",
+                options: ["Time spent cleaning up", "Final minutes when outcome is decided", "Overtime period", "Half-time break"],
+                correct: 1
+            },
+            {
+                question: "What is an 'audible' in football?",
+                options: ["A loud crowd cheer", "Changing the play at the line of scrimmage", "A referee's whistle", "A touchdown celebration"],
+                correct: 1
+            },
+            {
+                question: "What does 'poster' mean in basketball?",
+                options: ["An advertisement", "A spectacular dunk over a defender", "A player photo", "A game program"],
+                correct: 1
+            },
+            {
+                question: "What is a 'no-hitter' in baseball?",
+                options: ["A game with no runs", "A game where pitcher allows no hits", "A strikeout", "A perfect attendance"],
+                correct: 1
+            },
+            {
+                question: "What is the 'sin bin' in hockey?",
+                options: ["The locker room", "The penalty box", "The goal crease", "The coach's area"],
+                correct: 1
+            },
+            {
+                question: "What is a 'dynasty' in sports?",
+                options: ["A single championship win", "A team dominating over multiple seasons", "A player's career stats", "A stadium name"],
+                correct: 1
+            }
+        ];
+
+        // DOM Elements
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.section');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const loreCardsContainer = document.getElementById('loreCards');
+        const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+
+        // Quiz Elements
+        const quizStart = document.getElementById('quizStart');
+        const quizActive = document.getElementById('quizActive');
+        const quizResults = document.getElementById('quizResults');
+        const startQuizBtn = document.getElementById('startQuiz');
+        const nextBtn = document.getElementById('nextBtn');
+        const restartBtn = document.getElementById('restartQuiz');
+
+        // Quiz State
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedQuestions = [];
+        let questionCount = 5;
+        let answered = false;
+
+        // Initialize App
+        function init() {
+            renderLoreCards('all');
+            setupEventListeners();
+        }
+
+        // Render Lore Cards
+        function renderLoreCards(category) {
+            const filtered = category === 'all'
+                ? sportsLore
+                : sportsLore.filter(item => item.category === category);
+
+            loreCardsContainer.innerHTML = filtered.map(item => `
+                <div class="lore-card" data-category="${item.category}">
+                    <span class="category-tag ${item.category}">${item.category}</span>
+                    <h3>${item.term}</h3>
+                    <p>${item.definition}</p>
+                    <div class="example">${item.example}</div>
+                </div>
+            `).join('');
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Tab Navigation
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const tabId = tab.dataset.tab;
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === tabId) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // Category Filter
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderLoreCards(btn.dataset.category);
+                });
+            });
+
+            // Difficulty Selection
+            difficultyBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    difficultyBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    questionCount = parseInt(btn.dataset.questions);
+                });
+            });
+
+            // Quiz Controls
+            startQuizBtn.addEventListener('click', startQuiz);
+            nextBtn.addEventListener('click', nextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+        }
+
+        // Shuffle Array
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Start Quiz
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            selectedQuestions = shuffleArray(quizQuestions).slice(0, questionCount);
+
+            quizStart.style.display = 'none';
+            quizResults.style.display = 'none';
+            quizActive.style.display = 'block';
+
+            document.getElementById('totalQuestions').textContent = questionCount;
+            document.getElementById('currentScore').textContent = '0';
+
+            showQuestion();
+        }
+
+        // Show Question
+        function showQuestion() {
+            answered = false;
+            const question = selectedQuestions[currentQuestion];
+
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of ${questionCount}`;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('feedback').style.display = 'none';
+
+            // Update progress bar
+            const progress = ((currentQuestion) / questionCount) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+
+            // Render options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = question.options.map((option, index) => `
+                <button class="option" data-index="${index}">${option}</button>
+            `).join('');
+
+            // Add click listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', () => selectOption(parseInt(option.dataset.index)));
+            });
+
+            nextBtn.disabled = true;
+            nextBtn.textContent = currentQuestion === questionCount - 1 ? 'See Results' : 'Next Question';
+        }
+
+        // Select Option
+        function selectOption(index) {
+            if (answered) return;
+            answered = true;
+
+            const question = selectedQuestions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            if (index === question.correct) {
+                options[index].classList.add('correct');
+                feedback.textContent = 'Correct! Great job!';
+                feedback.className = 'feedback correct';
+                score++;
+                document.getElementById('currentScore').textContent = score;
+            } else {
+                options[index].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                feedback.textContent = `Incorrect. The answer was: ${question.options[question.correct]}`;
+                feedback.className = 'feedback incorrect';
+            }
+
+            feedback.style.display = 'block';
+            nextBtn.disabled = false;
+        }
+
+        // Next Question
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion >= questionCount) {
+                showResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        // Show Results
+        function showResults() {
+            quizActive.style.display = 'none';
+            quizResults.style.display = 'block';
+
+            const percentage = Math.round((score / questionCount) * 100);
+            document.getElementById('finalScore').textContent = `${percentage}%`;
+
+            let message = '';
+            if (percentage === 100) {
+                message = 'Perfect score! You\'re a true sports expert!';
+            } else if (percentage >= 80) {
+                message = 'Excellent! You really know your sports lore!';
+            } else if (percentage >= 60) {
+                message = 'Good job! Keep learning to master sports lore!';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Study the terms and try again!';
+            } else {
+                message = 'Time to hit the books! Review the lore section and try again!';
+            }
+
+            document.getElementById('resultsMessage').textContent = message;
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            quizResults.style.display = 'none';
+            quizStart.style.display = 'block';
+        }
+
+        // Initialize
+        init();
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

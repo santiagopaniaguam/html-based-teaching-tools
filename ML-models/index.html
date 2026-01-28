@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Types & Categories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🤖 Machine Learning Types & Categories</h1>
+        <p class="subtitle">Explore the world of Machine Learning through interactive examples</p>
+    </header>
+
+    <nav class="category-nav">
+        <button class="nav-btn active" data-category="overview">Overview</button>
+        <button class="nav-btn" data-category="supervised">Supervised Learning</button>
+        <button class="nav-btn" data-category="unsupervised">Unsupervised Learning</button>
+        <button class="nav-btn" data-category="reinforcement">Reinforcement Learning</button>
+        <button class="nav-btn" data-category="other">Other Types</button>
+        <button class="nav-btn" data-category="comparison">Algorithm Comparison</button>
+    </nav>
+
+    <main class="content-container">
+        <!-- Overview Section -->
+        <section id="overview" class="content-section active">
+            <h2>What is Machine Learning?</h2>
+            <p class="intro">Machine Learning is a branch of Artificial Intelligence that enables computers to learn from data without being explicitly programmed.</p>
+
+            <div class="card-grid">
+                <div class="ml-card" onclick="navigateToCategory('supervised')">
+                    <div class="card-icon">📊</div>
+                    <h3>Supervised Learning</h3>
+                    <p>Learning from labeled data with known outcomes</p>
+                </div>
+
+                <div class="ml-card" onclick="navigateToCategory('unsupervised')">
+                    <div class="card-icon">🔍</div>
+                    <h3>Unsupervised Learning</h3>
+                    <p>Finding patterns in unlabeled data</p>
+                </div>
+
+                <div class="ml-card" onclick="navigateToCategory('reinforcement')">
+                    <div class="card-icon">🎮</div>
+                    <h3>Reinforcement Learning</h3>
+                    <p>Learning through trial and error with rewards</p>
+                </div>
+
+                <div class="ml-card" onclick="navigateToCategory('other')">
+                    <div class="card-icon">⚡</div>
+                    <h3>Other Types</h3>
+                    <p>Semi-supervised, self-supervised, transfer learning & more</p>
+                </div>
+            </div>
+
+            <div class="visual-demo">
+                <h3>ML Learning Process</h3>
+                <div class="animation-box" id="ml-process-animation">
+                    <div class="process-step" id="step1">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Collect Data</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="process-step" id="step2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Train Model</span>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="process-step" id="step3">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Make Predictions</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Supervised Learning Section -->
+        <section id="supervised" class="content-section">
+            <h2>📊 Supervised Learning</h2>
+            <p class="intro">The model learns from labeled training data to make predictions on new, unseen data.</p>
+
+            <div class="subcategory">
+                <h3>Classification</h3>
+                <p>Predicting discrete categories or classes</p>
+                <div class="example-box">
+                    <h4>Example: Email Spam Detection</h4>
+                    <div class="visual-demo classification-demo">
+                        <div class="email-example spam">
+                            <span class="label">SPAM</span>
+                            <p>"Congratulations! You won $1,000,000!"</p>
+                        </div>
+                        <div class="email-example not-spam">
+                            <span class="label">NOT SPAM</span>
+                            <p>"Meeting scheduled for tomorrow at 2 PM"</p>
+                        </div>
+                    </div>
+                    <div class="algorithms-detailed">
+                        <h4>Classification Algorithms:</h4>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>1. Logistic Regression</h5>
+                                <span class="complexity">Complexity: Low</span>
+                            </div>
+                            <p class="algo-desc">Uses the logistic function to model the probability of a binary outcome. Despite its name, it's used for classification.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Binary classification, linearly separable data
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Fast, interpretable, works well with small datasets
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Assumes linear relationship, can't handle complex patterns
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>2. Decision Trees</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Creates a tree-like model of decisions based on feature values. Splits data recursively to create pure groups.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Both categorical and numerical data, non-linear patterns
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Easy to understand and visualize, handles non-linear data
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Prone to overfitting, unstable with small data changes
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>3. Random Forest</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">An ensemble of decision trees trained on random subsets of data. Combines predictions through voting.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> High-dimensional data, reducing overfitting
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> High accuracy, handles missing values, reduces overfitting
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Less interpretable, computationally expensive
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>4. Support Vector Machines (SVM)</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Finds the optimal hyperplane that maximizes the margin between classes. Can use kernel tricks for non-linear separation.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> High-dimensional spaces, clear margin of separation
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Effective in high dimensions, memory efficient
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Slow on large datasets, sensitive to feature scaling
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>5. K-Nearest Neighbors (KNN)</h5>
+                                <span class="complexity">Complexity: Low</span>
+                            </div>
+                            <p class="algo-desc">Classifies data points based on the majority class of their K nearest neighbors in feature space.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Small datasets, simple patterns
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Simple, no training required, works well locally
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Slow prediction, sensitive to irrelevant features
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>6. Naive Bayes</h5>
+                                <span class="complexity">Complexity: Low</span>
+                            </div>
+                            <p class="algo-desc">Applies Bayes' theorem with strong independence assumptions between features. Probabilistic classifier.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Text classification, spam detection
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Fast, works well with small datasets, handles high dimensions
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Assumes feature independence, can be outperformed
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>7. Neural Networks</h5>
+                                <span class="complexity">Complexity: High</span>
+                            </div>
+                            <p class="algo-desc">Layers of interconnected nodes (neurons) that learn complex patterns through backpropagation.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Complex patterns, large datasets, image/text data
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Handles complex non-linear relationships, highly flexible
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Requires lots of data, computationally expensive, black box
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>8. Gradient Boosting (XGBoost, LightGBM)</h5>
+                                <span class="complexity">Complexity: High</span>
+                            </div>
+                            <p class="algo-desc">Builds trees sequentially, each correcting errors of previous trees. Highly powerful ensemble method.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Structured/tabular data, competitions
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> State-of-the-art performance, handles missing data
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Can overfit, requires careful tuning
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h3>Regression</h3>
+                <p>Predicting continuous numerical values</p>
+                <div class="example-box">
+                    <h4>Example: House Price Prediction</h4>
+                    <div class="visual-demo regression-demo">
+                        <div class="chart-container">
+                            <canvas id="regressionChart"></canvas>
+                        </div>
+                        <div class="regression-inputs">
+                            <label>Size (sq ft): <span id="sizeValue">1500</span></label>
+                            <input type="range" id="sizeSlider" min="500" max="5000" value="1500">
+                            <div class="prediction">
+                                Predicted Price: $<span id="predictedPrice">300,000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="algorithms-detailed">
+                        <h4>Regression Algorithms:</h4>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>1. Linear Regression</h5>
+                                <span class="complexity">Complexity: Low</span>
+                            </div>
+                            <p class="algo-desc">Models the relationship between variables using a linear equation. Minimizes the sum of squared errors.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Linear relationships, simple predictions
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Fast, interpretable, works well with small datasets
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Only models linear relationships, sensitive to outliers
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>2. Polynomial Regression</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Extends linear regression by adding polynomial features. Can model curved relationships.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Non-linear but smooth relationships
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Captures curved patterns, still relatively interpretable
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Can overfit easily, sensitive to outliers
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>3. Ridge Regression (L2 Regularization)</h5>
+                                <span class="complexity">Complexity: Low-Medium</span>
+                            </div>
+                            <p class="algo-desc">Linear regression with L2 penalty on coefficients. Prevents overfitting by shrinking coefficients.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> High-dimensional data, multicollinearity
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Reduces overfitting, handles correlated features
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Doesn't perform feature selection, requires tuning
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>4. Lasso Regression (L1 Regularization)</h5>
+                                <span class="complexity">Complexity: Low-Medium</span>
+                            </div>
+                            <p class="algo-desc">Linear regression with L1 penalty. Can set coefficients to zero, performing automatic feature selection.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Feature selection, sparse models
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Built-in feature selection, interpretable
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Selects only one feature from correlated group
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>5. ElasticNet Regression</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Combines L1 and L2 regularization. Balances feature selection with coefficient shrinking.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> When you want both feature selection and regularization
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Handles correlated features better than Lasso
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Two hyperparameters to tune
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>6. Decision Tree Regression</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Splits data into regions and predicts the mean value in each region. Non-parametric approach.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Non-linear patterns, mixed data types
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Handles non-linearity, no feature scaling needed
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Prone to overfitting, unstable predictions
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>7. Random Forest Regression</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Ensemble of decision tree regressors. Averages predictions from multiple trees.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Complex non-linear relationships
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> High accuracy, handles outliers well
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Less interpretable, computationally expensive
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>8. Support Vector Regression (SVR)</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Finds a function that deviates from actual values by no more than a threshold. Uses kernel tricks.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Non-linear relationships, robust to outliers
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Effective in high dimensions, flexible with kernels
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Slow on large datasets, requires careful tuning
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unsupervised Learning Section -->
+        <section id="unsupervised" class="content-section">
+            <h2>🔍 Unsupervised Learning</h2>
+            <p class="intro">The model finds hidden patterns and structures in unlabeled data without predefined categories.</p>
+
+            <div class="subcategory">
+                <h3>Clustering</h3>
+                <p>Grouping similar data points together</p>
+                <div class="example-box">
+                    <h4>Example: Customer Segmentation</h4>
+                    <div class="visual-demo clustering-demo">
+                        <div class="cluster-container" id="clusteringViz">
+                            <div class="cluster cluster1">
+                                <div class="cluster-label">Budget Buyers</div>
+                                <div class="data-point"></div>
+                                <div class="data-point"></div>
+                                <div class="data-point"></div>
+                            </div>
+                            <div class="cluster cluster2">
+                                <div class="cluster-label">Premium Customers</div>
+                                <div class="data-point"></div>
+                                <div class="data-point"></div>
+                                <div class="data-point"></div>
+                            </div>
+                            <div class="cluster cluster3">
+                                <div class="cluster-label">Frequent Shoppers</div>
+                                <div class="data-point"></div>
+                                <div class="data-point"></div>
+                                <div class="data-point"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="algorithms-detailed">
+                        <h4>Clustering Algorithms:</h4>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>1. K-Means Clustering</h5>
+                                <span class="complexity">Complexity: Low-Medium</span>
+                            </div>
+                            <p class="algo-desc">Partitions data into K clusters by minimizing within-cluster variance. Iteratively updates centroids.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Spherical clusters, known number of clusters
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Fast, simple, scalable to large datasets
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Requires K specification, sensitive to outliers
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>2. Hierarchical Clustering</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Builds a tree of clusters (dendrogram) using either agglomerative (bottom-up) or divisive (top-down) approach.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> When you want a hierarchy, don't know K beforehand
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> No need to specify K, produces dendrogram
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Computationally expensive O(n³), not scalable
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>3. DBSCAN (Density-Based)</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Groups points that are closely packed together. Can find arbitrarily shaped clusters and identify outliers.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Non-spherical clusters, noisy data with outliers
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Finds any shape, detects outliers, no K needed
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Sensitive to parameters, struggles with varying densities
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>4. Gaussian Mixture Models (GMM)</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Assumes data comes from a mixture of Gaussian distributions. Uses EM algorithm for soft clustering.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Overlapping clusters, probabilistic assignments
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Soft clustering, flexible cluster shapes
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Can converge to local optima, computationally intensive
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>5. Mean Shift</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Finds clusters by shifting points toward modes of density. Non-parametric density estimation.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Unknown number of clusters, any cluster shape
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> No K needed, finds any shape, one parameter
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Computationally expensive, sensitive to bandwidth
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>6. Spectral Clustering</h5>
+                                <span class="complexity">Complexity: High</span>
+                            </div>
+                            <p class="algo-desc">Uses eigenvalues of similarity matrix to perform dimensionality reduction before clustering in fewer dimensions.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Complex cluster shapes, graph-based data
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Handles complex shapes, works with graphs
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Computationally expensive, requires K
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h3>Dimensionality Reduction</h3>
+                <p>Reducing the number of features while preserving important information</p>
+                <div class="example-box">
+                    <h4>Example: Data Visualization</h4>
+                    <div class="visual-demo dimension-demo">
+                        <div class="dimension-box">
+                            <div class="dim-label">High Dimensional Data</div>
+                            <div class="features">
+                                <span>Feature 1</span>
+                                <span>Feature 2</span>
+                                <span>Feature 3</span>
+                                <span>Feature 4</span>
+                                <span>Feature 5</span>
+                                <span>Feature 6</span>
+                            </div>
+                        </div>
+                        <div class="arrow-down">↓</div>
+                        <div class="dimension-box reduced">
+                            <div class="dim-label">Reduced Dimensions</div>
+                            <div class="features">
+                                <span>Component 1</span>
+                                <span>Component 2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="algorithms-detailed">
+                        <h4>Dimensionality Reduction Algorithms:</h4>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>1. Principal Component Analysis (PCA)</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Linear transformation that projects data onto principal components (directions of maximum variance).</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Linear relationships, visualization, noise reduction
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Fast, interpretable, removes multicollinearity
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Only linear, assumes variance equals importance
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>2. t-SNE (t-Distributed Stochastic Neighbor Embedding)</h5>
+                                <span class="complexity">Complexity: High</span>
+                            </div>
+                            <p class="algo-desc">Non-linear technique that preserves local structure. Converts similarities to probabilities and minimizes divergence.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Visualization (2D/3D), preserving local structure
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Excellent visualization, reveals clusters
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Computationally expensive, non-deterministic, only for visualization
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>3. UMAP (Uniform Manifold Approximation)</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Non-linear technique based on manifold learning. Faster than t-SNE while preserving both local and global structure.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Large datasets, preserving global + local structure
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Faster than t-SNE, preserves more structure, scalable
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Less interpretable than PCA, hyperparameter sensitive
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>4. Autoencoders</h5>
+                                <span class="complexity">Complexity: High</span>
+                            </div>
+                            <p class="algo-desc">Neural networks that learn compressed representations through encoding and decoding. Non-linear dimensionality reduction.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Complex non-linear patterns, image compression
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Handles complex patterns, flexible architecture
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Requires lots of data, computationally expensive
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>5. Linear Discriminant Analysis (LDA)</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Supervised technique that finds linear combinations maximizing class separation. Used for classification and reduction.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Classification tasks, when labels available
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Maximizes class separation, supervised
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Assumes Gaussian distribution, limited to C-1 dimensions
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>6. Independent Component Analysis (ICA)</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Separates multivariate signal into independent non-Gaussian components. Used for blind source separation.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Signal processing, separating mixed sources
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Finds independent components, works on mixed signals
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Assumes independence, sensitive to initialization
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h3>Association Rule Learning</h3>
+                <p>Discovering interesting relationships between variables</p>
+                <div class="example-box">
+                    <h4>Example: Market Basket Analysis</h4>
+                    <div class="visual-demo association-demo">
+                        <div class="basket">
+                            <div class="item">🍞 Bread</div>
+                            <div class="association-arrow">→</div>
+                            <div class="item">🧈 Butter</div>
+                        </div>
+                        <p class="rule">If customer buys bread, they often buy butter</p>
+                    </div>
+                    <div class="algorithms-detailed">
+                        <h4>Association Rule Algorithms:</h4>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>1. Apriori Algorithm</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Uses breadth-first search and candidate generation to find frequent itemsets, then generates association rules.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Market basket analysis, small to medium datasets
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Simple, easy to understand, guarantees complete results
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Slow on large datasets, generates many candidates
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>2. FP-Growth (Frequent Pattern)</h5>
+                                <span class="complexity">Complexity: Medium-High</span>
+                            </div>
+                            <p class="algo-desc">Builds a compressed FP-tree structure without candidate generation. Much faster than Apriori.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Large datasets, faster alternative to Apriori
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Faster than Apriori, no candidate generation, memory efficient
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> More complex implementation, FP-tree can be large
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>3. ECLAT (Equivalence Class Transformation)</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Uses depth-first search and vertical data format. Intersects transaction IDs to find frequent itemsets.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Dense datasets, when you need just frequent itemsets
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Faster than Apriori, simple intersection operations
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> High memory usage, less popular than FP-Growth
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reinforcement Learning Section -->
+        <section id="reinforcement" class="content-section">
+            <h2>🎮 Reinforcement Learning</h2>
+            <p class="intro">An agent learns to make decisions by performing actions and receiving rewards or penalties.</p>
+
+            <div class="example-box">
+                <h4>Interactive Example: Robot Navigation</h4>
+                <div class="visual-demo rl-demo">
+                    <div class="rl-game" id="rlGame">
+                        <div class="game-grid">
+                            <div class="grid-cell start">🤖</div>
+                            <div class="grid-cell"></div>
+                            <div class="grid-cell"></div>
+                            <div class="grid-cell obstacle">❌</div>
+                            <div class="grid-cell"></div>
+                            <div class="grid-cell"></div>
+                            <div class="grid-cell obstacle">❌</div>
+                            <div class="grid-cell"></div>
+                            <div class="grid-cell reward">⭐</div>
+                        </div>
+                        <div class="rl-controls">
+                            <button onclick="moveRobot('up')">↑</button>
+                            <div>
+                                <button onclick="moveRobot('left')">←</button>
+                                <button onclick="moveRobot('right')">→</button>
+                            </div>
+                            <button onclick="moveRobot('down')">↓</button>
+                        </div>
+                        <div class="rl-stats">
+                            <p>Rewards: <span id="rewardCount">0</span></p>
+                            <p>Steps: <span id="stepCount">0</span></p>
+                            <button onclick="resetGame()">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rl-concepts">
+                    <h4>Key Concepts:</h4>
+                    <div class="concept-grid">
+                        <div class="concept">
+                            <strong>Agent:</strong> The learner (robot 🤖)
+                        </div>
+                        <div class="concept">
+                            <strong>Environment:</strong> The world the agent interacts with
+                        </div>
+                        <div class="concept">
+                            <strong>Actions:</strong> Moves the agent can make
+                        </div>
+                        <div class="concept">
+                            <strong>Rewards:</strong> Feedback for actions (+10 for goal, -1 for obstacle)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="algorithms-detailed">
+                    <h4>Reinforcement Learning Algorithms:</h4>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>1. Q-Learning</h5>
+                            <span class="complexity">Complexity: Medium</span>
+                        </div>
+                        <p class="algo-desc">Model-free algorithm that learns action-value function (Q-function). Updates Q-values using Bellman equation.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> Discrete action spaces, tabular problems
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> Simple, off-policy learning, guaranteed convergence
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> Doesn't scale to large state spaces, requires extensive exploration
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>2. SARSA (State-Action-Reward-State-Action)</h5>
+                            <span class="complexity">Complexity: Medium</span>
+                        </div>
+                        <p class="algo-desc">On-policy temporal difference learning. Updates Q-values based on the action actually taken by current policy.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> When you need safer exploration, on-policy learning
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> More conservative than Q-learning, learns safer policies
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> Slower convergence, still requires tabular representation
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>3. Deep Q-Networks (DQN)</h5>
+                            <span class="complexity">Complexity: High</span>
+                        </div>
+                        <p class="algo-desc">Uses deep neural networks to approximate Q-function. Introduced experience replay and target networks.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> High-dimensional state spaces (images), Atari games
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> Scales to complex environments, handles visual input
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> Sample inefficient, unstable training, only discrete actions
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>4. Policy Gradient Methods (REINFORCE)</h5>
+                            <span class="complexity">Complexity: Medium-High</span>
+                        </div>
+                        <p class="algo-desc">Directly optimizes the policy by following the gradient of expected rewards. No Q-function needed.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> Continuous action spaces, stochastic policies
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> Works with continuous actions, can learn stochastic policies
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> High variance, sample inefficient, slow convergence
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>5. Actor-Critic Methods</h5>
+                            <span class="complexity">Complexity: High</span>
+                        </div>
+                        <p class="algo-desc">Combines policy gradient (actor) with value function (critic). Reduces variance while maintaining benefits of policy gradients.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> Continuous control, reducing variance
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> Lower variance than pure policy gradient, handles continuous actions
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> More complex, requires tuning two networks
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>6. Proximal Policy Optimization (PPO)</h5>
+                            <span class="complexity">Complexity: High</span>
+                        </div>
+                        <p class="algo-desc">Clips policy updates to prevent large changes. More stable and easier to tune than other policy gradient methods.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> Robotics, continuous control, general-purpose RL
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> Stable, sample efficient, easy to tune, state-of-the-art
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> Still computationally expensive, requires hyperparameter tuning
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>7. Deep Deterministic Policy Gradient (DDPG)</h5>
+                            <span class="complexity">Complexity: High</span>
+                        </div>
+                        <p class="algo-desc">Actor-critic method for continuous action spaces. Combines DQN with policy gradients using deterministic policies.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> Continuous control tasks, robotics
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> Handles continuous actions well, off-policy learning
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> Sensitive to hyperparameters, can be unstable
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>8. Monte Carlo Tree Search (MCTS)</h5>
+                            <span class="complexity">Complexity: Medium-High</span>
+                        </div>
+                        <p class="algo-desc">Builds a search tree through simulation. Used in AlphaGo. Balances exploration and exploitation.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> Games (Go, Chess), planning with simulators
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> No domain knowledge needed, anytime algorithm, proven in games
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> Requires simulator, computationally intensive
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <div class="algo-header">
+                            <h5>9. Soft Actor-Critic (SAC)</h5>
+                            <span class="complexity">Complexity: High</span>
+                        </div>
+                        <p class="algo-desc">Maximum entropy RL framework that encourages exploration. Combines off-policy learning with stochastic policies.</p>
+                        <div class="algo-details">
+                            <div class="detail-item">
+                                <strong>Best for:</strong> Continuous control, sample efficiency
+                            </div>
+                            <div class="detail-item">
+                                <strong>Pros:</strong> Very sample efficient, stable, automatic exploration
+                            </div>
+                            <div class="detail-item">
+                                <strong>Cons:</strong> Complex implementation, computationally demanding
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="use-cases">
+                    <h4>Real-World Applications:</h4>
+                    <ul>
+                        <li>Game AI (AlphaGo, Chess engines)</li>
+                        <li>Robotics and autonomous vehicles</li>
+                        <li>Resource management</li>
+                        <li>Recommendation systems</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Types Section -->
+        <section id="other" class="content-section">
+            <h2>⚡ Other Machine Learning Types</h2>
+
+            <div class="subcategory">
+                <h3>Semi-Supervised Learning</h3>
+                <p>Uses a small amount of labeled data combined with a large amount of unlabeled data</p>
+                <div class="example-box">
+                    <div class="visual-demo semi-supervised-demo">
+                        <div class="data-mix">
+                            <div class="labeled-section">
+                                <span class="section-title">Labeled Data (small)</span>
+                                <div class="point labeled">✓</div>
+                                <div class="point labeled">✓</div>
+                            </div>
+                            <div class="plus">+</div>
+                            <div class="unlabeled-section">
+                                <span class="section-title">Unlabeled Data (large)</span>
+                                <div class="point unlabeled">?</div>
+                                <div class="point unlabeled">?</div>
+                                <div class="point unlabeled">?</div>
+                                <div class="point unlabeled">?</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p><strong>Use Case:</strong> Medical image analysis where labeled data is expensive to obtain</p>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h3>Self-Supervised Learning</h3>
+                <p>The model creates its own labels from the input data structure</p>
+                <div class="example-box">
+                    <div class="visual-demo self-supervised-demo">
+                        <div class="ssl-example">
+                            <div class="sentence">
+                                <span>The cat sat on the ___</span>
+                            </div>
+                            <div class="prediction-arrow">↓ Predict</div>
+                            <div class="prediction-word">mat</div>
+                        </div>
+                    </div>
+                    <p><strong>Use Case:</strong> Language models (BERT, GPT), image pretraining</p>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h3>Transfer Learning</h3>
+                <p>Reusing a pre-trained model on a new, related problem</p>
+                <div class="example-box">
+                    <div class="visual-demo transfer-demo">
+                        <div class="transfer-flow">
+                            <div class="model-box">
+                                <strong>Pre-trained Model</strong>
+                                <p>Trained on millions of images</p>
+                            </div>
+                            <div class="arrow-right">→</div>
+                            <div class="model-box adapted">
+                                <strong>Fine-tuned Model</strong>
+                                <p>Adapted for your specific task</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p><strong>Use Case:</strong> Using ImageNet-trained models for medical imaging</p>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h3>Online Learning</h3>
+                <p>The model learns incrementally as new data arrives</p>
+                <div class="example-box">
+                    <div class="visual-demo online-learning-demo">
+                        <div class="data-stream">
+                            <div class="stream-item">Data 1 →</div>
+                            <div class="stream-item">Data 2 →</div>
+                            <div class="stream-item">Data 3 →</div>
+                            <div class="model-update">📊 Model Updates Continuously</div>
+                        </div>
+                    </div>
+                    <p><strong>Use Case:</strong> Stock price prediction, fraud detection</p>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h3>Ensemble Learning</h3>
+                <p>Combining multiple models to improve predictions</p>
+                <div class="example-box">
+                    <div class="visual-demo ensemble-demo">
+                        <div class="ensemble-models">
+                            <div class="single-model">Model 1: 🐱</div>
+                            <div class="single-model">Model 2: 🐱</div>
+                            <div class="single-model">Model 3: 🐕</div>
+                            <div class="voting">↓ Majority Vote</div>
+                            <div class="final-prediction">Final: 🐱 Cat</div>
+                        </div>
+                    </div>
+                    <div class="algorithms-detailed">
+                        <h4>Ensemble Methods:</h4>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>1. Bagging (Bootstrap Aggregating)</h5>
+                                <span class="complexity">Complexity: Medium</span>
+                            </div>
+                            <p class="algo-desc">Trains multiple models on different random subsets of data (with replacement). Averages predictions to reduce variance.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Reducing overfitting, high-variance models
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Examples:</strong> Random Forest, Bagged Decision Trees
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Reduces variance, simple parallelization
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Doesn't reduce bias, less interpretable
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>2. Boosting</h5>
+                                <span class="complexity">Complexity: High</span>
+                            </div>
+                            <p class="algo-desc">Sequentially trains models where each new model focuses on correcting errors of previous models. Combines weak learners.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Reducing bias, achieving high accuracy
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Examples:</strong> XGBoost, AdaBoost, Gradient Boosting, LightGBM, CatBoost
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> State-of-the-art performance, reduces bias and variance
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Prone to overfitting, sequential (slower), sensitive to outliers
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>3. Stacking (Stacked Generalization)</h5>
+                                <span class="complexity">Complexity: High</span>
+                            </div>
+                            <p class="algo-desc">Trains a meta-model to combine predictions from multiple base models. Uses cross-validation to prevent overfitting.</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Kaggle competitions, when you have diverse models
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Can achieve best performance, leverages diverse models
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Complex, computationally expensive, hard to interpret
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="algorithm-card">
+                            <div class="algo-header">
+                                <h5>4. Voting Ensembles</h5>
+                                <span class="complexity">Complexity: Low-Medium</span>
+                            </div>
+                            <p class="algo-desc">Combines predictions from multiple models through majority voting (classification) or averaging (regression).</p>
+                            <div class="algo-details">
+                                <div class="detail-item">
+                                    <strong>Best for:</strong> Simple ensemble, combining independent models
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Pros:</strong> Simple to implement, improves robustness
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Cons:</strong> Limited performance gain, treats all models equally
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Algorithm Comparison Section -->
+        <section id="comparison" class="content-section">
+            <h2>⚖️ Algorithm Comparison Guide</h2>
+            <p class="intro">Choose the right algorithm for your problem using this interactive comparison tool.</p>
+
+            <div class="comparison-tool">
+                <h3>Algorithm Selector</h3>
+                <div class="selector-grid">
+                    <div class="selector-card">
+                        <h4>Problem Type</h4>
+                        <select id="problemType" class="selector-dropdown">
+                            <option value="">Select problem type...</option>
+                            <option value="classification">Classification</option>
+                            <option value="regression">Regression</option>
+                            <option value="clustering">Clustering</option>
+                            <option value="dimensionality">Dimensionality Reduction</option>
+                        </select>
+                    </div>
+
+                    <div class="selector-card">
+                        <h4>Dataset Size</h4>
+                        <select id="datasetSize" class="selector-dropdown">
+                            <option value="">Select size...</option>
+                            <option value="small">Small (&lt;1K samples)</option>
+                            <option value="medium">Medium (1K-100K)</option>
+                            <option value="large">Large (&gt;100K)</option>
+                        </select>
+                    </div>
+
+                    <div class="selector-card">
+                        <h4>Interpretability Need</h4>
+                        <select id="interpretability" class="selector-dropdown">
+                            <option value="">Select need...</option>
+                            <option value="high">High (must explain)</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low (black box OK)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="getRecommendation()" class="recommend-btn">Get Algorithm Recommendation</button>
+
+                <div id="recommendationResult" class="recommendation-result" style="display: none;">
+                    <h4>Recommended Algorithms:</h4>
+                    <div id="recommendationContent"></div>
+                </div>
+            </div>
+
+            <div class="comparison-tables">
+                <h3>Quick Reference Tables</h3>
+
+                <div class="comparison-table">
+                    <h4>Supervised Learning Comparison</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Speed</th>
+                                <th>Accuracy</th>
+                                <th>Interpretability</th>
+                                <th>Best Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Logistic Regression</td>
+                                <td>⚡⚡⚡</td>
+                                <td>⭐⭐</td>
+                                <td>🔍🔍🔍</td>
+                                <td>Binary classification, baseline</td>
+                            </tr>
+                            <tr>
+                                <td>Decision Trees</td>
+                                <td>⚡⚡</td>
+                                <td>⭐⭐</td>
+                                <td>🔍🔍🔍</td>
+                                <td>Interpretability needed</td>
+                            </tr>
+                            <tr>
+                                <td>Random Forest</td>
+                                <td>⚡⚡</td>
+                                <td>⭐⭐⭐</td>
+                                <td>🔍</td>
+                                <td>General purpose, high accuracy</td>
+                            </tr>
+                            <tr>
+                                <td>XGBoost</td>
+                                <td>⚡⚡</td>
+                                <td>⭐⭐⭐⭐</td>
+                                <td>🔍</td>
+                                <td>Competitions, tabular data</td>
+                            </tr>
+                            <tr>
+                                <td>SVM</td>
+                                <td>⚡</td>
+                                <td>⭐⭐⭐</td>
+                                <td>🔍🔍</td>
+                                <td>High-dimensional data</td>
+                            </tr>
+                            <tr>
+                                <td>Neural Networks</td>
+                                <td>⚡</td>
+                                <td>⭐⭐⭐⭐</td>
+                                <td>🔍</td>
+                                <td>Images, text, complex patterns</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-table">
+                    <h4>Unsupervised Learning Comparison</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Speed</th>
+                                <th>Scalability</th>
+                                <th>Cluster Shape</th>
+                                <th>Best Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>K-Means</td>
+                                <td>⚡⚡⚡</td>
+                                <td>⭐⭐⭐</td>
+                                <td>Spherical</td>
+                                <td>Quick clustering, large data</td>
+                            </tr>
+                            <tr>
+                                <td>DBSCAN</td>
+                                <td>⚡⚡</td>
+                                <td>⭐⭐</td>
+                                <td>Any shape</td>
+                                <td>Outlier detection, any shape</td>
+                            </tr>
+                            <tr>
+                                <td>Hierarchical</td>
+                                <td>⚡</td>
+                                <td>⭐</td>
+                                <td>Any shape</td>
+                                <td>Small data, need hierarchy</td>
+                            </tr>
+                            <tr>
+                                <td>PCA</td>
+                                <td>⚡⚡⚡</td>
+                                <td>⭐⭐⭐</td>
+                                <td>N/A</td>
+                                <td>Visualization, noise reduction</td>
+                            </tr>
+                            <tr>
+                                <td>t-SNE</td>
+                                <td>⚡</td>
+                                <td>⭐</td>
+                                <td>N/A</td>
+                                <td>2D/3D visualization</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built to explore Machine Learning concepts interactively</p>
+</footer>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

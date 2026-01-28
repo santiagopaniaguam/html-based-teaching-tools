@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Radicals Learning App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #FFF8DC;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+            border: 3px solid #D4AF37;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8B0000 0%, #B8860B 50%, #8B0000 100%);
+            color: #FFD700;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid #D4AF37;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: linear-gradient(to right, #8B0000, #DC143C);
+            border-bottom: 3px solid #D4AF37;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .stroke-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .stroke-btn {
+            padding: 8px 16px;
+            border: 2px solid #D4AF37;
+            background: #FFF8DC;
+            color: #8B0000;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .stroke-btn:hover {
+            background: #FFD700;
+            color: #8B0000;
+            transform: translateY(-2px);
+            border-color: #FFD700;
+        }
+
+        .stroke-btn.active {
+            background: #D4AF37;
+            color: #8B0000;
+            border-color: #FFD700;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #D4AF37;
+            background: #FFF8DC;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            color: #8B0000;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #FFD700;
+            background: white;
+        }
+
+        .search-box input::placeholder {
+            color: #B8860B;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .stroke-section {
+            margin-bottom: 40px;
+        }
+
+        .stroke-header {
+            font-size: 1.5em;
+            color: #8B0000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #D4AF37;
+            background: linear-gradient(to right, transparent, #FFD70020, transparent);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .radicals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .radical-card {
+            background: linear-gradient(135deg, #FFFAF0 0%, #FFF8DC 100%);
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(139, 0, 0, 0.1);
+        }
+
+        .radical-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            border-color: #FFD700;
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFFAF0 100%);
+        }
+
+        .radical-character {
+            font-size: 3em;
+            color: #8B0000;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.3);
+        }
+
+        .radical-number {
+            font-size: 0.9em;
+            color: #B8860B;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .radical-pinyin {
+            font-size: 1em;
+            color: #8B4513;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .radical-meanings {
+            font-size: 0.95em;
+            color: #2F4F2F;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #FFFAF0 0%, #FFF8DC 100%);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            border: 3px solid #D4AF37;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #B8860B;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #8B0000;
+        }
+
+        .modal-radical {
+            font-size: 5em;
+            text-align: center;
+            color: #8B0000;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(212, 175, 55, 0.3);
+        }
+
+        .modal-info {
+            margin-bottom: 15px;
+        }
+
+        .modal-label {
+            font-weight: 600;
+            color: #B8860B;
+            margin-bottom: 5px;
+        }
+
+        .modal-value {
+            color: #2F4F2F;
+            font-size: 1.1em;
+        }
+
+        .stats {
+            padding: 20px 30px;
+            background: linear-gradient(to right, #8B0000, #DC143C);
+            text-align: center;
+            color: #FFD700;
+            font-size: 0.95em;
+            font-weight: 600;
+            border-top: 3px solid #D4AF37;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>汉字部首</h1>
+            <div class="subtitle">Chinese Radicals Learning Tool</div>
+        </header>
+
+        <div class="controls">
+            <div class="stroke-filter">
+                <strong>Filter by strokes:</strong>
+                <button class="stroke-btn active" data-strokes="all">All</button>
+                <button class="stroke-btn" data-strokes="1">1</button>
+                <button class="stroke-btn" data-strokes="2">2</button>
+                <button class="stroke-btn" data-strokes="3">3</button>
+                <button class="stroke-btn" data-strokes="4">4</button>
+                <button class="stroke-btn" data-strokes="5">5</button>
+                <button class="stroke-btn" data-strokes="6">6+</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by meaning or pinyin...">
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <!-- Content will be generated by JavaScript -->
+        </div>
+
+        <div class="stats" id="stats">
+            <!-- Stats will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <div class="modal-radical" id="modalRadical"></div>
+            <div class="modal-info">
+                <div class="modal-label">Radical Number:</div>
+                <div class="modal-value" id="modalNumber"></div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-label">Pinyin:</div>
+                <div class="modal-value" id="modalPinyin"></div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-label">Stroke Count:</div>
+                <div class="modal-value" id="modalStrokes"></div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-label">Meanings:</div>
+                <div class="modal-value" id="modalMeanings"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete list of 214 Kangxi radicals organized by stroke count
+        const radicals = {
+            1: [
+                { num: 1, char: '一', pinyin: 'yī', meanings: 'one, horizontal stroke' },
+                { num: 2, char: '丨', pinyin: 'gǔn', meanings: 'vertical stroke, line' },
+                { num: 3, char: '丶', pinyin: 'diǎn', meanings: 'dot' },
+                { num: 4, char: '丿', pinyin: 'piě', meanings: 'slash' },
+                { num: 5, char: '乙', pinyin: 'yǐ', meanings: 'second, bent' },
+                { num: 6, char: '亅', pinyin: 'jué', meanings: 'hook' }
+            ],
+            2: [
+                { num: 7, char: '二', pinyin: 'èr', meanings: 'two' },
+                { num: 8, char: '亠', pinyin: 'tóu', meanings: 'lid, cover' },
+                { num: 9, char: '人', pinyin: 'rén', meanings: 'person, man' },
+                { num: 10, char: '儿', pinyin: 'ér', meanings: 'son, legs' },
+                { num: 11, char: '入', pinyin: 'rù', meanings: 'enter' },
+                { num: 12, char: '八', pinyin: 'bā', meanings: 'eight, divide' },
+                { num: 13, char: '冂', pinyin: 'jiōng', meanings: 'down box, border' },
+                { num: 14, char: '冖', pinyin: 'mì', meanings: 'cover' },
+                { num: 15, char: '冫', pinyin: 'bīng', meanings: 'ice' },
+                { num: 16, char: '几', pinyin: 'jī', meanings: 'table, small' },
+                { num: 17, char: '凵', pinyin: 'kǎn', meanings: 'receptacle, open box' },
+                { num: 18, char: '刀', pinyin: 'dāo', meanings: 'knife' },
+                { num: 19, char: '力', pinyin: 'lì', meanings: 'power, force' },
+                { num: 20, char: '勹', pinyin: 'bāo', meanings: 'wrap, embrace' },
+                { num: 21, char: '匕', pinyin: 'bǐ', meanings: 'spoon, ladle' },
+                { num: 22, char: '匚', pinyin: 'fāng', meanings: 'right open box' },
+                { num: 23, char: '匸', pinyin: 'xì', meanings: 'hiding enclosure' },
+                { num: 24, char: '十', pinyin: 'shí', meanings: 'ten' },
+                { num: 25, char: '卜', pinyin: 'bǔ', meanings: 'divination' },
+                { num: 26, char: '卩', pinyin: 'jié', meanings: 'seal' },
+                { num: 27, char: '厂', pinyin: 'hǎn', meanings: 'cliff, factory' },
+                { num: 28, char: '厶', pinyin: 'sī', meanings: 'private' },
+                { num: 29, char: '又', pinyin: 'yòu', meanings: 'again, right hand' }
+            ],
+            3: [
+                { num: 30, char: '口', pinyin: 'kǒu', meanings: 'mouth' },
+                { num: 31, char: '囗', pinyin: 'wéi', meanings: 'enclosure' },
+                { num: 32, char: '土', pinyin: 'tǔ', meanings: 'earth, soil' },
+                { num: 33, char: '士', pinyin: 'shì', meanings: 'scholar, soldier' },
+                { num: 34, char: '夂', pinyin: 'zhǐ', meanings: 'go slowly' },
+                { num: 35, char: '夊', pinyin: 'suī', meanings: 'go' },
+                { num: 36, char: '夕', pinyin: 'xī', meanings: 'evening' },
+                { num: 37, char: '大', pinyin: 'dà', meanings: 'big, great' },
+                { num: 38, char: '女', pinyin: 'nǚ', meanings: 'woman' },
+                { num: 39, char: '子', pinyin: 'zǐ', meanings: 'child' },
+                { num: 40, char: '宀', pinyin: 'mián', meanings: 'roof' },
+                { num: 41, char: '寸', pinyin: 'cùn', meanings: 'inch' },
+                { num: 42, char: '小', pinyin: 'xiǎo', meanings: 'small' },
+                { num: 43, char: '尢', pinyin: 'wāng', meanings: 'lame' },
+                { num: 44, char: '尸', pinyin: 'shī', meanings: 'corpse' },
+                { num: 45, char: '屮', pinyin: 'chè', meanings: 'sprout' },
+                { num: 46, char: '山', pinyin: 'shān', meanings: 'mountain' },
+                { num: 47, char: '巛', pinyin: 'chuān', meanings: 'river' },
+                { num: 48, char: '工', pinyin: 'gōng', meanings: 'work' },
+                { num: 49, char: '己', pinyin: 'jǐ', meanings: 'oneself' },
+                { num: 50, char: '巾', pinyin: 'jīn', meanings: 'towel, cloth' },
+                { num: 51, char: '干', pinyin: 'gān', meanings: 'dry' },
+                { num: 52, char: '幺', pinyin: 'yāo', meanings: 'small, tiny' },
+                { num: 53, char: '广', pinyin: 'guǎng', meanings: 'wide, shelter' },
+                { num: 54, char: '廴', pinyin: 'yǐn', meanings: 'long stride' },
+                { num: 55, char: '廾', pinyin: 'gǒng', meanings: 'two hands, lift' },
+                { num: 56, char: '弋', pinyin: 'yì', meanings: 'arrow, shoot' },
+                { num: 57, char: '弓', pinyin: 'gōng', meanings: 'bow' },
+                { num: 58, char: '彐', pinyin: 'jì', meanings: 'snout' },
+                { num: 59, char: '彡', pinyin: 'shān', meanings: 'hair, feather' },
+                { num: 60, char: '彳', pinyin: 'chì', meanings: 'step, stride' }
+            ],
+            4: [
+                { num: 61, char: '心', pinyin: 'xīn', meanings: 'heart, mind' },
+                { num: 62, char: '戈', pinyin: 'gē', meanings: 'halberd, spear' },
+                { num: 63, char: '户', pinyin: 'hù', meanings: 'door, household' },
+                { num: 64, char: '手', pinyin: 'shǒu', meanings: 'hand' },
+                { num: 65, char: '支', pinyin: 'zhī', meanings: 'branch, support' },
+                { num: 66, char: '攴', pinyin: 'pū', meanings: 'tap, strike' },
+                { num: 67, char: '文', pinyin: 'wén', meanings: 'script, culture' },
+                { num: 68, char: '斗', pinyin: 'dǒu', meanings: 'dipper, measure' },
+                { num: 69, char: '斤', pinyin: 'jīn', meanings: 'axe, pound' },
+                { num: 70, char: '方', pinyin: 'fāng', meanings: 'square, direction' },
+                { num: 71, char: '无', pinyin: 'wú', meanings: 'not, without' },
+                { num: 72, char: '日', pinyin: 'rì', meanings: 'sun, day' },
+                { num: 73, char: '曰', pinyin: 'yuē', meanings: 'say' },
+                { num: 74, char: '月', pinyin: 'yuè', meanings: 'moon, month' },
+                { num: 75, char: '木', pinyin: 'mù', meanings: 'tree, wood' },
+                { num: 76, char: '欠', pinyin: 'qiàn', meanings: 'lack, yawn' },
+                { num: 77, char: '止', pinyin: 'zhǐ', meanings: 'stop' },
+                { num: 78, char: '歹', pinyin: 'dǎi', meanings: 'death, evil' },
+                { num: 79, char: '殳', pinyin: 'shū', meanings: 'weapon, lance' },
+                { num: 80, char: '毋', pinyin: 'wú', meanings: 'do not' },
+                { num: 81, char: '比', pinyin: 'bǐ', meanings: 'compare' },
+                { num: 82, char: '毛', pinyin: 'máo', meanings: 'fur, hair' },
+                { num: 83, char: '氏', pinyin: 'shì', meanings: 'clan, family' },
+                { num: 84, char: '气', pinyin: 'qì', meanings: 'air, breath' },
+                { num: 85, char: '水', pinyin: 'shuǐ', meanings: 'water' },
+                { num: 86, char: '火', pinyin: 'huǒ', meanings: 'fire' },
+                { num: 87, char: '爪', pinyin: 'zhǎo', meanings: 'claw' },
+                { num: 88, char: '父', pinyin: 'fù', meanings: 'father' },
+                { num: 89, char: '爻', pinyin: 'yáo', meanings: 'trigram' },
+                { num: 90, char: '爿', pinyin: 'pán', meanings: 'half of tree trunk' },
+                { num: 91, char: '片', pinyin: 'piàn', meanings: 'slice, piece' },
+                { num: 92, char: '牙', pinyin: 'yá', meanings: 'tooth, fang' },
+                { num: 93, char: '牛', pinyin: 'niú', meanings: 'cow, ox' },
+                { num: 94, char: '犬', pinyin: 'quǎn', meanings: 'dog' }
+            ],
+            5: [
+                { num: 95, char: '玄', pinyin: 'xuán', meanings: 'dark, mysterious' },
+                { num: 96, char: '玉', pinyin: 'yù', meanings: 'jade' },
+                { num: 97, char: '瓜', pinyin: 'guā', meanings: 'melon, gourd' },
+                { num: 98, char: '瓦', pinyin: 'wǎ', meanings: 'tile' },
+                { num: 99, char: '甘', pinyin: 'gān', meanings: 'sweet' },
+                { num: 100, char: '生', pinyin: 'shēng', meanings: 'life, birth' },
+                { num: 101, char: '用', pinyin: 'yòng', meanings: 'use' },
+                { num: 102, char: '田', pinyin: 'tián', meanings: 'field' },
+                { num: 103, char: '疋', pinyin: 'pǐ', meanings: 'bolt of cloth' },
+                { num: 104, char: '疒', pinyin: 'nè', meanings: 'sickness' },
+                { num: 105, char: '癶', pinyin: 'bō', meanings: 'footsteps' },
+                { num: 106, char: '白', pinyin: 'bái', meanings: 'white' },
+                { num: 107, char: '皮', pinyin: 'pí', meanings: 'skin' },
+                { num: 108, char: '皿', pinyin: 'mǐn', meanings: 'dish, vessel' },
+                { num: 109, char: '目', pinyin: 'mù', meanings: 'eye' },
+                { num: 110, char: '矛', pinyin: 'máo', meanings: 'spear' },
+                { num: 111, char: '矢', pinyin: 'shǐ', meanings: 'arrow' },
+                { num: 112, char: '石', pinyin: 'shí', meanings: 'stone' },
+                { num: 113, char: '示', pinyin: 'shì', meanings: 'show, spirit' },
+                { num: 114, char: '禸', pinyin: 'róu', meanings: 'track' },
+                { num: 115, char: '禾', pinyin: 'hé', meanings: 'grain, plant' },
+                { num: 116, char: '穴', pinyin: 'xué', meanings: 'cave, hole' },
+                { num: 117, char: '立', pinyin: 'lì', meanings: 'stand' }
+            ],
+            6: [
+                { num: 118, char: '竹', pinyin: 'zhú', meanings: 'bamboo' },
+                { num: 119, char: '米', pinyin: 'mǐ', meanings: 'rice' },
+                { num: 120, char: '糸', pinyin: 'mì', meanings: 'silk, thread' },
+                { num: 121, char: '缶', pinyin: 'fǒu', meanings: 'jar, pot' },
+                { num: 122, char: '网', pinyin: 'wǎng', meanings: 'net' },
+                { num: 123, char: '羊', pinyin: 'yáng', meanings: 'sheep' },
+                { num: 124, char: '羽', pinyin: 'yǔ', meanings: 'feather, wing' },
+                { num: 125, char: '老', pinyin: 'lǎo', meanings: 'old' },
+                { num: 126, char: '而', pinyin: 'ér', meanings: 'and, but' },
+                { num: 127, char: '耒', pinyin: 'lěi', meanings: 'plow' },
+                { num: 128, char: '耳', pinyin: 'ěr', meanings: 'ear' },
+                { num: 129, char: '聿', pinyin: 'yù', meanings: 'brush, pen' },
+                { num: 130, char: '肉', pinyin: 'ròu', meanings: 'meat, flesh' },
+                { num: 131, char: '臣', pinyin: 'chén', meanings: 'minister' },
+                { num: 132, char: '自', pinyin: 'zì', meanings: 'self' },
+                { num: 133, char: '至', pinyin: 'zhì', meanings: 'arrive, reach' },
+                { num: 134, char: '臼', pinyin: 'jiù', meanings: 'mortar' },
+                { num: 135, char: '舌', pinyin: 'shé', meanings: 'tongue' },
+                { num: 136, char: '舛', pinyin: 'chuǎn', meanings: 'opposite' },
+                { num: 137, char: '舟', pinyin: 'zhōu', meanings: 'boat' },
+                { num: 138, char: '艮', pinyin: 'gèn', meanings: 'stopping' },
+                { num: 139, char: '色', pinyin: 'sè', meanings: 'color' },
+                { num: 140, char: '艸', pinyin: 'cǎo', meanings: 'grass, plant' },
+                { num: 141, char: '虍', pinyin: 'hǔ', meanings: 'tiger' },
+                { num: 142, char: '虫', pinyin: 'chóng', meanings: 'insect, worm' },
+                { num: 143, char: '血', pinyin: 'xuè', meanings: 'blood' },
+                { num: 144, char: '行', pinyin: 'xíng', meanings: 'walk, go' },
+                { num: 145, char: '衣', pinyin: 'yī', meanings: 'clothes' },
+                { num: 146, char: '襾', pinyin: 'yà', meanings: 'cover' }
+            ],
+            7: [
+                { num: 147, char: '見', pinyin: 'jiàn', meanings: 'see' },
+                { num: 148, char: '角', pinyin: 'jiǎo', meanings: 'horn, angle' },
+                { num: 149, char: '言', pinyin: 'yán', meanings: 'speech, words' },
+                { num: 150, char: '谷', pinyin: 'gǔ', meanings: 'valley' },
+                { num: 151, char: '豆', pinyin: 'dòu', meanings: 'bean' },
+                { num: 152, char: '豕', pinyin: 'shǐ', meanings: 'pig' },
+                { num: 153, char: '豸', pinyin: 'zhì', meanings: 'badger' },
+                { num: 154, char: '貝', pinyin: 'bèi', meanings: 'shell, treasure' },
+                { num: 155, char: '赤', pinyin: 'chì', meanings: 'red' },
+                { num: 156, char: '走', pinyin: 'zǒu', meanings: 'run' },
+                { num: 157, char: '足', pinyin: 'zú', meanings: 'foot, leg' },
+                { num: 158, char: '身', pinyin: 'shēn', meanings: 'body' },
+                { num: 159, char: '車', pinyin: 'chē', meanings: 'cart, vehicle' },
+                { num: 160, char: '辛', pinyin: 'xīn', meanings: 'bitter, spicy' },
+                { num: 161, char: '辰', pinyin: 'chén', meanings: 'morning, time' },
+                { num: 162, char: '辵', pinyin: 'chuò', meanings: 'walk' },
+                { num: 163, char: '邑', pinyin: 'yì', meanings: 'city, town' },
+                { num: 164, char: '酉', pinyin: 'yǒu', meanings: 'wine, alcohol' },
+                { num: 165, char: '釆', pinyin: 'biàn', meanings: 'distinguish' },
+                { num: 166, char: '里', pinyin: 'lǐ', meanings: 'village, mile' }
+            ],
+            8: [
+                { num: 167, char: '金', pinyin: 'jīn', meanings: 'gold, metal' },
+                { num: 168, char: '長', pinyin: 'cháng', meanings: 'long, grow' },
+                { num: 169, char: '門', pinyin: 'mén', meanings: 'gate, door' },
+                { num: 170, char: '阜', pinyin: 'fù', meanings: 'mound' },
+                { num: 171, char: '隶', pinyin: 'lì', meanings: 'slave' },
+                { num: 172, char: '隹', pinyin: 'zhuī', meanings: 'short-tailed bird' },
+                { num: 173, char: '雨', pinyin: 'yǔ', meanings: 'rain' },
+                { num: 174, char: '青', pinyin: 'qīng', meanings: 'blue, green' },
+                { num: 175, char: '非', pinyin: 'fēi', meanings: 'wrong, not' }
+            ],
+            9: [
+                { num: 176, char: '面', pinyin: 'miàn', meanings: 'face, surface' },
+                { num: 177, char: '革', pinyin: 'gé', meanings: 'leather, hide' },
+                { num: 178, char: '韋', pinyin: 'wéi', meanings: 'tanned leather' },
+                { num: 179, char: '韭', pinyin: 'jiǔ', meanings: 'leek' },
+                { num: 180, char: '音', pinyin: 'yīn', meanings: 'sound' },
+                { num: 181, char: '頁', pinyin: 'yè', meanings: 'page, head' },
+                { num: 182, char: '風', pinyin: 'fēng', meanings: 'wind' },
+                { num: 183, char: '飛', pinyin: 'fēi', meanings: 'fly' },
+                { num: 184, char: '食', pinyin: 'shí', meanings: 'food, eat' },
+                { num: 185, char: '首', pinyin: 'shǒu', meanings: 'head, first' },
+                { num: 186, char: '香', pinyin: 'xiāng', meanings: 'fragrant' }
+            ],
+            10: [
+                { num: 187, char: '馬', pinyin: 'mǎ', meanings: 'horse' },
+                { num: 188, char: '骨', pinyin: 'gǔ', meanings: 'bone' },
+                { num: 189, char: '高', pinyin: 'gāo', meanings: 'tall, high' },
+                { num: 190, char: '髟', pinyin: 'biāo', meanings: 'long hair' },
+                { num: 191, char: '鬥', pinyin: 'dòu', meanings: 'fight' },
+                { num: 192, char: '鬯', pinyin: 'chàng', meanings: 'sacrificial wine' },
+                { num: 193, char: '鬲', pinyin: 'lì', meanings: 'tripod, cauldron' },
+                { num: 194, char: '鬼', pinyin: 'guǐ', meanings: 'ghost, demon' }
+            ],
+            11: [
+                { num: 195, char: '魚', pinyin: 'yú', meanings: 'fish' },
+                { num: 196, char: '鳥', pinyin: 'niǎo', meanings: 'bird' },
+                { num: 197, char: '鹵', pinyin: 'lǔ', meanings: 'salt' },
+                { num: 198, char: '鹿', pinyin: 'lù', meanings: 'deer' },
+                { num: 199, char: '麥', pinyin: 'mài', meanings: 'wheat' },
+                { num: 200, char: '麻', pinyin: 'má', meanings: 'hemp, flax' }
+            ],
+            12: [
+                { num: 201, char: '黃', pinyin: 'huáng', meanings: 'yellow' },
+                { num: 202, char: '黍', pinyin: 'shǔ', meanings: 'millet' },
+                { num: 203, char: '黑', pinyin: 'hēi', meanings: 'black' },
+                { num: 204, char: '黹', pinyin: 'zhǐ', meanings: 'embroidery' }
+            ],
+            13: [
+                { num: 205, char: '黽', pinyin: 'mǐn', meanings: 'frog' },
+                { num: 206, char: '鼎', pinyin: 'dǐng', meanings: 'tripod, cauldron' },
+                { num: 207, char: '鼓', pinyin: 'gǔ', meanings: 'drum' },
+                { num: 208, char: '鼠', pinyin: 'shǔ', meanings: 'rat, mouse' }
+            ],
+            14: [
+                { num: 209, char: '鼻', pinyin: 'bí', meanings: 'nose' },
+                { num: 210, char: '齊', pinyin: 'qí', meanings: 'even, together' }
+            ],
+            15: [
+                { num: 211, char: '齒', pinyin: 'chǐ', meanings: 'tooth' }
+            ],
+            16: [
+                { num: 212, char: '龍', pinyin: 'lóng', meanings: 'dragon' },
+                { num: 213, char: '龜', pinyin: 'guī', meanings: 'turtle' }
+            ],
+            17: [
+                { num: 214, char: '龠', pinyin: 'yuè', meanings: 'flute' }
+            ]
+        };
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderRadicals() {
+            const content = document.getElementById('content');
+            content.innerHTML = '';
+            let totalShown = 0;
+
+            // Group strokes 6+ together
+            const strokeGroups = currentFilter === '6' ? 
+                Object.keys(radicals).filter(s => parseInt(s) >= 6) :
+                currentFilter === 'all' ? Object.keys(radicals) : [currentFilter];
+
+            strokeGroups.forEach(strokes => {
+                const filteredRadicals = radicals[strokes].filter(radical => {
+                    if (!currentSearch) return true;
+                    const searchLower = currentSearch.toLowerCase();
+                    return radical.meanings.toLowerCase().includes(searchLower) ||
+                           radical.pinyin.toLowerCase().includes(searchLower) ||
+                           radical.char.includes(currentSearch);
+                });
+
+                if (filteredRadicals.length === 0) return;
+
+                const section = document.createElement('div');
+                section.className = 'stroke-section';
+                
+                const header = document.createElement('div');
+                header.className = 'stroke-header';
+                header.textContent = `${strokes} Stroke${strokes > 1 ? 's' : ''} (${filteredRadicals.length} radicals)`;
+                section.appendChild(header);
+
+                const grid = document.createElement('div');
+                grid.className = 'radicals-grid';
+
+                filteredRadicals.forEach(radical => {
+                    const card = document.createElement('div');
+                    card.className = 'radical-card';
+                    card.innerHTML = `
+                        <div class="radical-character">${radical.char}</div>
+                        <div class="radical-number">Radical #${radical.num}</div>
+                        <div class="radical-pinyin">${radical.pinyin}</div>
+                        <div class="radical-meanings">${radical.meanings}</div>
+                    `;
+                    card.addEventListener('click', () => showModal(radical, strokes));
+                    grid.appendChild(card);
+                    totalShown++;
+                });
+
+                section.appendChild(grid);
+                content.appendChild(section);
+            });
+
+            updateStats(totalShown);
+        }
+
+        function showModal(radical, strokes) {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalRadical').textContent = radical.char;
+            document.getElementById('modalNumber').textContent = `#${radical.num}`;
+            document.getElementById('modalPinyin').textContent = radical.pinyin;
+            document.getElementById('modalStrokes').textContent = `${strokes} stroke${strokes > 1 ? 's' : ''}`;
+            document.getElementById('modalMeanings').textContent = radical.meanings;
+            modal.classList.add('active');
+        }
+
+        function updateStats(shown) {
+            const total = Object.values(radicals).reduce((sum, arr) => sum + arr.length, 0);
+            document.getElementById('stats').textContent = 
+                `Showing ${shown} of ${total} Kangxi radicals`;
+        }
+
+        // Event listeners
+        document.querySelectorAll('.stroke-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.stroke-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.strokes;
+                renderRadicals();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderRadicals();
+        });
+
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('modal').classList.remove('active');
+        });
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                document.getElementById('modal').classList.remove('active');
+            }
+        });
+
+        // Initial render
+        renderRadicals();
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

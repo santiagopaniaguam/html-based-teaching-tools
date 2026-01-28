@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Essentials - Learn HTML, CSS & JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">WebDev Essentials</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0% Complete</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Topics</h2>
+            <ul class="topic-list" id="topicList">
+                <li class="topic-item active" data-topic="intro">
+                    <span class="topic-icon">📚</span>
+                    <span>Introduction</span>
+                </li>
+                <li class="topic-item" data-topic="html-basics">
+                    <span class="topic-icon">🏗️</span>
+                    <span>HTML Basics</span>
+                </li>
+                <li class="topic-item" data-topic="html-advanced">
+                    <span class="topic-icon">🔧</span>
+                    <span>HTML Advanced</span>
+                </li>
+                <li class="topic-item" data-topic="css-basics">
+                    <span class="topic-icon">🎨</span>
+                    <span>CSS Basics</span>
+                </li>
+                <li class="topic-item" data-topic="css-layout">
+                    <span class="topic-icon">📐</span>
+                    <span>CSS Layout</span>
+                </li>
+                <li class="topic-item" data-topic="css-advanced">
+                    <span class="topic-icon">✨</span>
+                    <span>CSS Advanced</span>
+                </li>
+                <li class="topic-item" data-topic="js-basics">
+                    <span class="topic-icon">⚡</span>
+                    <span>JavaScript Basics</span>
+                </li>
+                <li class="topic-item" data-topic="js-dom">
+                    <span class="topic-icon">🌳</span>
+                    <span>DOM Manipulation</span>
+                </li>
+                <li class="topic-item" data-topic="js-events">
+                    <span class="topic-icon">🎯</span>
+                    <span>Events & Interactivity</span>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="lesson" id="lessonContent">
+                <h2 class="lesson-title">Loading...</h2>
+                <div class="lesson-description"></div>
+                <div class="code-example"></div>
+                <div class="interactive-demo"></div>
+                <div class="quiz-section"></div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" id="prevBtn">← Previous</button>
+                <button class="btn btn-primary" id="nextBtn">Next →</button>
+            </div>
+        </main>
+    </div>
+
+    <div class="code-editor-modal" id="codeEditorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Interactive Code Editor</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="editor-container">
+                <div class="editor-pane">
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html">HTML</button>
+                        <button class="tab-btn" data-tab="css">CSS</button>
+                        <button class="tab-btn" data-tab="js">JavaScript</button>
+                    </div>
+                    <textarea class="code-input active" id="htmlInput" placeholder="Enter HTML here..."></textarea>
+                    <textarea class="code-input" id="cssInput" placeholder="Enter CSS here..."></textarea>
+                    <textarea class="code-input" id="jsInput" placeholder="Enter JavaScript here..."></textarea>
+                </div>
+                <div class="preview-pane">
+                    <div class="preview-header">
+                        <span>Preview</span>
+                        <button class="btn btn-small" id="runCode">▶ Run</button>
+                    </div>
+                    <iframe id="preview" sandbox="allow-scripts"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

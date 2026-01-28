@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auxiliary Verbs with Negative Adverbials - Quiz</title>
+    <style>
+        :root {
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --container-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --hover-bg: #f8f9ff;
+            --selected-border: #667eea;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --correct-text: #155724;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+            --incorrect-text: #721c24;
+            --blue-light: #e7f3ff;
+            --blue-dark: #0066cc;
+            --blue-primary: #667eea;
+            --blue-secondary: #764ba2;
+            --info-bg: #f0f4ff;
+            --info-border: #667eea;
+            --warning-bg: #fff3cd;
+            --warning-border: #ffc107;
+            --warning-text: #856404;
+        }
+
+        body.dark-mode {
+            --bg-gradient-start: #1a1f3a;
+            --bg-gradient-end: #2c2555;
+            --container-bg: #0f1419;
+            --text-primary: #e0e6f0;
+            --text-secondary: #a8b3c1;
+            --border-color: #3a4556;
+            --hover-bg: #1e2844;
+            --selected-border: #667eea;
+            --correct-bg: #1a3a2a;
+            --correct-border: #28a745;
+            --correct-text: #6edd98;
+            --incorrect-bg: #3a1f25;
+            --incorrect-border: #dc3545;
+            --incorrect-text: #ff6b7a;
+            --blue-light: #1a2d4d;
+            --blue-dark: #7eb3ff;
+            --blue-primary: #667eea;
+            --blue-secondary: #764ba2;
+            --info-bg: #1e2d4d;
+            --info-border: #667eea;
+            --warning-bg: #3a3120;
+            --warning-border: #ffc107;
+            --warning-text: #ffc107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .container {
+            background: var(--container-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            transition: background-color 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--text-primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            color: var(--blue-primary);
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .question-text {
+            color: var(--text-primary);
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .blank {
+            background: var(--warning-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: var(--warning-text);
+            transition: all 0.3s ease;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--container-bg);
+        }
+
+        .option:hover {
+            border-color: var(--selected-border);
+            background: var(--hover-bg);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .option.selected {
+            border-color: var(--selected-border);
+            background: var(--info-bg);
+        }
+
+        .option.correct {
+            border-color: var(--correct-border);
+            background: var(--correct-bg);
+        }
+
+        .option.incorrect {
+            border-color: var(--incorrect-border);
+            background: var(--incorrect-bg);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid var(--correct-border);
+        }
+
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: var(--incorrect-text);
+            border: 1px solid var(--incorrect-border);
+        }
+
+        .navigation {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
+            color: white;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--hover-bg);
+            border-color: var(--selected-border);
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+
+        .results-container.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--blue-primary);
+            margin: 20px 0;
+            transition: color 0.3s ease;
+        }
+
+        .score-label {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .score-percentage {
+            font-size: 24px;
+            color: var(--blue-secondary);
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+
+        .performance-message {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-secondary) 100%);
+            color: white;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .start-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .start-screen.show {
+            display: block;
+        }
+
+        .start-screen h2 {
+            color: var(--text-primary);
+            font-size: 24px;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .start-screen p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .info-box {
+            background: var(--info-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--info-border);
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .info-box h3 {
+            color: var(--blue-primary);
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .info-box ul {
+            list-style-position: inside;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .review-container {
+            display: none;
+        }
+
+        .review-container.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .review-header {
+            background: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .review-header h3 {
+            color: var(--warning-text);
+            margin-bottom: 5px;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .review-header p {
+            color: var(--warning-text);
+            font-size: 14px;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+
+        .review-item {
+            background: var(--container-bg);
+            border-left: 4px solid var(--incorrect-border);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .review-item-number {
+            color: var(--incorrect-border);
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .review-item-question {
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .review-answer-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 15px;
+        }
+
+        .review-answer-box {
+            flex: 1;
+        }
+
+        .review-answer-label {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .your-answer {
+            background: var(--incorrect-bg);
+            border-left: 3px solid var(--incorrect-border);
+            padding: 10px;
+            border-radius: 4px;
+            color: var(--incorrect-text);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .correct-answer {
+            background: var(--correct-bg);
+            border-left: 3px solid var(--correct-border);
+            padding: 10px;
+            border-radius: 4px;
+            color: var(--correct-text);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .review-explanation {
+            background: var(--blue-light);
+            border-left: 3px solid var(--blue-dark);
+            padding: 12px;
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .review-explanation strong {
+            color: var(--blue-dark);
+            transition: color 0.3s ease;
+        }
+
+        .review-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .review-buttons button {
+            flex: 1;
+            max-width: 250px;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--blue-primary);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .theme-icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:active .theme-icon {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .question-text {
+                font-size: 16px;
+            }
+
+            .score {
+                font-size: 36px;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Theme Toggle Button -->
+        <div style="position: absolute; top: 20px; right: 20px;">
+            <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="start-screen show">
+            <div class="header">
+                <h1>Auxiliary Verbs Quiz</h1>
+                <p>Master the use of auxiliary verbs with negative adverbials</p>
+            </div>
+
+            <div class="info-box">
+                <h3>About This Quiz</h3>
+                <p>Test your knowledge of auxiliary verbs used with negative adverbials and inversion patterns in English grammar.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>What You'll Learn</h3>
+                <ul>
+                    <li>Subject-verb inversion with negative adverbials</li>
+                    <li>Proper use of do/does/did</li>
+                    <li>Perfect tenses with have/has/had</li>
+                    <li>Modal verbs (will, can, shall, would, etc.)</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Key Negative Adverbials</h3>
+                <ul>
+                    <li>Never, Rarely, Seldom, Scarcely, Hardly, Barely</li>
+                    <li>Nowhere, Nowhere else, Under no circumstances</li>
+                    <li>Not once, Not at all, In no way</li>
+                </ul>
+            </div>
+
+            <button class="btn-primary btn-start" style="margin-top: 30px;">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" style="display: none;">
+            <div class="header">
+                <h1>Auxiliary Verbs Quiz</h1>
+                <p id="quiz-subtitle">Answer the following questions</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            <div id="questions-wrapper"></div>
+
+            <div class="navigation">
+                <button class="btn-secondary btn-previous" disabled>← Previous</button>
+                <button class="btn-primary btn-next" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-container">
+            <div class="header">
+                <h1>Quiz Complete!</h1>
+            </div>
+
+            <div class="score-label">Your Score</div>
+            <div class="score" id="final-score">0/20</div>
+            <div class="score-percentage" id="percentage">0%</div>
+
+            <div class="performance-message" id="performance-message"></div>
+
+            <div style="display: flex; gap: 12px; margin-top: 30px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary btn-review" id="review-btn">Review Incorrect</button>
+                <button class="btn-secondary btn-restart">Restart Quiz</button>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div class="review-container">
+            <div class="header">
+                <h1>Review Incorrect Answers</h1>
+                <p id="review-subtitle">Learn from your mistakes</p>
+            </div>
+
+            <div class="review-header">
+                <h3>Questions You Got Wrong</h3>
+                <p id="incorrect-count">0 out of 20 questions need review</p>
+            </div>
+
+            <div id="review-items-wrapper"></div>
+
+            <div class="review-buttons">
+                <button class="btn-secondary btn-back-results">← Back to Results</button>
+                <button class="btn-primary btn-restart-from-review">Restart Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Never _____ I seen such a beautiful sunset.",
+                blank: "have",
+                options: ["have", "has", "had", "do"],
+                explanation: "With 'Never' at the beginning, we use inversion. 'Have' is the correct auxiliary for the present perfect tense with 'I'."
+            },
+            {
+                question: "Hardly _____ the meeting started when the fire alarm went off.",
+                blank: "had",
+                options: ["had", "has", "have", "does"],
+                explanation: "'Hardly' triggers inversion. We use 'had' for the past perfect tense."
+            },
+            {
+                question: "Seldom _____ we visit our grandparents anymore.",
+                blank: "do",
+                options: ["do", "does", "did", "are"],
+                explanation: "'Seldom' at the start requires inversion. 'Do' is used with 'we' in simple present tense."
+            },
+            {
+                question: "Scarcely _____ she arrived when her phone rang.",
+                blank: "had",
+                options: ["had", "has", "have", "do"],
+                explanation: "'Scarcely' triggers inversion with past perfect. 'Had' is correct for this construction."
+            },
+            {
+                question: "Not once _____ he complained about his job.",
+                blank: "has",
+                options: ["has", "have", "had", "does"],
+                explanation: "'Not once' requires inversion. 'Has' is used with 'he' in present perfect."
+            },
+            {
+                question: "Rarely _____ you find such honest people nowadays.",
+                blank: "do",
+                options: ["do", "does", "did", "are"],
+                explanation: "'Rarely' at the beginning requires inversion. 'Do' is used with 'you' in simple present."
+            },
+            {
+                question: "Never before _____ we experienced such extreme weather.",
+                blank: "have",
+                options: ["have", "has", "had", "do"],
+                explanation: "'Never before' triggers inversion. 'Have' is correct for 'we' in present perfect."
+            },
+            {
+                question: "Nowhere _____ you find better prices than here.",
+                blank: "will",
+                options: ["will", "would", "can", "could"],
+                explanation: "'Nowhere' requires inversion. 'Will' is the modal verb for this negative adverbial."
+            },
+            {
+                question: "Not only _____ she fluent in Spanish, but she also speaks Portuguese.",
+                blank: "is",
+                options: ["is", "are", "am", "be"],
+                explanation: "'Not only' at the start requires inversion. 'Is' is used with 'she' for the present simple."
+            },
+            {
+                question: "In no way _____ I accept those conditions.",
+                blank: "will",
+                options: ["will", "would", "can", "could"],
+                explanation: "'In no way' triggers inversion. 'Will' is the appropriate modal auxiliary."
+            },
+            {
+                question: "Scarcely _____ the teacher finished explaining when students started asking questions.",
+                blank: "had",
+                options: ["had", "has", "have", "does"],
+                explanation: "'Scarcely' requires inversion with past perfect. 'Had' is correct here."
+            },
+            {
+                question: "Never _____ they been to Italy before last summer.",
+                blank: "have",
+                options: ["have", "has", "had", "do"],
+                explanation: "'Never' triggers inversion. 'Have' is used with 'they' in present perfect."
+            },
+            {
+                question: "Hardly _____ we understood what he was trying to say.",
+                blank: "did",
+                options: ["did", "do", "does", "have"],
+                explanation: "'Hardly' requires inversion with simple past. 'Did' is correct for this negative adverbial."
+            },
+            {
+                question: "Not a single word _____ she speak to him after that incident.",
+                blank: "did",
+                options: ["did", "does", "do", "have"],
+                explanation: "'Not a single word' at the start requires inversion. 'Did' is used for simple past tense."
+            },
+            {
+                question: "Seldom _____ you see such dedication in young professionals.",
+                blank: "do",
+                options: ["do", "does", "did", "are"],
+                explanation: "'Seldom' triggers inversion. 'Do' is used with 'you' in simple present tense."
+            },
+            {
+                question: "Under no circumstances _____ you reveal this information.",
+                blank: "will",
+                options: ["will", "would", "shall", "should"],
+                explanation: "'Under no circumstances' requires inversion. 'Will' is the modal auxiliary for this instruction."
+            },
+            {
+                question: "Not until midnight _____ the party finally end.",
+                blank: "did",
+                options: ["did", "does", "do", "have"],
+                explanation: "'Not until' + time expression requires inversion. 'Did' is correct for simple past."
+            },
+            {
+                question: "Never in my life _____ I heard such nonsense!",
+                blank: "have",
+                options: ["have", "has", "had", "do"],
+                explanation: "'Never in my life' triggers inversion. 'Have' is correct for present perfect with 'I'."
+            },
+            {
+                question: "Barely _____ she closed the door when the lights went out.",
+                blank: "had",
+                options: ["had", "has", "have", "do"],
+                explanation: "'Barely' requires inversion with past perfect. 'Had' is the correct auxiliary."
+            },
+            {
+                question: "Nowhere else _____ they find such warm hospitality.",
+                blank: "will",
+                options: ["will", "would", "can", "could"],
+                explanation: "'Nowhere else' triggers inversion. 'Will' is the appropriate modal auxiliary."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = new Array(quizData.length).fill(null);
+        let quizStarted = false;
+
+        const startBtn = document.querySelector('.btn-start');
+        const prevBtn = document.querySelector('.btn-previous');
+        const nextBtn = document.querySelector('.btn-next');
+        const restartBtn = document.querySelector('.btn-restart');
+        const reviewBtn = document.getElementById('review-btn');
+        const backResultsBtn = document.querySelector('.btn-back-results');
+        const restartFromReviewBtn = document.querySelector('.btn-restart-from-review');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.querySelector('.theme-icon');
+
+        startBtn.addEventListener('click', startQuiz);
+        prevBtn.addEventListener('click', previousQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
+        reviewBtn.addEventListener('click', showReview);
+        backResultsBtn.addEventListener('click', backToResults);
+        restartFromReviewBtn.addEventListener('click', restartQuiz);
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // Initialize theme from localStorage
+        initializeTheme();
+
+        function startQuiz() {
+            quizStarted = true;
+            document.querySelector('.start-screen').classList.remove('show');
+            document.querySelector('.quiz-container').style.display = 'block';
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const wrapper = document.getElementById('questions-wrapper');
+            wrapper.innerHTML = '';
+
+            const question = quizData[currentQuestion];
+            const container = document.createElement('div');
+            container.className = 'question-container active';
+
+            container.innerHTML = `
+                <div class="question-number">Question ${currentQuestion + 1} of ${quizData.length}</div>
+                <div class="question-text">
+                    ${question.question.replace('_____', `<span class="blank">____</span>`)}
+                </div>
+                <div class="options" id="options-container"></div>
+                <div class="feedback" id="feedback"></div>
+            `;
+
+            wrapper.appendChild(container);
+
+            const optionsContainer = document.getElementById('options-container');
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <label>
+                        <input type="radio" name="answer" value="${option}"
+                               ${answers[currentQuestion] === option ? 'checked' : ''}>
+                        <span>${option}</span>
+                    </label>
+                `;
+
+                optionDiv.addEventListener('click', () => selectOption(option, optionDiv));
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateProgress();
+            updateNavigation();
+        }
+
+        function selectOption(option, element) {
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+
+            answers[currentQuestion] = option;
+            updateNavigation();
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            document.querySelector('.progress-fill').style.width = progress + '%';
+        }
+
+        function updateNavigation() {
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = answers[currentQuestion] === null;
+
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.textContent = 'Finish →';
+            } else {
+                nextBtn.textContent = 'Next →';
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            let correctCount = 0;
+            quizData.forEach((question, index) => {
+                if (answers[index] === question.blank) {
+                    correctCount++;
+                }
+            });
+
+            score = correctCount;
+            showResults();
+        }
+
+        function showResults() {
+            document.querySelector('.quiz-container').style.display = 'none';
+            document.querySelector('.results-container').classList.add('show');
+
+            const percentage = Math.round((score / quizData.length) * 100);
+            document.getElementById('final-score').textContent = `${score}/${quizData.length}`;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+
+            let message = '';
+            if (percentage === 100) {
+                message = "🎉 Perfect! You have mastered auxiliary verbs with negative adverbials!";
+            } else if (percentage >= 80) {
+                message = "🌟 Excellent! You have a strong understanding of this grammar topic.";
+            } else if (percentage >= 60) {
+                message = "✅ Good job! You understand most of the concepts. Review the tricky ones.";
+            } else if (percentage >= 40) {
+                message = "📚 Not bad! You're on the right track. Study the grammar rules more.";
+            } else {
+                message = "💪 Keep practicing! Review the inversion rules and negative adverbials.";
+            }
+
+            document.getElementById('performance-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answers = new Array(quizData.length).fill(null);
+            quizStarted = false;
+
+            document.querySelector('.results-container').classList.remove('show');
+            document.querySelector('.review-container').classList.remove('show');
+            document.querySelector('.start-screen').classList.add('show');
+            document.querySelector('.quiz-container').style.display = 'none';
+        }
+
+        function showReview() {
+            document.querySelector('.results-container').classList.remove('show');
+            document.querySelector('.review-container').classList.add('show');
+
+            // Get incorrect questions
+            const incorrectQuestions = quizData.map((question, index) => ({
+                ...question,
+                index: index,
+                userAnswer: answers[index]
+            })).filter(q => q.userAnswer !== q.blank);
+
+            // Display count
+            document.getElementById('incorrect-count').textContent =
+                `${incorrectQuestions.length} out of ${quizData.length} questions need review`;
+
+            // Generate review items
+            const reviewWrapper = document.getElementById('review-items-wrapper');
+            reviewWrapper.innerHTML = '';
+
+            if (incorrectQuestions.length === 0) {
+                reviewWrapper.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #28a745;">
+                        <h3 style="font-size: 20px; margin-bottom: 10px;">Perfect Score!</h3>
+                        <p>You got all questions correct. No review needed!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            incorrectQuestions.forEach((q, idx) => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                reviewItem.innerHTML = `
+                    <div class="review-item-number">Question ${q.index + 1}</div>
+                    <div class="review-item-question">
+                        ${q.question.replace('_____', `<span class="blank">____</span>`)}
+                    </div>
+                    <div class="review-answer-section">
+                        <div class="review-answer-box">
+                            <span class="review-answer-label">Your Answer</span>
+                            <div class="your-answer">${q.userAnswer}</div>
+                        </div>
+                        <div class="review-answer-box">
+                            <span class="review-answer-label">Correct Answer</span>
+                            <div class="correct-answer">${q.blank}</div>
+                        </div>
+                    </div>
+                    <div class="review-explanation">
+                        <strong>Explanation:</strong> ${q.explanation}
+                    </div>
+                `;
+                reviewWrapper.appendChild(reviewItem);
+            });
+        }
+
+        function backToResults() {
+            document.querySelector('.review-container').classList.remove('show');
+            document.querySelector('.results-container').classList.add('show');
+        }
+
+        // Theme functionality
+        function initializeTheme() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark-mode');
+                themeIcon.textContent = '🌙';
+            }
+        }
+
+        function toggleTheme() {
+            const isDarkMode = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+            themeIcon.textContent = isDarkMode ? '☀️' : '🌙';
+        }
+    </script>
+</body>
+</html>

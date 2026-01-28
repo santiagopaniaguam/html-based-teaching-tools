@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Verb Categories</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1b9a8b 0%, #d64a4a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(27, 154, 139, 0.15), 0 0 0 1px rgba(27, 154, 139, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #1b9a8b 0%, #d64a4a 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.15em;
+            opacity: 0.95;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .tabs {
+            display: flex;
+            background: linear-gradient(90deg, #f0fffe 0%, #fff5f2 100%);
+            border-bottom: 2px solid #e0f0ed;
+            padding: 0 30px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 18px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #999;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            color: #1b9a8b;
+            background: rgba(27, 154, 139, 0.05);
+        }
+
+        .tab-button.active {
+            color: #1b9a8b;
+            border-bottom-color: #1b9a8b;
+            background: rgba(27, 154, 139, 0.08);
+        }
+
+        .content {
+            padding: 45px 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .category {
+            margin-bottom: 45px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0fffe 0%, #fff5f2 100%);
+            border-radius: 15px;
+            border-left: 5px solid #1b9a8b;
+            transition: all 0.3s ease;
+        }
+
+        .category:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(27, 154, 139, 0.1);
+        }
+
+        .category h2 {
+            color: #1b9a8b;
+            font-size: 1.9em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category h2::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background: #1b9a8b;
+            border-radius: 50%;
+        }
+
+        .category p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            font-size: 1.05em;
+            font-weight: 400;
+        }
+
+        .example {
+            background: white;
+            padding: 18px;
+            border-left: 5px solid #1b9a8b;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-style: italic;
+            color: #666;
+            box-shadow: 0 4px 12px rgba(27, 154, 139, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .example:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(27, 154, 139, 0.12);
+        }
+
+        .example strong {
+            color: #1b9a8b;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .verbs-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .verb-tag {
+            background: white;
+            color: #1b9a8b;
+            padding: 10px 14px;
+            border-radius: 25px;
+            font-size: 0.92em;
+            font-weight: 600;
+            border: 2px solid #1b9a8b;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: default;
+        }
+
+        .verb-tag:hover {
+            background: #1b9a8b;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #1b9a8b;
+            box-shadow: 0 8px 24px rgba(27, 154, 139, 0.1);
+            animation: slideUp 0.4s ease;
+        }
+
+        .quiz-question h3:first-child {
+            color: #999;
+            font-size: 0.95em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .quiz-question h3:last-of-type {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1em;
+            font-weight: 500;
+            color: #333;
+            position: relative;
+        }
+
+        .quiz-option:hover {
+            border-color: #1b9a8b;
+            background: rgba(27, 154, 139, 0.05);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            background: #1b9a8b;
+            color: white;
+            border-color: #1b9a8b;
+            font-weight: 600;
+        }
+
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+            font-weight: 600;
+        }
+
+        .quiz-option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+            font-weight: 600;
+        }
+
+        .quiz-button {
+            background: linear-gradient(135deg, #1b9a8b 0%, #d64a4a 100%);
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 20px rgba(27, 154, 139, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .quiz-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(27, 154, 139, 0.4);
+        }
+
+        .quiz-button:active {
+            transform: translateY(0);
+        }
+
+        .quiz-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #1b9a8b 0%, #d64a4a 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 15px;
+            margin-top: 30px;
+            font-size: 1.3em;
+            font-weight: 600;
+            box-shadow: 0 12px 36px rgba(27, 154, 139, 0.25);
+            animation: slideUp 0.6s ease;
+        }
+
+        .score-display > div:first-child {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+        }
+
+        .score-display > div:nth-child(2) {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .progress-bar {
+            background: #e8f4f2;
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #1b9a8b 0%, #d64a4a 100%);
+            height: 100%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(27, 154, 139, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header {
+                padding: 35px 20px;
+            }
+
+            .tabs {
+                padding: 0 15px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .category {
+                padding: 20px;
+                margin-bottom: 25px;
+            }
+
+            .tab-button {
+                font-size: 0.9em;
+                padding: 15px 12px;
+            }
+
+            .quiz-question {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 English Verb Categories</h1>
+            <p>Learn and master verb classifications in English</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('learn')">Learn</button>
+            <button class="tab-button" onclick="switchTab('quiz')">Quiz</button>
+        </div>
+
+        <div class="content">
+            <!-- LEARN TAB -->
+            <div id="learn" class="tab-content active">
+                <!-- TRANSITIVE vs INTRANSITIVE -->
+                <div class="category">
+                    <h2>Transitive vs Intransitive</h2>
+                    <p><strong>Transitive Verbs:</strong> Require a direct object to complete their meaning.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "She <strong>ate</strong> an apple" (apple = object)
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">eat</div>
+                        <div class="verb-tag">love</div>
+                        <div class="verb-tag">build</div>
+                        <div class="verb-tag">write</div>
+                        <div class="verb-tag">give</div>
+                        <div class="verb-tag">make</div>
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Intransitive Verbs:</strong> Do not require a direct object; they stand alone.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "She <strong>ran</strong>" OR "He <strong>slept</strong>"
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">run</div>
+                        <div class="verb-tag">sleep</div>
+                        <div class="verb-tag">laugh</div>
+                        <div class="verb-tag">arrive</div>
+                        <div class="verb-tag">die</div>
+                        <div class="verb-tag">sit</div>
+                    </div>
+                </div>
+
+                <!-- STATIVE vs DYNAMIC -->
+                <div class="category">
+                    <h2>Stative vs Non-Stative (Dynamic)</h2>
+                    <p><strong>Stative Verbs:</strong> Describe a state or condition that remains constant. Cannot be used in continuous tense.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "I <strong>like</strong> coffee" (NOT "I am liking")
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">be</div>
+                        <div class="verb-tag">have</div>
+                        <div class="verb-tag">like</div>
+                        <div class="verb-tag">love</div>
+                        <div class="verb-tag">own</div>
+                        <div class="verb-tag">believe</div>
+                        <div class="verb-tag">know</div>
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Non-Stative (Dynamic) Verbs:</strong> Describe actions or changes. Can be used in continuous tense.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "I <strong>am running</strong>" OR "She <strong>is cooking</strong>"
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">run</div>
+                        <div class="verb-tag">jump</div>
+                        <div class="verb-tag">cook</div>
+                        <div class="verb-tag">build</div>
+                        <div class="verb-tag">eat</div>
+                        <div class="verb-tag">write</div>
+                    </div>
+                </div>
+
+                <!-- REGULAR vs IRREGULAR -->
+                <div class="category">
+                    <h2>Regular vs Irregular</h2>
+                    <p><strong>Regular Verbs:</strong> Form past tense by adding "-ed" to the base form.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> play → played, walk → walked, talk → talked
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">play → played</div>
+                        <div class="verb-tag">walk → walked</div>
+                        <div class="verb-tag">talk → talked</div>
+                        <div class="verb-tag">open → opened</div>
+                        <div class="verb-tag">want → wanted</div>
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Irregular Verbs:</strong> Do not follow standard rules; they change in unique ways.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> go → went → gone, eat → ate → eaten, be → was/were → been
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">go → went</div>
+                        <div class="verb-tag">eat → ate</div>
+                        <div class="verb-tag">be → was</div>
+                        <div class="verb-tag">have → had</div>
+                        <div class="verb-tag">do → did</div>
+                        <div class="verb-tag">see → saw</div>
+                    </div>
+                </div>
+
+                <!-- FINITE vs NON-FINITE -->
+                <div class="category">
+                    <h2>Finite vs Non-Finite</h2>
+                    <p><strong>Finite Verbs:</strong> Have a subject and show tense (past, present, future).</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "She <strong>walks</strong> to school" OR "They <strong>walked</strong> yesterday"
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Non-Finite Verbs:</strong> Do not have a subject and don't show tense. Include infinitives, gerunds, and participles.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "To <strong>walk</strong> is exercise" OR "<strong>Walking</strong> is fun" OR "The <strong>running</strong> man"
+                    </div>
+                </div>
+
+                <!-- REFLEXIVE VERBS -->
+                <div class="category">
+                    <h2>Reflexive Verbs</h2>
+                    <p><strong>Reflexive Verbs:</strong> The subject and object are the same; the action is done to oneself. Often use reflexive pronouns (myself, yourself, himself, etc.).</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "I <strong>cut myself</strong>" OR "She <strong>washed herself</strong>"
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">cut oneself</div>
+                        <div class="verb-tag">wash oneself</div>
+                        <div class="verb-tag">dress oneself</div>
+                        <div class="verb-tag">hurt oneself</div>
+                        <div class="verb-tag">blame oneself</div>
+                    </div>
+                </div>
+
+                <!-- PHRASAL VERBS -->
+                <div class="category">
+                    <h2>Phrasal Verbs</h2>
+                    <p><strong>Phrasal Verbs:</strong> A verb combined with a preposition or adverb to create a new meaning different from the original verb.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "turn on" (activate), "turn off" (deactivate), "look up" (search)
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">turn on</div>
+                        <div class="verb-tag">turn off</div>
+                        <div class="verb-tag">look up</div>
+                        <div class="verb-tag">give up</div>
+                        <div class="verb-tag">put on</div>
+                        <div class="verb-tag">pick up</div>
+                    </div>
+                </div>
+
+                <!-- MODAL VERBS -->
+                <div class="category">
+                    <h2>Modal Verbs</h2>
+                    <p><strong>Modal Verbs:</strong> Express necessity, possibility, permission, or ability. Always followed by a base verb.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "You <strong>can</strong> do it" OR "He <strong>must</strong> leave" OR "She <strong>might</strong> come"
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">can</div>
+                        <div class="verb-tag">could</div>
+                        <div class="verb-tag">must</div>
+                        <div class="verb-tag">should</div>
+                        <div class="verb-tag">would</div>
+                        <div class="verb-tag">might</div>
+                        <div class="verb-tag">may</div>
+                    </div>
+                </div>
+
+                <!-- AUXILIARY VERBS -->
+                <div class="category">
+                    <h2>Auxiliary Verbs (Helping Verbs)</h2>
+                    <p><strong>Auxiliary Verbs:</strong> Help form verb phrases and express tenses, moods, and voices. They are used with main verbs to create specific meanings.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "She <strong>is running</strong>" OR "They <strong>have finished</strong>" OR "He <strong>will go</strong>"
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Primary Auxiliary Verbs (forms of be, have, do):</strong></p>
+                    <div class="verbs-list">
+                        <div class="verb-tag">be / am / is / are</div>
+                        <div class="verb-tag">was / were</div>
+                        <div class="verb-tag">have / has</div>
+                        <div class="verb-tag">had</div>
+                        <div class="verb-tag">do / does</div>
+                        <div class="verb-tag">did</div>
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Modal Auxiliary Verbs:</strong> Can also function as helpers expressing possibilities and requirements.</p>
+                    <div class="example">
+                        <strong>Examples:</strong> "You <strong>will arrive</strong> tomorrow" OR "She <strong>can speak</strong> French"
+                    </div>
+                    <div class="verbs-list">
+                        <div class="verb-tag">will / shall</div>
+                        <div class="verb-tag">would / should</div>
+                        <div class="verb-tag">can / could</div>
+                        <div class="verb-tag">may / might</div>
+                        <div class="verb-tag">must</div>
+                        <div class="verb-tag">ought to</div>
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Key Uses of Auxiliary Verbs:</strong></p>
+                    <div class="example">
+                        <strong>Progressive tenses:</strong> "I <strong>am working</strong>" (be + -ing form)
+                    </div>
+                    <div class="example">
+                        <strong>Perfect tenses:</strong> "I <strong>have worked</strong>" (have + past participle)
+                    </div>
+                    <div class="example">
+                        <strong>Passive voice:</strong> "The letter <strong>was written</strong>" (be + past participle)
+                    </div>
+                    <div class="example">
+                        <strong>Questions & negatives:</strong> "<strong>Do you</strong> know?" OR "He <strong>does not</strong> know"
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUIZ TAB -->
+            <div id="quiz" class="tab-content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div id="quizContainer"></div>
+                <div id="scoreContainer" style="display:none;" class="score-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const quizzes = [
+            {
+                question: "Which verb is TRANSITIVE?",
+                options: ["run", "eat", "sleep", "laugh"],
+                correct: 1
+            },
+            {
+                question: "Which verb is INTRANSITIVE?",
+                options: ["build", "write", "arrive", "make"],
+                correct: 2
+            },
+            {
+                question: "Which is a STATIVE verb?",
+                options: ["run", "like", "eat", "jump"],
+                correct: 1
+            },
+            {
+                question: "Which is a DYNAMIC verb?",
+                options: ["love", "be", "cook", "own"],
+                correct: 2
+            },
+            {
+                question: "Which verb is REGULAR?",
+                options: ["go", "eat", "walk", "see"],
+                correct: 2
+            },
+            {
+                question: "Which verb is IRREGULAR?",
+                options: ["play", "open", "saw", "want"],
+                correct: 2
+            },
+            {
+                question: "What tense can STATIVE verbs use?",
+                options: ["Continuous tense", "Present simple only", "Past tense only", "Any simple tense"],
+                correct: 3
+            },
+            {
+                question: "Which is a PHRASAL verb?",
+                options: ["run", "turn on", "sleep", "love"],
+                correct: 1
+            },
+            {
+                question: "Which is a MODAL verb?",
+                options: ["love", "walk", "could", "run"],
+                correct: 2
+            },
+            {
+                question: "'I am running' uses which type of verb?",
+                options: ["Stative", "Modal", "Dynamic", "Irregular"],
+                correct: 2
+            },
+            {
+                question: "Which is an AUXILIARY verb?",
+                options: ["make", "have", "create", "enjoy"],
+                correct: 1
+            },
+            {
+                question: "In 'She has finished', what is 'has'?",
+                options: ["Modal verb", "Auxiliary verb", "Transitive verb", "Phrasal verb"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Initialize quiz if switching to quiz tab
+            if (tabName === 'quiz' && currentQuestion === 0) {
+                loadQuestion();
+            }
+        }
+
+        function loadQuestion() {
+            const container = document.getElementById('quizContainer');
+            const quiz = quizzes[currentQuestion];
+
+            let html = `
+                <div class="quiz-question">
+                    <h3>Question ${currentQuestion + 1} of ${quizzes.length}</h3>
+                    <h3 style="color: #667eea; margin-top: 10px;">${quiz.question}</h3>
+                    <div class="quiz-options">
+            `;
+
+            quiz.options.forEach((option, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const className = isSelected ? 'selected' : '';
+                html += `<button class="quiz-option ${className}" onclick="selectAnswer(${index})">${option}</button>`;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / quizzes.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Show/hide next button
+            if (currentQuestion < quizzes.length - 1) {
+                html += `<button class="quiz-button" onclick="nextQuestion()">Next Question</button>`;
+            } else {
+                html += `<button class="quiz-button" onclick="finishQuiz()">Finish Quiz</button>`;
+            }
+
+            container.innerHTML = html;
+
+            // Show previously selected answer
+            if (userAnswers[currentQuestion] !== undefined) {
+                document.querySelectorAll('.quiz-option')[userAnswers[currentQuestion]].click();
+            }
+        }
+
+        function selectAnswer(index) {
+            userAnswers[currentQuestion] = index;
+
+            // Update UI
+            document.querySelectorAll('.quiz-option').forEach((btn, i) => {
+                btn.classList.remove('selected');
+                if (i === index) {
+                    btn.classList.add('selected');
+                }
+            });
+
+            // Add Next/Finish button after answer selection
+            const container = document.getElementById('quizContainer');
+            const existingBtn = container.querySelector('.quiz-button');
+            if (!existingBtn) {
+                if (currentQuestion < quizzes.length - 1) {
+                    container.innerHTML += `<button class="quiz-button" onclick="nextQuestion()">Next Question</button>`;
+                } else {
+                    container.innerHTML += `<button class="quiz-button" onclick="finishQuiz()">Finish Quiz</button>`;
+                }
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function finishQuiz() {
+            // Calculate score
+            score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizzes[index].correct) {
+                    score++;
+                }
+            });
+
+            // Show results
+            const container = document.getElementById('quizContainer');
+            const scoreContainer = document.getElementById('scoreContainer');
+
+            container.style.display = 'none';
+            scoreContainer.style.display = 'block';
+
+            const percentage = Math.round((score / quizzes.length) * 100);
+            let message = '';
+            if (percentage === 100) {
+                message = '🎉 Perfect! You mastered verb categories!';
+            } else if (percentage >= 80) {
+                message = '🌟 Excellent work! You know your verbs well!';
+            } else if (percentage >= 60) {
+                message = '👍 Good job! Keep practicing!';
+            } else {
+                message = '📚 Keep studying! You\'ll get better!';
+            }
+
+            scoreContainer.innerHTML = `
+                <div style="margin-bottom: 20px;">${message}</div>
+                <div>Your Score: ${score} / ${quizzes.length} (${percentage}%)</div>
+                <button class="quiz-button" onclick="retakeQuiz()" style="margin-top: 30px;">Retake Quiz</button>
+            `;
+        }
+
+        function retakeQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('scoreContainer').style.display = 'none';
+            loadQuestion();
+        }
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

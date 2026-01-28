@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniLingua: The Complete Spectrum</title>
+    <style>
+        :root {
+            --primary: #1a252f;
+            --secondary: #2c3e50;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --text: #333;
+            --sidebar-width: 300px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3;
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styling */
+        aside {
+            width: var(--sidebar-width);
+            background-color: var(--primary);
+            color: var(--light);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(0,0,0,0.2);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .logo {
+            padding: 25px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            background-color: #131b22;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .search-box {
+            padding: 10px 15px;
+            background: #243342;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: none;
+            background: #1a252f;
+            color: white;
+        }
+
+        .category-list {
+            flex: 1;
+            overflow-y: auto;
+            list-style: none;
+        }
+
+        /* Scrollbar for sidebar */
+        .category-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .category-list::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .category-group {
+            padding: 10px 20px 5px 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .category-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-item:hover {
+            background-color: rgba(255,255,255,0.05);
+            padding-left: 25px;
+        }
+
+        .category-item.active {
+            background-color: var(--accent);
+            color: white;
+            padding-left: 25px;
+            font-weight: 600;
+        }
+
+        /* Main Content Styling */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #eef2f3;
+        }
+
+        header {
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .type-badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+        }
+
+        .content-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            animation: slideIn 0.3s ease-out;
+            max-width: 1000px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .info-panel {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .info-panel h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 1.1rem;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+            padding-bottom: 10px;
+        }
+
+        .example-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: white;
+            border: 1px solid #ddd;
+            color: #555;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.05) 100%);
+            border-left: 5px solid var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            aside { width: 100%; height: 35vh; }
+            main { padding: 20px; }
+            h1 { font-size: 2rem; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<aside>
+    <div class="logo">OmniLingua</div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search types..." onkeyup="filterList()">
+    </div>
+    <ul class="category-list" id="categoryList">
+        </ul>
+</aside>
+
+<main id="mainContent">
+    </main>
+
+<script>
+    // --- Comprehensive Data Source ---
+    const database = [
+        // 1. Non-Verbal & Paralinguistic
+        {
+            id: 'body-language',
+            group: 'Non-Verbal',
+            name: 'Body Language',
+            type: 'Kinesics & Physical Communication',
+            desc: 'Communication without the use of spoken words. It involves the conscious and unconscious movements and postures by which attitudes and feelings are communicated.',
+            examples: ['Facial Expressions', 'Gestures (Emblems)', 'Posture (Open/Closed)', 'Eye Contact (Oculesics)', 'Proxemics (Personal Space)'],
+            stats: '55% of Communication Impact',
+            fact: 'Micro-expressions are facial expressions that occur within a fraction of a second and often expose a person\'s true emotions.',
+            color: '#e74c3c'
+        },
+        {
+            id: 'paralanguage',
+            group: 'Non-Verbal',
+            name: 'Paralanguage',
+            type: 'Vocalics',
+            desc: 'The component of speech which modifies meaning, gives nuance, or conveys emotion, using techniques other than words.',
+            examples: ['Pitch', 'Volume', 'Intonation', 'Speed of talking', 'Hesitation noises (um, ah)'],
+            stats: '38% of Communication Impact',
+            fact: 'Sarcasm is almost entirely dependent on paralanguage (tone) rather than the actual words used.',
+            color: '#d35400'
+        },
+        
+        // 2. Natural Spoken Families (Major)
+        {
+            id: 'indo-european',
+            group: 'Natural Families',
+            name: 'Indo-European',
+            type: 'Major Language Phylum',
+            desc: 'The most widely spoken language family, containing the languages of most of Europe, Iran, and Northern India.',
+            examples: ['English', 'Spanish', 'Hindi', 'Russian', 'French', 'Bengali'],
+            stats: '~3.2 Billion Speakers',
+            fact: 'English, Hindi, and Persian all descend from a single ancestor language spoken by nomads on the Pontic-Caspian steppe ~6,000 years ago.',
+            color: '#2980b9'
+        },
+        {
+            id: 'sino-tibetan',
+            group: 'Natural Families',
+            name: 'Sino-Tibetan',
+            type: 'Major Language Phylum',
+            desc: 'A family of more than 400 languages spoken in East Asia, Southeast Asia, and South Asia.',
+            examples: ['Mandarin', 'Cantonese', 'Burmese', 'Tibetan'],
+            stats: '~1.4 Billion Speakers',
+            fact: 'Most of these languages are tonal, meaning the pitch contour used to say a word changes the definition completely.',
+            color: '#f1c40f'
+        },
+        {
+            id: 'niger-congo',
+            group: 'Natural Families',
+            name: 'Niger-Congo',
+            type: 'Major Language Phylum',
+            desc: 'The largest language family in Africa and one of the largest in the world by number of distinct languages.',
+            examples: ['Swahili', 'Yoruba', 'Igbo', 'Zulu', 'Shona'],
+            stats: '~700 Million Speakers',
+            fact: 'Zulu utilizes "click" consonants, a feature borrowed from the neighboring Khoisan languages.',
+            color: '#27ae60'
+        },
+        {
+            id: 'afroasiatic',
+            group: 'Natural Families',
+            name: 'Afroasiatic',
+            type: 'Major Language Phylum',
+            desc: 'Languages spoken in West Asia, North Africa, the Horn of Africa, and parts of the Sahel.',
+            examples: ['Arabic', 'Hebrew', 'Amharic', 'Hausa', 'Somali'],
+            stats: '~500 Million Speakers',
+            fact: 'This family includes Ancient Egyptian (Hieroglyphs) and Akkadian, covering the oldest written records in history.',
+            color: '#e67e22'
+        },
+
+        // 3. Special Natural Categories
+        {
+            id: 'isolates',
+            group: 'Special Types',
+            name: 'Language Isolates',
+            type: 'Genealogical Isolation',
+            desc: 'A natural language with no demonstrable genealogical relationship with other languages; it has no known family.',
+            examples: ['Basque', 'Ainu', 'Burushaski', 'Haida', 'Korean (Disputed)'],
+            stats: '~129 Known Isolates',
+            fact: 'Basque is the only surviving pre-Indo-European language in Western Europe.',
+            color: '#8e44ad'
+        },
+        {
+            id: 'creoles',
+            group: 'Special Types',
+            name: 'Pidgins & Creoles',
+            type: 'Contact Languages',
+            desc: 'A Pidgin is a simplified mix of languages for trade. A Creole is when that Pidgin becomes the native language of a community and develops complex grammar.',
+            examples: ['Haitian Creole', 'Tok Pisin', 'Papiamento', 'Jamaican Patois'],
+            stats: '~100 Creole Languages',
+            fact: 'Tok Pisin is an official language of Papua New Guinea and originated from trade between locals and English speakers.',
+            color: '#16a085'
+        },
+        {
+            id: 'whistled',
+            group: 'Special Types',
+            name: 'Whistled Languages',
+            type: 'Transposed Speech',
+            desc: 'Languages that use whistling to emulate speech and facilitate communication over long distances (mountains/forests).',
+            examples: ['Silbo Gomero (Spain)', 'Turkish Bird Language', 'Mazatec Whistle'],
+            stats: '~70 Groups use this',
+            fact: 'Silbo Gomero can be heard from up to 5 kilometers away and is taught in schools in the Canary Islands.',
+            color: '#2c3e50'
+        },
+
+        // 4. Visual & Sensory
+        {
+            id: 'sign',
+            group: 'Visual / Sensory',
+            name: 'Sign Languages',
+            type: 'Visual-Manual Modality',
+            desc: 'Full natural languages with their own grammar and lexicon, utilizing hand shapes, orientation, movement, and facial expressions.',
+            examples: ['ASL (American)', 'BSL (British)', 'LSF (French)', 'JSL (Japanese)'],
+            stats: '~300 Sign Languages',
+            fact: 'Sign languages are not universal. ASL and British Sign Language are completely mutually unintelligible.',
+            color: '#34495e'
+        },
+        {
+            id: 'tactile',
+            group: 'Visual / Sensory',
+            name: 'Tactile Languages',
+            type: 'Touch-based Communication',
+            desc: 'Used primarily by the deafblind. It can involve Pro-Tactile signing or Braille (which is a script, not a language, but fits the sensory category).',
+            examples: ['Pro-Tactile ASL', 'Lorm Alphabet', 'Tadoma'],
+            stats: 'Specialized Usage',
+            fact: 'Tadoma involves the deafblind person placing their hand on the speaker\'s face to feel jaw movement and airflow.',
+            color: '#7f8c8d'
+        },
+
+        // 5. Artificial / Formal
+        {
+            id: 'conlangs',
+            group: 'Artificial',
+            name: 'Constructed (Conlangs)',
+            type: 'Artistic / Auxiliary',
+            desc: 'Languages consciously devised by individuals or groups, rather than evolving naturally.',
+            examples: ['Esperanto (Auxiliary)', 'Klingon (Artistic)', 'High Valyrian', 'Quenya (Elvish)'],
+            stats: 'Thousands created',
+            fact: 'J.R.R. Tolkien was a philologist who created the languages of Middle-earth before he even wrote the stories.',
+            color: '#9b59b6'
+        },
+        {
+            id: 'programming',
+            group: 'Artificial',
+            name: 'Programming Languages',
+            type: 'Formal Machine Language',
+            desc: 'Formal sets of instructions used to produce output from computers.',
+            examples: ['Python', 'JavaScript', 'C++', 'Assembly', 'Rust'],
+            stats: '~9,000 Created',
+            fact: '"Assembly" is the closest human-readable language to the actual 1s and 0s (machine code) that the computer understands.',
+            color: '#00cec9'
+        },
+        {
+            id: 'formal-logic',
+            group: 'Artificial',
+            name: 'Formal Logic & Math',
+            type: 'Abstract Formalism',
+            desc: 'Languages constructed to express logical or mathematical statements with zero ambiguity.',
+            examples: ['First-order Logic', 'Boolean Algebra', 'Mathematical Notation', 'Lojban'],
+            stats: 'Universal in Science',
+            fact: 'Lojban is a constructed spoken language designed to be syntactically unambiguous based on predicate logic.',
+            color: '#6c5ce7'
+        },
+
+        // 6. Biological
+        {
+            id: 'zoosemiotics',
+            group: 'Biological',
+            name: 'Animal Communication',
+            type: 'Zoosemiotics',
+            desc: 'The exchange of information between animals using signals. While debated as "language" due to lack of complex grammar, it is a communication system.',
+            examples: ['Bee Waggle Dance', 'Whale Song', 'Primate Warning Calls', 'Birdsong'],
+            stats: 'Universal in Nature',
+            fact: 'Prairie dogs have specific alarm calls that can describe the color and size of an approaching predator.',
+            color: '#00b894'
+        }
+    ];
+
+    // --- DOM Elements ---
+    const categoryList = document.getElementById('categoryList');
+    const mainContent = document.getElementById('mainContent');
+    const searchInput = document.getElementById('searchInput');
+
+    // --- Core Functions ---
+
+    function init() {
+        renderSidebar(database);
+        loadCategory(database[0].id); // Load Body Language by default
+    }
+
+    function renderSidebar(data) {
+        categoryList.innerHTML = '';
+        
+        // Get unique groups
+        const groups = [...new Set(data.map(item => item.group))];
+
+        groups.forEach(groupName => {
+            // Create Group Header
+            const groupHeader = document.createElement('li');
+            groupHeader.className = 'category-group';
+            groupHeader.innerText = groupName;
+            categoryList.appendChild(groupHeader);
+
+            // Filter items for this group
+            const groupItems = data.filter(item => item.group === groupName);
+
+            groupItems.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.innerHTML = `<span>${cat.name}</span>`;
+                li.onclick = () => loadCategory(cat.id);
+                li.dataset.id = cat.id;
+                categoryList.appendChild(li);
+            });
+        });
+    }
+
+    function filterList() {
+        const query = searchInput.value.toLowerCase();
+        const filtered = database.filter(item => 
+            item.name.toLowerCase().includes(query) || 
+            item.type.toLowerCase().includes(query)
+        );
+        renderSidebar(filtered);
+    }
+
+    function loadCategory(id) {
+        // 1. Sidebar Active State
+        const items = document.querySelectorAll('.category-item');
+        items.forEach(item => {
+            item.classList.remove('active');
+            if (item.dataset.id === id) item.classList.add('active');
+        });
+
+        // 2. Find Data
+        const data = database.find(d => d.id === id);
+        if (!data) return;
+
+        // 3. Set Colors
+        document.documentElement.style.setProperty('--accent', data.color);
+
+        // 4. Render Main Content
+        mainContent.innerHTML = `
+            <header>
+                <span class="type-badge">${data.type}</span>
+                <h1 style="margin-top:10px;">${data.name}</h1>
+            </header>
+
+            <div class="content-card">
+                <p class="description">${data.desc}</p>
+                
+                <div class="grid-container">
+                    <div class="info-panel">
+                        <h3>Examples / Forms</h3>
+                        <div class="example-tags">
+                            ${data.examples.map(ex => `<span class="tag">${ex}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="info-panel fact-box">
+                        <h3>Did You Know?</h3>
+                        <p>${data.fact}</p>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3>Scope & Scale</h3>
+                        <p style="font-size: 1.2rem; font-weight:bold; color:var(--accent);">${data.stats}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- Start ---
+    init();
+
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

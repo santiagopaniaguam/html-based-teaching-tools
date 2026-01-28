@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Identity Prism - Kapferer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Brand Identity Prism</h1>
+        <p class="subtitle">by Jean-Noël Kapferer</p>
+
+        <div class="brand-name-section">
+            <label for="brandName">Brand Name</label>
+            <input type="text" id="brandName" placeholder="Enter your brand name..." />
+        </div>
+
+        <div class="prism-container">
+            <div class="prism-legend">
+                <div class="legend-item">
+                    <span class="legend-color external"></span>
+                    <span>External (Picture of sender/receiver)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color internal"></span>
+                    <span>Internal (Internalization)</span>
+                </div>
+            </div>
+
+            <div class="prism-wrapper">
+                <!-- Left side - External -->
+                <div class="prism-side left-side">
+                    <div class="side-label">EXTERNAL</div>
+
+                    <!-- Physique - Top Left -->
+                    <div class="prism-section external" data-position="top-left">
+                        <div class="section-header">
+                            <h2>Physique</h2>
+                            <span class="type-badge">Sender</span>
+                        </div>
+                        <p class="description">Physical qualities and characteristics</p>
+                        <textarea id="physique" placeholder="Enter your brand's physical attributes..."></textarea>
+                        <button class="generate-btn" onclick="generateSuggestion('physique')">Generate Ideas</button>
+                    </div>
+
+                    <!-- Relationship - Middle Left -->
+                    <div class="prism-section external" data-position="middle-left">
+                        <div class="section-header">
+                            <h2>Relationship</h2>
+                            <span class="type-badge">Bridge</span>
+                        </div>
+                        <p class="description">How the brand connects with customers</p>
+                        <textarea id="relationship" placeholder="Enter how your brand relates to customers..."></textarea>
+                        <button class="generate-btn" onclick="generateSuggestion('relationship')">Generate Ideas</button>
+                    </div>
+
+                    <!-- Reflection - Bottom Left -->
+                    <div class="prism-section external" data-position="bottom-left">
+                        <div class="section-header">
+                            <h2>Reflection</h2>
+                            <span class="type-badge">Receiver</span>
+                        </div>
+                        <p class="description">Target audience image</p>
+                        <textarea id="reflection" placeholder="Enter your target customer reflection..."></textarea>
+                        <button class="generate-btn" onclick="generateSuggestion('reflection')">Generate Ideas</button>
+                    </div>
+                </div>
+
+                <!-- Vertical divider -->
+                <div class="prism-divider"></div>
+
+                <!-- Right side - Internal -->
+                <div class="prism-side right-side">
+                    <div class="side-label">INTERNAL</div>
+
+                    <!-- Personality - Top Right -->
+                    <div class="prism-section internal" data-position="top-right">
+                        <div class="section-header">
+                            <h2>Personality</h2>
+                            <span class="type-badge">Sender</span>
+                        </div>
+                        <p class="description">Character and attitude</p>
+                        <textarea id="personality" placeholder="Enter your brand's personality traits..."></textarea>
+                        <button class="generate-btn" onclick="generateSuggestion('personality')">Generate Ideas</button>
+                    </div>
+
+                    <!-- Culture - Middle Right -->
+                    <div class="prism-section internal" data-position="middle-right">
+                        <div class="section-header">
+                            <h2>Culture</h2>
+                            <span class="type-badge">Bridge</span>
+                        </div>
+                        <p class="description">Values and inspiration</p>
+                        <textarea id="culture" placeholder="Enter your brand's cultural values..."></textarea>
+                        <button class="generate-btn" onclick="generateSuggestion('culture')">Generate Ideas</button>
+                    </div>
+
+                    <!-- Self-Image - Bottom Right -->
+                    <div class="prism-section internal" data-position="bottom-right">
+                        <div class="section-header">
+                            <h2>Self-Image</h2>
+                            <span class="type-badge">Receiver</span>
+                        </div>
+                        <p class="description">How customers see themselves</p>
+                        <textarea id="selfimage" placeholder="Enter how customers perceive themselves..."></textarea>
+                        <button class="generate-btn" onclick="generateSuggestion('selfimage')">Generate Ideas</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="save-btn" onclick="savePrism()">Save Prism</button>
+            <button class="clear-btn" onclick="clearAll()">Clear All</button>
+        </div>
+    </div>
+
+    <!-- Suggestion Modal -->
+    <div id="suggestionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Suggestions</h3>
+            <div id="suggestions"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

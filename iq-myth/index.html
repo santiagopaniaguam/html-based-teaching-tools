@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding IQ Tests: A Critical Guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">IQ Tests Explained</h1>
+            <ul class="nav-menu">
+                <li><a href="#intro" class="nav-link">Introduction</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#biases" class="nav-link">Biases & Limits</a></li>
+                <li><a href="#proper-use" class="nav-link">Proper Use</a></li>
+                <li><a href="#quiz" class="nav-link">Try It</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Introduction Section -->
+        <section id="intro" class="section active">
+            <h2>What Are IQ Tests?</h2>
+            <div class="content-card">
+                <p class="intro-text">
+                    Intelligence Quotient (IQ) tests are standardized assessments designed to measure cognitive abilities
+                    and potential. However, they're often misunderstood and misused.
+                </p>
+                <div class="key-point">
+                    <h3>Important to Remember</h3>
+                    <p>IQ tests measure <strong>specific cognitive skills</strong>, not overall human worth, creativity,
+                    emotional intelligence, or practical wisdom.</p>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <h3>Brief History</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="year">1905</span>
+                        <p>Alfred Binet created the first modern IQ test to identify students needing educational support</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">1916</span>
+                        <p>Stanford-Binet test introduced IQ scoring system</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">1939-Present</span>
+                        <p>Various tests developed (WAIS, WISC, Raven's) with ongoing debates about validity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section">
+            <h2>How IQ Tests Work</h2>
+
+            <div class="content-card">
+                <h3>Types of Questions</h3>
+                <div class="question-types">
+                    <div class="type-card">
+                        <div class="icon">🧩</div>
+                        <h4>Pattern Recognition</h4>
+                        <p>Identifying sequences and completing visual patterns</p>
+                    </div>
+                    <div class="type-card">
+                        <div class="icon">🔢</div>
+                        <h4>Numerical Reasoning</h4>
+                        <p>Mathematical problem-solving and number sequences</p>
+                    </div>
+                    <div class="type-card">
+                        <div class="icon">📝</div>
+                        <h4>Verbal Comprehension</h4>
+                        <p>Vocabulary, analogies, and language understanding</p>
+                    </div>
+                    <div class="type-card">
+                        <div class="icon">🧠</div>
+                        <h4>Working Memory</h4>
+                        <p>Short-term information retention and manipulation</p>
+                    </div>
+                    <div class="type-card">
+                        <div class="icon">⚡</div>
+                        <h4>Processing Speed</h4>
+                        <p>Quick identification and discrimination of visual information</p>
+                    </div>
+                    <div class="type-card">
+                        <div class="icon">🎯</div>
+                        <h4>Spatial Reasoning</h4>
+                        <p>Mental rotation and visualization of objects</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>How Scoring Works</h3>
+                <div class="scoring-explanation">
+                    <p>IQ scores follow a <strong>normal distribution</strong> (bell curve) with:</p>
+                    <ul>
+                        <li>Mean (average) score: <strong>100</strong></li>
+                        <li>Standard deviation: <strong>15 points</strong></li>
+                        <li>Scores normalized against age peers</li>
+                    </ul>
+                    <div class="bell-curve-container">
+                        <canvas id="bellCurve"></canvas>
+                    </div>
+                    <div class="score-ranges">
+                        <div class="range-item" data-range="130">130+: Very Superior (2%)</div>
+                        <div class="range-item" data-range="120">120-129: Superior (7%)</div>
+                        <div class="range-item" data-range="110">110-119: High Average (16%)</div>
+                        <div class="range-item" data-range="90">90-109: Average (50%)</div>
+                        <div class="range-item" data-range="80">80-89: Low Average (16%)</div>
+                        <div class="range-item" data-range="70">70-79: Borderline (7%)</div>
+                        <div class="range-item" data-range="below">Below 70: Extremely Low (2%)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biases Section -->
+        <section id="biases" class="section">
+            <h2>Biases & Limitations</h2>
+
+            <div class="warning-card">
+                <h3>⚠️ Critical Understanding</h3>
+                <p>IQ tests are NOT objective measures of intelligence. They reflect the specific skills valued
+                by the culture that created them and can be significantly influenced by various factors.</p>
+            </div>
+
+            <div class="bias-grid">
+                <div class="bias-card">
+                    <h4>Cultural Bias</h4>
+                    <div class="bias-content">
+                        <p><strong>Problem:</strong> Tests often contain culture-specific knowledge and assume
+                        familiarity with Western educational systems.</p>
+                        <div class="example">
+                            <strong>Example:</strong> Verbal analogies requiring knowledge of classical music,
+                            Western literature, or specific cultural references disadvantage those from different backgrounds.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bias-card">
+                    <h4>Socioeconomic Factors</h4>
+                    <div class="bias-content">
+                        <p><strong>Problem:</strong> Access to education, nutrition, healthcare, and test preparation
+                        significantly impacts performance.</p>
+                        <div class="example">
+                            <strong>Research shows:</strong> Children from higher-income families score 6-13 points
+                            higher on average, not due to innate ability but environmental factors.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bias-card">
+                    <h4>Test Anxiety & Stereotype Threat</h4>
+                    <div class="bias-content">
+                        <p><strong>Problem:</strong> Awareness of negative stereotypes can impair performance through
+                        increased anxiety and cognitive load.</p>
+                        <div class="example">
+                            <strong>Research:</strong> When reminded of stereotypes before testing, affected groups
+                            show decreased performance compared to baseline abilities.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bias-card">
+                    <h4>Language Barriers</h4>
+                    <div class="bias-content">
+                        <p><strong>Problem:</strong> Non-native speakers are disadvantaged on verbal sections,
+                        even when testing "non-verbal" reasoning.</p>
+                        <div class="example">
+                            <strong>Issue:</strong> Test instructions, time pressure, and implicit language
+                            requirements affect those not fluent in the test language.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bias-card">
+                    <h4>Practice Effects</h4>
+                    <div class="bias-content">
+                        <p><strong>Problem:</strong> Familiarity with test formats and prior test-taking experience
+                        can improve scores by 5-10 points.</p>
+                        <div class="example">
+                            <strong>Reality:</strong> Wealthy individuals can afford test prep courses, creating
+                            an artificial advantage unrelated to cognitive ability.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bias-card">
+                    <h4>Narrow Definition of Intelligence</h4>
+                    <div class="bias-content">
+                        <p><strong>Problem:</strong> IQ tests ignore emotional intelligence, creativity, practical
+                        problem-solving, social skills, and many other forms of intelligence.</p>
+                        <div class="example">
+                            <strong>Missing:</strong> Artistic ability, musical talent, interpersonal skills,
+                            physical intelligence, wisdom, and innovation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>What IQ Tests DON'T Measure</h3>
+                <div class="not-measured-grid">
+                    <div class="not-measured-item">Creativity & Innovation</div>
+                    <div class="not-measured-item">Emotional Intelligence</div>
+                    <div class="not-measured-item">Wisdom & Judgment</div>
+                    <div class="not-measured-item">Artistic Ability</div>
+                    <div class="not-measured-item">Practical Skills</div>
+                    <div class="not-measured-item">Perseverance & Grit</div>
+                    <div class="not-measured-item">Social Competence</div>
+                    <div class="not-measured-item">Moral Reasoning</div>
+                    <div class="not-measured-item">Leadership Ability</div>
+                    <div class="not-measured-item">Adaptability</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proper Use Section -->
+        <section id="proper-use" class="section">
+            <h2>When & How to Use IQ Tests Properly</h2>
+
+            <div class="use-cases">
+                <div class="use-case good">
+                    <h3>✅ Appropriate Uses</h3>
+                    <ul>
+                        <li><strong>Educational Planning:</strong> Identifying students who need additional support or enrichment</li>
+                        <li><strong>Diagnostic Tool:</strong> Part of comprehensive assessment for learning disabilities or developmental delays</li>
+                        <li><strong>Research:</strong> Studying cognitive development when combined with other measures</li>
+                        <li><strong>Clinical Settings:</strong> Assessing cognitive changes after injury or illness</li>
+                        <li><strong>Baseline Measurement:</strong> When used as ONE data point among many</li>
+                    </ul>
+                    <div class="important-note">
+                        <strong>Key:</strong> Always used alongside other assessments, never in isolation
+                    </div>
+                </div>
+
+                <div class="use-case bad">
+                    <h3>❌ Inappropriate Uses</h3>
+                    <ul>
+                        <li><strong>Determining Worth:</strong> Never use to judge a person's value or potential</li>
+                        <li><strong>Hiring Decisions:</strong> Poor predictor of job performance in most fields</li>
+                        <li><strong>Genetic Arguments:</strong> IQ is not fixed and environment plays a massive role</li>
+                        <li><strong>Comparing Groups:</strong> Using IQ to make claims about racial, ethnic, or gender superiority</li>
+                        <li><strong>Limiting Opportunities:</strong> Denying opportunities based solely on IQ scores</li>
+                        <li><strong>Fixed Mindset:</strong> Treating IQ as unchangeable destiny</li>
+                    </ul>
+                    <div class="important-note">
+                        <strong>Danger:</strong> Misuse has historically justified discrimination and eugenics
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Best Practices for IQ Testing</h3>
+                <div class="best-practices">
+                    <div class="practice-item">
+                        <span class="number">1</span>
+                        <div class="practice-content">
+                            <h4>Professional Administration</h4>
+                            <p>Tests should be administered by trained psychologists in controlled conditions</p>
+                        </div>
+                    </div>
+                    <div class="practice-item">
+                        <span class="number">2</span>
+                        <div class="practice-content">
+                            <h4>Consider Context</h4>
+                            <p>Account for language, culture, socioeconomic background, and testing conditions</p>
+                        </div>
+                    </div>
+                    <div class="practice-item">
+                        <span class="number">3</span>
+                        <div class="practice-content">
+                            <h4>Multiple Assessments</h4>
+                            <p>Use IQ tests alongside other cognitive, behavioral, and achievement measures</p>
+                        </div>
+                    </div>
+                    <div class="practice-item">
+                        <span class="number">4</span>
+                        <div class="practice-content">
+                            <h4>Interpret Carefully</h4>
+                            <p>Understand limitations and avoid over-generalizing results</p>
+                        </div>
+                    </div>
+                    <div class="practice-item">
+                        <span class="number">5</span>
+                        <div class="practice-content">
+                            <h4>Growth Mindset</h4>
+                            <p>Recognize that cognitive abilities can improve with education and practice</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section id="quiz" class="section">
+            <h2>Try Sample Questions</h2>
+
+            <div class="content-card">
+                <p class="quiz-intro">These sample questions demonstrate the types of reasoning tested.
+                Remember: performance here doesn't define your intelligence!</p>
+            </div>
+
+            <div id="quizContainer" class="quiz-container">
+                <div class="quiz-question active" data-question="1">
+                    <h3>Pattern Recognition</h3>
+                    <p>What comes next in this sequence?</p>
+                    <div class="pattern-sequence">
+                        <span>2, 4, 8, 16, ?</span>
+                    </div>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">24</button>
+                        <button class="option" data-answer="correct">32</button>
+                        <button class="option" data-answer="wrong">20</button>
+                        <button class="option" data-answer="wrong">28</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="2">
+                    <h3>Verbal Reasoning</h3>
+                    <p>Cat is to Kitten as Dog is to:</p>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">Pet</button>
+                        <button class="option" data-answer="correct">Puppy</button>
+                        <button class="option" data-answer="wrong">Bark</button>
+                        <button class="option" data-answer="wrong">Animal</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="3">
+                    <h3>Spatial Reasoning</h3>
+                    <p>Which shape completes the pattern?</p>
+                    <div class="spatial-pattern">
+                        <div class="shape-grid">
+                            <div class="shape circle"></div>
+                            <div class="shape square"></div>
+                            <div class="shape triangle"></div>
+                            <div class="shape square"></div>
+                            <div class="shape missing">?</div>
+                        </div>
+                    </div>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">Square</button>
+                        <button class="option" data-answer="correct">Circle</button>
+                        <button class="option" data-answer="wrong">Triangle</button>
+                        <button class="option" data-answer="wrong">Pentagon</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="4">
+                    <h3>Logical Reasoning</h3>
+                    <p>All roses are flowers. Some flowers fade quickly. Therefore:</p>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">All roses fade quickly</button>
+                        <button class="option" data-answer="correct">Some roses may fade quickly</button>
+                        <button class="option" data-answer="wrong">No roses fade quickly</button>
+                        <button class="option" data-answer="wrong">All flowers are roses</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="5">
+                    <h3>Number Series</h3>
+                    <p>What number comes next?</p>
+                    <div class="pattern-sequence">
+                        <span>3, 6, 12, 24, 48, ?</span>
+                    </div>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">72</button>
+                        <button class="option" data-answer="correct">96</button>
+                        <button class="option" data-answer="wrong">84</button>
+                        <button class="option" data-answer="wrong">60</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="6">
+                    <h3>Verbal Analogies</h3>
+                    <p>Book is to Library as Painting is to:</p>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">Frame</button>
+                        <button class="option" data-answer="correct">Gallery</button>
+                        <button class="option" data-answer="wrong">Artist</button>
+                        <button class="option" data-answer="wrong">Canvas</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="7">
+                    <h3>Word Relationships</h3>
+                    <p>Which word does NOT belong with the others?</p>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">Apple</button>
+                        <button class="option" data-answer="wrong">Banana</button>
+                        <button class="option" data-answer="correct">Carrot</button>
+                        <button class="option" data-answer="wrong">Orange</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="8">
+                    <h3>Numerical Problem Solving</h3>
+                    <p>If 5 workers can build a wall in 10 days, how many days will 10 workers need?</p>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">20 days</button>
+                        <button class="option" data-answer="correct">5 days</button>
+                        <button class="option" data-answer="wrong">2 days</button>
+                        <button class="option" data-answer="wrong">15 days</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="9">
+                    <h3>Pattern Recognition</h3>
+                    <p>What comes next in this sequence?</p>
+                    <div class="pattern-sequence">
+                        <span>1, 4, 9, 16, 25, ?</span>
+                    </div>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">30</button>
+                        <button class="option" data-answer="wrong">35</button>
+                        <button class="option" data-answer="correct">36</button>
+                        <button class="option" data-answer="wrong">49</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="10">
+                    <h3>Abstract Reasoning</h3>
+                    <p>If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely:</p>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">Not Lazzies</button>
+                        <button class="option" data-answer="correct">Lazzies</button>
+                        <button class="option" data-answer="wrong">Sometimes Lazzies</button>
+                        <button class="option" data-answer="wrong">Neither Razzies nor Lazzies</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="11">
+                    <h3>Vocabulary</h3>
+                    <p>Benevolent most nearly means:</p>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">Angry</button>
+                        <button class="option" data-answer="correct">Kind</button>
+                        <button class="option" data-answer="wrong">Foolish</button>
+                        <button class="option" data-answer="wrong">Wealthy</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="12">
+                    <h3>Sequence Completion</h3>
+                    <p>What letter comes next?</p>
+                    <div class="pattern-sequence">
+                        <span>A, C, F, J, O, ?</span>
+                    </div>
+                    <div class="quiz-options">
+                        <button class="option" data-answer="wrong">T</button>
+                        <button class="option" data-answer="correct">U</button>
+                        <button class="option" data-answer="wrong">P</button>
+                        <button class="option" data-answer="wrong">S</button>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+            </div>
+
+            <div class="quiz-nav">
+                <button id="prevQuestion" class="nav-btn" disabled>Previous</button>
+                <span id="questionCounter">1 of 12</span>
+                <button id="nextQuestion" class="nav-btn">Next</button>
+            </div>
+
+            <div class="quiz-reflection">
+                <h3>Reflection Questions</h3>
+                <ul>
+                    <li>Did you feel time pressure affected your performance?</li>
+                    <li>Were any questions culturally specific?</li>
+                    <li>How might test anxiety impact scores?</li>
+                    <li>Would practice improve your performance?</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="conclusion-section">
+            <h2>Key Takeaways</h2>
+            <div class="takeaway-grid">
+                <div class="takeaway-card">
+                    <h4>IQ Tests Are Tools</h4>
+                    <p>They measure specific cognitive skills useful in academic settings, nothing more</p>
+                </div>
+                <div class="takeaway-card">
+                    <h4>Context Matters</h4>
+                    <p>Cultural background, education, and socioeconomic factors heavily influence scores</p>
+                </div>
+                <div class="takeaway-card">
+                    <h4>Not Destiny</h4>
+                    <p>Cognitive abilities can grow and change with education and practice</p>
+                </div>
+                <div class="takeaway-card">
+                    <h4>Incomplete Picture</h4>
+                    <p>Many forms of intelligence aren't captured by IQ tests</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>This educational tool aims to promote critical thinking about IQ testing. Always consult qualified professionals for psychological assessments.</p>
+</footer>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

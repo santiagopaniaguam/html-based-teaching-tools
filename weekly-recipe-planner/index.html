@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Recipe Planner</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-header">
+            <a href="https://amigoslearn.com">
+                <img src="/logo-white.png" alt="Amigos Learn Logo" class="header-logo">
+            </a>
+        </div>
+        <div class="title-section">
+            <h1>Weekly Recipe Planner</h1>
+            <button id="darkModeToggle" class="btn btn-dark-mode" aria-label="Toggle dark mode">
+                <span class="icon-light">☀️</span>
+                <span class="icon-dark">🌙</span>
+            </button>
+        </div>
+
+        <header>
+            <div class="controls">
+                <select id="dietType" class="diet-selector">
+                    <option value="">Select Diet Type</option>
+                    <option value="mediterranean">Mediterranean</option>
+                    <option value="dash">DASH</option>
+                    <option value="nordic">Nordic</option>
+                    <option value="atlantic">Atlantic</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="atkins">Atkins</option>
+                    <option value="paleo">Paleo</option>
+                    <option value="southbeach">South Beach</option>
+                </select>
+                <button id="preferencesBtn" class="btn btn-preferences">Ingredient Preferences</button>
+                <button id="generateBtn" class="btn btn-primary">Generate Weekly Plan</button>
+            </div>
+        </header>
+
+        <!-- Preferences Modal -->
+        <div id="preferencesModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Ingredient Preferences</h2>
+                    <button id="closeModal" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="preference-section">
+                        <label for="allergies" class="preference-label">
+                            <span class="label-icon">🚫</span>
+                            <span class="label-text">Allergies (comma-separated)</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="allergies"
+                            class="preference-input"
+                            placeholder="e.g., peanuts, shellfish, dairy"
+                        >
+                        <p class="preference-hint">Recipes with these ingredients will be completely excluded</p>
+                    </div>
+
+                    <div class="preference-section">
+                        <label for="dislikes" class="preference-label">
+                            <span class="label-icon">👎</span>
+                            <span class="label-text">Dislikes (comma-separated)</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="dislikes"
+                            class="preference-input"
+                            placeholder="e.g., mushrooms, olives, cilantro"
+                        >
+                        <p class="preference-hint">Recipes with these ingredients will be avoided when possible</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="clearPreferences" class="btn btn-secondary">Clear All</button>
+                    <button id="savePreferences" class="btn btn-primary">Save Preferences</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="planner">Weekly Planner</button>
+            <button class="tab-btn" data-tab="grocery">Grocery List</button>
+            <button class="tab-btn" data-tab="miseenplace">Mise en Place</button>
+        </nav>
+
+        <main>
+            <!-- Weekly Planner Tab -->
+            <section id="planner" class="tab-content active">
+                <div id="weeklyPlan" class="weekly-grid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Grocery List Tab -->
+            <section id="grocery" class="tab-content">
+                <div class="section-header">
+                    <h2>Grocery List</h2>
+                    <button id="downloadGroceryPDF" class="btn btn-secondary">Download PDF</button>
+                </div>
+                <div id="groceryList" class="grocery-list">
+                    <p class="empty-state">Generate a weekly plan to see your grocery list</p>
+                </div>
+            </section>
+
+            <!-- Mise en Place Tab -->
+            <section id="miseenplace" class="tab-content">
+                <div class="section-header">
+                    <h2>Mise en Place - Bulk Prep Guide</h2>
+                    <button id="downloadMisePDF" class="btn btn-secondary">Download PDF</button>
+                </div>
+                <div id="miseEnPlaceList" class="mise-list">
+                    <p class="empty-state">Generate a weekly plan to see your prep guide</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="recipes.js"></script>
+    <script src="app.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

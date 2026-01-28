@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Types in Teaching Theory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            color: #495057;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+            color: #212529;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .classroom-type {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .classroom-type:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .classroom-type h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .classroom-type p {
+            color: #495057;
+            font-size: 1.05em;
+        }
+
+        .intro-text {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            font-size: 1.05em;
+            color: #2c3e50;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1em;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.6em;
+            }
+
+            .nav-tab {
+                padding: 12px 15px;
+                font-size: 0.9em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .category-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Classroom Types in Teaching Theory</h1>
+            <p>Explore different learning environments, management styles, and theoretical approaches that shape modern education</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="overview">Overview</button>
+            <button class="nav-tab" data-tab="environment">Learning Environment</button>
+            <button class="nav-tab" data-tab="management">Management Style</button>
+            <button class="nav-tab" data-tab="theory">Learning Theory</button>
+            <button class="nav-tab" data-tab="approach">Teaching Approach</button>
+        </div>
+
+        <div class="content">
+            <input type="text" class="search-box" placeholder="Search classroom types..." id="searchBox">
+
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <div class="intro-text">
+                    Classroom types in teaching theory vary, encompassing different learning environments (physical, psychological, emotional), classroom management styles (authoritarian, authoritative, democratic, laissez-faire), and underlying learning theories/approaches (Behaviorist, Constructivist, Humanistic, Cognitive, Social, Dialogic) that shape instruction and student roles, from teacher-led direct instruction to student-centered, collaborative knowledge building.
+                </div>
+
+                <h2 class="category-title">Key Dimensions of Classroom Classification</h2>
+
+                <div class="classroom-type">
+                    <h3>📚 Learning Environment/Structure</h3>
+                    <p>Focuses on the physical, psychological, and technological aspects of the learning space, from traditional lecture halls to blended learning environments.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>👥 Management Style</h3>
+                    <p>Based on Baumrind's parenting styles adapted for education, ranging from authoritarian control to permissive freedom, balancing rules with student input.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>🧠 Dominant Learning Theory</h3>
+                    <p>Theoretical frameworks that guide instruction, from behaviorist reinforcement to constructivist knowledge-building and humanistic self-actualization.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>💭 Teaching Approach/Philosophy</h3>
+                    <p>Specific methodologies like dialogic teaching and choice theory that emphasize conversation, questioning, and student empowerment.</p>
+                </div>
+            </div>
+
+            <!-- Learning Environment Tab -->
+            <div class="tab-content" id="environment">
+                <h2 class="category-title">By Learning Environment/Structure</h2>
+
+                <div class="classroom-type">
+                    <h3>Traditional/Lecture</h3>
+                    <p>Teacher-centric approach, often with direct instruction and structured seating. The instructor is the primary source of knowledge, delivering content to students who are primarily receivers of information.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Collaborative/Democratic</h3>
+                    <p>Focuses on group work, student voice, and shared decision-making, fostering active participation. Students work together to construct knowledge and have input in classroom decisions.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Blended/Technology-Integrated</h3>
+                    <p>Combines face-to-face instruction with online learning components. Leverages digital tools and platforms to enhance and extend learning beyond the physical classroom.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Physical Environment</h3>
+                    <p>Tangible aspects like layout, resources, and comfort (e.g., lecture halls, seminar rooms, computer labs). The spatial design and materials that support learning activities.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Psychological/Emotional Environment</h3>
+                    <p>The feeling of the space—safe, intimidating, supportive, or fearful. The emotional climate that affects student willingness to take risks, ask questions, and engage authentically.</p>
+                </div>
+            </div>
+
+            <!-- Management Style Tab -->
+            <div class="tab-content" id="management">
+                <h2 class="category-title">By Management Style (Baumrind's Styles Adapted)</h2>
+
+                <div class="classroom-type">
+                    <h3>Authoritarian</h3>
+                    <p>High control, strict rules, low student input; focus on obedience. The teacher maintains firm control over all classroom decisions and expects compliance without question or discussion.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Authoritative</h3>
+                    <p>High expectations with high warmth and responsiveness, clear rules but with dialogue. Teachers set standards and boundaries while remaining open to student input and maintaining supportive relationships.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Permissive/Laissez-Faire</h3>
+                    <p>Low control, few rules, high student freedom; can lack structure. Students have significant autonomy, but this approach may result in unclear expectations and inconsistent learning outcomes.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Indulgent</h3>
+                    <p>High warmth but low control/demands (similar to permissive). Teachers are caring and supportive but may not provide sufficient guidance, structure, or academic challenge for students.</p>
+                </div>
+            </div>
+
+            <!-- Learning Theory Tab -->
+            <div class="tab-content" id="theory">
+                <h2 class="category-title">By Dominant Learning Theory</h2>
+
+                <div class="classroom-type">
+                    <h3>Behaviorist</h3>
+                    <p>Focuses on observable behaviors, reinforcement (rewards/punishments) to shape learning. Based on stimulus-response conditioning, emphasizing external motivation and measurable outcomes.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Cognitivist</h3>
+                    <p>Centers on mental processes like memory, problem-solving, and information processing. Views the mind as an active processor of information, emphasizing how knowledge is acquired, organized, and retrieved.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Constructivist (Cognitive/Social)</h3>
+                    <p>Students actively build their own understanding and knowledge through experience and social interaction. Learning is seen as an active process where students construct meaning based on prior knowledge and cultural context.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Humanistic</h3>
+                    <p>Emphasizes self-actualization, personal growth, and meeting emotional needs. Focuses on the whole person, intrinsic motivation, and creating conditions for students to reach their full potential.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Connectivism</h3>
+                    <p>Learning in a digital age, focusing on networks and connections. Knowledge is distributed across networks, and learning involves navigating, evaluating, and connecting information sources.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Social Learning Theory</h3>
+                    <p>Learning through observation, imitation, and modeling. Emphasizes that people learn from watching others, with attention, retention, reproduction, and motivation as key processes.</p>
+                </div>
+            </div>
+
+            <!-- Teaching Approach Tab -->
+            <div class="tab-content" id="approach">
+                <h2 class="category-title">By Teaching Approach/Philosophy</h2>
+
+                <div class="classroom-type">
+                    <h3>Dialogic Teaching</h3>
+                    <p>Relies heavily on interactive conversation and questioning to co-construct meaning. Through structured dialogue, teachers and students build understanding together, with talk as the primary tool for learning.</p>
+                </div>
+
+                <div class="classroom-type">
+                    <h3>Choice Theory</h3>
+                    <p>Rooted in humanism, empowering students to make choices about their learning. Based on the premise that all behavior is chosen and that students are motivated when they have autonomy over their education.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Educational Resource on Classroom Types | Teaching Theory Framework
+        </footer>
+    </div>
+
+    <script>
+        // Tab Navigation
+        const tabs = document.querySelectorAll('.nav-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Search Functionality
+        const searchBox = document.getElementById('searchBox');
+        const classroomTypes = document.querySelectorAll('.classroom-type');
+
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+
+            classroomTypes.forEach(type => {
+                const title = type.querySelector('h3').textContent.toLowerCase();
+                const description = type.querySelector('p').textContent.toLowerCase();
+
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    type.classList.remove('hidden');
+                } else {
+                    type.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

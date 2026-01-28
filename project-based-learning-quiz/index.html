@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project-Based Learning Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="quiz-header">
+            <h1>Project-Based Learning Quiz</h1>
+            <p class="subtitle">Discover the best approach to learn anything through projects</p>
+        </div>
+
+        <div id="quiz-container" class="quiz-content">
+            <div class="progress-bar">
+                <div id="progress" class="progress-fill"></div>
+            </div>
+
+            <div id="question-container">
+                <h2 id="question-text"></h2>
+                <div id="answers-container" class="answers"></div>
+            </div>
+
+            <div class="navigation">
+                <button id="prev-btn" class="btn btn-secondary" disabled>Previous</button>
+                <button id="next-btn" class="btn btn-primary" disabled>Next</button>
+            </div>
+        </div>
+
+        <div id="result-container" class="result-content hidden">
+            <h2>Your Recommended Approach:</h2>
+            <div id="result-title" class="result-title"></div>
+            <div id="result-description" class="result-description"></div>
+            <div id="result-tips" class="result-tips"></div>
+            <button id="restart-btn" class="btn btn-primary">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

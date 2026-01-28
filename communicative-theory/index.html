@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communicative Theory Learning App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .header-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin: 0 0 10px 0;
+            font-size: 2.8em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 0.95em;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+            padding-bottom: 0;
+        }
+
+        .nav-tab {
+            padding: 14px 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-tab:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+            background: rgba(102, 126, 234, 0.08);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .theory-card {
+            background: linear-gradient(to right, rgba(102, 126, 234, 0.03), rgba(255, 255, 255, 0.8));
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .theory-card:hover {
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .theory-card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .theory-card p {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+
+        .theory-card p strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .flashcard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flashcard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent);
+            pointer-events: none;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        .flashcard-content {
+            font-size: 1.35em;
+            line-height: 1.6;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flashcard.flipped {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 13px 32px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(102, 126, 234, 0.15);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .quiz-question {
+            background: linear-gradient(to bottom, rgba(102, 126, 234, 0.02), rgba(255, 255, 255, 0.8));
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .quiz-question h3 {
+            color: #333;
+            margin-bottom: 24px;
+            font-weight: 600;
+            font-size: 1.15em;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 18px 20px;
+            background: white;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            font-weight: 500;
+        }
+
+        .quiz-option.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+            font-weight: 500;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.6s ease;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 2.2em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin: 24px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .result-message {
+            text-align: center;
+            padding: 24px 32px;
+            border-radius: 16px;
+            margin: 24px 0;
+            font-size: 1.15em;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .result-message.excellent {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #059669;
+            border: 2px solid #10b981;
+        }
+
+        .result-message.good {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1d4ed8;
+            border: 2px solid #3b82f6;
+        }
+
+        .result-message.needs-improvement {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #dc2626;
+            border: 2px solid #ef4444;
+        }
+
+        .diagram {
+            margin: 24px 0;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow-x: auto;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            box-shadow: inset 0 2px 8px rgba(102, 126, 234, 0.03);
+        }
+
+        .diagram svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .diagram-box {
+            fill: #667eea;
+            stroke: #5568d3;
+            stroke-width: 2;
+        }
+
+        .diagram-text {
+            fill: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+
+        .diagram-arrow {
+            stroke: #667eea;
+            stroke-width: 2;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        .diagram-noise {
+            fill: #ef4444;
+            opacity: 0.3;
+        }
+
+        .diagram-circle {
+            fill: #667eea;
+            opacity: 0.2;
+            stroke: #667eea;
+            stroke-width: 2;
+        }
+
+        .diagram-label {
+            fill: #333;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 12px;
+            text-anchor: middle;
+        }
+
+        .diagram-small-text {
+            fill: #666;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 10px;
+            text-anchor: middle;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .header-content {
+            position: relative;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body.dark-mode .header-container {
+            background: rgba(26, 26, 46, 0.98);
+            border-bottom-color: rgba(102, 126, 234, 0.2);
+        }
+
+        body.dark-mode .subtitle {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .container {
+            background: #1e1e30;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        body.dark-mode .nav-tab {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .nav-tab:hover {
+            color: #8b9dff;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        body.dark-mode .nav-tab.active {
+            color: #8b9dff;
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        body.dark-mode .nav-tabs {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .theory-card {
+            background: linear-gradient(to right, rgba(102, 126, 234, 0.08), rgba(30, 30, 48, 0.9));
+            border-left-color: #8b9dff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .theory-card:hover {
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.25);
+        }
+
+        body.dark-mode .theory-card h3 {
+            color: #8b9dff;
+        }
+
+        body.dark-mode .theory-card p {
+            color: #d0d0d0;
+        }
+
+        body.dark-mode .theory-card p strong {
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .diagram {
+            background: rgba(30, 30, 48, 0.95);
+            border-color: rgba(102, 126, 234, 0.2);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .btn-secondary {
+            background: rgba(102, 126, 234, 0.15);
+            color: #8b9dff;
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        body.dark-mode .btn-secondary:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        body.dark-mode .quiz-question {
+            background: linear-gradient(to bottom, rgba(102, 126, 234, 0.05), rgba(30, 30, 48, 0.9));
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .quiz-question h3 {
+            color: #e8e8e8;
+        }
+
+        body.dark-mode .quiz-option {
+            background: rgba(30, 30, 48, 0.8);
+            border-color: rgba(102, 126, 234, 0.2);
+            color: #d0d0d0;
+        }
+
+        body.dark-mode .quiz-option:hover {
+            border-color: #8b9dff;
+            background: rgba(102, 126, 234, 0.1);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        body.dark-mode .quiz-option.selected {
+            border-color: #8b9dff;
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        body.dark-mode .quiz-option.correct {
+            border-color: #34d399;
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+        }
+
+        body.dark-mode .quiz-option.incorrect {
+            border-color: #f87171;
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+        }
+
+        body.dark-mode .progress-bar {
+            background: rgba(102, 126, 234, 0.15);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .result-message.excellent {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+            color: #6ee7b7;
+            border-color: #34d399;
+        }
+
+        body.dark-mode .result-message.good {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
+            color: #93c5fd;
+            border-color: #60a5fa;
+        }
+
+        body.dark-mode .result-message.needs-improvement {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%);
+            color: #fca5a5;
+            border-color: #f87171;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: rgba(139, 157, 255, 0.15);
+            border-color: rgba(139, 157, 255, 0.3);
+            color: #8b9dff;
+        }
+
+        body.dark-mode .theme-toggle:hover {
+            background: rgba(139, 157, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .theme-toggle {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin: 20px auto 0;
+                display: flex;
+            }
+
+            .header-content {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <div class="header-content">
+            <h1>Communicative Theory</h1>
+            <p class="subtitle">Master the fundamentals of communication models through interactive learning</p>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <span id="theme-icon">🌙</span>
+                <span id="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('learn')">Learn</button>
+            <button class="nav-tab" onclick="showTab('flashcards')">Flashcards</button>
+            <button class="nav-tab" onclick="showTab('quiz')">Quiz</button>
+        </div>
+
+        <div id="learn" class="tab-content active">
+            <div class="theory-card">
+                <h3>Shannon-Weaver Model (1948)</h3>
+                <div class="diagram">
+                    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+                            </marker>
+                        </defs>
+
+                        <!-- Sender -->
+                        <rect x="10" y="70" width="80" height="60" class="diagram-box" rx="5"/>
+                        <text x="50" y="105" class="diagram-text">Sender</text>
+
+                        <!-- Encoder -->
+                        <rect x="130" y="70" width="80" height="60" class="diagram-box" rx="5"/>
+                        <text x="170" y="105" class="diagram-text">Encoder</text>
+
+                        <!-- Channel -->
+                        <rect x="250" y="70" width="80" height="60" class="diagram-box" rx="5"/>
+                        <text x="290" y="105" class="diagram-text">Channel</text>
+
+                        <!-- Decoder -->
+                        <rect x="370" y="70" width="80" height="60" class="diagram-box" rx="5"/>
+                        <text x="410" y="105" class="diagram-text">Decoder</text>
+
+                        <!-- Receiver -->
+                        <rect x="490" y="70" width="80" height="60" class="diagram-box" rx="5"/>
+                        <text x="530" y="105" class="diagram-text">Receiver</text>
+
+                        <!-- Noise -->
+                        <path d="M 290 10 L 310 30 L 290 50 L 270 30 Z" class="diagram-noise" stroke="#ef4444" stroke-width="2"/>
+                        <text x="290" y="35" fill="#ef4444" font-size="12" font-weight="bold" text-anchor="middle">Noise</text>
+                        <line x1="290" y1="50" x2="290" y2="70" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,5"/>
+
+                        <!-- Arrows -->
+                        <path d="M 90 100 L 125 100" class="diagram-arrow"/>
+                        <path d="M 210 100 L 245 100" class="diagram-arrow"/>
+                        <path d="M 330 100 L 365 100" class="diagram-arrow"/>
+                        <path d="M 450 100 L 485 100" class="diagram-arrow"/>
+                    </svg>
+                </div>
+                <p><strong>Type:</strong> Linear Model</p>
+                <p><strong>Key Concept:</strong> Information flows from sender to receiver through a channel, with potential noise interference.</p>
+                <p><strong>Components:</strong> Sender → Encoder → Channel → Decoder → Receiver (with Noise affecting the channel)</p>
+                <p><strong>Limitation:</strong> One-way communication, no feedback mechanism.</p>
+            </div>
+
+            <div class="theory-card">
+                <h3>Transactional Model</h3>
+                <div class="diagram">
+                    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowhead2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+                            </marker>
+                        </defs>
+
+                        <!-- Context Box -->
+                        <rect x="10" y="10" width="580" height="200" fill="none" stroke="#764ba2" stroke-width="3" stroke-dasharray="10,5" rx="10"/>
+                        <text x="300" y="30" fill="#764ba2" font-size="14" font-weight="bold" text-anchor="middle">CONTEXT</text>
+
+                        <!-- Communicator A -->
+                        <rect x="50" y="80" width="120" height="80" class="diagram-box" rx="5"/>
+                        <text x="110" y="110" class="diagram-text">Communicator A</text>
+                        <text x="110" y="130" class="diagram-small-text" fill="#e0e0e0">(Sender/Receiver)</text>
+
+                        <!-- Communicator B -->
+                        <rect x="430" y="80" width="120" height="80" class="diagram-box" rx="5"/>
+                        <text x="490" y="110" class="diagram-text">Communicator B</text>
+                        <text x="490" y="130" class="diagram-small-text" fill="#e0e0e0">(Sender/Receiver)</text>
+
+                        <!-- Forward Arrow (Message) -->
+                        <path d="M 175 100 Q 300 70, 425 100" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead2)"/>
+                        <text x="300" y="70" class="diagram-label">Message</text>
+
+                        <!-- Backward Arrow (Feedback) -->
+                        <path d="M 425 140 Q 300 170, 175 140" stroke="#10b981" stroke-width="3" fill="none" marker-end="url(#arrowhead2)"/>
+                        <text x="300" y="185" class="diagram-label" fill="#10b981">Feedback</text>
+
+                        <!-- Noise indicators -->
+                        <circle cx="250" cy="90" r="8" fill="#ef4444" opacity="0.5"/>
+                        <circle cx="350" cy="150" r="8" fill="#ef4444" opacity="0.5"/>
+                        <text x="580" y="60" fill="#ef4444" font-size="10" text-anchor="end">● Noise</text>
+                    </svg>
+                </div>
+                <p><strong>Type:</strong> Interactive Model</p>
+                <p><strong>Key Concept:</strong> Communication is simultaneous and multidirectional. All participants are both senders and receivers.</p>
+                <p><strong>Components:</strong> Communicators send and receive messages simultaneously, influenced by context, noise, and feedback.</p>
+                <p><strong>Key Insight:</strong> Emphasizes the dynamic nature of communication.</p>
+            </div>
+
+            <div class="theory-card">
+                <h3>Berlo's SMCR Model (1960)</h3>
+                <div class="diagram">
+                    <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowhead3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+                            </marker>
+                        </defs>
+
+                        <!-- Source -->
+                        <rect x="20" y="20" width="140" height="240" class="diagram-box" rx="5"/>
+                        <text x="90" y="45" class="diagram-text">SOURCE</text>
+                        <rect x="30" y="60" width="120" height="50" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="90" y="80" class="diagram-small-text">• Comm. Skills</text>
+                        <text x="90" y="95" class="diagram-small-text">• Attitudes</text>
+                        <text x="90" y="120" width="110" height="50" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="90" y="140" class="diagram-small-text">• Knowledge</text>
+                        <text x="90" y="155" class="diagram-small-text">• Social System</text>
+                        <rect x="30" y="180" width="120" height="30" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="90" y="200" class="diagram-small-text">• Culture</text>
+
+                        <!-- Message -->
+                        <rect x="190" y="20" width="140" height="240" class="diagram-box" rx="5"/>
+                        <text x="260" y="45" class="diagram-text">MESSAGE</text>
+                        <rect x="200" y="60" width="120" height="50" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="260" y="80" class="diagram-small-text">• Content</text>
+                        <text x="260" y="95" class="diagram-small-text">• Elements</text>
+                        <rect x="200" y="120" width="120" height="50" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="260" y="140" class="diagram-small-text">• Treatment</text>
+                        <text x="260" y="155" class="diagram-small-text">• Structure</text>
+                        <rect x="200" y="180" width="120" height="30" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="260" y="200" class="diagram-small-text">• Code</text>
+
+                        <!-- Channel -->
+                        <rect x="360" y="20" width="140" height="240" class="diagram-box" rx="5"/>
+                        <text x="430" y="45" class="diagram-text">CHANNEL</text>
+                        <rect x="370" y="70" width="120" height="35" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="430" y="92" class="diagram-small-text">• Seeing</text>
+                        <rect x="370" y="115" width="120" height="35" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="430" y="137" class="diagram-small-text">• Hearing</text>
+                        <rect x="370" y="160" width="120" height="35" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="430" y="182" class="diagram-small-text">• Touching</text>
+                        <rect x="370" y="205" width="120" height="35" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="430" y="227" class="diagram-small-text">• Smelling/Tasting</text>
+
+                        <!-- Receiver -->
+                        <rect x="530" y="20" width="140" height="240" class="diagram-box" rx="5"/>
+                        <text x="600" y="45" class="diagram-text">RECEIVER</text>
+                        <rect x="540" y="60" width="120" height="50" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="600" y="80" class="diagram-small-text">• Comm. Skills</text>
+                        <text x="600" y="95" class="diagram-small-text">• Attitudes</text>
+                        <rect x="540" y="120" width="120" height="50" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="600" y="140" class="diagram-small-text">• Knowledge</text>
+                        <text x="600" y="155" class="diagram-small-text">• Social System</text>
+                        <rect x="540" y="180" width="120" height="30" fill="white" stroke="#667eea" rx="3"/>
+                        <text x="600" y="200" class="diagram-small-text">• Culture</text>
+
+                        <!-- Arrows -->
+                        <path d="M 162 130 L 185 130" class="diagram-arrow"/>
+                        <path d="M 332 130 L 355 130" class="diagram-arrow"/>
+                        <path d="M 502 130 L 525 130" class="diagram-arrow"/>
+                    </svg>
+                </div>
+                <p><strong>Type:</strong> Linear Model</p>
+                <p><strong>Key Concept:</strong> Focuses on the components: Source, Message, Channel, Receiver.</p>
+                <p><strong>Components:</strong> Each component has sub-elements (e.g., communication skills, attitudes, knowledge for source and receiver).</p>
+                <p><strong>Application:</strong> Useful for analyzing communication effectiveness.</p>
+            </div>
+
+            <div class="theory-card">
+                <h3>Schramm's Model (1954)</h3>
+                <div class="diagram">
+                    <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowhead4" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+                            </marker>
+                        </defs>
+
+                        <!-- Field of Experience - Sender -->
+                        <circle cx="180" cy="150" r="120" class="diagram-circle"/>
+                        <text x="100" y="50" class="diagram-label">Field of Experience</text>
+
+                        <!-- Field of Experience - Receiver -->
+                        <circle cx="420" cy="150" r="120" class="diagram-circle"/>
+                        <text x="480" y="50" class="diagram-label">Field of Experience</text>
+
+                        <!-- Overlap label -->
+                        <text x="300" y="90" class="diagram-label" fill="#764ba2" font-weight="bold">Shared Experience</text>
+
+                        <!-- Encoder/Sender -->
+                        <circle cx="180" cy="150" r="50" fill="#667eea" stroke="#5568d3" stroke-width="2"/>
+                        <text x="180" y="145" class="diagram-text">Encoder</text>
+                        <text x="180" y="160" class="diagram-small-text" fill="#e0e0e0">Sender</text>
+
+                        <!-- Decoder/Receiver -->
+                        <circle cx="420" cy="150" r="50" fill="#667eea" stroke="#5568d3" stroke-width="2"/>
+                        <text x="420" y="145" class="diagram-text">Decoder</text>
+                        <text x="420" y="160" class="diagram-small-text" fill="#e0e0e0">Receiver</text>
+
+                        <!-- Message Arrow Forward -->
+                        <path d="M 230 135 L 365 135" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead4)"/>
+                        <text x="300" y="125" class="diagram-label">Message</text>
+
+                        <!-- Feedback Arrow -->
+                        <path d="M 365 165 L 230 165" stroke="#10b981" stroke-width="3" fill="none" marker-end="url(#arrowhead4)"/>
+                        <text x="300" y="185" class="diagram-label" fill="#10b981">Feedback</text>
+
+                        <!-- Labels -->
+                        <text x="180" y="260" class="diagram-label" font-weight="bold">Encodes Message</text>
+                        <text x="420" y="260" class="diagram-label" font-weight="bold">Decodes Message</text>
+                    </svg>
+                </div>
+                <p><strong>Type:</strong> Interactive Model</p>
+                <p><strong>Key Concept:</strong> Introduces the concept of "field of experience" - communication is effective when sender and receiver share common experiences.</p>
+                <p><strong>Innovation:</strong> Added feedback loop and emphasized encoding/decoding processes.</p>
+            </div>
+
+            <div class="theory-card">
+                <h3>Barnlund's Transactional Model (1970)</h3>
+                <div class="diagram">
+                    <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowhead5" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+                            </marker>
+                        </defs>
+
+                        <!-- Person A -->
+                        <circle cx="150" cy="150" r="60" fill="#667eea" stroke="#5568d3" stroke-width="3"/>
+                        <text x="150" y="155" class="diagram-text" font-size="16">Person A</text>
+
+                        <!-- Person B -->
+                        <circle cx="350" cy="150" r="60" fill="#667eea" stroke="#5568d3" stroke-width="3"/>
+                        <text x="350" y="155" class="diagram-text" font-size="16">Person B</text>
+
+                        <!-- Public Cues (outer circles) -->
+                        <circle cx="150" cy="150" r="90" fill="none" stroke="#764ba2" stroke-width="2" stroke-dasharray="5,5"/>
+                        <circle cx="350" cy="150" r="90" fill="none" stroke="#764ba2" stroke-width="2" stroke-dasharray="5,5"/>
+
+                        <!-- Cue indicators around Person A -->
+                        <circle cx="150" cy="70" r="8" fill="#10b981"/>
+                        <circle cx="150" cy="230" r="8" fill="#10b981"/>
+                        <circle cx="70" cy="150" r="8" fill="#10b981"/>
+
+                        <!-- Cue indicators around Person B -->
+                        <circle cx="350" cy="70" r="8" fill="#10b981"/>
+                        <circle cx="350" cy="230" r="8" fill="#10b981"/>
+                        <circle cx="430" cy="150" r="8" fill="#10b981"/>
+
+                        <!-- Bidirectional arrows -->
+                        <path d="M 205 130 L 300 130" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead5)"/>
+                        <path d="M 300 170 L 205 170" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead5)"/>
+
+                        <!-- Curved arrows for continuous exchange -->
+                        <path d="M 190 110 Q 250 80, 310 110" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arrowhead5)"/>
+                        <path d="M 310 190 Q 250 220, 190 190" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arrowhead5)"/>
+
+                        <!-- Labels -->
+                        <text x="250" y="120" class="diagram-small-text" fill="#333">Encode/Decode</text>
+                        <text x="250" y="190" class="diagram-small-text" fill="#333">Encode/Decode</text>
+
+                        <text x="30" y="30" class="diagram-small-text" fill="#10b981">● Public Cues</text>
+                        <text x="30" y="50" class="diagram-small-text" fill="#764ba2">○ Private Cues</text>
+                        <text x="30" y="70" class="diagram-small-text" fill="#f59e0b">→ Behavioral Cues</text>
+
+                        <text x="250" y="280" class="diagram-label" fill="#764ba2" font-weight="bold">Simultaneous Communication</text>
+                    </svg>
+                </div>
+                <p><strong>Type:</strong> Transactional Model</p>
+                <p><strong>Key Concept:</strong> Communication is a continuous, simultaneous process. Both parties are constantly sending and receiving.</p>
+                <p><strong>Key Features:</strong> Recognizes public, private, and behavioral cues in communication.</p>
+            </div>
+
+            <div class="theory-card">
+                <h3>Gerbner's Model (1956)</h3>
+                <div class="diagram">
+                    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowhead6" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+                            </marker>
+                        </defs>
+
+                        <!-- Event -->
+                        <circle cx="70" cy="100" r="40" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+                        <text x="70" y="105" class="diagram-text" fill="white">Event</text>
+
+                        <!-- Person/Perceiver -->
+                        <rect x="180" y="70" width="100" height="60" class="diagram-box" rx="5"/>
+                        <text x="230" y="95" class="diagram-text">Perceiver</text>
+                        <text x="230" y="110" class="diagram-small-text" fill="#e0e0e0">(Person M)</text>
+
+                        <!-- Arrow from Event to Perceiver -->
+                        <path d="M 110 100 L 175 100" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead6)"/>
+                        <text x="142" y="90" class="diagram-small-text" fill="#333">perceives</text>
+
+                        <!-- Perception/Interpretation -->
+                        <rect x="330" y="70" width="100" height="60" class="diagram-box" rx="5"/>
+                        <text x="380" y="95" class="diagram-text">Form/</text>
+                        <text x="380" y="110" class="diagram-text">Content</text>
+
+                        <!-- Arrow from Perceiver to Perception -->
+                        <path d="M 280 100 L 325 100" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead6)"/>
+                        <text x="302" y="90" class="diagram-small-text" fill="#333">creates</text>
+
+                        <!-- Signal/Message -->
+                        <rect x="480" y="70" width="100" height="60" class="diagram-box" rx="5"/>
+                        <text x="530" y="100" class="diagram-text">Signal</text>
+                        <text x="530" y="115" class="diagram-small-text" fill="#e0e0e0">(Message)</text>
+
+                        <!-- Arrow from Perception to Signal -->
+                        <path d="M 430 100 L 475 100" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead6)"/>
+                        <text x="452" y="90" class="diagram-small-text" fill="#333">produces</text>
+
+                        <!-- Receiver -->
+                        <circle cx="640" cy="100" r="40" fill="#10b981" stroke="#059669" stroke-width="2"/>
+                        <text x="640" y="105" class="diagram-text" fill="white">Receiver</text>
+
+                        <!-- Arrow from Signal to Receiver -->
+                        <path d="M 580 100 L 595 100" stroke="#667eea" stroke-width="3" fill="none" marker-end="url(#arrowhead6)"/>
+                        <text x="587" y="90" class="diagram-small-text" fill="#333">to</text>
+
+                        <!-- Bottom labels -->
+                        <text x="70" y="165" class="diagram-label" fill="#f59e0b" font-weight="bold">E (Event)</text>
+                        <text x="230" y="165" class="diagram-label" fill="#667eea" font-weight="bold">M (Person)</text>
+                        <text x="380" y="165" class="diagram-label" fill="#667eea" font-weight="bold">E¹ (Percept)</text>
+                        <text x="530" y="165" class="diagram-label" fill="#667eea" font-weight="bold">SE (Signal)</text>
+                        <text x="640" y="165" class="diagram-label" fill="#10b981" font-weight="bold">E² (Percept)</text>
+                    </svg>
+                </div>
+                <p><strong>Type:</strong> General Model</p>
+                <p><strong>Key Concept:</strong> Focuses on perception and how someone perceives an event and communicates about it.</p>
+                <p><strong>Components:</strong> Event → Perception → Signal → Receiver's perception</p>
+            </div>
+        </div>
+
+        <div id="flashcards" class="tab-content">
+            <div class="flashcard-controls">
+                <button class="btn btn-secondary" onclick="previousCard()">← Previous</button>
+                <button class="btn btn-primary" onclick="flipCard()">Flip Card</button>
+                <button class="btn btn-secondary" onclick="nextCard()">Next →</button>
+            </div>
+            <div class="flashcard" onclick="flipCard()">
+                <div class="flashcard-content" id="flashcard-content"></div>
+            </div>
+            <div style="text-align: center; color: #666;">
+                <span id="card-counter"></span>
+            </div>
+        </div>
+
+        <div id="quiz" class="tab-content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="quiz-progress"></div>
+            </div>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+
+    <script>
+        const flashcards = [
+            {
+                question: "What is the Shannon-Weaver Model?",
+                answer: "A linear communication model showing information flow from sender to receiver through a channel, with potential noise interference. It's a one-way model without feedback."
+            },
+            {
+                question: "What is the key limitation of linear models?",
+                answer: "They don't account for feedback or simultaneous two-way communication. They treat communication as a one-directional process."
+            },
+            {
+                question: "What makes the Transactional Model different?",
+                answer: "It recognizes that communication is simultaneous and multidirectional - all participants are both senders and receivers at the same time."
+            },
+            {
+                question: "What is Schramm's key contribution?",
+                answer: "The concept of 'field of experience' - communication is most effective when sender and receiver share common experiences and backgrounds."
+            },
+            {
+                question: "What does SMCR stand for in Berlo's Model?",
+                answer: "Source, Message, Channel, Receiver - each with specific sub-elements that affect communication effectiveness."
+            },
+            {
+                question: "What is 'noise' in communication theory?",
+                answer: "Any interference that distorts or interrupts the message during transmission - can be physical, psychological, semantic, or cultural."
+            },
+            {
+                question: "What is encoding in communication?",
+                answer: "The process of converting thoughts or ideas into symbols, words, or signals that can be transmitted to others."
+            },
+            {
+                question: "What is decoding in communication?",
+                answer: "The process of interpreting and making sense of the encoded message received from a sender."
+            },
+            {
+                question: "Why is feedback important?",
+                answer: "Feedback allows the sender to know if the message was received and understood correctly, enabling interactive and effective communication."
+            },
+            {
+                question: "What is context in communication?",
+                answer: "The physical, social, cultural, and psychological environment in which communication takes place - it influences how messages are interpreted."
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                question: "Which model introduced the concept of 'noise' in communication?",
+                options: [
+                    "Transactional Model",
+                    "Shannon-Weaver Model",
+                    "Schramm's Model",
+                    "Barnlund's Model"
+                ],
+                correct: 1
+            },
+            {
+                question: "What type of model is the Transactional Model?",
+                options: [
+                    "Linear and one-way",
+                    "Interactive with limited feedback",
+                    "Simultaneous and multidirectional",
+                    "Sequential and hierarchical"
+                ],
+                correct: 2
+            },
+            {
+                question: "What does SMCR stand for?",
+                options: [
+                    "Send, Message, Channel, Receive",
+                    "Source, Media, Channel, Receiver",
+                    "Source, Message, Channel, Receiver",
+                    "Sender, Medium, Code, Response"
+                ],
+                correct: 2
+            },
+            {
+                question: "Who introduced the 'field of experience' concept?",
+                options: [
+                    "Shannon and Weaver",
+                    "Schramm",
+                    "Berlo",
+                    "Barnlund"
+                ],
+                correct: 1
+            },
+            {
+                question: "What is a key limitation of the Shannon-Weaver Model?",
+                options: [
+                    "It's too complex",
+                    "It doesn't include noise",
+                    "It lacks a feedback mechanism",
+                    "It only works for written communication"
+                ],
+                correct: 2
+            },
+            {
+                question: "In communication theory, what is 'encoding'?",
+                options: [
+                    "Receiving the message",
+                    "Converting thoughts into transmittable symbols",
+                    "Eliminating noise",
+                    "Providing feedback"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which model emphasizes that both parties are simultaneously senders and receivers?",
+                options: [
+                    "Shannon-Weaver Model",
+                    "Berlo's SMCR Model",
+                    "Transactional Model",
+                    "Linear Model"
+                ],
+                correct: 2
+            },
+            {
+                question: "What year was the Shannon-Weaver Model introduced?",
+                options: [
+                    "1948",
+                    "1954",
+                    "1960",
+                    "1970"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentCard = 0;
+        let isFlipped = false;
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let quizAnswered = [];
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'flashcards') {
+                displayCard();
+            } else if (tabName === 'quiz') {
+                startQuiz();
+            }
+        }
+
+        function displayCard() {
+            const card = flashcards[currentCard];
+            const cardElement = document.querySelector('.flashcard');
+            const contentElement = document.getElementById('flashcard-content');
+
+            contentElement.textContent = isFlipped ? card.answer : card.question;
+            cardElement.classList.toggle('flipped', isFlipped);
+
+            document.getElementById('card-counter').textContent =
+                `Card ${currentCard + 1} of ${flashcards.length}`;
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            displayCard();
+        }
+
+        function nextCard() {
+            currentCard = (currentCard + 1) % flashcards.length;
+            isFlipped = false;
+            displayCard();
+        }
+
+        function previousCard() {
+            currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+            isFlipped = false;
+            displayCard();
+        }
+
+        function startQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            quizAnswered = new Array(quizQuestions.length).fill(false);
+            displayQuiz();
+        }
+
+        function displayQuiz() {
+            const container = document.getElementById('quiz-container');
+            const progress = document.getElementById('quiz-progress');
+
+            if (currentQuizQuestion >= quizQuestions.length) {
+                showQuizResults();
+                return;
+            }
+
+            const progressPercent = (currentQuizQuestion / quizQuestions.length) * 100;
+            progress.style.width = progressPercent + '%';
+
+            const question = quizQuestions[currentQuizQuestion];
+
+            let html = `
+                <div class="quiz-question">
+                    <h3>Question ${currentQuizQuestion + 1} of ${quizQuestions.length}</h3>
+                    <p style="font-size: 1.1em; margin: 20px 0;">${question.question}</p>
+                    <div class="quiz-options">
+            `;
+
+            question.options.forEach((option, index) => {
+                html += `
+                    <div class="quiz-option" onclick="selectAnswer(${index})">
+                        ${option}
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="submitAnswer()" id="submit-btn" disabled>
+                        Submit Answer
+                    </button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        let selectedOption = null;
+
+        function selectAnswer(index) {
+            if (quizAnswered[currentQuizQuestion]) return;
+
+            selectedOption = index;
+
+            document.querySelectorAll('.quiz-option').forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === index) {
+                    opt.classList.add('selected');
+                }
+            });
+
+            document.getElementById('submit-btn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (selectedOption === null || quizAnswered[currentQuizQuestion]) return;
+
+            const question = quizQuestions[currentQuizQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+
+            quizAnswered[currentQuizQuestion] = true;
+
+            if (selectedOption === question.correct) {
+                quizScore++;
+                options[selectedOption].classList.add('correct');
+            } else {
+                options[selectedOption].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+            }
+
+            document.getElementById('submit-btn').textContent = 'Next Question';
+            document.getElementById('submit-btn').onclick = nextQuestion;
+        }
+
+        function nextQuestion() {
+            selectedOption = null;
+            currentQuizQuestion++;
+            displayQuiz();
+        }
+
+        function showQuizResults() {
+            const container = document.getElementById('quiz-container');
+            const progress = document.getElementById('quiz-progress');
+            progress.style.width = '100%';
+
+            const percentage = (quizScore / quizQuestions.length) * 100;
+            let message = '';
+            let messageClass = '';
+
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of communicative theory!';
+                messageClass = 'excellent';
+            } else if (percentage >= 60) {
+                message = 'Good job! You understand the basics, but review some concepts for mastery.';
+                messageClass = 'good';
+            } else {
+                message = 'Keep studying! Review the learning materials and try again.';
+                messageClass = 'needs-improvement';
+            }
+
+            container.innerHTML = `
+                <div class="score">
+                    Your Score: ${quizScore} / ${quizQuestions.length}
+                    <div style="font-size: 0.7em; color: #666; margin-top: 10px;">
+                        (${percentage.toFixed(0)}%)
+                    </div>
+                </div>
+                <div class="result-message ${messageClass}">
+                    ${message}
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="startQuiz()">Retake Quiz</button>
+                </div>
+            `;
+        }
+
+        displayCard();
+
+        // Dark Mode Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme preference
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            }
+        }
+
+        // Load theme on page load
+        loadTheme();
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

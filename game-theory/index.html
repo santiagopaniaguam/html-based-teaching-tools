@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Theory Knowledge Graph</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Game Theory Knowledge Graph</h1>
+            <p>Explore essential concepts and their relationships</p>
+        </header>
+
+        <div class="main-content">
+            <div id="network"></div>
+
+            <div id="info-panel" class="info-panel hidden">
+                <button id="close-btn" class="close-btn">&times;</button>
+                <h2 id="concept-title"></h2>
+                <div id="concept-category" class="category-badge"></div>
+                <p id="concept-description"></p>
+                <div id="concept-examples" class="examples-section"></div>
+                <div id="concept-related" class="related-section"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="reset-btn">Reset View</button>
+            <button id="toggle-physics">Toggle Physics</button>
+            <div class="legend">
+                <h3>Categories:</h3>
+                <div class="legend-item"><span class="legend-color" style="background: #6366f1;"></span> Core Concepts</div>
+                <div class="legend-item"><span class="legend-color" style="background: #ec4899;"></span> Solution Concepts</div>
+                <div class="legend-item"><span class="legend-color" style="background: #f59e0b;"></span> Game Types</div>
+                <div class="legend-item"><span class="legend-color" style="background: #10b981;"></span> Strategies</div>
+                <div class="legend-item"><span class="legend-color" style="background: #8b5cf6;"></span> Classic Examples</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

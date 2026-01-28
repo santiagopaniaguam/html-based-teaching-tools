@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All 16 Personality Types</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="header-content">
+                    <h1>Myers-Briggs Type Indicator</h1>
+                    <nav>
+                        <a href="index.html" class="nav-link">Test</a>
+                        <a href="infographic.html" class="nav-link active">All Types</a>
+                    </nav>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                        <span class="theme-icon" id="themeIcon">🌙</span>
+                        <span id="themeText">Dark</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <main class="infographic-container">
+            <h2>The 16 Personality Types</h2>
+            <p class="intro-text">Explore all personality types organized by their role categories</p>
+
+            <div class="type-category">
+                <h3 class="category-title analysts">Analysts - Intuitive (N) + Thinking (T)</h3>
+                <p class="category-desc">Rational, impartial, and intellectual. They excel at strategic thinking and complex problem-solving.</p>
+                <div class="type-grid">
+                    <div class="type-card analysts-card" data-type="INTJ">
+                        <div class="type-header">
+                            <span class="type-code">INTJ</span>
+                        </div>
+                        <h4>The Architect</h4>
+                        <p>Strategic, analytical, and independent. Masters of long-term planning.</p>
+                        <div class="type-traits">
+                            <span class="trait">Strategic</span>
+                            <span class="trait">Independent</span>
+                            <span class="trait">Analytical</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card analysts-card" data-type="INTP">
+                        <div class="type-header">
+                            <span class="type-code">INTP</span>
+                        </div>
+                        <h4>The Logician</h4>
+                        <p>Innovative, curious, and theoretical. Love exploring abstract concepts.</p>
+                        <div class="type-traits">
+                            <span class="trait">Logical</span>
+                            <span class="trait">Curious</span>
+                            <span class="trait">Creative</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card analysts-card" data-type="ENTJ">
+                        <div class="type-header">
+                            <span class="type-code">ENTJ</span>
+                        </div>
+                        <h4>The Commander</h4>
+                        <p>Bold, decisive, and strong-willed. Natural leaders who organize and direct.</p>
+                        <div class="type-traits">
+                            <span class="trait">Decisive</span>
+                            <span class="trait">Leadership</span>
+                            <span class="trait">Strategic</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card analysts-card" data-type="ENTP">
+                        <div class="type-header">
+                            <span class="type-code">ENTP</span>
+                        </div>
+                        <h4>The Debater</h4>
+                        <p>Quick-witted, clever, and argumentative. Love intellectual challenges.</p>
+                        <div class="type-traits">
+                            <span class="trait">Innovative</span>
+                            <span class="trait">Clever</span>
+                            <span class="trait">Outspoken</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="type-category">
+                <h3 class="category-title diplomats">Diplomats - Intuitive (N) + Feeling (F)</h3>
+                <p class="category-desc">Empathetic, idealistic, and diplomatic. They focus on harmony and helping others reach their potential.</p>
+                <div class="type-grid">
+                    <div class="type-card diplomats-card" data-type="INFJ">
+                        <div class="type-header">
+                            <span class="type-code">INFJ</span>
+                        </div>
+                        <h4>The Advocate</h4>
+                        <p>Idealistic, insightful, and principled. Seek meaning and authenticity.</p>
+                        <div class="type-traits">
+                            <span class="trait">Insightful</span>
+                            <span class="trait">Idealistic</span>
+                            <span class="trait">Principled</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card diplomats-card" data-type="INFP">
+                        <div class="type-header">
+                            <span class="type-code">INFP</span>
+                        </div>
+                        <h4>The Mediator</h4>
+                        <p>Empathetic, creative, and value-driven. Champions of their ideals.</p>
+                        <div class="type-traits">
+                            <span class="trait">Empathetic</span>
+                            <span class="trait">Creative</span>
+                            <span class="trait">Idealistic</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card diplomats-card" data-type="ENFJ">
+                        <div class="type-header">
+                            <span class="type-code">ENFJ</span>
+                        </div>
+                        <h4>The Protagonist</h4>
+                        <p>Charismatic, inspiring, and altruistic. Natural mentors and motivators.</p>
+                        <div class="type-traits">
+                            <span class="trait">Charismatic</span>
+                            <span class="trait">Altruistic</span>
+                            <span class="trait">Inspiring</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card diplomats-card" data-type="ENFP">
+                        <div class="type-header">
+                            <span class="type-code">ENFP</span>
+                        </div>
+                        <h4>The Campaigner</h4>
+                        <p>Enthusiastic, creative, and sociable. Free spirits with vibrant energy.</p>
+                        <div class="type-traits">
+                            <span class="trait">Enthusiastic</span>
+                            <span class="trait">Creative</span>
+                            <span class="trait">Sociable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="type-category">
+                <h3 class="category-title sentinels">Sentinels - Sensing (S) + Judging (J)</h3>
+                <p class="category-desc">Practical, reliable, and organized. They value stability, order, and proven methods.</p>
+                <div class="type-grid">
+                    <div class="type-card sentinels-card" data-type="ISTJ">
+                        <div class="type-header">
+                            <span class="type-code">ISTJ</span>
+                        </div>
+                        <h4>The Logistician</h4>
+                        <p>Practical, fact-minded, and reliable. Value tradition and organization.</p>
+                        <div class="type-traits">
+                            <span class="trait">Reliable</span>
+                            <span class="trait">Practical</span>
+                            <span class="trait">Organized</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card sentinels-card" data-type="ISFJ">
+                        <div class="type-header">
+                            <span class="type-code">ISFJ</span>
+                        </div>
+                        <h4>The Defender</h4>
+                        <p>Caring, loyal, and meticulous. Dedicated protectors of their loved ones.</p>
+                        <div class="type-traits">
+                            <span class="trait">Caring</span>
+                            <span class="trait">Loyal</span>
+                            <span class="trait">Detail-oriented</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card sentinels-card" data-type="ESTJ">
+                        <div class="type-header">
+                            <span class="type-code">ESTJ</span>
+                        </div>
+                        <h4>The Executive</h4>
+                        <p>Efficient, organized, and traditional. Natural administrators and managers.</p>
+                        <div class="type-traits">
+                            <span class="trait">Organized</span>
+                            <span class="trait">Efficient</span>
+                            <span class="trait">Direct</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card sentinels-card" data-type="ESFJ">
+                        <div class="type-header">
+                            <span class="type-code">ESFJ</span>
+                        </div>
+                        <h4>The Consul</h4>
+                        <p>Warm, conscientious, and cooperative. Love helping and bringing people together.</p>
+                        <div class="type-traits">
+                            <span class="trait">Warm</span>
+                            <span class="trait">Helpful</span>
+                            <span class="trait">Social</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="type-category">
+                <h3 class="category-title explorers">Explorers - Sensing (S) + Perceiving (P)</h3>
+                <p class="category-desc">Spontaneous, adaptable, and practical. They embrace the present moment and value hands-on experience.</p>
+                <div class="type-grid">
+                    <div class="type-card explorers-card" data-type="ISTP">
+                        <div class="type-header">
+                            <span class="type-code">ISTP</span>
+                        </div>
+                        <h4>The Virtuoso</h4>
+                        <p>Bold, practical, and experimental. Masters of tools and techniques.</p>
+                        <div class="type-traits">
+                            <span class="trait">Practical</span>
+                            <span class="trait">Adaptable</span>
+                            <span class="trait">Independent</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card explorers-card" data-type="ISFP">
+                        <div class="type-header">
+                            <span class="type-code">ISFP</span>
+                        </div>
+                        <h4>The Adventurer</h4>
+                        <p>Flexible, charming, and artistic. True artists in how they live.</p>
+                        <div class="type-traits">
+                            <span class="trait">Artistic</span>
+                            <span class="trait">Flexible</span>
+                            <span class="trait">Sensitive</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card explorers-card" data-type="ESTP">
+                        <div class="type-header">
+                            <span class="type-code">ESTP</span>
+                        </div>
+                        <h4>The Entrepreneur</h4>
+                        <p>Energetic, perceptive, and direct. Love living on the edge.</p>
+                        <div class="type-traits">
+                            <span class="trait">Energetic</span>
+                            <span class="trait">Perceptive</span>
+                            <span class="trait">Bold</span>
+                        </div>
+                    </div>
+
+                    <div class="type-card explorers-card" data-type="ESFP">
+                        <div class="type-header">
+                            <span class="type-code">ESFP</span>
+                        </div>
+                        <h4>The Entertainer</h4>
+                        <p>Spontaneous, enthusiastic, and playful. Love being the center of attention.</p>
+                        <div class="type-traits">
+                            <span class="trait">Spontaneous</span>
+                            <span class="trait">Enthusiastic</span>
+                            <span class="trait">Fun-loving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dimension-guide">
+                <h3>Understanding the Four Dimensions</h3>
+                <div class="dimensions-grid">
+                    <div class="dimension-card">
+                        <h4>E vs I: Energy Direction</h4>
+                        <div class="dimension-comparison">
+                            <div>
+                                <strong>Extraversion (E)</strong>
+                                <p>Energized by social interaction, think out loud, broad interests</p>
+                            </div>
+                            <div>
+                                <strong>Introversion (I)</strong>
+                                <p>Energized by alone time, think before speaking, deep interests</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dimension-card">
+                        <h4>S vs N: Information Gathering</h4>
+                        <div class="dimension-comparison">
+                            <div>
+                                <strong>Sensing (S)</strong>
+                                <p>Focus on concrete facts, present reality, practical details</p>
+                            </div>
+                            <div>
+                                <strong>Intuition (N)</strong>
+                                <p>Focus on patterns and possibilities, future potential, abstract concepts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dimension-card">
+                        <h4>T vs F: Decision Making</h4>
+                        <div class="dimension-comparison">
+                            <div>
+                                <strong>Thinking (T)</strong>
+                                <p>Decide based on logic and objective analysis, value fairness</p>
+                            </div>
+                            <div>
+                                <strong>Feeling (F)</strong>
+                                <p>Decide based on values and impact on people, value harmony</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dimension-card">
+                        <h4>J vs P: Lifestyle Approach</h4>
+                        <div class="dimension-comparison">
+                            <div>
+                                <strong>Judging (J)</strong>
+                                <p>Prefer structure and planning, decisive, like closure</p>
+                            </div>
+                            <div>
+                                <strong>Perceiving (P)</strong>
+                                <p>Prefer flexibility and spontaneity, adaptable, keep options open</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="types-data.js"></script>
+    <script src="theme.js"></script>
+    <script src="infographic.js"></script>
+</body>
+</html>

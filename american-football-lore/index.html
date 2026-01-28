@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Football Lore - Learn & Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🏈</div>
+            <h1>American Football Lore</h1>
+            <p class="tagline">Master the history and legends of the gridiron</p>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-btn active" data-section="home">Home</button>
+            <button class="nav-btn" data-section="learn">Learn</button>
+            <button class="nav-btn" data-section="quiz">Quiz</button>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Welcome to American Football Lore</h2>
+                <p>Dive deep into the rich history, legendary players, iconic moments, and fascinating traditions of American football.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('learn')">Start Learning</button>
+                    <button class="btn btn-secondary" onclick="navigateTo('quiz')">Take Quiz</button>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <h3>10+</h3>
+                    <p>Topics to Master</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <h3>100+</h3>
+                    <p>Years of History</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❓</div>
+                    <h3>15</h3>
+                    <p>Quiz Questions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn Section -->
+        <section id="learn" class="section">
+            <h2>Learn American Football Lore</h2>
+            <div class="topics-grid">
+                <div class="topic-card" onclick="showTopic('origins')">
+                    <div class="topic-icon">📜</div>
+                    <h3>Origins of the Game</h3>
+                    <p>How American football evolved from rugby and soccer</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('superbowl')">
+                    <div class="topic-icon">🏆</div>
+                    <h3>Super Bowl History</h3>
+                    <p>The biggest game in American sports</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('legends')">
+                    <div class="topic-icon">⭐</div>
+                    <h3>Legendary Players</h3>
+                    <p>Icons who shaped the game</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('positions')">
+                    <div class="topic-icon">🎯</div>
+                    <h3>Positions & Roles</h3>
+                    <p>Understanding player positions</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('rivalries')">
+                    <div class="topic-icon">⚔️</div>
+                    <h3>Historic Rivalries</h3>
+                    <p>The greatest team rivalries</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('moments')">
+                    <div class="topic-icon">⚡</div>
+                    <h3>Iconic Moments</h3>
+                    <p>Unforgettable plays and games</p>
+                </div>
+            </div>
+
+            <div id="topic-detail" class="topic-detail" style="display: none;">
+                <button class="back-btn" onclick="hideTopic()">← Back to Topics</button>
+                <div id="topic-content"></div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div id="quiz-start" class="quiz-start">
+                <h2>Test Your Knowledge</h2>
+                <p>Answer 15 questions about American football history, players, and traditions. Good luck!</p>
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <span class="info-label">Questions:</span>
+                        <span class="info-value">15</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Pass Score:</span>
+                        <span class="info-value">70%</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+            </div>
+
+            <div id="quiz-container" class="quiz-container" style="display: none;">
+                <div class="quiz-header">
+                    <div class="quiz-progress">
+                        <span id="question-number">Question 1 of 15</span>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="question-container" class="question-container">
+                    <h3 id="question-text"></h3>
+                    <div id="answers-container" class="answers-container"></div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" disabled>Next Question</button>
+                </div>
+            </div>
+
+            <div id="quiz-results" class="quiz-results" style="display: none;">
+                <div class="results-card">
+                    <div id="results-icon" class="results-icon"></div>
+                    <h2 id="results-title"></h2>
+                    <div class="score-display">
+                        <span id="score-text"></span>
+                    </div>
+                    <div id="results-message" class="results-message"></div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="startQuiz()">Retake Quiz</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('learn')">Review Material</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewish Folklore Codex</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --parchment: #f4e4bc;
+            --ink: #1a1a1a;
+            --blood: #800000;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: var(--parchment);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-variant: small-caps;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        .filter-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: var(--ink);
+        }
+
+        .codex-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .card::before {
+            content: '??';
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            opacity: 0.1;
+            font-size: 3rem;
+        }
+
+        .category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .name {
+            font-size: 1.8rem;
+            margin: 10px 0;
+            font-family: serif;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .card[data-cat="Cosmic"] { border-left: 5px solid #2e5a88; }
+        .card[data-cat="Demon"] { border-left: 5px solid var(--blood); }
+        .card[data-cat="Construct"] { border-left: 5px solid #556b2f; }
+        .card[data-cat="Spirit"] { border-left: 5px solid #9370db; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Codex Mythologica Judaica</h1>
+    <p>A collection of beings from Jewish legend and lore</p>
+</header>
+
+<nav class="filter-nav">
+    <button class="filter-btn active" onclick="filterSelection('all')">Show All</button>
+    <button class="filter-btn" onclick="filterSelection('Demon')">Demons</button>
+    <button class="filter-btn" onclick="filterSelection('Cosmic')">Cosmic Beasts</button>
+    <button class="filter-btn" onclick="filterSelection('Construct')">Constructs</button>
+    <button class="filter-btn" onclick="filterSelection('Spirit')">Spirits</button>
+</nav>
+
+<div class="codex-grid" id="codex">
+    </div>
+
+<script>
+    const characters = [
+        { name: "The Golem", cat: "Construct", desc: "A giant clay servant brought to life by holy names written on its forehead. Created to protect the community." },
+        { name: "Leviathan", cat: "Cosmic", desc: "The primordial sea dragon. It is said its scales provide a light so bright the sun is dimmed by comparison." },
+        { name: "Ashmedai", cat: "Demon", desc: "The King of Demons. He is known for his wisdom and his complicated relationship with King Solomon." },
+        { name: "The Dybbuk", cat: "Spirit", desc: "A malicious or displaced soul that enters the body of a living person to find resolution for past sins." },
+        { name: "Lilith", cat: "Demon", desc: "The first woman of Eden who chose independence over submission. A figure of both fear and ancient power." },
+        { name: "Behemoth", cat: "Cosmic", desc: "The invincible land monster. It represents the raw power of the earth and the master of all land animals." },
+        { name: "Ziz", cat: "Cosmic", desc: "The giant celestial bird whose wings can protect the earth from the storms of the south." },
+        { name: "Estrie", cat: "Spirit", desc: "A female shapeshifting vampire from medieval folklore who lives among humans but feeds on their life force." },
+        { name: "Adne Sadeh", cat: "Construct", desc: "The 'Man of the Field'-a humanoid creature connected to the earth via a living umbilical cord." }
+    ];
+
+    function displayCards(data) {
+        const grid = document.getElementById('codex');
+        grid.innerHTML = data.map(char => `
+            <div class="card" data-cat="${char.cat}">
+                <div class="category">${char.cat}</div>
+                <div class="name">${char.name}</div>
+                <div class="description">${char.desc}</div>
+            </div>
+        `).join('');
+    }
+
+    function filterSelection(c) {
+        if (c === 'all') {
+            displayCards(characters);
+        } else {
+            const filtered = characters.filter(char => char.cat === c);
+            displayCards(filtered);
+        }
+        
+        // Update active button
+        const btns = document.getElementsByClassName("filter-btn");
+        for (let btn of btns) {
+            btn.classList.remove("active");
+            if(btn.innerText.toLowerCase().includes(c.toLowerCase()) || (c === 'all' && btn.innerText === 'Show All')) {
+                btn.classList.add("active");
+            }
+        }
+    }
+
+    // Initial Load
+    displayCards(characters);
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

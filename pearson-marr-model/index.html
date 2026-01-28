@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archetype Discovery Tool</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --accent: #6c5ce7;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+
+        body { font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; background: var(--bg); color: #333; margin: 0; }
+        .container { max-width: 800px; margin: 40px auto; padding: 20px; }
+        
+        /* Tabs */
+        .tabs { display: flex; gap: 5px; margin-bottom: 25px; background: #eee; padding: 5px; border-radius: 12px; }
+        .tab-btn { flex: 1; padding: 12px; border: none; background: none; cursor: pointer; font-weight: 600; border-radius: 8px; transition: 0.2s; }
+        .tab-btn.active { background: white; color: var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .tab-content { display: none; background: var(--card); padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+        /* Discovery Form Steps */
+        .step { margin-bottom: 30px; display: none; border-left: 3px solid #ddd; padding-left: 20px; transition: 0.3s; }
+        .step.active { display: block; border-left-color: var(--primary); }
+        .option-group { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .option-btn { padding: 15px; border: 2px solid #edf2f7; border-radius: 10px; cursor: pointer; text-align: left; background: white; transition: 0.2s; font-size: 1rem; }
+        .option-btn:hover { border-color: var(--primary); background: #f0f7ff; }
+        .option-btn.selected { border-color: var(--primary); background: var(--primary); color: white; }
+
+        /* Library Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .card { padding: 20px; border: 1px solid #eee; border-radius: 10px; }
+        .card h3 { color: var(--accent); margin-top: 0; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('discover')">Discover</button>
+        <button class="tab-btn" onclick="openTab('library')">The 12 Types</button>
+        <button class="tab-btn" onclick="openTab('guide')">Guide</button>
+    </div>
+
+    <div id="discover" class="tab-content active">
+        <h2>Discovery Path</h2>
+        <p>Answer the following to reveal your archetype...</p>
+
+        <div id="step1" class="step active">
+            <p><strong>1. What is your primary drive in life right now?</strong></p>
+            <div class="option-group">
+                <button class="option-btn" onclick="nextStep(2, 'Stability')">Building structure, order, or safety.</button>
+                <button class="option-btn" onclick="nextStep(2, 'Independence')">Finding paradise, truth, or freedom.</button>
+                <button class="option-btn" onclick="nextStep(2, 'Mastery')">Leaving a mark through risk and change.</button>
+                <button class="option-btn" onclick="nextStep(2, 'Belonging')">Connecting with others and enjoying life.</button>
+            </div>
+        </div>
+
+        <div id="step2" class="step">
+            <p><strong>2. How do you prefer to achieve that?</strong></p>
+            <div id="step2-options" class="option-group"></div>
+        </div>
+
+        <div id="final-result" class="hidden" style="text-align: center; padding-top: 20px;">
+            <div style="font-size: 4rem;">✨</div>
+            <h2 id="result-name"></h2>
+            <p id="result-desc" style="font-size: 1.2rem; color: #666;"></p>
+            <button onclick="resetQuiz()" style="margin-top:20px; background:none; border: 1px solid #ccc; cursor:pointer; padding: 10px;">Restart</button>
+        </div>
+    </div>
+
+    <div id="library" class="tab-content">
+        <h2>Archetype Encyclopedia</h2>
+        
+        <div class="grid" id="lib-grid"></div>
+    </div>
+
+    <div id="guide" class="tab-content">
+        <h2>The Framework Guide</h2>
+        <p>The Pearson-Marr model helps identify which "story" you are currently living.</p>
+        <hr>
+        <h3>Best Used For:</h3>
+        <ul>
+            <li>Personal growth and identifying internal conflicts.</li>
+            <li>Marketing and consistent brand personality.</li>
+            <li>Literary analysis and character development.</li>
+        </ul>
+        <h3>Limitations:</h3>
+        <ul>
+            <li>It is a <strong>snapshot</strong>, not a life sentence. Archetypes shift as you age.</li>
+            <li>It doesn't account for cultural differences in how "heroism" or "safety" is defined.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const data = {
+        Stability: [
+            { name: "Caregiver", desc: "Motivated by compassion; seeks to nurture and protect others." },
+            { name: "Ruler", desc: "Motivated by control; seeks to create order and prosperity." },
+            { name: "Creator", desc: "Motivated by imagination; seeks to realize a lasting vision." }
+        ],
+        Independence: [
+            { name: "Innocent", desc: "Motivated by safety; seeks to find paradise and do things right." },
+            { name: "Sage", desc: "Motivated by truth; seeks to understand the world through logic." },
+            { name: "Explorer", desc: "Motivated by freedom; seeks to discover new worlds and self." }
+        ],
+        Mastery: [
+            { name: "Hero", desc: "Motivated by mastery; seeks to improve the world through courage." },
+            { name: "Magician", desc: "Motivated by transformation; seeks to make dreams a reality." },
+            { name: "Rebel", desc: "Motivated by revolution; seeks to disrupt what isn't working." }
+        ],
+        Belonging: [
+            { name: "Everyman", desc: "Motivated by connection; seeks to belong and be down-to-earth." },
+            { name: "Lover", desc: "Motivated by intimacy; seeks to be in relationship with people/art." },
+            { name: "Jester", desc: "Motivated by enjoyment; seeks to lighten up the world and have fun." }
+        ]
+    };
+
+    function openTab(id) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function nextStep(stepNum, choice) {
+        const step2Div = document.getElementById('step2');
+        const optionsDiv = document.getElementById('step2-options');
+        
+        if(stepNum === 2) {
+            optionsDiv.innerHTML = ''; // Clear previous
+            data[choice].forEach(arch => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = arch.desc;
+                btn.onclick = () => showResult(arch);
+                optionsDiv.appendChild(btn);
+            });
+            step2Div.classList.add('active');
+            window.scrollTo({ top: step2Div.offsetTop, behavior: 'smooth' });
+        }
+    }
+
+    function showResult(arch) {
+        document.getElementById('step1').classList.remove('active');
+        document.getElementById('step2').classList.remove('active');
+        const res = document.getElementById('final-result');
+        res.classList.remove('hidden');
+        document.getElementById('result-name').innerText = "You are the " + arch.name;
+        document.getElementById('result-desc').innerText = arch.desc;
+    }
+
+    function resetQuiz() {
+        document.getElementById('final-result').classList.add('hidden');
+        document.getElementById('step1').classList.add('active');
+        document.getElementById('step2').classList.remove('active');
+    }
+
+    // Load Library
+    const libGrid = document.getElementById('lib-grid');
+    Object.values(data).flat().forEach(a => {
+        libGrid.innerHTML += `<div class="card"><h3>${a.name}</h3><p>${a.desc}</p></div>`;
+    });
+</script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

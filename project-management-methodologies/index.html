@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Master: Methodology Guide & Assessment</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+
+        nav {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-btn {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--primary);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid for Learning Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border-top: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h2 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            width: fit-content;
+        }
+        
+        .toggle-btn {
+            margin-top: auto; 
+            background: transparent; 
+            border: 1px solid var(--primary); 
+            color: var(--primary); 
+            font-size: 0.9rem;
+            padding: 0.5rem;
+        }
+        
+        .toggle-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .stages-list {
+            display: none;
+            margin-top: 1rem;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 4px;
+        }
+        
+        .stages-list ol {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .stages-list li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* --- CSS VISUAL DIAGRAMS (The Visual Aids) --- */
+        .visual-aid-container {
+            background: #f1f5f9;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Waterfall Visual */
+        .waterfall-chart { display: flex; flex-direction: column; width: 100px; }
+        .wf-step { height: 15px; width: 33%; background: var(--primary); margin-bottom: 2px; border-radius: 2px; }
+        .wf-1 { align-self: flex-start; }
+        .wf-2 { align-self: center; }
+        .wf-3 { align-self: flex-end; }
+
+        /* Kanban Visual */
+        .kanban-board { display: flex; gap: 5px; width: 100%; height: 100%; }
+        .kb-col { flex: 1; background: #cbd5e1; border-radius: 4px; padding: 5px; display: flex; flex-direction: column; gap: 5px; }
+        .kb-card { height: 15px; background: white; border-radius: 2px; }
+
+        /* Agile Visual (Cycle) */
+        .agile-cycle {
+            width: 60px; height: 60px;
+            border: 5px dashed var(--accent);
+            border-radius: 50%;
+            position: relative;
+        }
+        .agile-cycle::after { content: '↺'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; color: var(--accent); }
+
+        /* Lean Visual */
+        .lean-scale { width: 80%; height: 4px; background: #94a3b8; position: relative; }
+        .lean-box { width: 20px; height: 20px; background: var(--primary); position: absolute; top: -8px; border-radius: 50%; }
+
+        /* --- Assessment Section --- */
+        .quiz-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            text-align: left;
+            padding: 1rem;
+            border-radius: 6px;
+        }
+
+        .option-btn:hover { border-color: var(--primary); }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback.correct { background: #dcfce7; color: #166534; }
+        .feedback.wrong { background: #fee2e2; color: #991b1b; }
+
+        .score-board {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PM Methodologies</h1>
+    <p>Learn Stages, Visualize Workflows, and Assess Skills</p>
+    <nav>
+        <button class="nav-btn active" onclick="showSection('learn')">Learn</button>
+        <button class="nav-btn" onclick="showSection('assessment')">Assessment</button>
+    </nav>
+</header>
+
+<main>
+    <div id="learn" class="section active">
+        <div class="grid" id="cards-container">
+            </div>
+    </div>
+
+    <div id="assessment" class="section">
+        <div class="score-board">Score: <span id="score">0</span> / 5</div>
+        <div class="quiz-container" id="quiz-ui">
+            <h2 id="q-text">Question text here</h2>
+            <div class="options" id="q-options">
+                </div>
+            <div id="feedback-msg" class="feedback"></div>
+            <button id="next-btn" style="display:none; margin-top:1rem; background:var(--primary); color:white;" onclick="nextQuestion()">Next Question</button>
+        </div>
+        <div id="quiz-end" style="display:none; text-align:center;">
+            <h2>Quiz Complete!</h2>
+            <p>You have mastered the basics of Project Management.</p>
+            <button onclick="restartQuiz()" style="background:var(--primary); color:white; margin-top:1rem;">Restart</button>
+        </div>
+    </div>
+</main>
+
+<script>
+    // --- DATA ---
+    const methodologies = [
+        {
+            name: "Waterfall",
+            tag: "Linear & Sequential",
+            desc: "A classical linear approach where stages flow downwards like a waterfall. You must finish one stage before starting the next. Best for projects with fixed requirements.",
+            visualType: "waterfall",
+            stages: [
+                "<strong>Requirements Analysis:</strong> Documenting exactly what is needed.",
+                "<strong>System Design:</strong> Creating the architecture and specs.",
+                "<strong>Implementation:</strong> Writing the code (The Build).",
+                "<strong>Testing:</strong> Verifying for bugs and issues.",
+                "<strong>Deployment:</strong> Releasing to the production environment.",
+                "<strong>Maintenance:</strong> Fixing post-release issues."
+            ]
+        },
+        {
+            name: "Scrum (Agile)",
+            tag: "Iterative & Flexible",
+            desc: "A framework of Agile that breaks work into short cycles called 'Sprints'. Focuses on delivering working software frequently and adapting to change.",
+            visualType: "agile",
+            stages: [
+                "<strong>Product Backlog:</strong> A prioritized list of all desired features.",
+                "<strong>Sprint Planning:</strong> Selecting work for the next 2-4 weeks.",
+                "<strong>Sprint Execution:</strong> Building features (includes Daily Standups).",
+                "<strong>Sprint Review:</strong> Demoing the work to stakeholders.",
+                "<strong>Sprint Retrospective:</strong> Team meeting to improve the process."
+            ]
+        },
+        {
+            name: "Kanban",
+            tag: "Visual Workflow",
+            desc: "Focuses on visualizing work and limiting work-in-progress (WIP) to maximize flow. There are no fixed 'sprints', only a continuous flow of tasks.",
+            visualType: "kanban",
+            stages: [
+                "<strong>Backlog:</strong> Tasks waiting to be started.",
+                "<strong>Selected:</strong> Top priority tasks ready for work.",
+                "<strong>Work In Progress (WIP):</strong> Tasks currently being built (Limited Capacity).",
+                "<strong>Review/QA:</strong> Quality checks.",
+                "<strong>Done:</strong> Task is complete and value is delivered."
+            ]
+        },
+        {
+            name: "Lean",
+            tag: "Efficiency First",
+            desc: "Derived from manufacturing, Lean focuses on maximizing customer value by strictly eliminating 'waste' (Muda) and optimizing flow.",
+            visualType: "lean",
+            stages: [
+                "<strong>Identify Value:</strong> What does the customer actually want?",
+                "<strong>Map Value Stream:</strong> Visualize all steps and find waste.",
+                "<strong>Create Flow:</strong> Ensure steps occur in tight sequence.",
+                "<strong>Establish Pull:</strong> Let customer demand drive production.",
+                "<strong>Seek Perfection:</strong> Continuously improve the process."
+            ]
+        },
+        {
+            name: "Six Sigma",
+            tag: "Quality Control",
+            desc: "A data-driven approach to eliminate defects in any process. It aims for near perfection using the DMAIC method.",
+            visualType: "lean",
+            stages: [
+                "<strong>Define:</strong> Define the problem and project goals.",
+                "<strong>Measure:</strong> Map the current process and collect data.",
+                "<strong>Analyze:</strong> Find the root cause of defects.",
+                "<strong>Improve:</strong> Fix the process to remove root causes.",
+                "<strong>Control:</strong> Monitor to ensure the fix is sustained."
+            ]
+        }
+    ];
+
+    const questions = [
+        {
+            q: "Which methodology is best suited for projects where requirements are fixed and unlikely to change?",
+            options: ["Agile", "Waterfall", "Scrum", "Kanban"],
+            a: 1 
+        },
+        {
+            q: "What is the name of the fixed-length iteration period in Scrum?",
+            options: ["The Cycle", "The Marathon", "The Sprint", "The Increment"],
+            a: 2 
+        },
+        {
+            q: "Which methodology utilizes a board with columns and limits 'Work In Progress'?",
+            options: ["Kanban", "Six Sigma", "Waterfall", "PRiSM"],
+            a: 0 
+        },
+        {
+            q: "What does the 'D' in Six Sigma's DMAIC stand for?",
+            options: ["Design", "Develop", "Define", "Deploy"],
+            a: 2 
+        },
+        {
+            q: "Lean focuses primarily on eliminating:",
+            options: ["Contract negotiation", "Waste (Muda)", "Processes", "Documentation"],
+            a: 1 
+        }
+    ];
+
+    // --- LOGIC ---
+
+    // 1. Render Learning Cards
+    const cardsContainer = document.getElementById('cards-container');
+    
+    function getVisualHtml(type) {
+        if(type === 'waterfall') {
+            return `<div class="waterfall-chart"><div class="wf-step wf-1"></div><div class="wf-step wf-2"></div><div class="wf-step wf-3"></div></div>`;
+        } else if (type === 'kanban') {
+            return `<div class="kanban-board"><div class="kb-col"><div class="kb-card"></div><div class="kb-card"></div></div><div class="kb-col"><div class="kb-card"></div></div><div class="kb-col"></div></div>`;
+        } else if (type === 'agile') {
+            return `<div class="agile-cycle"></div>`;
+        } else if (type === 'lean') {
+            return `<div class="lean-scale"><div class="lean-box" style="left:10%"></div><div class="lean-box" style="left:50%"></div><div class="lean-box" style="left:90%"></div></div>`;
+        }
+        return '';
+    }
+
+    methodologies.forEach((m, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        
+        // Create the list of stages HTML
+        const stagesHtml = m.stages.map(stage => `<li>${stage}</li>`).join('');
+
+        card.innerHTML = `
+            <div class="visual-aid-container">
+                ${getVisualHtml(m.visualType)}
+            </div>
+            <div class="card-content">
+                <h2>${m.name}</h2>
+                <span class="tag">${m.tag}</span>
+                <p>${m.desc}</p>
+                <button class="toggle-btn" onclick="toggleStages(${index})">View Stages ▼</button>
+                <div id="stages-${index}" class="stages-list">
+                    <strong>Workflow Stages:</strong>
+                    <ol>
+                        ${stagesHtml}
+                    </ol>
+                </div>
+            </div>
+        `;
+        cardsContainer.appendChild(card);
+    });
+
+    // Toggle logic for stages
+    function toggleStages(index) {
+        const listDiv = document.getElementById(`stages-${index}`);
+        const btn = listDiv.parentElement.querySelector('.toggle-btn');
+        
+        if (listDiv.style.display === "block") {
+            listDiv.style.display = "none";
+            btn.innerHTML = "View Stages ▼";
+        } else {
+            listDiv.style.display = "block";
+            btn.innerHTML = "Hide Stages ▲";
+        }
+    }
+
+    // 2. Navigation
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById(id).classList.add('active');
+        // Update button state
+        const btns = document.querySelectorAll('.nav-btn');
+        if(id === 'learn') btns[0].classList.add('active');
+        else btns[1].classList.add('active');
+    }
+
+    // 3. Quiz Logic
+    let currentQIndex = 0;
+    let score = 0;
+    let quizActive = true;
+
+    function renderQuestion() {
+        const qData = questions[currentQIndex];
+        document.getElementById('q-text').innerText = qData.q;
+        const optsDiv = document.getElementById('q-options');
+        optsDiv.innerHTML = '';
+        
+        qData.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(idx, btn);
+            optsDiv.appendChild(btn);
+        });
+
+        document.getElementById('feedback-msg').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        if(!quizActive) return; // Prevent multiple clicks
+        quizActive = false;
+
+        const correctIndex = questions[currentQIndex].a;
+        const feedback = document.getElementById('feedback-msg');
+        
+        // Disable all buttons
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
+
+        if(selectedIndex === correctIndex) {
+            score++;
+            document.getElementById('score').innerText = score;
+            feedback.className = 'feedback correct';
+            feedback.innerText = "Correct! Good job.";
+            btnElement.style.borderColor = 'var(--accent)';
+            btnElement.style.background = '#ecfdf5';
+        } else {
+            feedback.className = 'feedback wrong';
+            feedback.innerText = `Incorrect. The correct answer was: ${questions[currentQIndex].options[correctIndex]}`;
+            btnElement.style.borderColor = '#ef4444';
+            btnElement.style.background = '#fef2f2';
+        }
+        
+        feedback.style.display = 'block';
+        document.getElementById('next-btn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+        currentQIndex++;
+        if(currentQIndex < questions.length) {
+            quizActive = true;
+            renderQuestion();
+        } else {
+            document.getElementById('quiz-ui').style.display = 'none';
+            document.getElementById('quiz-end').style.display = 'block';
+        }
+    }
+
+    function restartQuiz() {
+        currentQIndex = 0;
+        score = 0;
+        quizActive = true;
+        document.getElementById('score').innerText = '0';
+        document.getElementById('quiz-ui').style.display = 'block';
+        document.getElementById('quiz-end').style.display = 'none';
+        renderQuestion();
+    }
+
+    // Initialize
+    renderQuestion();
+
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

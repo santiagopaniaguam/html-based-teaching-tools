@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebApp Explorer: Learn Web Architectures</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enable manual dark mode toggle
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 4px; /* for horizontal scroll */
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Simulation Animations */
+        .page-reload-flash {
+            animation: flashWhite 0.8s ease-in-out;
+        }
+
+        @keyframes flashWhite {
+            0% { opacity: 1; }
+            50% { opacity: 0.1; background-color: white; }
+            100% { opacity: 1; }
+        }
+
+        .slide-in {
+            animation: slideInRight 0.4s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Nav Active States */
+        .nav-item-active {
+            color: #2563eb; /* blue-600 */
+            border-bottom: 2px solid #2563eb;
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        .dark .nav-item-active {
+            color: #60a5fa; /* blue-400 */
+            border-bottom: 2px solid #60a5fa;
+            background-color: rgba(96, 165, 250, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-800/95 backdrop-blur-sm border-b border-gray-200 dark:border-slate-700 shadow-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 mr-6 cursor-pointer" onclick="app.loadContent('static')">
+                    <div class="bg-blue-600 text-white p-1.5 rounded-lg">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-lg hidden sm:block tracking-tight text-slate-800 dark:text-white">WebApp<span class="text-blue-600 dark:text-blue-400">Explorer</span></span>
+                </div>
+
+                <!-- Navigation Items (Scrollable on mobile) -->
+                <nav class="flex-1 overflow-x-auto no-scrollbar flex items-center gap-1 sm:gap-2 h-full" id="nav-container">
+                    <!-- Nav items injected by JS -->
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2 ml-4 flex-shrink-0">
+                    <button onclick="app.toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors" title="Toggle Dark Mode">
+                        <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="app.loadQuiz()" class="hidden md:flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm rounded-lg font-medium transition shadow-md shadow-indigo-200 dark:shadow-none">
+                        <i data-lucide="brain-circuit" class="w-4 h-4"></i> Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 w-full max-w-7xl mx-auto p-4 md:p-8">
+        <div id="content-area" class="animate-fade-in pb-10">
+            <!-- Content rendered here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-slate-800 py-8 mt-auto bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 dark:text-slate-500 text-sm">
+            <p>WebApp Explorer &copy; 2024. Learn about web architectures.</p>
+        </div>
+</footer>
+
+    <script>
+        // --- Data Source ---
+        const contentData = [
+            {
+                id: 'static',
+                title: 'Static Web App',
+                icon: 'file-code',
+                shortDesc: 'The simplest form of web app.',
+                description: 'A Static Web App delivers exactly the same content to every visitor. The content is pre-written in HTML, CSS, and JavaScript files and stored on a server (or CDN). There is no complex database processing on the server-side when you request the page.',
+                techStack: ['HTML', 'CSS', 'Vanilla JS'],
+                pros: ['Extremely fast loading speed', 'Cheap to host (CDN)', 'Very secure (no database)'],
+                cons: ['Hard to update content', 'Not personalized', 'No real-time data'],
+                simulationType: 'static'
+            },
+            {
+                id: 'mpa',
+                title: 'Multi-Page App',
+                icon: 'files',
+                shortDesc: 'The traditional web structure.',
+                description: 'In a Multi-Page Application (MPA), every time you click a link or submit a form, the browser requests a completely new HTML page from the server. The page reloads entirely. This is how the early web worked and is still great for content-heavy sites.',
+                techStack: ['PHP', 'Django', 'Rails', 'Java'],
+                pros: ['Great SEO out of the box', 'Simple analytics', 'Clear site structure'],
+                cons: ['Slower interactions (full reload)', 'Higher server load', 'Clunky feel'],
+                simulationType: 'mpa'
+            },
+            {
+                id: 'spa',
+                title: 'Single-Page App',
+                icon: 'zap',
+                shortDesc: 'Fluid, app-like experience.',
+                description: 'An SPA loads a single HTML file initially. As you interact, JavaScript rewrites the page dynamically with new data from the server, instead of loading entire new pages. It feels like a native desktop or mobile app.',
+                techStack: ['React', 'Vue', 'Angular', 'Svelte'],
+                pros: ['No page reloads (smooth)', 'Rich interactions', 'Decoupled Backend'],
+                cons: ['Initial load can be slow', 'SEO needs extra work', 'Complex code'],
+                simulationType: 'spa'
+            },
+            {
+                id: 'pwa',
+                title: 'Progressive Web App',
+                icon: 'smartphone',
+                shortDesc: 'Websites that act like mobile apps.',
+                description: 'PWAs use modern browser APIs to provide native app-like capabilities. They can be installed on your home screen, work offline, and send push notifications, all while running in the browser engine.',
+                techStack: ['Service Workers', 'Manifest', 'HTTPS'],
+                pros: ['Offline capabilities', 'Installable', 'Push notifications'],
+                cons: ['Limited hardware access', 'iOS support varies'],
+                simulationType: 'pwa'
+            },
+            {
+                id: 'cms',
+                title: 'CMS Driven',
+                icon: 'layout-template',
+                shortDesc: 'Content management focus.',
+                description: 'CMS apps allow non-technical users to create and manage content. The content is stored in a database and rendered into templates. Popular for blogs, news sites, and e-commerce.',
+                techStack: ['WordPress', 'Drupal', 'Ghost'],
+                pros: ['Easy content editing', 'Plugin ecosystems', 'User roles'],
+                cons: ['Can be bloated', 'Security risks if ignored'],
+                simulationType: 'static'
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                q: "Which app type fetches a new HTML document for every page navigation?",
+                options: ["SPA (Single Page App)", "MPA (Multi Page App)", "PWA", "Static"],
+                answer: 1
+            },
+            {
+                q: "What makes a PWA special compared to a standard website?",
+                options: ["It only uses HTML", "It can work offline and be installed", "It requires a specific browser", "It has no CSS"],
+                answer: 1
+            },
+            {
+                q: "Which technology is primarily associated with SPAs?",
+                options: ["PHP", "React/Vue/Angular", "WordPress", "MySQL"],
+                answer: 1
+            }
+        ];
+
+        // --- Application Logic ---
+        const app = {
+            currentId: 'static',
+            isDark: false,
+
+            init() {
+                // Check system preference or logic
+                if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    this.setDark(true);
+                } else {
+                    this.setDark(false);
+                }
+
+                this.renderNav();
+                this.loadContent(this.currentId);
+                lucide.createIcons();
+            },
+
+            toggleTheme() {
+                this.setDark(!this.isDark);
+            },
+
+            setDark(value) {
+                this.isDark = value;
+                const html = document.documentElement;
+                const icon = document.getElementById('theme-icon');
+                
+                if (this.isDark) {
+                    html.classList.add('dark');
+                    icon.setAttribute('data-lucide', 'sun');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    html.classList.remove('dark');
+                    icon.setAttribute('data-lucide', 'moon');
+                    localStorage.setItem('theme', 'light');
+                }
+                lucide.createIcons();
+            },
+
+            renderNav() {
+                const container = document.getElementById('nav-container');
+                
+                // Add Content Links
+                let html = contentData.map(item => `
+                    <button 
+                        onclick="app.loadContent('${item.id}')"
+                        class="whitespace-nowrap px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 flex items-center gap-2 ${this.currentId === item.id ? 'nav-item-active' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700'}"
+                    >
+                        <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                        ${item.title}
+                    </button>
+                `).join('');
+
+                // Add Quiz Link for mobile (since header button hides on mobile)
+                html += `
+                    <button 
+                        onclick="app.loadQuiz()"
+                        class="md:hidden whitespace-nowrap px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 flex items-center gap-2 ${this.currentId === 'quiz' ? 'nav-item-active' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700'}"
+                    >
+                        <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+                        Quiz
+                    </button>
+                `;
+
+                container.innerHTML = html;
+                lucide.createIcons();
+            },
+
+            loadContent(id) {
+                this.currentId = id;
+                this.renderNav(); 
+
+                const data = contentData.find(d => d.id === id);
+                const container = document.getElementById('content-area');
+
+                // Standard Content View with Containerized Sections
+                container.innerHTML = `
+                    <div class="space-y-6 animate-fade-in">
+                        
+                        <!-- 1. Header Container -->
+                        <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 transition-colors">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="p-4 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-2xl shadow-sm w-fit">
+                                    <i data-lucide="${data.icon}" class="w-10 h-10"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h1 class="text-3xl font-bold text-slate-900 dark:text-white">${data.title}</h1>
+                                    </div>
+                                    <p class="text-lg text-slate-600 dark:text-slate-300">${data.shortDesc}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            
+                            <!-- Left Column: Overview & Analysis -->
+                            <div class="lg:col-span-7 space-y-6">
+                                
+                                <!-- 2. Overview Container (Merged) -->
+                                <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 transition-colors">
+                                    
+                                    <!-- Description Section -->
+                                    <div class="mb-8">
+                                        <h3 class="font-bold text-lg mb-3 flex items-center gap-2 text-slate-900 dark:text-white border-b border-gray-100 dark:border-slate-700 pb-2">
+                                            <i data-lucide="info" class="w-5 h-5 text-blue-500"></i> How it works
+                                        </h3>
+                                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-base">${data.description}</p>
+                                    </div>
+
+                                    <!-- Tech Stack Section -->
+                                    <div>
+                                        <h3 class="font-bold text-lg mb-4 text-slate-900 dark:text-white border-b border-gray-100 dark:border-slate-700 pb-2">Tech Stack</h3>
+                                        <div class="flex flex-wrap gap-2">
+                                            ${data.techStack.map(tech => `
+                                                <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md text-sm font-medium border border-slate-200 dark:border-slate-600 hover:scale-105 transition-transform cursor-default">
+                                                    ${tech}
+                                                </span>`).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 3. Analysis Containers (Pros & Cons) -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-xl border border-green-100 dark:border-green-900/30 shadow-sm">
+                                        <h3 class="font-bold text-green-700 dark:text-green-400 mb-3 flex items-center gap-2"><i data-lucide="thumbs-up" class="w-5 h-5"></i> Pros</h3>
+                                        <ul class="text-sm space-y-3 text-green-800 dark:text-green-300">
+                                            ${data.pros.map(p => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 opacity-70"></i> <span>${p}</span></li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="bg-red-50 dark:bg-red-900/20 p-6 rounded-xl border border-red-100 dark:border-red-900/30 shadow-sm">
+                                        <h3 class="font-bold text-red-700 dark:text-red-400 mb-3 flex items-center gap-2"><i data-lucide="thumbs-down" class="w-5 h-5"></i> Cons</h3>
+                                        <ul class="text-sm space-y-3 text-red-800 dark:text-red-300">
+                                            ${data.cons.map(c => `<li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 mt-0.5 opacity-70"></i> <span>${c}</span></li>`).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Simulation -->
+                            <div class="lg:col-span-5">
+                                <div class="sticky top-24">
+                                    <!-- 4. Simulation Container -->
+                                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 overflow-hidden transition-colors">
+                                        
+                                        <!-- Header for Sim Card -->
+                                        <div class="p-4 border-b border-gray-100 dark:border-slate-700 flex justify-between items-center bg-gray-50 dark:bg-slate-800/50">
+                                            <h3 class="font-bold text-slate-700 dark:text-slate-200">Live Simulation</h3>
+                                            <span class="text-xs font-mono px-2 py-1 bg-gray-200 dark:bg-slate-700 rounded text-gray-600 dark:text-gray-400">${data.simulationType.toUpperCase()} MODE</span>
+                                        </div>
+
+                                        <!-- Browser Toolbar -->
+                                        <div class="bg-gray-100 dark:bg-slate-900 border-b border-gray-200 dark:border-slate-700 p-3 flex items-center gap-3">
+                                            <div class="flex gap-1.5">
+                                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                            </div>
+                                            <div class="flex-1 bg-white dark:bg-slate-800 h-8 rounded border border-gray-300 dark:border-slate-600 flex items-center px-3 text-xs text-gray-400 font-mono overflow-hidden whitespace-nowrap">
+                                                https://web.app/${data.id}
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Sim Area -->
+                                        <div class="p-6 relative min-h-[350px] flex flex-col items-center justify-start bg-gray-50 dark:bg-slate-900/50" id="sim-container">
+                                            
+                                            <!-- Controls -->
+                                            <div class="flex justify-center gap-2 mb-8 z-10 w-full">
+                                                <button onclick="app.runSimulation('${data.simulationType}', 'home')" class="flex-1 px-3 py-2 bg-white dark:bg-slate-700 shadow-sm border border-gray-200 dark:border-slate-600 rounded hover:bg-gray-50 dark:hover:bg-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors">Home</button>
+                                                <button onclick="app.runSimulation('${data.simulationType}', 'about')" class="flex-1 px-3 py-2 bg-white dark:bg-slate-700 shadow-sm border border-gray-200 dark:border-slate-600 rounded hover:bg-gray-50 dark:hover:bg-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors">About</button>
+                                                <button onclick="app.runSimulation('${data.simulationType}', 'contact')" class="flex-1 px-3 py-2 bg-white dark:bg-slate-700 shadow-sm border border-gray-200 dark:border-slate-600 rounded hover:bg-gray-50 dark:hover:bg-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors">Contact</button>
+                                            </div>
+
+                                            <!-- Sim Viewport -->
+                                            <div id="sim-viewport" class="w-full bg-white dark:bg-slate-800 rounded shadow-md h-56 border border-gray-200 dark:border-slate-600 p-4 flex flex-col transition-all duration-300 transform">
+                                                <!-- Skeleton UI -->
+                                                <div class="h-3 w-1/3 bg-gray-200 dark:bg-slate-700 rounded mb-3"></div>
+                                                <div class="h-2 w-full bg-gray-100 dark:bg-slate-700/50 rounded mb-2"></div>
+                                                <div class="h-2 w-full bg-gray-100 dark:bg-slate-700/50 rounded mb-2"></div>
+                                                <div class="h-2 w-2/3 bg-gray-100 dark:bg-slate-700/50 rounded mb-4"></div>
+                                                
+                                                <!-- Dynamic Content -->
+                                                <div id="sim-content" class="flex-1 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-100 dark:border-blue-900/30 flex items-center justify-center text-blue-500 dark:text-blue-400 font-bold text-xl tracking-widest">
+                                                    HOME
+                                                </div>
+                                            </div>
+
+                                            <!-- Status Text -->
+                                            <div id="sim-status" class="mt-4 text-xs font-mono text-center text-gray-500 dark:text-gray-400 h-6">
+                                                Click buttons to navigate...
+                                            </div>
+
+                                            <!-- PWA Badge -->
+                                            ${data.id === 'pwa' ? '<div class="absolute bottom-4 right-4"><span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-[10px] font-bold uppercase rounded border border-purple-200 dark:border-purple-800">Installed</span></div>' : ''}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-900/30 shadow-sm">
+                                        <p class="text-sm text-blue-800 dark:text-blue-200">
+                                            <span class="font-bold">Observation:</span> 
+                                            ${data.id === 'spa' || data.id === 'pwa' 
+                                                ? 'Notice the content changes smoothly without the "browser" flashing.' 
+                                                : 'Notice the flash? That is the entire browser reloading the page.'}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+            },
+
+            runSimulation(type, pageName) {
+                const viewport = document.getElementById('sim-viewport');
+                const content = document.getElementById('sim-content');
+                const status = document.getElementById('sim-status');
+
+                if (type === 'mpa' || type === 'static') {
+                    // MPA Simulation: Full Reload
+                    status.innerText = "Requesting new HTML file...";
+                    status.classList.add('text-orange-600', 'dark:text-orange-400');
+                    
+                    // Simulate loading state (blank screen)
+                    viewport.classList.add('page-reload-flash');
+                    content.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        content.innerText = pageName.toUpperCase();
+                        content.style.opacity = '1';
+                        status.innerText = "Full page reloaded.";
+                        status.classList.remove('text-orange-600', 'dark:text-orange-400');
+                        viewport.classList.remove('page-reload-flash');
+                    }, 800);
+
+                } else if (type === 'spa') {
+                    // SPA Simulation: Smooth Transition
+                    status.innerText = "Fetching data via API...";
+                    status.classList.add('text-green-600', 'dark:text-green-400');
+
+                    content.classList.remove('slide-in');
+                    void content.offsetWidth; // trigger reflow
+                    content.innerText = pageName.toUpperCase();
+                    content.classList.add('slide-in');
+                    
+                    setTimeout(() => {
+                        status.innerText = "DOM updated (No Reload).";
+                        status.classList.remove('text-green-600', 'dark:text-green-400');
+                    }, 400);
+
+                } else if (type === 'pwa') {
+                    // PWA Simulation
+                    status.innerText = "Loading from Service Worker...";
+                    status.classList.add('text-purple-600', 'dark:text-purple-400');
+
+                    content.classList.remove('slide-in');
+                    void content.offsetWidth;
+                    content.innerText = pageName.toUpperCase();
+                    content.classList.add('slide-in');
+
+                    setTimeout(() => {
+                        status.innerText = "Instant load (Offline Ready).";
+                        status.classList.remove('text-purple-600', 'dark:text-purple-400');
+                    }, 200);
+                }
+            },
+
+            loadQuiz() {
+                this.currentId = 'quiz';
+                this.renderNav(); 
+                
+                const container = document.getElementById('content-area');
+                container.innerHTML = `
+                    <div class="max-w-2xl mx-auto animate-fade-in pt-6">
+                        
+                        <!-- Quiz Header Container -->
+                        <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 text-center mb-8">
+                            <div class="inline-block p-4 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full mb-4">
+                                <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                            </div>
+                            <h1 class="text-3xl font-bold text-slate-800 dark:text-white">Knowledge Check</h1>
+                            <p class="text-slate-500 dark:text-slate-400 mt-2">Test your understanding of web architectures.</p>
+                        </div>
+
+                        <div class="space-y-6">
+                            ${quizQuestions.map((q, idx) => `
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700">
+                                    <h3 class="font-semibold text-lg mb-4 text-slate-800 dark:text-slate-100">${idx + 1}. ${q.q}</h3>
+                                    <div class="space-y-2">
+                                        ${q.options.map((opt, optIdx) => `
+                                            <button 
+                                                onclick="app.checkAnswer(this, ${idx}, ${optIdx})" 
+                                                class="w-full text-left p-3 rounded-lg border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors option-btn-${idx}"
+                                                data-correct="${optIdx === q.answer}"
+                                            >
+                                                ${opt}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                    <div id="feedback-${idx}" class="mt-4 text-sm font-medium hidden p-3 rounded-lg"></div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="mt-10 text-center">
+                            <button onclick="app.init()" class="px-6 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-slate-700 font-medium transition-colors shadow-sm">
+                                Back to Learning
+                            </button>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+            },
+
+            checkAnswer(btn, qIdx, selectedOptIdx) {
+                const buttons = document.querySelectorAll(`.option-btn-${qIdx}`);
+                buttons.forEach(b => b.disabled = true);
+
+                const isCorrect = btn.dataset.correct === 'true';
+                const feedback = document.getElementById(`feedback-${qIdx}`);
+                feedback.classList.remove('hidden');
+
+                if (isCorrect) {
+                    btn.classList.add('bg-green-100', 'dark:bg-green-900/40', 'border-green-300', 'dark:border-green-700', 'text-green-800', 'dark:text-green-300');
+                    btn.innerHTML += ' <i data-lucide="check" class="inline w-4 h-4 ml-2"></i>';
+                    feedback.innerText = "Correct! Great job.";
+                    feedback.className = "mt-4 text-sm font-medium p-3 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300";
+                } else {
+                    btn.classList.add('bg-red-100', 'dark:bg-red-900/40', 'border-red-300', 'dark:border-red-700', 'text-red-800', 'dark:text-red-300');
+                    btn.innerHTML += ' <i data-lucide="x" class="inline w-4 h-4 ml-2"></i>';
+                    feedback.innerText = "Not quite. Review the sections to try again!";
+                    feedback.className = "mt-4 text-sm font-medium p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300";
+
+                    // Highlight correct one
+                    buttons.forEach(b => {
+                        if(b.dataset.correct === 'true') {
+                            b.classList.add('bg-green-50', 'dark:bg-green-900/20', 'border-green-200', 'dark:border-green-700', 'text-green-700', 'dark:text-green-300');
+                        }
+                    });
+                }
+                lucide.createIcons();
+            }
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

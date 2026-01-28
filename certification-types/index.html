@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Certification Database</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓 Global Certification Database</h1>
+            <p class="subtitle">Comprehensive directory of professional certifications worldwide</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search certifications by name, provider, or keyword...">
+                <button id="searchBtn">Search</button>
+            </div>
+
+            <div class="filter-container">
+                <label for="categoryFilter">Filter by Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                </select>
+
+                <label for="providerFilter">Filter by Provider:</label>
+                <select id="providerFilter">
+                    <option value="all">All Providers</option>
+                </select>
+
+                <button id="resetBtn">Reset Filters</button>
+            </div>
+
+            <div class="stats">
+                <span id="certCount">0</span> certifications found
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <h2>Browse by Category</h2>
+            <div id="categoryButtons" class="category-buttons"></div>
+        </section>
+
+        <section class="results-section">
+            <div id="certificationsList" class="certifications-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Global Certification Database. Data compiled from various certification bodies worldwide.</p>
+        </div>
+</footer>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning Skills Pyramid</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interactive Learning Skills Pyramid</h1>
+            <p class="subtitle">Click on any skill to explore its details and underlying causes</p>
+        </header>
+
+        <div class="pyramid-container">
+            <div class="side-label">NEUROLOGY DETERMINES</div>
+
+            <div class="pyramid">
+                <!-- Level 9: Help (Top) -->
+                <div class="level level-9" data-level="Help">
+                    <div class="skill-item" data-skill="Help">Help</div>
+                </div>
+
+                <!-- Level 8: Academics -->
+                <div class="level level-8" data-level="Academics">
+                    <div class="skill-item" data-skill="Math">Math</div>
+                    <div class="skill-item" data-skill="Science">Science</div>
+                    <div class="skill-item" data-skill="Social Studies">Social Studies</div>
+                    <div class="skill-item" data-skill="Arts">Arts</div>
+                </div>
+
+                <!-- Level 7: Life Management -->
+                <div class="level level-7" data-level="Life Management">
+                    <div class="level-title">LIFE MANAGEMENT</div>
+                    <div class="skill-item" data-skill="Oral Motor">Oral Motor</div>
+                    <div class="skill-item" data-skill="Body Image">Body Image</div>
+                    <div class="skill-item" data-skill="Mental Finding">Mental Finding</div>
+                </div>
+
+                <!-- Level 6: Communication Skills -->
+                <div class="level level-6" data-level="Communication Skills">
+                    <div class="level-title">COMMUNICATION SKILLS</div>
+                    <div class="skill-item" data-skill="Oral Memory">Oral Memory</div>
+                    <div class="skill-item" data-skill="Visualization">Visualization</div>
+                    <div class="skill-item" data-skill="Processing Speed">Processing Speed</div>
+                    <div class="skill-item" data-skill="Attention Focus">Attention Focus</div>
+                </div>
+
+                <!-- Level 5: Processing Skills -->
+                <div class="level level-5" data-level="Processing Skills">
+                    <div class="level-title">PROCESSING SKILLS</div>
+                    <div class="skill-item" data-skill="Auditory Language">Auditory Language</div>
+                    <div class="skill-item" data-skill="Reaching for Objects">Reaching for Objects</div>
+                    <div class="skill-item" data-skill="Speech">Speech</div>
+                    <div class="skill-item" data-skill="Ocular Motor Control">Ocular Motor Control</div>
+                    <div class="skill-item" data-skill="Hand Motor Control">Hand Motor Control</div>
+                </div>
+
+                <!-- Level 4: Sensory/Perceptual Motor -->
+                <div class="level level-4" data-level="Sensory/Perceptual Motor">
+                    <div class="level-title">SENSORY/PERCEPTUAL MOTOR</div>
+                    <div class="skill-item" data-skill="Auditory Language">Auditory Language</div>
+                    <div class="skill-item" data-skill="Reaching for Objects">Reaching for Objects</div>
+                    <div class="skill-item" data-skill="Speech">Speech</div>
+                    <div class="skill-item" data-skill="Ocular Motor Control">Ocular Motor Control</div>
+                    <div class="skill-item" data-skill="Hand Motor Control">Hand Motor Control</div>
+                </div>
+
+                <!-- Level 3: Motor -->
+                <div class="level level-3" data-level="Motor">
+                    <div class="level-title">MOTOR</div>
+                    <div class="skill-item" data-skill="Crawling">Crawling</div>
+                    <div class="skill-item" data-skill="Balancing">Balancing</div>
+                    <div class="skill-item" data-skill="Eating">Eating</div>
+                    <div class="skill-item" data-skill="Control of Eye Movement">Control of Eye Movement</div>
+                    <div class="skill-item" data-skill="Sitting">Sitting</div>
+                    <div class="skill-item" data-skill="Walking">Walking</div>
+                </div>
+
+                <!-- Level 2: Sensory -->
+                <div class="level level-2" data-level="Sensory">
+                    <div class="level-title">SENSORY</div>
+                    <div class="skill-item" data-skill="Touch">Touch</div>
+                    <div class="skill-item" data-skill="Visual">Visual</div>
+                    <div class="skill-item" data-skill="Vestibular">Vestibular</div>
+                    <div class="skill-item" data-skill="Auditory">Auditory</div>
+                    <div class="skill-item" data-skill="Taste">Taste</div>
+                    <div class="skill-item" data-skill="Smell">Smell</div>
+                </div>
+
+                <!-- Level 1: Neuro Reflexes -->
+                <div class="level level-1" data-level="Neuro Reflexes">
+                    <div class="level-title">NEURO REFLEXES</div>
+                    <div class="skill-item" data-skill="Tactile">Tactile</div>
+                    <div class="skill-item" data-skill="Muscle Tone">Muscle Tone</div>
+                    <div class="skill-item" data-skill="Motor">Motor</div>
+                    <div class="skill-item" data-skill="Survival Reflexes">Survival Reflexes</div>
+                    <div class="skill-item" data-skill="Reflex Control">Reflex Control</div>
+                    <div class="skill-item" data-skill="Behavioral Response">Behavioral Response</div>
+                    <div class="skill-item" data-skill="Rocking Reflex">Rocking Reflex</div>
+                </div>
+
+                <!-- Level 0: Base -->
+                <div class="level level-0" data-level="Foundation">
+                    <div class="level-title">Prenatal and Nutritional Conditions</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for skill details -->
+        <div class="modal" id="skillModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle"></h2>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

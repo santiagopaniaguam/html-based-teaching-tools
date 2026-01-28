@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Management Encyclopedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-blue: #0a2463;
+            --royal-blue: #1e5aa8;
+            --sky-blue: #3e92cc;
+            --light-blue: #5bb6e8;
+            --pale-blue: #e8f4f8;
+            --text-dark: #1a1a2e;
+            --text-light: #f0f0f0;
+            --white: #ffffff;
+            --shadow: rgba(10, 36, 99, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--pale-blue) 0%, #ffffff 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--royal-blue) 100%);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 140px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            padding: 2rem 1rem;
+            box-shadow: 4px 0 20px var(--shadow);
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+            max-height: calc(100vh - 160px);
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            padding-left: 0.5rem;
+            border-left: 4px solid var(--sky-blue);
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--pale-blue);
+            border-left-color: var(--sky-blue);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, var(--pale-blue) 0%, var(--white) 100%);
+            border-left-color: var(--royal-blue);
+            font-weight: 600;
+            color: var(--royal-blue);
+        }
+
+        .content {
+            flex: 1;
+            padding: 2rem 3rem;
+        }
+
+        .section {
+            background: var(--white);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: var(--deep-blue);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--sky-blue);
+        }
+
+        .section h3 {
+            color: var(--royal-blue);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .section h4 {
+            color: var(--sky-blue);
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .concept-box {
+            background: var(--pale-blue);
+            border-left: 4px solid var(--sky-blue);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--sky-blue) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .tip-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .formula {
+            background: var(--white);
+            border: 2px solid var(--sky-blue);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--deep-blue);
+        }
+
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .key-terms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .term-card {
+            background: var(--white);
+            border: 2px solid var(--pale-blue);
+            padding: 1.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .term-card:hover {
+            border-color: var(--sky-blue);
+            box-shadow: 0 4px 12px var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .term-card strong {
+            color: var(--royal-blue);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--pale-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--sky-blue);
+            box-shadow: 0 0 0 3px rgba(62, 146, 204, 0.1);
+        }
+
+        .progress-indicator {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--pale-blue);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sky-blue) 0%, var(--light-blue) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+                max-height: none;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .hamburger {
+            display: none;
+            background: var(--white);
+            border: none;
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .sidebar.mobile-open {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💰 Money Management Encyclopedia</h1>
+        <p>Your Complete Guide to Financial Literacy and Wealth Building</p>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search topics...">
+            <div class="progress-indicator">
+                <small>Learning Progress</small>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <h3>Topics</h3>
+            <nav id="navigation"></nav>
+        </aside>
+
+        <main class="content">
+            <button class="hamburger" id="hamburger">☰ Menu</button>
+            <div id="sections"></div>
+        </main>
+    </div>
+
+    <script>
+        const encyclopedia = {
+            "Introduction": {
+                title: "Introduction to Money Management",
+                content: `
+                    <h3>What is Money Management?</h3>
+                    <p>Money management, also known as personal finance or financial management, is the art and science of handling your financial resources to achieve your life goals. It encompasses budgeting, saving, investing, and planning for the future.</p>
+
+                    <div class="concept-box">
+                        <strong>Core Principle:</strong> Money management isn't about restricting your life—it's about making informed decisions that give you freedom and security.
+                    </div>
+
+                    <h3>Why Money Management Matters</h3>
+                    <ul>
+                        <li><strong>Financial Security:</strong> Build a safety net against emergencies and uncertainties</li>
+                        <li><strong>Goal Achievement:</strong> Turn dreams into reality through strategic planning</li>
+                        <li><strong>Stress Reduction:</strong> Reduce anxiety about money and future expenses</li>
+                        <li><strong>Wealth Building:</strong> Create sustainable wealth over time</li>
+                        <li><strong>Freedom:</strong> Gain the ability to make choices based on preference, not necessity</li>
+                    </ul>
+
+                    <h3>The Four Pillars of Money Management</h3>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>1. Earning</strong>
+                            Understanding income sources, maximizing earning potential, and creating multiple income streams.
+                        </div>
+                        <div class="term-card">
+                            <strong>2. Spending</strong>
+                            Making conscious decisions about expenditures, distinguishing needs from wants, and avoiding lifestyle inflation.
+                        </div>
+                        <div class="term-card">
+                            <strong>3. Saving</strong>
+                            Setting aside money for future needs, building emergency funds, and creating financial cushions.
+                        </div>
+                        <div class="term-card">
+                            <strong>4. Investing</strong>
+                            Growing wealth through strategic allocation of resources in assets that appreciate over time.
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>Golden Rule:</strong> Pay yourself first. Before spending on anything else, allocate money to savings and investments. This ensures your financial future is prioritized.
+                    </div>
+
+                    <h3>Historical Perspective: The Evolution of Money</h3>
+                    <p>Understanding money's history helps us appreciate modern financial systems:</p>
+                    <ul>
+                        <li><strong>Barter System (Ancient):</strong> Direct exchange of goods and services</li>
+                        <li><strong>Commodity Money (3000 BC):</strong> Items with intrinsic value (shells, salt, precious metals)</li>
+                        <li><strong>Coins (600 BC):</strong> Standardized metal currency in Lydia (modern Turkey)</li>
+                        <li><strong>Paper Money (7th Century):</strong> First used in China during Tang Dynasty</li>
+                        <li><strong>Banking Systems (Medieval):</strong> Italian merchants created modern banking</li>
+                        <li><strong>Credit Cards (1950s):</strong> Revolutionized consumer spending</li>
+                        <li><strong>Digital Currency (21st Century):</strong> Cryptocurrencies and digital payments</li>
+                    </ul>
+                `
+            },
+            "Budgeting": {
+                title: "Budgeting Fundamentals",
+                content: `
+                    <h3>What is a Budget?</h3>
+                    <p>A budget is a financial plan that tracks income and expenses over a specific period. It's your roadmap to financial success, helping you control spending and allocate resources effectively.</p>
+
+                    <h3>Popular Budgeting Methods</h3>
+
+                    <h4>1. The 50/30/20 Rule</h4>
+                    <div class="concept-box">
+                        <strong>50%</strong> - Needs (housing, utilities, groceries, transportation)<br>
+                        <strong>30%</strong> - Wants (entertainment, dining out, hobbies)<br>
+                        <strong>20%</strong> - Savings & Debt Repayment
+                    </div>
+                    <p>This method, popularized by Senator Elizabeth Warren, provides a simple framework for beginners. It's flexible and easy to remember.</p>
+
+                    <h4>2. Zero-Based Budgeting</h4>
+                    <div class="formula">
+                        Income - Expenses = $0
+                    </div>
+                    <p>Every dollar is assigned a purpose. This method ensures maximum awareness and control over your money. Popular with debt-reduction advocates like Dave Ramsey.</p>
+
+                    <h4>3. Envelope System</h4>
+                    <p>Divide cash into envelopes for different spending categories. When an envelope is empty, spending in that category stops. Excellent for controlling discretionary spending.</p>
+
+                    <h4>4. Pay Yourself First</h4>
+                    <p>Automatically save/invest a percentage (typically 10-20%) before budgeting other expenses. Ensures savings goals are met consistently.</p>
+
+                    <h3>Creating Your First Budget</h3>
+                    <ol>
+                        <li><strong>Calculate Total Income:</strong> Include all sources (salary, freelance, investments)</li>
+                        <li><strong>Track Expenses:</strong> Monitor spending for 30 days to understand patterns</li>
+                        <li><strong>Categorize Spending:</strong> Group expenses (housing, food, transport, etc.)</li>
+                        <li><strong>Set Limits:</strong> Allocate specific amounts to each category</li>
+                        <li><strong>Monitor & Adjust:</strong> Review regularly and refine as needed</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <strong>Pro Tip:</strong> Use the "24-hour rule" for impulse purchases. Wait 24 hours before buying non-essential items over $50. This reduces impulse spending by up to 80%.
+                    </div>
+
+                    <h3>Common Budgeting Mistakes</h3>
+                    <ul>
+                        <li>Being too restrictive (leads to "budget burnout")</li>
+                        <li>Forgetting irregular expenses (car maintenance, gifts, insurance)</li>
+                        <li>Not tracking actual spending vs. budgeted amounts</li>
+                        <li>Ignoring small expenses (they add up!)</li>
+                        <li>Not adjusting for life changes</li>
+                    </ul>
+
+                    <h3>Budgeting Tools & Apps</h3>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Spreadsheets</strong>
+                            Free, customizable, full control. Best for detail-oriented individuals.
+                        </div>
+                        <div class="term-card">
+                            <strong>Budgeting Apps</strong>
+                            Automated tracking, real-time updates, mobile access. Examples: YNAB, Mint, EveryDollar.
+                        </div>
+                        <div class="term-card">
+                            <strong>Pen & Paper</strong>
+                            Traditional, tactile, no tech required. Surprisingly effective for some people.
+                        </div>
+                    </div>
+                `
+            },
+            "Saving Strategies": {
+                title: "Saving Strategies",
+                content: `
+                    <h3>The Psychology of Saving</h3>
+                    <p>Saving money is as much psychological as it is mathematical. Understanding behavioral triggers helps create sustainable saving habits.</p>
+
+                    <div class="concept-box">
+                        <strong>Key Insight:</strong> People who automate savings save 2-3x more than those who manually transfer money. Remove willpower from the equation.
+                    </div>
+
+                    <h3>Emergency Fund: Your Financial Foundation</h3>
+                    <p>An emergency fund is liquid savings set aside for unexpected expenses (job loss, medical bills, car repairs).</p>
+
+                    <h4>Emergency Fund Levels</h4>
+                    <ol>
+                        <li><strong>Starter Fund:</strong> $1,000 (immediate goal)</li>
+                        <li><strong>Basic Fund:</strong> 3 months of essential expenses</li>
+                        <li><strong>Full Fund:</strong> 6 months of expenses (standard recommendation)</li>
+                        <li><strong>Extended Fund:</strong> 12+ months (for self-employed, single income households)</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <strong>Emergency Fund Formula:</strong><br>
+                        Monthly Essential Expenses × 6 = Target Emergency Fund
+                    </div>
+
+                    <h3>Powerful Saving Techniques</h3>
+
+                    <h4>1. Automatic Savings</h4>
+                    <p>Set up automatic transfers from checking to savings on payday. Common allocation: 10-20% of income.</p>
+
+                    <h4>2. The 52-Week Challenge</h4>
+                    <p>Save incrementally: Week 1 = $1, Week 2 = $2, continuing to Week 52 = $52. Total saved: $1,378</p>
+
+                    <h4>3. Round-Up Savings</h4>
+                    <p>Round purchases to nearest dollar and save the difference. Spend $3.47? Save $0.53.</p>
+
+                    <h4>4. Savings Challenges</h4>
+                    <ul>
+                        <li><strong>No-Spend Month:</strong> Buy only essentials for 30 days</li>
+                        <li><strong>Cash-Only Week:</strong> Use cash to increase spending awareness</li>
+                        <li><strong>Save Your Raises:</strong> Bank 50-100% of salary increases</li>
+                    </ul>
+
+                    <h3>Where to Keep Savings</h3>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>High-Yield Savings Account</strong>
+                            FDIC insured, liquid, earns 3-5% APY. Best for emergency funds.
+                        </div>
+                        <div class="term-card">
+                            <strong>Money Market Account</strong>
+                            Higher interest than regular savings, may have check-writing privileges.
+                        </div>
+                        <div class="term-card">
+                            <strong>Certificates of Deposit (CDs)</strong>
+                            Fixed term (3 months to 5 years), higher rates, penalty for early withdrawal.
+                        </div>
+                    </div>
+
+                    <h3>The Power of Compound Interest</h3>
+                    <div class="formula">
+                        A = P(1 + r/n)^(nt)
+                    </div>
+                    <p><strong>Where:</strong> A = final amount, P = principal, r = interest rate, n = times compounded per year, t = years</p>
+
+                    <div class="concept-box">
+                        <strong>Example:</strong> Save $200/month at 5% annual return for 30 years = $166,452 (you contributed $72,000, earned $94,452 in interest!)
+                    </div>
+
+                    <h3>Saving for Specific Goals</h3>
+                    <ul>
+                        <li><strong>Short-term (0-2 years):</strong> Vacation, wedding, down payment - use savings accounts</li>
+                        <li><strong>Medium-term (3-10 years):</strong> Home, car, education - consider CDs or conservative investments</li>
+                        <li><strong>Long-term (10+ years):</strong> Retirement, child's education - invest in market-based accounts</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>Golden Ratio:</strong> Aim to save at minimum 20% of gross income. Top savers target 30-50% to achieve financial independence faster.
+                    </div>
+                `
+            },
+            "Investing Basics": {
+                title: "Investing Fundamentals",
+                content: `
+                    <h3>What is Investing?</h3>
+                    <p>Investing is allocating money with the expectation of generating income or profit. Unlike saving (preserving money), investing aims to grow wealth over time.</p>
+
+                    <div class="concept-box">
+                        <strong>Core Principle:</strong> Investing involves risk, but historically, diversified investments outperform savings accounts and inflation over long periods.
+                    </div>
+
+                    <h3>Investment Vehicles</h3>
+
+                    <h4>1. Stocks (Equities)</h4>
+                    <p>Ownership shares in companies. When you buy stock, you become a partial owner.</p>
+                    <ul>
+                        <li><strong>Returns:</strong> Capital appreciation + dividends</li>
+                        <li><strong>Risk Level:</strong> Medium to High</li>
+                        <li><strong>Historical Average:</strong> 10% annual return (S&P 500, long-term)</li>
+                        <li><strong>Best For:</strong> Long-term growth (10+ years)</li>
+                    </ul>
+
+                    <h4>2. Bonds (Fixed Income)</h4>
+                    <p>Loans to corporations or governments that pay regular interest.</p>
+                    <ul>
+                        <li><strong>Returns:</strong> Fixed interest payments</li>
+                        <li><strong>Risk Level:</strong> Low to Medium</li>
+                        <li><strong>Historical Average:</strong> 4-6% annual return</li>
+                        <li><strong>Best For:</strong> Stability and income</li>
+                    </ul>
+
+                    <h4>3. Mutual Funds</h4>
+                    <p>Pooled money from many investors, professionally managed, diversified across multiple securities.</p>
+                    <ul>
+                        <li><strong>Advantages:</strong> Professional management, instant diversification</li>
+                        <li><strong>Disadvantages:</strong> Management fees, less control</li>
+                    </ul>
+
+                    <h4>4. Exchange-Traded Funds (ETFs)</h4>
+                    <p>Similar to mutual funds but trade like stocks on exchanges. Often track market indexes.</p>
+                    <ul>
+                        <li><strong>Advantages:</strong> Low fees, tax efficient, flexible</li>
+                        <li><strong>Popular Example:</strong> SPY (tracks S&P 500)</li>
+                    </ul>
+
+                    <h4>5. Real Estate</h4>
+                    <p>Physical property or Real Estate Investment Trusts (REITs).</p>
+                    <ul>
+                        <li><strong>Returns:</strong> Rental income + appreciation</li>
+                        <li><strong>Advantages:</strong> Tangible asset, inflation hedge, tax benefits</li>
+                        <li><strong>Disadvantages:</strong> Illiquid, high entry cost, maintenance</li>
+                    </ul>
+
+                    <h3>Investment Strategies</h3>
+
+                    <h4>Dollar-Cost Averaging (DCA)</h4>
+                    <div class="concept-box">
+                        Invest a fixed amount regularly regardless of market conditions. This reduces impact of volatility and removes emotion from investing.
+                    </div>
+                    <p><strong>Example:</strong> Invest $500/month every month for 30 years, regardless of market highs or lows.</p>
+
+                    <h4>Asset Allocation</h4>
+                    <p>Divide investments among different asset categories (stocks, bonds, real estate) to balance risk and reward.</p>
+
+                    <div class="formula">
+                        Stock % = 120 - Your Age (Traditional Rule)
+                    </div>
+                    <p>Example: At age 30, hold 90% stocks, 10% bonds. At 60, hold 60% stocks, 40% bonds.</p>
+
+                    <h4>Diversification</h4>
+                    <div class="tip-box">
+                        <strong>Don't Put All Eggs in One Basket:</strong> Spread investments across industries, geographies, and asset types to reduce risk. A diversified portfolio has smoother returns.
+                    </div>
+
+                    <h3>Risk vs. Return</h3>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Conservative (Low Risk)</strong>
+                            Bonds, CDs, money market. Lower returns (3-5%), capital preservation.
+                        </div>
+                        <div class="term-card">
+                            <strong>Moderate (Medium Risk)</strong>
+                            Balanced stocks/bonds. Medium returns (6-8%), some volatility.
+                        </div>
+                        <div class="term-card">
+                            <strong>Aggressive (High Risk)</strong>
+                            Mostly stocks, growth companies. Higher returns (9-12%+), significant volatility.
+                        </div>
+                    </div>
+
+                    <h3>Tax-Advantaged Accounts</h3>
+
+                    <h4>401(k) - Employer Retirement Account</h4>
+                    <ul>
+                        <li>Tax-deferred contributions (reduce taxable income now)</li>
+                        <li>Often includes employer matching (free money!)</li>
+                        <li>2024 Limit: $23,000/year ($30,500 if 50+)</li>
+                    </ul>
+
+                    <h4>IRA (Individual Retirement Account)</h4>
+                    <ul>
+                        <li><strong>Traditional IRA:</strong> Tax-deductible now, taxed on withdrawal</li>
+                        <li><strong>Roth IRA:</strong> Taxed now, tax-free withdrawals in retirement</li>
+                        <li>2024 Limit: $7,000/year ($8,000 if 50+)</li>
+                    </ul>
+
+                    <h4>HSA (Health Savings Account)</h4>
+                    <ul>
+                        <li>Triple tax advantage: deductible contributions, tax-free growth, tax-free medical withdrawals</li>
+                        <li>Can be invested like IRA</li>
+                        <li>2024 Limit: $4,150 individual, $8,300 family</li>
+                    </ul>
+
+                    <h3>Investment Mistakes to Avoid</h3>
+                    <ul>
+                        <li><strong>Timing the Market:</strong> Nearly impossible; time IN the market beats timing</li>
+                        <li><strong>Emotional Investing:</strong> Buying high (greed) and selling low (fear)</li>
+                        <li><strong>Ignoring Fees:</strong> 1% fee difference = $100,000s over 30 years</li>
+                        <li><strong>No Diversification:</strong> Concentrating risk in few investments</li>
+                        <li><strong>Waiting to Invest:</strong> Starting late loses years of compound growth</li>
+                    </ul>
+
+                    <div class="concept-box">
+                        <strong>Warren Buffett's Advice:</strong> "The stock market is a device for transferring money from the impatient to the patient."
+                    </div>
+                `
+            },
+            "Debt Management": {
+                title: "Debt Management",
+                content: `
+                    <h3>Understanding Debt</h3>
+                    <p>Debt is borrowed money that must be repaid, typically with interest. Not all debt is bad—understanding the difference is crucial to financial health.</p>
+
+                    <h3>Good Debt vs. Bad Debt</h3>
+
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Good Debt</strong>
+                            Appreciating assets or income generation: mortgage, student loans, business loans. Generally lower interest rates.
+                        </div>
+                        <div class="term-card">
+                            <strong>Bad Debt</strong>
+                            Depreciating assets or consumables: credit cards, payday loans, auto loans for luxury cars. High interest rates.
+                        </div>
+                    </div>
+
+                    <h3>Types of Debt</h3>
+
+                    <h4>Credit Card Debt</h4>
+                    <ul>
+                        <li><strong>Average APR:</strong> 16-24%</li>
+                        <li><strong>Danger:</strong> Compound interest on revolving balances</li>
+                        <li><strong>Trap:</strong> Minimum payments barely cover interest</li>
+                    </ul>
+
+                    <div class="concept-box">
+                        <strong>Eye-Opening Example:</strong> A $5,000 credit card balance at 18% APR with $100 monthly payments takes 7.5 years to pay off and costs $3,923 in interest!
+                    </div>
+
+                    <h4>Student Loans</h4>
+                    <ul>
+                        <li><strong>Federal Loans:</strong> 4-7% interest, income-driven repayment options</li>
+                        <li><strong>Private Loans:</strong> Variable rates, fewer protections</li>
+                        <li><strong>Strategy:</strong> Pay off high-rate private loans first</li>
+                    </ul>
+
+                    <h4>Mortgages</h4>
+                    <ul>
+                        <li><strong>Fixed-Rate:</strong> Stable payment for 15-30 years</li>
+                        <li><strong>Adjustable-Rate (ARM):</strong> Lower initial rate, then adjusts periodically</li>
+                        <li><strong>Best Practice:</strong> 20% down payment to avoid PMI (Private Mortgage Insurance)</li>
+                    </ul>
+
+                    <h4>Auto Loans</h4>
+                    <ul>
+                        <li><strong>Typical Terms:</strong> 3-7 years</li>
+                        <li><strong>Average Rate:</strong> 5-8%</li>
+                        <li><strong>Warning:</strong> Cars depreciate 20% first year—avoid being "underwater"</li>
+                    </ul>
+
+                    <h3>Debt Repayment Strategies</h3>
+
+                    <h4>1. Debt Snowball Method</h4>
+                    <p>Pay minimum on all debts, put extra money toward SMALLEST balance first.</p>
+                    <div class="concept-box">
+                        <strong>Advantage:</strong> Quick wins boost motivation<br>
+                        <strong>Disadvantage:</strong> May pay more interest overall<br>
+                        <strong>Best For:</strong> Those needing psychological wins
+                    </div>
+
+                    <h4>2. Debt Avalanche Method</h4>
+                    <p>Pay minimum on all debts, put extra money toward HIGHEST interest rate first.</p>
+                    <div class="concept-box">
+                        <strong>Advantage:</strong> Saves most money on interest<br>
+                        <strong>Disadvantage:</strong> Slower initial progress<br>
+                        <strong>Best For:</strong> Mathematically-minded individuals
+                    </div>
+
+                    <h4>3. Debt Consolidation</h4>
+                    <p>Combine multiple debts into single loan with lower interest rate.</p>
+                    <ul>
+                        <li><strong>Methods:</strong> Personal loan, balance transfer card, home equity</li>
+                        <li><strong>Caution:</strong> Doesn't solve spending habits; need discipline</li>
+                    </ul>
+
+                    <h4>4. Balance Transfer</h4>
+                    <p>Move high-interest credit card debt to 0% introductory APR card.</p>
+                    <ul>
+                        <li><strong>Benefit:</strong> 12-18 months interest-free</li>
+                        <li><strong>Warning:</strong> Usually 3-5% transfer fee; high rate after promo period</li>
+                    </ul>
+
+                    <h3>Credit Scores: Your Financial Report Card</h3>
+                    <p>Credit scores (300-850) measure creditworthiness and affect loan approval and interest rates.</p>
+
+                    <h4>FICO Score Breakdown</h4>
+                    <ul>
+                        <li><strong>35%</strong> - Payment History (on-time payments crucial)</li>
+                        <li><strong>30%</strong> - Credit Utilization (keep below 30% of limits)</li>
+                        <li><strong>15%</strong> - Credit History Length (older accounts help)</li>
+                        <li><strong>10%</strong> - Credit Mix (variety of credit types)</li>
+                        <li><strong>10%</strong> - New Credit (recent inquiries and accounts)</li>
+                    </ul>
+
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>800-850: Exceptional</strong>
+                            Best rates, highest approval odds. Top 20% of consumers.
+                        </div>
+                        <div class="term-card">
+                            <strong>740-799: Very Good</strong>
+                            Above-average rates. Solid financial position.
+                        </div>
+                        <div class="term-card">
+                            <strong>670-739: Good</strong>
+                            Near/above average. Most lenders approve.
+                        </div>
+                        <div class="term-card">
+                            <strong>580-669: Fair</strong>
+                            Below average. Higher rates, tougher approval.
+                        </div>
+                        <div class="term-card">
+                            <strong>300-579: Poor</strong>
+                            Difficult to get credit. Very high rates.
+                        </div>
+                    </div>
+
+                    <h3>Improving Your Credit Score</h3>
+                    <ol>
+                        <li><strong>Pay Bills On Time:</strong> Set up automatic payments</li>
+                        <li><strong>Lower Credit Utilization:</strong> Pay down balances, increase limits</li>
+                        <li><strong>Don't Close Old Cards:</strong> Hurts credit history length</li>
+                        <li><strong>Limit Hard Inquiries:</strong> Shop for loans within 14-45 days (counts as one)</li>
+                        <li><strong>Dispute Errors:</strong> Check credit reports annually (free at AnnualCreditReport.com)</li>
+                        <li><strong>Become Authorized User:</strong> Benefit from someone else's good credit</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <strong>Credit Card Hack:</strong> Pay your balance before the statement closing date. This reports 0% utilization, boosting your score, while you still get rewards.
+                    </div>
+
+                    <h3>Avoiding Debt Traps</h3>
+                    <ul>
+                        <li><strong>Payday Loans:</strong> 300-400% APR—avoid at all costs</li>
+                        <li><strong>Rent-to-Own:</strong> Massively overpriced; save and buy used</li>
+                        <li><strong>Car Title Loans:</strong> Risk losing transportation</li>
+                        <li><strong>Credit Card Cash Advances:</strong> Immediate interest, higher APR, fees</li>
+                        <li><strong>Cosigning Loans:</strong> You're equally responsible; damages credit if they default</li>
+                    </ul>
+
+                    <div class="formula">
+                        Debt-to-Income Ratio = Monthly Debt Payments ÷ Gross Monthly Income
+                    </div>
+                    <p><strong>Target:</strong> Keep below 36% (28% for mortgage, 8% for other debt)</p>
+                `
+            },
+            "Financial Goals": {
+                title: "Setting Financial Goals",
+                content: `
+                    <h3>The Power of Goal Setting</h3>
+                    <p>Financial goals transform vague wishes into concrete plans. Studies show people who write down specific goals are 42% more likely to achieve them.</p>
+
+                    <div class="concept-box">
+                        <strong>SMART Goals Framework:</strong><br>
+                        <strong>S</strong>pecific - Clear and well-defined<br>
+                        <strong>M</strong>easurable - Trackable progress<br>
+                        <strong>A</strong>chievable - Realistic given resources<br>
+                        <strong>R</strong>elevant - Aligned with values<br>
+                        <strong>T</strong>ime-bound - Specific deadline
+                    </div>
+
+                    <h3>Financial Goal Timeline</h3>
+
+                    <h4>Short-Term Goals (0-2 years)</h4>
+                    <ul>
+                        <li>Build $1,000 emergency fund</li>
+                        <li>Pay off credit card debt</li>
+                        <li>Save for vacation ($3,000)</li>
+                        <li>Build 3-6 month emergency fund</li>
+                        <li>Buy car with cash</li>
+                    </ul>
+
+                    <h4>Medium-Term Goals (3-10 years)</h4>
+                    <ul>
+                        <li>Save house down payment (20% of purchase price)</li>
+                        <li>Pay off student loans</li>
+                        <li>Start business (save startup capital)</li>
+                        <li>Save for child's education</li>
+                        <li>Take sabbatical year</li>
+                    </ul>
+
+                    <h4>Long-Term Goals (10+ years)</h4>
+                    <ul>
+                        <li>Retire comfortably (25x annual expenses)</li>
+                        <li>Achieve financial independence</li>
+                        <li>Pay off mortgage early</li>
+                        <li>Leave inheritance for family</li>
+                        <li>Fund philanthropic causes</li>
+                    </ul>
+
+                    <h3>Example SMART Goal</h3>
+                    <div class="tip-box">
+                        <strong>Vague Goal:</strong> "I want to save money"<br><br>
+                        <strong>SMART Goal:</strong> "I will save $12,000 for a house down payment by December 31, 2026 by automatically transferring $500 from each monthly paycheck into a high-yield savings account."
+                    </div>
+
+                    <h3>The Goal Hierarchy</h3>
+                    <p>Prioritize goals in this order:</p>
+                    <ol>
+                        <li><strong>Emergency Fund ($1,000 starter):</strong> Prevents debt spiral</li>
+                        <li><strong>High-Interest Debt:</strong> Pay off credit cards, payday loans</li>
+                        <li><strong>Employer Match:</strong> Contribute enough to 401(k) to get full match</li>
+                        <li><strong>Full Emergency Fund:</strong> 3-6 months expenses</li>
+                        <li><strong>Medium-Interest Debt:</strong> Student loans, car loans</li>
+                        <li><strong>Retirement Savings:</strong> Max out IRA, increase 401(k)</li>
+                        <li><strong>Other Goals:</strong> House, education, etc.</li>
+                        <li><strong>Low-Interest Debt:</strong> Mortgage (while also investing)</li>
+                    </ol>
+
+                    <h3>Retirement Planning</h3>
+                    <p>Retirement is often the largest financial goal. Planning early leverages compound interest.</p>
+
+                    <h4>How Much Do You Need?</h4>
+                    <div class="formula">
+                        Retirement Savings = Annual Expenses × 25 (4% Rule)
+                    </div>
+                    <p>The "4% Rule" suggests withdrawing 4% annually from retirement savings provides 30+ years of income.</p>
+
+                    <div class="concept-box">
+                        <strong>Example:</strong> If you need $60,000/year in retirement:<br>
+                        $60,000 × 25 = $1,500,000 needed in savings
+                    </div>
+
+                    <h4>Age-Based Retirement Savings Milestones</h4>
+                    <ul>
+                        <li><strong>Age 30:</strong> 1x annual salary saved</li>
+                        <li><strong>Age 40:</strong> 3x annual salary</li>
+                        <li><strong>Age 50:</strong> 6x annual salary</li>
+                        <li><strong>Age 60:</strong> 8x annual salary</li>
+                        <li><strong>Age 67:</strong> 10x annual salary</li>
+                    </ul>
+
+                    <h3>The Power of Starting Early</h3>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Sarah (Age 25)</strong>
+                            Invests $500/month for 10 years (total: $60,000), then stops. At 65, has $1,142,000 @ 8% return.
+                        </div>
+                        <div class="term-card">
+                            <strong>John (Age 35)</strong>
+                            Invests $500/month for 30 years (total: $180,000). At 65, has $745,000 @ 8% return.
+                        </div>
+                    </div>
+                    <p><strong>Lesson:</strong> Sarah invested 1/3 the money but ended with 50% MORE due to 10 extra years of compound growth!</p>
+
+                    <h3>Goal Tracking Methods</h3>
+
+                    <h4>1. Visual Progress Trackers</h4>
+                    <p>Create charts or thermometers showing progress. Visual cues boost motivation by 30%.</p>
+
+                    <h4>2. Milestone Celebrations</h4>
+                    <p>Reward yourself at 25%, 50%, 75%, 100% completion. Keeps momentum during long goals.</p>
+
+                    <h4>3. Monthly Reviews</h4>
+                    <p>Schedule 30 minutes monthly to review progress, adjust strategies, and stay accountable.</p>
+
+                    <h4>4. Accountability Partners</h4>
+                    <p>Share goals with trusted friend or join financial community. Social commitment increases success rates.</p>
+
+                    <div class="tip-box">
+                        <strong>Goal-Setting Hack:</strong> Use "temptation bundling"—pair enjoyable activities with financial tasks. Example: Review budget while watching favorite show, or discuss finances over dinner date.
+                    </div>
+
+                    <h3>Overcoming Goal Obstacles</h3>
+                    <ul>
+                        <li><strong>Lack of Clarity:</strong> Break down into smaller, concrete steps</li>
+                        <li><strong>Feeling Overwhelmed:</strong> Focus on one goal at a time</li>
+                        <li><strong>Loss of Motivation:</strong> Reconnect with your "why"—the deeper purpose</li>
+                        <li><strong>Unexpected Expenses:</strong> Build flexibility into timeline</li>
+                        <li><strong>Income Changes:</strong> Adjust targets but maintain habits</li>
+                    </ul>
+
+                    <h3>Life Event Planning</h3>
+                    <p>Major life events require financial preparation:</p>
+                    <ul>
+                        <li><strong>Marriage:</strong> Combine finances, update beneficiaries, aligned goals</li>
+                        <li><strong>Having Children:</strong> $15,000-$20,000 first year; start 529 education savings</li>
+                        <li><strong>Buying Home:</strong> Save 20% down + 2-5% closing costs + moving expenses</li>
+                        <li><strong>Career Change:</strong> 6-12 month emergency fund, skill development budget</li>
+                        <li><strong>Starting Business:</strong> 6-12 months personal expenses + startup capital</li>
+                    </ul>
+                `
+            },
+            "Insurance & Protection": {
+                title: "Insurance & Financial Protection",
+                content: `
+                    <h3>Why Insurance Matters</h3>
+                    <p>Insurance transfers financial risk from you to an insurer. It protects against catastrophic losses that could destroy years of financial progress.</p>
+
+                    <div class="concept-box">
+                        <strong>Insurance Principle:</strong> Protect against what you can't afford to lose. Skip insurance for minor risks you can self-fund.
+                    </div>
+
+                    <h3>Essential Insurance Types</h3>
+
+                    <h4>1. Health Insurance</h4>
+                    <p>Covers medical expenses. Medical debt is #1 cause of bankruptcy in America.</p>
+                    <ul>
+                        <li><strong>Premium:</strong> Monthly cost for coverage</li>
+                        <li><strong>Deductible:</strong> Amount you pay before insurance kicks in</li>
+                        <li><strong>Copay:</strong> Fixed amount per visit/service</li>
+                        <li><strong>Out-of-Pocket Max:</strong> Maximum you pay annually</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>Strategy:</strong> Healthy individuals benefit from high-deductible plans paired with HSA (Health Savings Account) for triple tax advantages.
+                    </div>
+
+                    <h4>2. Life Insurance</h4>
+                    <p>Provides financial protection to dependents if you die.</p>
+
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Term Life</strong>
+                            Coverage for specific period (10-30 years). Low cost, pure protection. Best for most people.
+                        </div>
+                        <div class="term-card">
+                            <strong>Whole Life</strong>
+                            Permanent coverage with cash value component. 10-15x more expensive. Investment returns typically low.
+                        </div>
+                    </div>
+
+                    <div class="formula">
+                        Life Insurance Need = (Annual Expenses × 10) + Debts - Current Assets
+                    </div>
+
+                    <h4>3. Disability Insurance</h4>
+                    <p>Replaces income if injury/illness prevents working. Often overlooked but critical.</p>
+                    <ul>
+                        <li><strong>Short-Term:</strong> 3-6 months of coverage</li>
+                        <li><strong>Long-Term:</strong> Years to lifetime coverage</li>
+                        <li><strong>Coverage Amount:</strong> Typically 60-70% of income</li>
+                        <li><strong>Stat:</strong> 1 in 4 workers will become disabled before retirement</li>
+                    </ul>
+
+                    <h4>4. Auto Insurance</h4>
+                    <p>Required by law in most states. Covers vehicle damage and liability.</p>
+                    <ul>
+                        <li><strong>Liability:</strong> Covers damage you cause (required)</li>
+                        <li><strong>Collision:</strong> Covers your vehicle damage</li>
+                        <li><strong>Comprehensive:</strong> Theft, weather, vandalism</li>
+                        <li><strong>Uninsured Motorist:</strong> Protects against uninsured drivers</li>
+                    </ul>
+
+                    <div class="concept-box">
+                        <strong>Money-Saving Tip:</strong> Increase deductible from $250 to $1,000 can save 30%+ on premiums. Self-insure small risks.
+                    </div>
+
+                    <h4>5. Homeowners/Renters Insurance</h4>
+                    <ul>
+                        <li><strong>Homeowners:</strong> Covers dwelling, belongings, liability. Required by mortgage lenders.</li>
+                        <li><strong>Renters:</strong> Covers belongings and liability. Often just $15-30/month.</li>
+                        <li><strong>Important:</strong> Document possessions with photos/videos for claims</li>
+                    </ul>
+
+                    <h4>6. Umbrella Insurance</h4>
+                    <p>Extra liability coverage beyond auto/home limits. Kicks in after other policies max out.</p>
+                    <ul>
+                        <li><strong>Coverage:</strong> Typically $1-5 million</li>
+                        <li><strong>Cost:</strong> ~$200-400/year for $1 million</li>
+                        <li><strong>Best For:</strong> High net worth individuals, professionals, landlords</li>
+                    </ul>
+
+                    <h3>Insurance to Typically Avoid</h3>
+                    <ul>
+                        <li><strong>Extended Warranties:</strong> Expensive, overlap with manufacturer coverage, low claim rates</li>
+                        <li><strong>Credit Card Insurance:</strong> Better debt payoff strategy than insuring it</li>
+                        <li><strong>Flight Insurance:</strong> Life insurance already covers this</li>
+                        <li><strong>Mortgage Life Insurance:</strong> Term life is cheaper and more flexible</li>
+                        <li><strong>Cancer/Disease-Specific:</strong> Comprehensive health insurance is better</li>
+                    </ul>
+
+                    <h3>Estate Planning Basics</h3>
+                    <p>Ensures your wishes are carried out and minimizes family burden.</p>
+
+                    <h4>Essential Documents</h4>
+                    <ul>
+                        <li><strong>Will:</strong> Directs asset distribution, names guardians for minor children</li>
+                        <li><strong>Living Will:</strong> Medical care preferences if incapacitated</li>
+                        <li><strong>Power of Attorney:</strong> Names someone to handle financial/legal matters</li>
+                        <li><strong>Healthcare Proxy:</strong> Names someone to make medical decisions</li>
+                        <li><strong>Beneficiary Designations:</strong> On retirement accounts, life insurance (supersede wills!)</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>Critical:</strong> 70% of Americans don't have a will. Even basic documents prevent family disputes and legal costs. Start with online services ($100-300) or attorney ($500-2,000).
+                    </div>
+
+                    <h4>Trusts</h4>
+                    <p>Legal entities that hold assets, offering control and benefits beyond wills.</p>
+                    <ul>
+                        <li><strong>Revocable Living Trust:</strong> Avoids probate, maintains privacy, allows changes</li>
+                        <li><strong>Irrevocable Trust:</strong> Removes assets from estate, tax benefits, can't be changed</li>
+                        <li><strong>When Needed:</strong> High net worth, complex families, privacy concerns, minor children</li>
+                    </ul>
+
+                    <h3>Identity Theft Protection</h3>
+                    <p>Financial security includes protecting personal information.</p>
+
+                    <h4>Prevention Strategies</h4>
+                    <ul>
+                        <li><strong>Freeze Credit:</strong> Free, prevents new accounts being opened</li>
+                        <li><strong>Strong Passwords:</strong> Unique for each account, use password manager</li>
+                        <li><strong>Two-Factor Authentication:</strong> Extra security layer for financial accounts</li>
+                        <li><strong>Monitor Accounts:</strong> Review statements weekly for unauthorized charges</li>
+                        <li><strong>Shred Documents:</strong> Destroy financial documents before discarding</li>
+                        <li><strong>Secure WiFi:</strong> Avoid financial transactions on public networks</li>
+                    </ul>
+
+                    <h4>If Identity Theft Occurs</h4>
+                    <ol>
+                        <li>Place fraud alerts with credit bureaus</li>
+                        <li>File report at IdentityTheft.gov</li>
+                        <li>Report to local police</li>
+                        <li>Close compromised accounts</li>
+                        <li>Dispute fraudulent charges</li>
+                        <li>Monitor credit reports closely</li>
+                    </ol>
+
+                    <h3>Emergency Preparedness</h3>
+                    <p>Financial emergencies extend beyond job loss.</p>
+                    <ul>
+                        <li><strong>Document Storage:</strong> Keep copies of critical documents in fireproof safe and cloud</li>
+                        <li><strong>Emergency Contacts:</strong> List of account numbers, customer service, financial advisors</li>
+                        <li><strong>Cash Reserve:</strong> Keep $500-1,000 cash at home for emergencies</li>
+                        <li><strong>Multiple Bank Accounts:</strong> Don't rely on single institution</li>
+                        <li><strong>Family Communication:</strong> Ensure spouse/family knows account locations and passwords</li>
+                    </ul>
+                `
+            },
+            "Tax Basics": {
+                title: "Tax Fundamentals",
+                content: `
+                    <h3>Understanding Taxes</h3>
+                    <p>Taxes fund government services and infrastructure. Understanding tax system helps you legally minimize tax burden and maximize take-home pay.</p>
+
+                    <div class="concept-box">
+                        <strong>Important Distinction:</strong> Tax avoidance (legal planning to reduce taxes) vs. tax evasion (illegal non-payment). Use all legal strategies!
+                    </div>
+
+                    <h3>Types of Taxes</h3>
+
+                    <h4>1. Income Tax (Federal & State)</h4>
+                    <p>Tax on earnings from work, investments, and other sources.</p>
+
+                    <h4>Federal Tax Brackets (2024 - Single Filer)</h4>
+                    <ul>
+                        <li>10% on income $0 - $11,600</li>
+                        <li>12% on income $11,601 - $47,150</li>
+                        <li>22% on income $47,151 - $100,525</li>
+                        <li>24% on income $100,526 - $191,950</li>
+                        <li>32% on income $191,951 - $243,725</li>
+                        <li>35% on income $243,726 - $609,350</li>
+                        <li>37% on income over $609,350</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>Key Concept:</strong> Tax brackets are MARGINAL. You only pay the higher rate on income within that bracket, not your entire income. Someone earning $50,000 doesn't pay 22% on all $50,000!
+                    </div>
+
+                    <h4>2. Payroll Tax (FICA)</h4>
+                    <ul>
+                        <li><strong>Social Security:</strong> 6.2% (employer + employee = 12.4%) up to $168,600</li>
+                        <li><strong>Medicare:</strong> 1.45% (employer + employee = 2.9%) on all income</li>
+                        <li><strong>Additional Medicare:</strong> 0.9% on income over $200,000 (single)</li>
+                    </ul>
+
+                    <h4>3. Capital Gains Tax</h4>
+                    <p>Tax on profit from selling investments or property.</p>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Short-Term</strong>
+                            Assets held <1 year. Taxed as ordinary income (10-37%).
+                        </div>
+                        <div class="term-card">
+                            <strong>Long-Term</strong>
+                            Assets held >1 year. Lower rates: 0%, 15%, or 20% depending on income.
+                        </div>
+                    </div>
+
+                    <h4>4. Property Tax</h4>
+                    <p>Annual tax on real estate, assessed by local governments. Typically 0.5-2.5% of property value.</p>
+
+                    <h4>5. Sales Tax</h4>
+                    <p>State/local tax on purchases. Ranges from 0% (OR, NH, DE) to 10%+ in some cities.</p>
+
+                    <h3>Tax Deductions vs. Tax Credits</h3>
+
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Tax Deduction</strong>
+                            Reduces taxable income. Value = deduction × tax rate. Example: $1,000 deduction at 22% bracket = $220 saved.
+                        </div>
+                        <div class="term-card">
+                            <strong>Tax Credit</strong>
+                            Reduces tax owed dollar-for-dollar. More valuable. Example: $1,000 credit = $1,000 saved.
+                        </div>
+                    </div>
+
+                    <h3>Standard vs. Itemized Deductions</h3>
+
+                    <h4>Standard Deduction (2024)</h4>
+                    <ul>
+                        <li><strong>Single:</strong> $14,600</li>
+                        <li><strong>Married Filing Jointly:</strong> $29,200</li>
+                        <li><strong>Head of Household:</strong> $21,900</li>
+                    </ul>
+
+                    <h4>Common Itemized Deductions</h4>
+                    <ul>
+                        <li><strong>Mortgage Interest:</strong> Up to $750,000 loan</li>
+                        <li><strong>State & Local Taxes (SALT):</strong> Capped at $10,000</li>
+                        <li><strong>Charitable Donations:</strong> Cash and property donations</li>
+                        <li><strong>Medical Expenses:</strong> Amount exceeding 7.5% of AGI</li>
+                    </ul>
+
+                    <p><strong>Strategy:</strong> Only itemize if deductions exceed standard deduction.</p>
+
+                    <h3>Popular Tax Credits</h3>
+
+                    <h4>Refundable Credits (Get money back even if no tax owed)</h4>
+                    <ul>
+                        <li><strong>Earned Income Tax Credit (EITC):</strong> Up to $7,430 for low-moderate income</li>
+                        <li><strong>Additional Child Tax Credit:</strong> Up to $1,700 per child</li>
+                        <li><strong>American Opportunity Credit:</strong> Up to $1,000 (of $2,500 total) for education</li>
+                    </ul>
+
+                    <h4>Non-Refundable Credits (Reduce tax to $0 but no refund)</h4>
+                    <ul>
+                        <li><strong>Child Tax Credit:</strong> $2,000 per child under 17</li>
+                        <li><strong>Lifetime Learning Credit:</strong> Up to $2,000 for education</li>
+                        <li><strong>Saver's Credit:</strong> Up to $1,000 for retirement contributions (low-moderate income)</li>
+                        <li><strong>Residential Energy Credit:</strong> 30% of solar/energy efficiency improvements</li>
+                    </ul>
+
+                    <h3>Tax-Advantaged Accounts</h3>
+
+                    <h4>Retirement Accounts</h4>
+                    <ul>
+                        <li><strong>401(k)/Traditional IRA:</strong> Tax-deductible now, taxed at withdrawal</li>
+                        <li><strong>Roth IRA/Roth 401(k):</strong> Taxed now, tax-free withdrawals in retirement</li>
+                        <li><strong>Strategy:</strong> Traditional if high income now, Roth if expect higher income later</li>
+                    </ul>
+
+                    <h4>HSA (Health Savings Account)</h4>
+                    <div class="tip-box">
+                        <strong>Triple Tax Advantage:</strong><br>
+                        1. Tax-deductible contributions<br>
+                        2. Tax-free growth<br>
+                        3. Tax-free withdrawals for medical expenses<br>
+                        <em>Many consider HSA the best retirement account!</em>
+                    </div>
+
+                    <h4>529 Education Savings Plan</h4>
+                    <ul>
+                        <li>Tax-free growth and withdrawals for qualified education expenses</li>
+                        <li>Some states offer state tax deductions</li>
+                        <li>Can change beneficiary to other family members</li>
+                    </ul>
+
+                    <h3>Tax Planning Strategies</h3>
+
+                    <h4>1. Tax-Loss Harvesting</h4>
+                    <p>Sell investments at loss to offset capital gains. Can deduct up to $3,000 in excess losses against ordinary income annually.</p>
+
+                    <h4>2. Bunching Deductions</h4>
+                    <p>Concentrate deductible expenses in alternating years to exceed standard deduction.</p>
+                    <div class="concept-box">
+                        <strong>Example:</strong> Make 2 years of charitable donations in one year to itemize, then take standard deduction next year.
+                    </div>
+
+                    <h4>3. Retirement Contribution Timing</h4>
+                    <ul>
+                        <li>High-income year: Max out traditional 401(k)/IRA for deduction</li>
+                        <li>Low-income year: Contribute to Roth for tax-free future growth</li>
+                        <li>Convert traditional IRA to Roth in low-income years</li>
+                    </ul>
+
+                    <h4>4. Qualified Business Income Deduction</h4>
+                    <p>Self-employed and small business owners may deduct up to 20% of qualified business income.</p>
+
+                    <h4>5. Charitable Giving Strategies</h4>
+                    <ul>
+                        <li><strong>Donate Appreciated Stock:</strong> Avoid capital gains tax, deduct full market value</li>
+                        <li><strong>Qualified Charitable Distribution:</strong> Age 70½+, donate from IRA (up to $105,000), counts toward RMD</li>
+                        <li><strong>Donor-Advised Fund:</strong> Immediate deduction, distribute to charities over time</li>
+                    </ul>
+
+                    <h3>Self-Employment Taxes</h3>
+                    <p>Freelancers, contractors, and business owners pay both employer and employee portions of FICA.</p>
+                    <ul>
+                        <li><strong>Self-Employment Tax:</strong> 15.3% (12.4% Social Security + 2.9% Medicare)</li>
+                        <li><strong>Deduction:</strong> Can deduct half (7.65%) from income</li>
+                        <li><strong>Quarterly Estimates:</strong> Must pay estimated taxes quarterly if owe $1,000+</li>
+                    </ul>
+
+                    <h4>Self-Employment Deductions</h4>
+                    <ul>
+                        <li>Home office (if exclusively used for business)</li>
+                        <li>Business mileage (67 cents/mile in 2024)</li>
+                        <li>Equipment and supplies</li>
+                        <li>Professional development and education</li>
+                        <li>Health insurance premiums</li>
+                        <li>Retirement contributions (SEP-IRA, Solo 401k)</li>
+                    </ul>
+
+                    <h3>Common Tax Mistakes</h3>
+                    <ul>
+                        <li><strong>Missing Deductions/Credits:</strong> Leave money on table</li>
+                        <li><strong>Math Errors:</strong> Trigger IRS letters and delays</li>
+                        <li><strong>Wrong Filing Status:</strong> May cost thousands</li>
+                        <li><strong>Not Keeping Records:</strong> Can't prove deductions if audited</li>
+                        <li><strong>Missing Deadlines:</strong> Penalties and interest accrue</li>
+                        <li><strong>Not Adjusting Withholding:</strong> Large refunds = interest-free loan to government</li>
+                    </ul>
+
+                    <div class="formula">
+                        Ideal Refund = $0 (means you optimized withholding all year)
+                    </div>
+
+                    <h3>When to Hire a Tax Professional</h3>
+                    <p>Consider professional help if you:</p>
+                    <ul>
+                        <li>Own a business or are self-employed</li>
+                        <li>Have complex investments (options, crypto, rental property)</li>
+                        <li>Experienced major life changes (marriage, divorce, inheritance)</li>
+                        <li>Live/work in multiple states</li>
+                        <li>Have foreign income or assets</li>
+                        <li>Are being audited</li>
+                    </ul>
+
+                    <p><strong>Cost:</strong> $200-500 for simple returns, $500-2,000+ for complex situations. Often pays for itself through tax savings.</p>
+                `
+            },
+            "Behavioral Finance": {
+                title: "Behavioral Finance & Money Psychology",
+                content: `
+                    <h3>The Psychology of Money</h3>
+                    <p>Money management is only 20% knowledge and 80% behavior. Understanding psychological biases and emotional triggers is crucial to financial success.</p>
+
+                    <div class="concept-box">
+                        <strong>Core Truth:</strong> Personal finance is more personal than finance. Your behaviors, beliefs, and emotions about money matter more than mathematical knowledge.
+                    </div>
+
+                    <h3>Common Cognitive Biases</h3>
+
+                    <h4>1. Loss Aversion</h4>
+                    <p>People feel losses roughly twice as intensely as equivalent gains.</p>
+                    <ul>
+                        <li><strong>Impact:</strong> Selling winning investments too early, holding losers too long</li>
+                        <li><strong>Solution:</strong> Focus on long-term strategy, not short-term fluctuations</li>
+                    </ul>
+
+                    <h4>2. Anchoring Bias</h4>
+                    <p>Over-relying on first piece of information (the "anchor") when making decisions.</p>
+                    <ul>
+                        <li><strong>Example:</strong> Stock bought at $100 feels like a loss at $95, even if fairly valued</li>
+                        <li><strong>Solution:</strong> Evaluate current value independent of purchase price</li>
+                    </ul>
+
+                    <h4>3. Confirmation Bias</h4>
+                    <p>Seeking information that confirms existing beliefs, ignoring contradictory evidence.</p>
+                    <ul>
+                        <li><strong>Impact:</strong> Investing in overhyped stocks, ignoring warning signs</li>
+                        <li><strong>Solution:</strong> Actively seek opposing viewpoints, devil's advocate thinking</li>
+                    </ul>
+
+                    <h4>4. Recency Bias</h4>
+                    <p>Giving more weight to recent events than historical patterns.</p>
+                    <ul>
+                        <li><strong>Example:</strong> Thinking stock market will keep rising after bull run</li>
+                        <li><strong>Solution:</strong> Study long-term data, maintain diversified portfolio</li>
+                    </ul>
+
+                    <h4>5. Herd Mentality</h4>
+                    <p>Following the crowd, assuming others know better.</p>
+                    <ul>
+                        <li><strong>Impact:</strong> Buying high (everyone's buying), selling low (panic selling)</li>
+                        <li><strong>Solution:</strong> Contrarian thinking, stick to your plan</li>
+                    </ul>
+
+                    <h4>6. Present Bias</h4>
+                    <p>Valuing immediate rewards over future benefits.</p>
+                    <ul>
+                        <li><strong>Impact:</strong> Spending now instead of saving for retirement</li>
+                        <li><strong>Solution:</strong> Automate savings, visualize future self</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>Warren Buffett:</strong> "Be fearful when others are greedy, and greedy when others are fearful." This contrarian approach counters herd mentality and recency bias.
+                    </div>
+
+                    <h3>Money Scripts: Your Financial Beliefs</h3>
+                    <p>Unconscious beliefs about money formed in childhood that drive adult financial behaviors.</p>
+
+                    <h4>Four Money Script Types</h4>
+
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Money Avoidance</strong>
+                            "Money is bad/corrupting." May self-sabotage financial success, give money away, avoid thinking about finances.
+                        </div>
+                        <div class="term-card">
+                            <strong>Money Worship</strong>
+                            "More money will solve problems." May overwork, sacrifice relationships, never feel they have enough.
+                        </div>
+                        <div class="term-card">
+                            <strong>Money Status</strong>
+                            "Net worth = self-worth." May overspend to impress others, prioritize appearances, risky investments for bragging rights.
+                        </div>
+                        <div class="term-card">
+                            <strong>Money Vigilance</strong>
+                            "Save for rainy day, don't flaunt." Generally positive but can lead to anxiety, difficulty enjoying money, distrust.
+                        </div>
+                    </div>
+
+                    <p><strong>Healthy Approach:</strong> Balance between scripts. Money is a tool—neither good nor evil, not identity, but deserves attention.</p>
+
+                    <h3>Emotional Spending Triggers</h3>
+
+                    <h4>Common Triggers & Solutions</h4>
+                    <ul>
+                        <li><strong>Stress/Anxiety:</strong> Retail therapy. <em>Alternative:</em> Exercise, meditation, call friend</li>
+                        <li><strong>Boredom:</strong> Shopping for entertainment. <em>Alternative:</em> Free hobbies, library, outdoors</li>
+                        <li><strong>Sadness:</strong> Buying to feel better. <em>Alternative:</em> Journal, therapy, gratitude practice</li>
+                        <li><strong>Social Pressure:</strong> Keeping up with friends. <em>Alternative:</em> Suggest free activities, honest conversation</li>
+                        <li><strong>Celebration:</strong> Expensive rewards. <em>Alternative:</em> Experiences over things, budget for splurges</li>
+                        <li><strong>Fear of Missing Out (FOMO):</strong> Impulse investments/purchases. <em>Alternative:</em> 24-hour rule, focus on goals</li>
+                    </ul>
+
+                    <div class="concept-box">
+                        <strong>Awareness Exercise:</strong> Before purchases, ask "What emotion am I feeling right now?" and "Will this purchase still matter tomorrow/next month/next year?"
+                    </div>
+
+                    <h3>Lifestyle Inflation (Lifestyle Creep)</h3>
+                    <p>As income increases, expenses rise proportionally, preventing wealth accumulation.</p>
+
+                    <h4>Examples</h4>
+                    <ul>
+                        <li>Moving to expensive apartment after promotion</li>
+                        <li>Upgrading car when old one works fine</li>
+                        <li>Eating out more frequently</li>
+                        <li>Subscribing to more services</li>
+                    </ul>
+
+                    <h4>Combating Lifestyle Inflation</h4>
+                    <div class="tip-box">
+                        <strong>The 50/50 Rule:</strong> When income increases, save/invest 50%, enjoy 50%. Prevents complete lifestyle inflation while allowing celebration of success.
+                    </div>
+
+                    <h3>The Hedonic Treadmill</h3>
+                    <p>Psychological phenomenon where people return to baseline happiness despite positive/negative events.</p>
+                    <ul>
+                        <li>New car excitement fades in weeks</li>
+                        <li>Bigger house becomes normal</li>
+                        <li>Salary increase satisfaction temporary</li>
+                    </ul>
+
+                    <p><strong>Implication:</strong> Material purchases provide temporary happiness. Better investments: experiences, relationships, health, learning, financial security.</p>
+
+                    <h3>Money and Relationships</h3>
+                    <p>Money is top source of conflict in relationships. Communication is essential.</p>
+
+                    <h4>Financial Compatibility</h4>
+                    <p>Discuss before serious commitment:</p>
+                    <ul>
+                        <li>Spending vs. saving tendencies</li>
+                        <li>Debt situations and attitudes</li>
+                        <li>Financial goals and timelines</li>
+                        <li>Career ambitions and income expectations</li>
+                        <li>Children and associated costs</li>
+                        <li>Family financial obligations</li>
+                    </ul>
+
+                    <h4>Managing Finances as Couple</h4>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Combined Finances</strong>
+                            All money pooled. Pros: Simplicity, teamwork. Cons: Less autonomy, potential conflict.
+                        </div>
+                        <div class="term-card">
+                            <strong>Separate Finances</strong>
+                            Individual accounts, split expenses. Pros: Independence. Cons: Complexity, "his/her money" mentality.
+                        </div>
+                        <div class="term-card">
+                            <strong>Hybrid Approach</strong>
+                            Joint account for shared expenses, personal accounts for discretionary. Often works best.
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>Money Date Night:</strong> Schedule monthly 30-minute financial check-ins. Review budget, goals, upcoming expenses in relaxed setting. Prevents avoidance and builds teamwork.
+                    </div>
+
+                    <h3>Delayed Gratification</h3>
+                    <p>Ability to resist immediate reward for larger future benefit—strongest predictor of financial success.</p>
+
+                    <h4>Building Delayed Gratification</h4>
+                    <ol>
+                        <li><strong>Start Small:</strong> Wait 10 minutes before snack purchase</li>
+                        <li><strong>Visualize Future:</strong> Imagine retirement, financial freedom</li>
+                        <li><strong>Create Obstacles:</strong> Delete shopping apps, freeze credit card</li>
+                        <li><strong>Automate Savings:</strong> Money saved before you see it</li>
+                        <li><strong>Reward System:</strong> Budget for guilt-free splurges</li>
+                    </ol>
+
+                    <h3>Scarcity vs. Abundance Mindset</h3>
+
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Scarcity Mindset</strong>
+                            "There's never enough." Hoarding, anxiety, zero-sum thinking. Ironically prevents wealth-building through fear-based decisions.
+                        </div>
+                        <div class="term-card">
+                            <strong>Abundance Mindset</strong>
+                            "Opportunities exist." Generous, confident, collaborative. Creates opportunities through positive actions and risk-taking.
+                        </div>
+                    </div>
+
+                    <p><strong>Shift Strategy:</strong> Practice gratitude, focus on what you have, celebrate others' success, invest in self-improvement.</p>
+
+                    <h3>Financial Therapy</h3>
+                    <p>When money problems stem from deep emotional issues, professional help can be transformative.</p>
+
+                    <h4>Consider Financial Therapy If:</h4>
+                    <ul>
+                        <li>Chronic overspending despite knowing better</li>
+                        <li>Intense anxiety/shame around money</li>
+                        <li>Money causing relationship damage</li>
+                        <li>Childhood money trauma affecting current decisions</li>
+                        <li>Compulsive shopping or gambling</li>
+                    </ul>
+
+                    <p>Financial therapists combine financial planning with psychological counseling to address root causes.</p>
+                `
+            },
+            "Advanced Concepts": {
+                title: "Advanced Financial Concepts",
+                content: `
+                    <h3>Financial Independence & FIRE Movement</h3>
+                    <p>FIRE = Financial Independence, Retire Early. Movement focused on extreme savings to retire decades before traditional retirement age.</p>
+
+                    <h4>FIRE Variations</h4>
+                    <div class="key-terms">
+                        <div class="term-card">
+                            <strong>Lean FIRE</strong>
+                            Minimal expenses ($25,000-40,000/year). Requires lifestyle sacrifices but achievable quickly.
+                        </div>
+                        <div class="term-card">
+                            <strong>Fat FIRE</strong>
+                            Comfortable lifestyle ($100,000+/year). Requires higher income/longer timeline.
+                        </div>
+                        <div class="term-card">
+                            <strong>Barista FIRE</strong>
+                            Part-time work covers expenses, investments cover extras. Balance between full retirement and traditional work.
+                        </div>
+                        <div class="term-card">
+                            <strong>Coast FIRE</strong>
+                            Enough invested to reach traditional retirement age without additional contributions. Can work for lifestyle, not necessity.
+                        </div>
+                    </div>
+
+                    <div class="formula">
+                        FI Number = Annual Expenses × 25 (based on 4% safe withdrawal rate)
+                    </div>
+
+                    <div class="concept-box">
+                        <strong>Example:</strong> Need $50,000/year → $50,000 × 25 = $1,250,000 to be financially independent
+                    </div>
+
+                    <h4>Reaching FIRE Faster</h4>
+                    <ul>
+                        <li><strong>Increase Income:</strong> Side hustles, career advancement, entrepreneurship</li>
+                        <li><strong>Decrease Expenses:</strong> Many FIRE adherents save 50-70% of income</li>
+                        <li><strong>Optimize Taxes:</strong> Max tax-advantaged accounts, tax-loss harvesting</li>
+                        <li><strong>Invest Aggressively:</strong> Higher stock allocation for growth</li>
+                        <li><strong>Geoarbitrage:</strong> Earn in high-cost area, retire in low-cost area or country</li>
+                    </ul>
+
+                    <h3>Real Estate Investing</h3>
+                    <p>Using property to generate passive income and build wealth.</p>
+
+                    <h4>Real Estate Investment Strategies</h4>
+
+                    <h4>1. Rental Properties</h4>
+                    <ul>
+                        <li><strong>Cash Flow:</strong> Rent exceeds mortgage + expenses</li>
+                        <li><strong>Appreciation:</strong> Property value increases over time</li>
+                        <li><strong>Tax Benefits:</strong> Depreciation, expense deductions</li>
+                        <li><strong>Challenge:</strong> Management time, tenant issues, maintenance</li>
+                    </ul>
+
+                    <div class="formula">
+                        1% Rule: Monthly Rent ≥ 1% of Purchase Price<br>
+                        (Example: $200,000 property should rent for $2,000/month)
+                    </div>
+
+                    <h4>2. House Hacking</h4>
+                    <p>Live in one unit of multi-family property, rent out others to cover mortgage.</p>
+                    <ul>
+                        <li>Low/no living costs while building equity</li>
+                        <li>Learn landlording with owner-occupied advantages</li>
+                        <li>FHA loans allow 3.5% down on multi-family (up to 4 units)</li>
+                    </ul>
+
+                    <h4>3. REITs (Real Estate Investment Trusts)</h4>
+                    <p>Companies that own/operate income-producing real estate. Trade like stocks.</p>
+                    <ul>
+                        <li><strong>Advantages:</strong> Liquidity, diversification, no management, low entry cost</li>
+                        <li><strong>Disadvantages:</strong> No control, dividends taxed as ordinary income</li>
+                        <li><strong>Requirement:</strong> REITs must distribute 90% of income as dividends</li>
+                    </ul>
+
+                    <h4>4. Real Estate Crowdfunding</h4>
+                    <p>Pool money with other investors for property investments.</p>
+                    <ul>
+                        <li>Lower minimum investment ($500-$10,000)</li>
+                        <li>Access to commercial properties</li>
+                        <li>Platform handles management</li>
+                        <li>Less liquid than REITs</li>
+                    </ul>
+
+                    <h3>Alternative Investments</h3>
+
+                    <h4>Peer-to-Peer Lending</h4>
+                    <p>Lend money directly to borrowers, earning interest.</p>
+                    <ul>
+                        <li><strong>Returns:</strong> 5-10% historically</li>
+                        <li><strong>Risks:</strong> Borrower default, platform risk</li>
+                        <li><strong>Strategy:</strong> Diversify across many loans</li>
+                    </ul>
+
+                    <h4>Cryptocurrency</h4>
+                    <p>Digital currencies using blockchain technology.</p>
+                    <ul>
+                        <li><strong>Potential:</strong> High growth, portfolio diversification</li>
+                        <li><strong>Risks:</strong> Extreme volatility, regulatory uncertainty, security</li>
+                        <li><strong>Recommendation:</strong> 1-5% of portfolio maximum for risk-tolerant investors</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>Crypto Rule:</strong> Only invest what you can afford to lose completely. Treat as speculative, not core portfolio.
+                    </div>
+
+                    <h4>Precious Metals</h4>
+                    <p>Gold, silver, platinum as inflation hedge and safe haven.</p>
+                    <ul>
+                        <li><strong>Advantages:</strong> Tangible asset, inflation protection, crisis hedge</li>
+                        <li><strong>Disadvantages:</strong> No income generation, storage costs, volatility</li>
+                        <li><strong>Allocation:</strong> Traditional recommendation is 5-10% of portfolio</li>
+                    </ul>
+
+                    <h3>Tax Optimization Strategies</h3>
+
+                    <h4>Roth Conversion Ladder</h4>
+                    <p>Convert traditional IRA to Roth IRA gradually to minimize taxes.</p>
+                    <ol>
+                        <li>Convert amount each year (pay taxes on conversion)</li>
+                        <li>Wait 5 years</li>
+                        <li>Withdraw converted amount tax/penalty-free</li>
+                        <li>Popular with early retirees to access funds before 59½</li>
+                    </ol>
+
+                    <h4>Tax Gain Harvesting</h4>
+                    <p>Opposite of tax-loss harvesting. Realize gains in 0% capital gains bracket (income <$44,625 single, $89,250 married).</p>
+                    <ul>
+                        <li>Sell appreciated investments</li>
+                        <li>Pay $0 in capital gains tax</li>
+                        <li>Immediately rebuy to reset cost basis higher</li>
+                        <li>Useful for early retirees with low income</li>
+                    </ul>
+
+                    <h4>Mega Backdoor Roth</h4>
+                    <p>Advanced strategy to contribute up to $69,000/year to Roth accounts (2024).</p>
+                    <ol>
+                        <li>Max regular 401(k): $23,000</li>
+                        <li>Make after-tax contributions: up to $46,000 more</li>
+                        <li>Convert after-tax to Roth 401(k) or Roth IRA</li>
+                        <li>Requires employer plan support</li>
+                    </ol>
+
+                    <h3>Leverage & Margin</h3>
+                    <p>Using borrowed money to amplify investment returns.</p>
+
+                    <div class="concept-box">
+                        <strong>Key Principle:</strong> Leverage magnifies both gains AND losses. A 2:1 leveraged position that drops 50% wipes you out completely.
+                    </div>
+
+                    <h4>Types of Leverage</h4>
+                    <ul>
+                        <li><strong>Margin Trading:</strong> Borrow from broker to buy stocks (50% limit typically)</li>
+                        <li><strong>Real Estate:</strong> Mortgages provide built-in leverage (20% down = 5:1 leverage)</li>
+                        <li><strong>Options:</strong> Control large positions with small capital</li>
+                        <li><strong>Leveraged ETFs:</strong> 2-3x daily returns of index (dangerous for long-term holding)</li>
+                    </ul>
+
+                    <h4>When Leverage Makes Sense</h4>
+                    <ul>
+                        <li>Borrowing cost < expected return (e.g., 3% mortgage, 8% stock returns)</li>
+                        <li>Long time horizon to weather volatility</li>
+                        <li>Strong risk tolerance and emergency fund</li>
+                        <li>Diversified investments (not single stock)</li>
+                    </ul>
+
+                    <h4>Dangers of Leverage</h4>
+                    <ul>
+                        <li><strong>Margin Calls:</strong> Forced selling at losses if collateral drops</li>
+                        <li><strong>Interest Costs:</strong> Ongoing expense that compounds</li>
+                        <li><strong>Emotional Stress:</strong> Amplified volatility difficult to handle</li>
+                        <li><strong>Timing Risk:</strong> Wrong entry point can be catastrophic</li>
+                    </ul>
+
+                    <h3>Options Trading Basics</h3>
+                    <p>Contracts giving right (not obligation) to buy/sell stock at specific price by specific date.</p>
+
+                    <h4>Call Options</h4>
+                    <p>Right to BUY stock at strike price.</p>
+                    <ul>
+                        <li>Buy calls when bullish (expect price increase)</li>
+                        <li>Sell (write) calls to generate income on owned stock (covered calls)</li>
+                    </ul>
+
+                    <h4>Put Options</h4>
+                    <p>Right to SELL stock at strike price.</p>
+                    <ul>
+                        <li>Buy puts when bearish (expect price decrease) or as insurance</li>
+                        <li>Sell puts to generate income or buy stock at discount</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>Beginner-Friendly Strategy:</strong> Covered calls on stocks you own. Generate income while holding stocks, capping upside but creating downside cushion.
+                    </div>
+
+                    <h4>Options Risks</h4>
+                    <ul>
+                        <li>Expire worthless (lose 100% of premium paid)</li>
+                        <li>Complex strategies can lead to unlimited losses</li>
+                        <li>Require significant knowledge and monitoring</li>
+                        <li>Not suitable for buy-and-hold investors</li>
+                    </ul>
+
+                    <h3>Business Ownership & Entrepreneurship</h3>
+                    <p>Starting business is high-risk, high-reward path to wealth.</p>
+
+                    <h4>Advantages</h4>
+                    <ul>
+                        <li>Unlimited income potential</li>
+                        <li>Control over destiny</li>
+                        <li>Tax advantages (deduct business expenses)</li>
+                        <li>Build sellable asset</li>
+                        <li>Create jobs and impact</li>
+                    </ul>
+
+                    <h4>Challenges</h4>
+                    <ul>
+                        <li>High failure rate (50% fail within 5 years)</li>
+                        <li>Requires significant time investment</li>
+                        <li>Inconsistent income</li>
+                        <li>Personal liability risks</li>
+                        <li>Stress and uncertainty</li>
+                    </ul>
+
+                    <h4>Smart Business Practices</h4>
+                    <ul>
+                        <li><strong>Start Lean:</strong> Minimize upfront investment, validate market first</li>
+                        <li><strong>Separate Finances:</strong> Business and personal accounts/credit</li>
+                        <li><strong>Save for Taxes:</strong> Set aside 25-30% of revenue</li>
+                        <li><strong>Reinvest Profits:</strong> Grow before extracting income</li>
+                        <li><strong>Build Systems:</strong> Create processes that don't require your constant presence</li>
+                    </ul>
+
+                    <h3>Multi-Generational Wealth</h3>
+                    <p>Building wealth that lasts beyond your lifetime.</p>
+
+                    <h4>Strategies</h4>
+                    <ul>
+                        <li><strong>Trusts:</strong> Control asset distribution across generations</li>
+                        <li><strong>Family Limited Partnerships:</strong> Reduce estate taxes, maintain control</li>
+                        <li><strong>Life Insurance:</strong> Tax-free inheritance, estate liquidity</li>
+                        <li><strong>529 Plans:</strong> Education funding for children/grandchildren</li>
+                        <li><strong>Financial Education:</strong> Teach descendants money management</li>
+                    </ul>
+
+                    <div class="concept-box">
+                        <strong>Proverb:</strong> "Shirtsleeves to shirtsleeves in three generations." 70% of wealthy families lose wealth by second generation, 90% by third. Education and values matter more than money.
+                    </div>
+                `
+            }
+        };
+
+        // Initialize navigation and sections
+        const nav = document.getElementById('navigation');
+        const sectionsContainer = document.getElementById('sections');
+        const searchBox = document.getElementById('searchBox');
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.getElementById('sidebar');
+
+        let completedSections = new Set(JSON.parse(localStorage.getItem('completedSections') || '[]'));
+
+        // Create navigation and sections
+        Object.keys(encyclopedia).forEach((key, index) => {
+            const topic = encyclopedia[key];
+
+            // Create navigation item
+            const navItem = document.createElement('div');
+            navItem.className = 'nav-item' + (index === 0 ? ' active' : '');
+            navItem.textContent = topic.title;
+            navItem.dataset.target = key;
+            navItem.addEventListener('click', () => {
+                showSection(key);
+                completedSections.add(key);
+                updateProgress();
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('mobile-open');
+                }
+            });
+            nav.appendChild(navItem);
+
+            // Create section
+            const section = document.createElement('section');
+            section.className = 'section' + (index === 0 ? ' active' : '');
+            section.id = key;
+            section.innerHTML = `<h2>${topic.title}</h2>${topic.content}`;
+            sectionsContainer.appendChild(section);
+        });
+
+        // Show section function
+        function showSection(targetKey) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+            document.getElementById(targetKey).classList.add('active');
+            document.querySelector(`[data-target="${targetKey}"]`).classList.add('active');
+        }
+
+        // Search functionality
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.nav-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+
+        // Progress tracking
+        function updateProgress() {
+            const total = Object.keys(encyclopedia).length;
+            const completed = completedSections.size;
+            const percentage = (completed / total) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            localStorage.setItem('completedSections', JSON.stringify([...completedSections]));
+        }
+
+        // Mobile menu toggle
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Initial progress update
+        updateProgress();
+
+        // Mark first section as viewed
+        setTimeout(() => {
+            completedSections.add('Introduction');
+            updateProgress();
+        }, 2000);
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

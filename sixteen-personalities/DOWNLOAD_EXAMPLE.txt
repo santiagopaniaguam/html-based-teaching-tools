@@ -1,0 +1,74 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║                    MBTI PERSONALITY TEST RESULTS                       ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+YOUR PERSONALITY TYPE: INTJ
+The Architect (The Mastermind)
+
+═══════════════════════════════════════════════════════════════════════════
+
+DESCRIPTION:
+INTJs are strategic, analytical thinkers who excel at creating long-term plans and systems. They are independent, skeptical, and driven by their vision of how things could be improved. Known for their competence and high standards, they prefer working alone or with equally capable individuals.
+
+═══════════════════════════════════════════════════════════════════════════
+
+YOUR PREFERENCES:
+
+Energy Direction: I - Introversion
+  Extraversion: 30% | Introversion: 70%
+
+Information Gathering: N - Intuition
+  Sensing: 25% | Intuition: 75%
+
+Decision Making: T - Thinking
+  Thinking: 80% | Feeling: 20%
+
+Lifestyle Approach: J - Judging
+  Judging: 85% | Perceiving: 15%
+
+═══════════════════════════════════════════════════════════════════════════
+
+KEY CHARACTERISTICS:
+  1. Highly independent and self-confident
+  2. Strategic and long-term thinkers
+  3. Value competence and intelligence
+  4. Skeptical and analytical by nature
+  5. Prefer structure in their ideas, not necessarily their environment
+
+═══════════════════════════════════════════════════════════════════════════
+
+STRENGTHS:
+  ✓ Excellent strategic planning abilities
+  ✓ Independent and self-motivated
+  ✓ High standards and commitment to quality
+  ✓ Strong analytical and problem-solving skills
+  ✓ Original and creative thinking
+
+═══════════════════════════════════════════════════════════════════════════
+
+POTENTIAL BLIND SPOTS:
+  • Can be overly critical or judgmental
+  • May struggle with expressing emotions
+  • Sometimes dismissive of others' feelings
+  • Can be perfectionistic to a fault
+  • May appear arrogant or condescending
+
+═══════════════════════════════════════════════════════════════════════════
+
+IMPORTANT NOTES:
+• The MBTI measures preferences, not abilities or maturity
+• Your results indicate natural inclinations, not absolute traits
+• You can develop skills in all areas, regardless of type
+• Context matters - you may behave differently in different situations
+• Personality is fluid and can evolve over time
+
+═══════════════════════════════════════════════════════════════════════════
+
+Generated: 11/28/2025, 9:45:23 AM
+Source: MBTI Personality Test Web Application
+Website: https://github.com/yourusername/mbti-test
+
+═══════════════════════════════════════════════════════════════════════════
+
+This is an example of what your downloaded results file will look like!
+The actual file will be named: MBTI-Results-INTJ-2025-11-28.txt

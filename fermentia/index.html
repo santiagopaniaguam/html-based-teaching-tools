@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fermentia | Learning Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Updated Lucide Source for better availability -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #e5e7eb; /* gray-200 */
+        }
+        .app-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f3f4f6;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        /* Tab Navigation Styling */
+        .tab-nav {
+            display: flex;
+            background-color: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            overflow-x: auto; /* Scroll on mobile */
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: #6b7280;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .tab-btn:hover {
+            color: #3f6212; /* lime-800 */
+            background-color: #f9fafb;
+        }
+        .tab-btn.active {
+            color: #3f6212;
+            border-bottom-color: #65a30d; /* lime-600 */
+            background-color: #f0fdf4; /* lime-50 */
+        }
+        
+        /* Content Area */
+        .content-area {
+            flex-grow: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Component */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #f3f4f6;
+        }
+        .quiz-option.selected {
+            border-color: #65a30d;
+            background-color: #f0fdf4;
+        }
+        .correct-answer {
+            background-color: #dcfce7 !important; /* green-100 */
+            border-color: #22c55e !important;
+            color: #14532d;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important; /* red-100 */
+            border-color: #ef4444 !important;
+            color: #7f1d1d;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- Header / Logo Area (Inside Container) -->
+        <div class="bg-stone-900 text-white p-4 flex items-center justify-between px-6 md:px-8">
+            <div class="flex items-center">
+                <i data-lucide="sprout" class="h-6 w-6 text-lime-400 mr-2"></i>
+                <span class="text-xl font-bold tracking-tight">Fermentia</span>
+            </div>
+            <span class="text-xs font-mono text-stone-400 bg-stone-800 px-2 py-1 rounded">v2.0 Education Tool</span>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button onclick="switchTab('info')" class="tab-btn active" id="tab-info">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Info
+            </button>
+            <button onclick="switchTab('ingredients')" class="tab-btn" id="tab-ingredients">
+                <i data-lucide="shopping-basket" class="w-4 h-4"></i> Ingredients
+            </button>
+            <button onclick="switchTab('recipes')" class="tab-btn" id="tab-recipes">
+                <i data-lucide="scroll" class="w-4 h-4"></i> Recipes
+            </button>
+            <button onclick="switchTab('calculator')" class="tab-btn" id="tab-calculator">
+                <i data-lucide="calculator" class="w-4 h-4"></i> Brine Calc
+            </button>
+            <button onclick="switchTab('quiz')" class="tab-btn" id="tab-quiz">
+                <i data-lucide="brain-circuit" class="w-4 h-4"></i> Quiz
+            </button>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="content-area bg-gray-50/50">
+
+            <!-- INFO TAB -->
+            <section id="info" class="fade-in">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-bold text-stone-800 mb-2">The Science of Fermentation</h2>
+                    <p class="text-stone-500">Understanding what happens inside the jar.</p>
+                </div>
+                
+                <div class="card border-l-4 border-l-lime-600">
+                    <h3 class="text-xl font-bold text-lime-800 mb-3 flex items-center">
+                        <i data-lucide="microscope" class="mr-2 w-5 h-5"></i> What is it?
+                    </h3>
+                    <p class="text-stone-700 leading-relaxed mb-4">
+                        Fermentation is the controlled decay of food using beneficial microbes. In vegetable fermentation, we use <strong>Lacto-fermentation</strong>.
+                    </p>
+                    <p class="text-stone-700 leading-relaxed">
+                        It relies on <em>Lactobacillus</em> bacteria, which turn sugars into lactic acid. This acid creates a sour environment that preserves the food and kills harmful pathogens.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-amber-100 p-2 rounded-lg mr-3">
+                                <i data-lucide="shield-check" class="text-amber-700 w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-stone-800 mt-1">Safety First</h4>
+                        </div>
+                        <ul class="space-y-2 text-stone-600 text-sm">
+                            <li class="flex items-start"><i data-lucide="check" class="w-4 h-4 text-green-500 mr-2 mt-0.5"></i> Keep vegetables submerged under brine.</li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-4 h-4 text-green-500 mr-2 mt-0.5"></i> Use proper salt concentration (2% min).</li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-4 h-4 text-green-500 mr-2 mt-0.5"></i> If it smells rotten or has fuzzy colorful mold, toss it.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                                <i data-lucide="activity" class="text-blue-700 w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-stone-800 mt-1">Benefits</h4>
+                        </div>
+                        <ul class="space-y-2 text-stone-600 text-sm">
+                            <li class="flex items-start"><i data-lucide="plus" class="w-4 h-4 text-blue-500 mr-2 mt-0.5"></i> Probiotics for gut microbiome health.</li>
+                            <li class="flex items-start"><i data-lucide="plus" class="w-4 h-4 text-blue-500 mr-2 mt-0.5"></i> Increased bioavailability of nutrients.</li>
+                            <li class="flex items-start"><i data-lucide="plus" class="w-4 h-4 text-blue-500 mr-2 mt-0.5"></i> Complex, tart umami flavors.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INGREDIENTS TAB -->
+            <section id="ingredients" class="hidden fade-in">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-bold text-stone-800 mb-2">Essential Gear</h2>
+                    <p class="text-stone-500">What you need to get started.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- Salt -->
+                    <div class="card flex items-start space-x-4">
+                        <div class="bg-stone-100 p-3 rounded-xl">
+                            <i data-lucide="snowflake" class="w-8 h-8 text-stone-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Non-Iodized Salt</h3>
+                            <p class="text-sm text-stone-600 mt-1">Iodine kills bacteria. Use Sea Salt, Kosher, or Pink Salt.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Water -->
+                    <div class="card flex items-start space-x-4">
+                        <div class="bg-blue-50 p-3 rounded-xl">
+                            <i data-lucide="droplets" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Filtered Water</h3>
+                            <p class="text-sm text-stone-600 mt-1">Chlorine inhibits fermentation. Filter or boil your tap water.</p>
+                        </div>
+                    </div>
+
+                    <!-- Vessel -->
+                    <div class="card flex items-start space-x-4">
+                        <div class="bg-amber-50 p-3 rounded-xl">
+                            <i data-lucide="container" class="w-8 h-8 text-amber-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Glass Vessel</h3>
+                            <p class="text-sm text-stone-600 mt-1">Mason jars or crocks. Avoid reactive metals like aluminum.</p>
+                        </div>
+                    </div>
+
+                    <!-- Weights -->
+                    <div class="card flex items-start space-x-4">
+                        <div class="bg-purple-50 p-3 rounded-xl">
+                            <i data-lucide="circle-dot" class="w-8 h-8 text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Submersion Weights</h3>
+                            <p class="text-sm text-stone-600 mt-1">Glass weights, rocks, or a ziplock with water to keep veggies submerged.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECIPES TAB -->
+            <section id="recipes" class="hidden fade-in">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-bold text-stone-800 mb-2">The Cookbook</h2>
+                    <p class="text-stone-500">Select a recipe to view details.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Recipe 1 -->
+                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleRecipe('r1')" class="w-full text-left p-4 flex items-center justify-between hover:bg-stone-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-lime-100 p-2 rounded-lg text-lime-700 font-bold text-xs">EASY</div>
+                                <span class="font-bold text-lg text-stone-800">Classic Sauerkraut</span>
+                            </div>
+                            <i data-lucide="chevron-down" id="icon-r1" class="text-stone-400 transition-transform"></i>
+                        </button>
+                        <div id="r1" class="hidden bg-stone-50 p-6 border-t border-stone-100">
+                            <div class="flex gap-4 text-sm text-stone-500 mb-4 font-mono">
+                                <span><i data-lucide="clock" class="inline w-3 h-3"></i> 3 Weeks</span>
+                                <span><i data-lucide="scale" class="inline w-3 h-3"></i> 2% Salt</span>
+                            </div>
+                            <h4 class="font-bold text-stone-800 mb-2">Instructions</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-stone-700 text-sm">
+                                <li>Shred 1 head of cabbage. Weigh it.</li>
+                                <li>Calculate 2% salt by weight. Add salt.</li>
+                                <li>Massage vigorously until liquid pools.</li>
+                                <li>Pack tightly into jar. Submerge under liquid.</li>
+                                <li>Wait 3 weeks at room temperature.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 2 -->
+                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleRecipe('r2')" class="w-full text-left p-4 flex items-center justify-between hover:bg-stone-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-orange-100 p-2 rounded-lg text-orange-700 font-bold text-xs">MED</div>
+                                <span class="font-bold text-lg text-stone-800">Spicy Kimchi</span>
+                            </div>
+                            <i data-lucide="chevron-down" id="icon-r2" class="text-stone-400 transition-transform"></i>
+                        </button>
+                        <div id="r2" class="hidden bg-stone-50 p-6 border-t border-stone-100">
+                             <div class="flex gap-4 text-sm text-stone-500 mb-4 font-mono">
+                                <span><i data-lucide="clock" class="inline w-3 h-3"></i> 5 Days</span>
+                                <span><i data-lucide="flame" class="inline w-3 h-3"></i> Spicy</span>
+                            </div>
+                            <h4 class="font-bold text-stone-800 mb-2">Instructions</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-stone-700 text-sm">
+                                <li>Quarter napa cabbage and salt heavily. Let sit 2hrs.</li>
+                                <li>Rinse salt off cabbage thoroughly.</li>
+                                <li>Blend garlic, ginger, fish sauce, onion, and chili flakes (Gochugaru).</li>
+                                <li>Coat cabbage leaves with paste. Pack into jar.</li>
+                                <li>Ferment 3-5 days then refrigerate.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <!-- Recipe 3 -->
+                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleRecipe('r3')" class="w-full text-left p-4 flex items-center justify-between hover:bg-stone-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-yellow-100 p-2 rounded-lg text-yellow-700 font-bold text-xs">EASY</div>
+                                <span class="font-bold text-lg text-stone-800">Honey Garlic</span>
+                            </div>
+                            <i data-lucide="chevron-down" id="icon-r3" class="text-stone-400 transition-transform"></i>
+                        </button>
+                        <div id="r3" class="hidden bg-stone-50 p-6 border-t border-stone-100">
+                             <div class="flex gap-4 text-sm text-stone-500 mb-4 font-mono">
+                                <span><i data-lucide="clock" class="inline w-3 h-3"></i> 1 Month</span>
+                                <span><i data-lucide="infinity" class="inline w-3 h-3"></i> Forever Shelf Life</span>
+                            </div>
+                            <h4 class="font-bold text-stone-800 mb-2">Instructions</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-stone-700 text-sm">
+                                <li>Peel garlic cloves. Lightly crush.</li>
+                                <li>Place in jar and cover completely with raw honey.</li>
+                                <li>Close lid loosely. Flip jar daily to coat garlic.</li>
+                                <li>Wait 1 month. Garlic will darken and mellow.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALCULATOR TAB -->
+            <section id="calculator" class="hidden fade-in">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-bold text-stone-800 mb-2">Brine Calculator</h2>
+                    <p class="text-stone-500">Calculate safe salt levels precisely.</p>
+                </div>
+
+                <div class="card bg-white border-2 border-stone-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Total Weight (Water + Veg)</label>
+                                <div class="flex items-center border border-stone-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-lime-500">
+                                    <input type="number" id="calc-weight" class="w-full p-3 focus:outline-none" placeholder="1000" oninput="calculateBrine()">
+                                    <span class="bg-stone-100 px-4 py-3 text-stone-500 font-mono text-sm border-l">g</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Salinity %</label>
+                                <div class="flex items-center border border-stone-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-lime-500">
+                                    <input type="number" id="calc-percent" value="2.0" step="0.1" class="w-full p-3 focus:outline-none" oninput="calculateBrine()">
+                                    <span class="bg-stone-100 px-4 py-3 text-stone-500 font-mono text-sm border-l">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-lime-50 rounded-xl p-6 text-center border border-lime-100 flex flex-col justify-center h-full">
+                            <span class="text-stone-500 text-sm mb-1">Add this much salt:</span>
+                            <div class="text-5xl font-bold text-lime-700 font-mono my-2"><span id="calc-result">0</span>g</div>
+                            <span class="text-xs text-lime-800 bg-lime-200 inline-block mx-auto px-2 py-1 rounded">Safe Zone</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUIZ TAB -->
+            <section id="quiz" class="hidden fade-in">
+                <div class="mb-6 flex justify-between items-end">
+                    <div>
+                        <h2 class="text-3xl font-bold text-stone-800 mb-2">Knowledge Check</h2>
+                        <p class="text-stone-500">Test your fermentation mastery.</p>
+                    </div>
+                    <button onclick="resetQuiz()" class="text-sm text-lime-700 underline hover:text-lime-800">Reset Quiz</button>
+                </div>
+
+                <div id="quiz-container" class="max-w-xl mx-auto">
+                    <!-- Dynamic Quiz Content Loaded Here -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Ensure Lucide is loaded before creating icons
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                console.error('Lucide icon library not found');
+            }
+        });
+
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all sections
+            const sections = ['info', 'ingredients', 'recipes', 'calculator', 'quiz'];
+            sections.forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+                document.getElementById('tab-' + s).classList.remove('active');
+            });
+
+            // Show selected
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        // --- Recipe Accordion ---
+        function toggleRecipe(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                el.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // --- Calculator Logic ---
+        function calculateBrine() {
+            const w = parseFloat(document.getElementById('calc-weight').value) || 0;
+            const p = parseFloat(document.getElementById('calc-percent').value) || 0;
+            document.getElementById('calc-result').innerText = (w * (p/100)).toFixed(1);
+        }
+
+        // --- Quiz Logic ---
+        const quizData = [
+            {
+                q: "What is the primary bacteria involved in vegetable fermentation?",
+                options: ["Yeast", "Lactobacillus", "Mold", "Acetobacter"],
+                correct: 1,
+                explanation: "Lactobacillus converts sugars into lactic acid, preserving the food."
+            },
+            {
+                q: "Why do we use salt in fermentation?",
+                options: ["To kill all bacteria", "Only for flavor", "To inhibit bad bacteria & encourage good ones", "To make it spicy"],
+                correct: 2,
+                explanation: "Salt creates an environment where pathogens can't survive, but Lactobacillus can thrive."
+            },
+            {
+                q: "Does Lacto-fermentation contain dairy/milk?",
+                options: ["Yes, always", "Sometimes", "No, it refers to Lactic Acid", "Only in yogurt"],
+                correct: 2,
+                explanation: "The name comes from 'Lactic Acid', not lactose/milk. Veggie ferments are usually vegan."
+            },
+            {
+                q: "What is the general safe salt percentage for most vegetables?",
+                options: ["0.5%", "2% - 3%", "10%", "50%"],
+                correct: 1,
+                explanation: "2% is the standard safety floor. 10% would be inedibly salty!"
+            },
+            {
+                q: "Which water is best for fermentation?",
+                options: ["Straight from tap", "Chlorinated water", "Filtered or boiled water", "Distilled only"],
+                correct: 2,
+                explanation: "Chlorine/chloramine in tap water can kill your good bacteria. Always filter it!"
+            },
+            {
+                q: "What should you do if your ferment grows fuzzy, colorful mold?",
+                options: ["Scrape it off and eat", "Toss it out immediately", "Add more salt", "Cook it"],
+                correct: 1,
+                explanation: "Safety rule #1: If you see fuzzy, colorful mold (black, pink, green), the whole batch is contaminated. Toss it."
+            },
+            {
+                q: "What is the main spice in Kimchi?",
+                options: ["Black pepper", "Cumin", "Gochugaru (Korean chili)", "Paprika"],
+                correct: 2,
+                explanation: "Gochugaru provides the signature heat and red color of Kimchi."
+            },
+            {
+                q: "Why do we use fermentation weights?",
+                options: ["To measure the food", "To keep veggies submerged under brine", "To look professional", "To crush the vegetables"],
+                correct: 1,
+                explanation: "Keeping vegetables submerged under the brine prevents oxygen contact, which causes mold."
+            },
+            {
+                q: "How long does Honey Garlic generally take to mellow?",
+                options: ["1 hour", "2 days", "1 month", "1 year"],
+                correct: 2,
+                explanation: "It takes about a month for the garlic to lose its raw bite and the honey to thin out."
+            },
+            {
+                q: "Why should you avoid metal containers like aluminum?",
+                options: ["They are too heavy", "They react with the acid", "They let light in", "They are too expensive"],
+                correct: 1,
+                explanation: "The lactic acid produced can react with metals like aluminum, giving a metallic taste or degrading the vessel."
+            }
+        ];
+
+        let quizHTML = '';
+        quizData.forEach((item, index) => {
+            quizHTML += `
+                <div class="card mb-6" id="q-card-${index}">
+                    <h4 class="font-bold text-lg mb-4 text-stone-800"><span class="text-stone-400 mr-2">#${index+1}</span>${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, i) => `
+                            <button onclick="checkAnswer(${index}, ${i})" 
+                                class="quiz-option w-full text-left p-3 rounded-lg border border-stone-200 text-stone-600 hover:border-stone-300 relative"
+                                id="opt-${index}-${i}">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${index}" class="hidden mt-4 p-3 rounded-lg text-sm"></div>
+                </div>
+            `;
+        });
+        document.getElementById('quiz-container').innerHTML = quizHTML;
+
+        function checkAnswer(qIndex, optIndex) {
+            const q = quizData[qIndex];
+            const feedbackEl = document.getElementById(`feedback-${qIndex}`);
+            
+            // Disable buttons for this question
+            for(let i=0; i<4; i++) {
+                const btn = document.getElementById(`opt-${qIndex}-${i}`);
+                if(btn) btn.disabled = true;
+                if(i === q.correct) {
+                    btn.classList.add('correct-answer'); // Highlight correct always
+                } else if (i === optIndex && i !== q.correct) {
+                    btn.classList.add('wrong-answer'); // Highlight wrong if selected
+                }
+            }
+
+            // Show explanation
+            feedbackEl.classList.remove('hidden');
+            if(optIndex === q.correct) {
+                feedbackEl.classList.add('bg-green-50', 'text-green-800');
+                feedbackEl.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+            } else {
+                feedbackEl.classList.add('bg-red-50', 'text-red-800');
+                feedbackEl.innerHTML = `<strong>Incorrect.</strong> ${q.explanation}`;
+            }
+        }
+
+        function resetQuiz() {
+            // Simply reload the HTML generation
+            document.getElementById('quiz-container').innerHTML = quizHTML;
+        }
+
+        // Initialize Calculator
+        calculateBrine();
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

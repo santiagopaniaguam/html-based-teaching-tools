@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient Gods Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #d4af37;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #b8b8b8;
+            font-style: italic;
+        }
+
+        .controls {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            border: 2px solid #d4af37;
+            border-radius: 5px;
+            background: #0f3460;
+            color: #e0e0e0;
+            font-size: 1em;
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: #164e7a;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 2px solid #d4af37;
+            border-radius: 5px;
+            background: #0f3460;
+            color: #e0e0e0;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            background: #164e7a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .god-card {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .god-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+            border-color: #f0e6d2;
+        }
+
+        .god-card.expanded {
+            grid-column: 1 / -1;
+        }
+
+        .god-name {
+            font-size: 1.8em;
+            color: #d4af37;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .pantheon {
+            display: inline-block;
+            background: #d4af37;
+            color: #1a1a2e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .purpose {
+            font-size: 1em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #d0d0d0;
+        }
+
+        .purpose-label {
+            color: #d4af37;
+            font-weight: bold;
+            display: inline;
+        }
+
+        .worshipers {
+            font-size: 0.95em;
+            color: #c0c0c0;
+            line-height: 1.6;
+        }
+
+        .worshipers-label {
+            color: #d4af37;
+            font-weight: bold;
+            display: inline;
+        }
+
+        .hidden-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #d4af37;
+        }
+
+        .god-card.expanded .hidden-content {
+            display: block;
+        }
+
+        .expand-btn {
+            display: none;
+            background: #d4af37;
+            color: #1a1a2e;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .god-card:not(.expanded) .expand-btn {
+            display: inline-block;
+        }
+
+        .expand-btn:hover {
+            background: #f0e6d2;
+        }
+
+        .close-btn {
+            display: none;
+            background: #d4af37;
+            color: #1a1a2e;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .god-card.expanded .close-btn {
+            display: inline-block;
+        }
+
+        .close-btn:hover {
+            background: #f0e6d2;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #d4af37;
+            font-size: 1.3em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚡ Ancient Gods Collection ⚡</h1>
+        <p>Explore the deities worshiped across ancient civilizations</p>
+    </div>
+
+    <div class="controls">
+        <input
+            type="text"
+            class="search-box"
+            id="searchBox"
+            placeholder="Search gods by name..."
+        >
+        <select class="filter-select" id="panteonFilter">
+            <option value="">All Pantheons</option>
+            <option value="Greek">Greek</option>
+            <option value="Roman">Roman</option>
+            <option value="Egyptian">Egyptian</option>
+            <option value="Norse">Norse</option>
+            <option value="Hindu">Hindu</option>
+            <option value="Mesopotamian">Mesopotamian</option>
+            <option value="Celtic">Celtic</option>
+            <option value="Aztec">Aztec</option>
+            <option value="Canaanite">Canaanite</option>
+            <option value="Philistine">Philistine</option>
+            <option value="Moabite">Moabite</option>
+            <option value="Ammonite">Ammonite</option>
+            <option value="Edomite">Edomite</option>
+            <option value="Aramean">Aramean</option>
+            <option value="Hittite">Hittite</option>
+            <option value="Persian">Persian</option>
+            <option value="Nabataean">Nabataean</option>
+            <option value="South Arabian">South Arabian</option>
+        </select>
+    </div>
+
+    <div class="container" id="godsContainer"></div>
+
+    <script>
+        const gods = [
+            {
+                name: "Zeus",
+                pantheon: "Greek",
+                purpose: "King of the gods, god of the sky, thunder, and justice. Ruler of Mount Olympus and enforcer of divine law.",
+                worshipers: "The ancient Greeks, particularly in Athens, Sparta, and across the Greek city-states. He was the most widely worshiped Greek deity."
+            },
+            {
+                name: "Hera",
+                pantheon: "Greek",
+                purpose: "Queen of the gods, goddess of marriage, family, and women. Protector of wives and mothers.",
+                worshipers: "Celebrated throughout ancient Greece, with major cult centers in Argos and on the island of Samos. Worshiped by women seeking blessings in marriage."
+            },
+            {
+                name: "Poseidon",
+                pantheon: "Greek",
+                purpose: "God of the sea, earthquakes, and horses. Master of all waters and ruler of the underwater realm.",
+                worshipers: "Sailors, fishermen, and coastal civilizations throughout Greece. Particularly revered in maritime city-states like Corinth and seafaring communities."
+            },
+            {
+                name: "Aphrodite",
+                pantheon: "Greek",
+                purpose: "Goddess of love, beauty, desire, and fertility. Symbol of grace and attraction.",
+                worshipers: "Widely worshiped across the Greek world, especially by women. Major temples in Paphos (Cyprus) and throughout the Mediterranean."
+            },
+            {
+                name: "Apollo",
+                pantheon: "Greek",
+                purpose: "God of the sun, music, poetry, healing, and prophecy. Patron of arts and knowledge.",
+                worshipers: "Highly revered throughout Greece, with an oracle at Delphi that was considered the center of the Greek world."
+            },
+            {
+                name: "Athena",
+                pantheon: "Greek",
+                purpose: "Goddess of wisdom, warfare strategy, crafts, and knowledge. Protector of cities, especially Athens.",
+                worshipers: "Especially venerated in Athens, where the Parthenon was built in her honor. Patroness of wise warriors and artisans."
+            },
+            {
+                name: "Jupiter",
+                pantheon: "Roman",
+                purpose: "King of the Roman gods, god of the sky and thunder. Similar role to Greek Zeus but with Roman characteristics.",
+                worshipers: "All Roman citizens. Central to Roman state religion with temples on the Capitoline Hill in Rome."
+            },
+            {
+                name: "Mars",
+                pantheon: "Roman",
+                purpose: "God of war, but also agriculture and virility. More militaristic than Ares in Greek tradition.",
+                worshipers: "Roman soldiers, military leaders, and farmers. Revered as the father of Romulus and Remus, founders of Rome."
+            },
+            {
+                name: "Neptune",
+                pantheon: "Roman",
+                purpose: "God of the sea, water, and earthquakes. Roman counterpart to Poseidon.",
+                worshipers: "Sailors, fishermen, and those dependent on water. Celebrated with the Neptunalia festival in summer."
+            },
+            {
+                name: "Ra",
+                pantheon: "Egyptian",
+                purpose: "The sun god and creator deity. Symbol of life, power, and resurrection. Believed to travel across the sky daily.",
+                worshipers: "All ancient Egyptians. Central to Egyptian cosmology and worshiped throughout the civilization's 3,000+ year history."
+            },
+            {
+                name: "Osiris",
+                pantheon: "Egyptian",
+                purpose: "God of the afterlife, resurrection, and the underworld. Judge of the dead and symbol of eternal life.",
+                worshipers: "All Egyptians seeking eternal life. His cult was one of the most important in Egypt."
+            },
+            {
+                name: "Isis",
+                pantheon: "Egyptian",
+                purpose: "Goddess of magic, motherhood, and healing. Wife and sister of Osiris. Protector of the dead.",
+                worshipers: "Worshiped throughout Egypt and later spread to the Mediterranean world. Revered as the ideal mother and wife."
+            },
+            {
+                name: "Horus",
+                pantheon: "Egyptian",
+                purpose: "God of the sky and the son of Osiris and Isis. Associated with the pharaoh and represented as a falcon.",
+                worshipers: "All Egyptians. The pharaoh was considered a living Horus during his reign."
+            },
+            {
+                name: "Thoth",
+                pantheon: "Egyptian",
+                purpose: "God of wisdom, writing, mathematics, and magic. Inventor of writing and keeper of divine knowledge.",
+                worshipers: "Scribes, scholars, and those seeking wisdom. Worshiped in Hermopolis as the heart of Egyptian learning."
+            },
+            {
+                name: "Odin",
+                pantheon: "Norse",
+                purpose: "All-father, god of wisdom, war, death, and magic. Sacrificed his eye for knowledge and hung himself to gain understanding of runes.",
+                worshipers: "Norse peoples throughout Scandinavia. Revered by warriors and those seeking wisdom."
+            },
+            {
+                name: "Thor",
+                pantheon: "Norse",
+                purpose: "God of thunder, lightning, and strength. Protector of gods and humans. Wielder of the hammer Mjölnir.",
+                worshipers: "Most popular god among Norse people, especially farmers and warriors. Protected against giants and chaos."
+            },
+            {
+                name: "Freyja",
+                pantheon: "Norse",
+                purpose: "Goddess of love, beauty, fertility, and war. Leader of the Valkyries and welcomer of fallen warriors.",
+                worshipers: "Women and those seeking love and fertility blessings. Also honored by warriors and shamans."
+            },
+            {
+                name: "Loki",
+                pantheon: "Norse",
+                purpose: "God of mischief, trickery, and chaos. Shape-shifter and catalyst for many myths. Both ally and enemy of the gods.",
+                worshipers: "Less formally worshiped but acknowledged in stories. Feared and respected for his unpredictability."
+            },
+            {
+                name: "Brahma",
+                pantheon: "Hindu",
+                purpose: "The creator god. Part of the Hindu Trinity (Trimurti) with Vishnu and Shiva. Creator of the universe and all living beings.",
+                worshipers: "All Hindus as part of the Trinity. Fewer temples dedicated specifically to Brahma compared to other deities."
+            },
+            {
+                name: "Vishnu",
+                pantheon: "Hindu",
+                purpose: "The preserver god. Maintains cosmic order and appears in avatars including Krishna and Rama. Part of the Hindu Trinity.",
+                worshipers: "Widely worshiped across Hindu civilization. Devotees seek his protection and guidance in maintaining dharma (cosmic order)."
+            },
+            {
+                name: "Shiva",
+                pantheon: "Hindu",
+                purpose: "The destroyer and transformer god. Associated with meditation, yoga, and spiritual transformation. Part of the Hindu Trinity.",
+                worshipers: "Extensively worshiped throughout Hindu civilization. Revered in various forms and honored by ascetics and yogis."
+            },
+            {
+                name: "Ganesha",
+                pantheon: "Hindu",
+                purpose: "Remover of obstacles, god of beginnings, wisdom, and prosperity. Elephant-headed deity worshiped before any new venture.",
+                worshipers: "Universally worshiped across all Hindu communities. Called upon at the start of prayers, businesses, and important events."
+            },
+            {
+                name: "Durga",
+                pantheon: "Hindu",
+                purpose: "Goddess of power, strength, and protection. Warrior goddess who fights evil and protects her devotees.",
+                worshipers: "Widely worshiped, especially by women seeking strength. Celebrated during Navaratri festival across Hindu communities."
+            },
+            {
+                name: "Marduk",
+                pantheon: "Mesopotamian",
+                purpose: "Chief god of Babylon. Patron deity who defeated chaos and established order. Creator of mankind.",
+                worshipers: "All Babylonians, with Marduk rising to prominence as Babylon's power grew. Central to the Babylonian creation myth."
+            },
+            {
+                name: "Ishtar",
+                pantheon: "Mesopotamian",
+                purpose: "Goddess of love, war, fertility, and the evening star. Complex deity encompassing contradictions.",
+                worshipers: "Worshiped throughout Mesopotamia by women seeking fertility and by warriors. One of the most important Mesopotamian deities."
+            },
+            {
+                name: "Enuma Elish",
+                pantheon: "Mesopotamian",
+                purpose: "Creation goddess (Tiamat) from ancient Babylonian mythology. Represented primordial chaos before creation.",
+                worshipers: "Referenced in creation stories and myths rather than active worship in temples."
+            },
+            {
+                name: "Enki",
+                pantheon: "Mesopotamian",
+                purpose: "God of wisdom, water, and creation. Freshwater god and patron of crafts, knowledge, and magic.",
+                worshipers: "Worshiped throughout Mesopotamia, especially by those seeking wisdom and in water-dependent communities."
+            },
+            {
+                name: "Dagda",
+                pantheon: "Celtic",
+                purpose: "The good god and father of all. God of agriculture, fertility, magic, and war. All-knowing protector.",
+                worshipers: "Ancient Celtic peoples throughout Ireland and Britain. Revered as the supreme father figure in Celtic mythology."
+            },
+            {
+                name: "Brigid",
+                pantheon: "Celtic",
+                purpose: "Goddess of fire, poetry, healing, and smithcraft. Protector of livestock and guardian of sacred springs.",
+                worshipers: "Women and creative craftspeople throughout Celtic lands. Later Christianized as St. Brigid but retained her sacred attributes."
+            },
+            {
+                name: "Lugh",
+                pantheon: "Celtic",
+                purpose: "God of light, skills, and warfare. Multi-talented warrior god associated with commerce and journeys.",
+                worshipers: "Warriors and craftspeople. Celebrated at Lughnasadh festival, which bears his name."
+            },
+            {
+                name: "Morrigan",
+                pantheon: "Celtic",
+                purpose: "Goddess of war, fate, and death. Shape-shifter who appeared on battlefields influencing outcomes.",
+                worshipers: "Warriors and those seeking protection in battle. Feared and respected for her power over destiny."
+            },
+            {
+                name: "Huitzilopochtli",
+                pantheon: "Aztec",
+                purpose: "God of sun, war, and human sacrifice. Aztec national god and protector of the Mexica people. Symbolized the south and midday sun.",
+                worshipers: "All Aztec peoples. Central to Aztec state religion and required extensive human sacrifice to ensure his daily victory over darkness."
+            },
+            {
+                name: "Quetzalcoatl",
+                pantheon: "Aztec",
+                purpose: "Feathered Serpent god of wind, air, learning, and civilization. Brought culture and knowledge to humanity.",
+                worshipers: "Revered across Mesoamerica as a god of knowledge and culture. Associated with the planet Venus."
+            },
+            {
+                name: "Tlaloc",
+                pantheon: "Aztec",
+                purpose: "God of rain, water, and fertility. Necessary for agriculture but also associated with floods and destruction.",
+                worshipers: "Farmers and agricultural communities dependent on rain. Shared ritual importance with Huitzilopochtli in Aztec cosmology."
+            },
+            {
+                name: "Tezcatlipoca",
+                pantheon: "Aztec",
+                purpose: "Smoking Mirror god of night, sorcery, and conflict. Shape-shifter and trickster associated with fate and destiny.",
+                worshipers: "Warriors and those dealing with change and uncertainty. Represented unpredictability and the darker aspects of the cosmos."
+            },
+            // Canaanite Pantheon
+            {
+                name: "Baal",
+                pantheon: "Canaanite",
+                purpose: "God of fertility, rain, storm, and vegetation. One of the most significant Canaanite deities associated with agricultural prosperity.",
+                worshipers: "Canaanite peoples throughout the Levant. Mentioned repeatedly in the Bible as a rival to the worship of Yahweh. Worshiped for agricultural success and rainfall."
+            },
+            {
+                name: "Astarte",
+                pantheon: "Canaanite",
+                purpose: "Goddess of fertility, sexuality, war, and the planet Venus. Queen of the sky and associated with reproduction and battle.",
+                worshipers: "Canaanites, Phoenicians, and later Assyrians. Worshiped by women seeking fertility and by warriors. Known as Ashtoreth in Hebrew biblical texts."
+            },
+            {
+                name: "El",
+                pantheon: "Canaanite",
+                purpose: "Supreme creator god and father of the pantheon. Chief deity of the Canaanite pantheon associated with wisdom and judgment.",
+                worshipers: "All Canaanites as the primary creator god. The name means 'god' in Canaanite and is also used in biblical Hebrew."
+            },
+            {
+                name: "Asherah",
+                pantheon: "Canaanite",
+                purpose: "Mother goddess and consort of El. Goddess of fertility, motherhood, and the sacred grove. Tree goddess associated with sacred poles.",
+                worshipers: "Widespread among Canaanite women and families. Worship of Asherah poles was particularly prevalent in ancient Israel before the reforms of Hezekiah and Josiah."
+            },
+            {
+                name: "Dagon",
+                pantheon: "Canaanite",
+                purpose: "God of grain and agriculture. Also worshiped as a sea god by coastal peoples. Associated with the underworld.",
+                worshipers: "Agricultural communities throughout the Levant, particularly among the Philistines. Worshiped in Gaza and other Philistine cities (mentioned in the Bible)."
+            },
+            {
+                name: "Mot",
+                pantheon: "Canaanite",
+                purpose: "God of death, the underworld, and sterility. Adversary of Baal in mythology. Represented chaos and infertility.",
+                worshipers: "All Canaanites as the inevitable force of death. Referenced in myths but not actively worshiped in the same way as other deities."
+            },
+            {
+                name: "Yam",
+                pantheon: "Canaanite",
+                purpose: "God of the sea and rivers. Represents chaos and primordial waters. Conflicts with Baal in Canaanite mythology.",
+                worshipers: "Coastal Canaanites and seafaring peoples. Worshiped for safe passage and fishing success."
+            },
+            // Philistine Pantheon
+            {
+                name: "Anat",
+                pantheon: "Philistine",
+                purpose: "Goddess of war, hunting, and fertility. Virgin warrior goddess known for her fierce nature. Sister of Baal in some traditions.",
+                worshipers: "Philistines and Canaanites. Worshiped by warriors and hunters seeking victory. Mentioned in the Bible in connection with Philistine religious practices."
+            },
+            // Moabite Pantheon
+            {
+                name: "Chemosh",
+                pantheon: "Moabite",
+                purpose: "National god of the Moabites. God of agriculture, war, and national destiny. Similar role to Baal in Canaanite religion.",
+                worshipers: "All Moabites as their primary national deity. The Bible records Moabite worship of Chemosh, particularly at the site of a high place."
+            },
+            // Ammonite Pantheon
+            {
+                name: "Milcom",
+                pantheon: "Ammonite",
+                purpose: "National god of the Ammonites. God of war and national protection. Associated with child sacrifice in biblical accounts.",
+                worshipers: "All Ammonites as their primary deity. The Bible mentions the worship of Milcom (also called Molech in some contexts) among the Ammonites."
+            },
+            // Edomite Pantheon
+            {
+                name: "Qos",
+                pantheon: "Edomite",
+                purpose: "National god of the Edomites. Storm and weather god. Edomite counterpart to regional storm deities.",
+                worshipers: "Edomites of the mountain region southeast of the Dead Sea. Named in inscriptions and biblical references to Edomite religion."
+            },
+            // Aramean Pantheon
+            {
+                name: "Hadad",
+                pantheon: "Aramean",
+                purpose: "God of storm, rain, and thunder. Chief deity of the Aramean peoples. Bringer of fertility through rain.",
+                worshipers: "Aramean peoples throughout Syria and Mesopotamia. Worshiped by agricultural communities for rainfall and fertility."
+            },
+            {
+                name: "Atar",
+                pantheon: "Aramean",
+                purpose: "Solar deity associated with heat and the sun. Connected to healing and purification in Aramean religion.",
+                worshipers: "Aramean peoples, particularly in Syria. Associated with solar and healing cults."
+            },
+            // Hittite Pantheon
+            {
+                name: "Tarhun",
+                pantheon: "Hittite",
+                purpose: "Storm god and chief deity of the Hittite pantheon. God of thunder, fertility, and war. Protective deity of the Hittite state.",
+                worshipers: "All Hittites throughout the Hittite Empire. Central to Hittite state religion with major cult centers across Anatolia."
+            },
+            {
+                name: "Arinna",
+                pantheon: "Hittite",
+                purpose: "Sun goddess. Mother of all gods in Hittite theology. Supreme solar deity and protector of the kingdom.",
+                worshipers: "All Hittites. Worshiped as the supreme mother goddess and protector of the royal family and kingdom."
+            },
+            {
+                name: "Telepinu",
+                pantheon: "Hittite",
+                purpose: "God of agriculture and fertility. Son of Tarhun. Associated with plant growth and agricultural prosperity.",
+                worshipers: "Agricultural communities in the Hittite Empire. Worshiped for successful harvests and crop fertility."
+            },
+            // Persian Pantheon
+            {
+                name: "Ahura Mazda",
+                pantheon: "Persian",
+                purpose: "Supreme creator god and god of wisdom in Zoroastrianism. Represents ultimate good and light. Cosmic principle of order.",
+                worshipers: "Persians, Zoroastrians, and the Persian Empire's subjects. The primary monotheistic deity of Zoroastrianism."
+            },
+            {
+                name: "Ahriman",
+                pantheon: "Persian",
+                purpose: "Cosmic adversary to Ahura Mazda. God of darkness, evil, and chaos. Destructive spirit opposing all good.",
+                worshipers: "Recognized in Zoroastrian dualism as the principle of evil to be opposed. Not worshiped but acknowledged as a cosmic force."
+            },
+            {
+                name: "Mithra",
+                pantheon: "Persian",
+                purpose: "God of contracts, oaths, the sun, and justice. Mediator between Ahura Mazda and humanity. Associated with enlightenment.",
+                worshipers: "Persians and later spread throughout the Roman Empire. Worshiped in Mithraism, a mystery religion popular among Roman soldiers."
+            },
+            {
+                name: "Atar",
+                pantheon: "Persian",
+                purpose: "Fire god representing purification and divine presence. Sacred fire was central to Persian religious practice.",
+                worshipers: "Persians and Zoroastrians. Fire temples were centers of Persian religious life, with eternal fires maintained."
+            },
+            {
+                name: "Anahita",
+                pantheon: "Persian",
+                purpose: "Goddess of fertility, healing, wisdom, and water. Associated with rivers and the planet Venus. Protector of women.",
+                worshipers: "Persians and surrounding peoples. Worshiped particularly by women seeking fertility and protection."
+            },
+            // Nabataean Pantheon
+            {
+                name: "Dushara",
+                pantheon: "Nabataean",
+                purpose: "Chief god of the Nabataeans. Mountain god associated with the Sinai region. Represented in abstract black stone form.",
+                worshipers: "Nabataean peoples of the Arabian desert and the Levant. Central deity of Nabataean commerce and protection."
+            },
+            {
+                name: "Al-Uzza",
+                pantheon: "Nabataean",
+                purpose: "Goddess of fertility and war. Associated with morning star (Venus). One of the most important Arabian goddesses.",
+                worshipers: "Nabataeans and broader Arabian peoples. Worshiped as protector of trade routes and fertility."
+            },
+            {
+                name: "Manatu",
+                pantheon: "Nabataean",
+                purpose: "Goddess of fate and divine will. Associated with destiny and divine protection.",
+                worshipers: "Nabataeans seeking guidance on matters of destiny and divine protection."
+            },
+            // South Arabian Pantheon
+            {
+                name: "Ilumquh",
+                pantheon: "South Arabian",
+                purpose: "Moon god and primary deity of South Arabia. Associated with fertility and agricultural cycles tied to the lunar calendar.",
+                worshipers: "South Arabian peoples including Sabeans, Minaeans, and Qatabanians. Central to South Arabian religious life."
+            },
+            {
+                name: "Athtar",
+                pantheon: "South Arabian",
+                purpose: "Morning star god (Venus). Associated with war, victory, and divine justice among South Arabians.",
+                worshipers: "South Arabian peoples seeking victory in battle and divine justice."
+            },
+            {
+                name: "Shams",
+                pantheon: "South Arabian",
+                purpose: "Sun goddess of South Arabia. Female solar deity connected to fertility and the visible cosmos.",
+                worshipers: "South Arabians particularly in the feminine household cults and agricultural ceremonies."
+            },
+            {
+                name: "Hawkam",
+                pantheon: "South Arabian",
+                purpose: "God of wisdom and justice. Associated with divine judgment and legal disputes among South Arabians.",
+                worshipers: "South Arabians seeking divine wisdom and justice in their legal and moral affairs."
+            }
+        ];
+
+        const container = document.getElementById('godsContainer');
+        const searchBox = document.getElementById('searchBox');
+        const panteonFilter = document.getElementById('panteonFilter');
+
+        function renderGods(godsToRender) {
+            container.innerHTML = '';
+
+            if (godsToRender.length === 0) {
+                container.innerHTML = '<div class="no-results">No gods found matching your search.</div>';
+                return;
+            }
+
+            godsToRender.forEach((god, index) => {
+                const card = document.createElement('div');
+                card.className = 'god-card';
+                card.innerHTML = `
+                    <div class="god-name">${god.name}</div>
+                    <span class="pantheon">${god.pantheon}</span>
+                    <div class="purpose">
+                        <span class="purpose-label">Purpose:</span> ${god.purpose}
+                    </div>
+                    <div class="hidden-content">
+                        <div class="worshipers">
+                            <span class="worshipers-label">Worshipers:</span> ${god.worshipers}
+                        </div>
+                    </div>
+                    <button class="expand-btn">Learn More</button>
+                    <button class="close-btn">Show Less</button>
+                `;
+
+                const expandBtn = card.querySelector('.expand-btn');
+                const closeBtn = card.querySelector('.close-btn');
+
+                expandBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    card.classList.add('expanded');
+                });
+
+                closeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    card.classList.remove('expanded');
+                });
+
+                card.addEventListener('click', () => {
+                    card.classList.toggle('expanded');
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        function filterGods() {
+            const searchTerm = searchBox.value.toLowerCase();
+            const panteonTerm = panteonFilter.value;
+
+            const filtered = gods.filter(god => {
+                const matchesSearch = god.name.toLowerCase().includes(searchTerm) ||
+                                    god.purpose.toLowerCase().includes(searchTerm);
+                const matchesPantheon = !panteonTerm || god.pantheon === panteonTerm;
+                return matchesSearch && matchesPantheon;
+            });
+
+            renderGods(filtered);
+        }
+
+        searchBox.addEventListener('input', filterGods);
+        panteonFilter.addEventListener('change', filterGods);
+
+        // Initial render
+        renderGods(gods);
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Biases Knowledge Map</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cognitive Biases Knowledge Map</h1>
+            <p>Explore different types of cognitive biases - hover or click to learn more</p>
+        </header>
+
+        <div id="knowledge-map">
+            <svg id="map-svg"></svg>
+        </div>
+
+        <div id="modal-backdrop" class="modal-backdrop"></div>
+
+        <div id="info-panel" class="info-panel hidden">
+            <button id="close-panel" class="close-btn">&times;</button>
+            <h2 id="bias-title"></h2>
+            <div id="bias-category" class="category-tag"></div>
+            <p id="bias-description"></p>
+            <div id="bias-example" class="example-section"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

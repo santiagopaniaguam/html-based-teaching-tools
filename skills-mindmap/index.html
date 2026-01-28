@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Mind Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90vw;
+            height: 85vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1400px;
+            max-height: 900px;
+        }
+
+        .mind-map {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        #connectionSvg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .connection-line-svg {
+            stroke: #BDBDBD;
+            stroke-width: 2;
+            fill: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .node {
+            position: absolute;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+            text-align: center;
+            font-weight: 500;
+            border: 2px solid #e0e0e0;
+            white-space: nowrap;
+        }
+
+        .node:hover {
+            transform: translate(-50%, -50%) translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 50;
+            border-color: #2196F3;
+        }
+
+        .center-node {
+            font-size: 24px;
+            padding: 20px 32px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            z-index: 20;
+            box-shadow: 0 4px 16px rgba(33, 150, 243, 0.3);
+        }
+
+        .center-node:hover {
+            background: #1976D2;
+            transform: translate(-50%, -50%);
+        }
+
+        .category-node {
+            font-size: 14px;
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+            padding: 10px 18px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .category-node.learning {
+            background: #E3F2FD;
+            color: #1565C0;
+            border-color: #2196F3;
+        }
+
+        .category-node.soft {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border-color: #4CAF50;
+        }
+
+        .category-node.academic {
+            background: #FFF3E0;
+            color: #E65100;
+            border-color: #FF9800;
+        }
+
+        .category-node.technical {
+            background: #E0F2F1;
+            color: #00695C;
+            border-color: #009688;
+        }
+
+        .category-node.creative {
+            background: #F3E5F5;
+            color: #6A1B9A;
+            border-color: #9C27B0;
+        }
+
+        .category-node.life {
+            background: #FFF9C4;
+            color: #F57F17;
+            border-color: #FBC02D;
+        }
+
+        .category-node.professional {
+            background: #FCE4EC;
+            color: #C2185B;
+            border-color: #E91E63;
+        }
+
+        .category-node.digital {
+            background: #E1F5FE;
+            color: #01579B;
+            border-color: #03A9F4;
+        }
+
+        .sub-node {
+            font-size: 12px;
+            padding: 8px 14px;
+            background: white;
+            color: #424242;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s ease;
+            pointer-events: none;
+            border-color: #BDBDBD;
+        }
+
+        .sub-node.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .sub-node:hover {
+            border-color: #757575;
+        }
+
+        .tooltip {
+            position: fixed;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            max-width: 320px;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            border: 2px solid #2196F3;
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        .tooltip h3 {
+            color: #212121;
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .tooltip p {
+            color: #616161;
+            line-height: 1.6;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .tooltip .skill-category {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #2196F3;
+            color: white;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-panel {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            background: white;
+            padding: 14px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            max-width: 240px;
+            z-index: 100;
+            border: 2px solid #E0E0E0;
+        }
+
+        .info-panel h2 {
+            color: #212121;
+            margin-bottom: 6px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .info-panel p {
+            color: #616161;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .btn {
+            background: #2196F3;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+            color: white;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #1976D2;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95vw;
+                height: 90vh;
+            }
+
+            .center-node {
+                font-size: 18px;
+                padding: 16px 24px;
+            }
+
+            .category-node {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+
+            .sub-node {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .info-panel {
+                max-width: 240px;
+                padding: 16px;
+            }
+
+            .tooltip {
+                max-width: 260px;
+                padding: 12px 16px;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="info-panel">
+        <h2>Skills Mind Map</h2>
+        <p>Hover over any skill to see its description. Click categories to explore sub-skills. No overlaps!</p>
+    </div>
+
+    <div class="container">
+        <div class="mind-map" id="mindMap">
+            <svg id="connectionSvg"></svg>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip">
+        <div class="skill-category" id="tooltipCategory"></div>
+        <h3 id="tooltipTitle"></h3>
+        <p id="tooltipDesc"></p>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="toggleAllNodes()">Toggle All</button>
+        <button class="btn" onclick="resetMap()">Reset</button>
+    </div>
+
+    <script>
+        const skillsData = {
+            center: {
+                name: "SKILLS",
+                description: "The comprehensive map of human capabilities, encompassing cognitive, interpersonal, technical, and creative abilities that drive personal and professional growth.",
+                x: 50,
+                y: 50
+            },
+            categories: [
+                {
+                    name: "Learning Skills",
+                    class: "learning",
+                    description: "Fundamental cognitive abilities that enhance your capacity to acquire, process, and retain new information effectively.",
+                    angle: 0,
+                    subSkills: [
+                        { name: "Critical Thinking", desc: "Analyzing information objectively to form reasoned judgments and solve complex problems." },
+                        { name: "Research", desc: "Systematically investigating topics to discover facts, validate information, and expand knowledge." },
+                        { name: "Memory Techniques", desc: "Methods like mnemonics and spaced repetition to improve information retention and recall." },
+                        { name: "Note-taking", desc: "Capturing key information efficiently using various methods like Cornell or mind mapping." },
+                        { name: "Speed Reading", desc: "Increasing reading pace while maintaining comprehension through techniques like chunking." },
+                        { name: "Active Listening", desc: "Fully concentrating and understanding spoken information to learn more effectively." }
+                    ]
+                },
+                {
+                    name: "Soft Skills",
+                    class: "soft",
+                    description: "Interpersonal and emotional intelligence abilities that enable effective collaboration and relationship building.",
+                    angle: 45,
+                    subSkills: [
+                        { name: "Communication", desc: "Conveying ideas clearly through verbal, written, and non-verbal methods." },
+                        { name: "Teamwork", desc: "Collaborating effectively with others toward shared goals and mutual success." },
+                        { name: "Empathy", desc: "Understanding and sharing the feelings of others to build strong connections." },
+                        { name: "Adaptability", desc: "Flexibly adjusting to new conditions, challenges, and changing environments." },
+                        { name: "Leadership", desc: "Inspiring and guiding individuals or groups to achieve objectives and grow." },
+                        { name: "Conflict Resolution", desc: "Mediating disputes and finding mutually beneficial solutions to disagreements." }
+                    ]
+                },
+                {
+                    name: "Academic Skills",
+                    class: "academic",
+                    description: "Scholarly competencies essential for educational success and intellectual development across disciplines.",
+                    angle: 90,
+                    subSkills: [
+                        { name: "Writing", desc: "Articulating ideas coherently in essays, reports, and various written formats." },
+                        { name: "Mathematics", desc: "Applying numerical and logical reasoning to solve quantitative problems." },
+                        { name: "Analysis", desc: "Breaking down complex information into components to understand relationships and patterns." },
+                        { name: "Study Habits", desc: "Developing consistent, effective routines that optimize learning and retention." },
+                        { name: "Test Taking", desc: "Strategies for managing anxiety and maximizing performance during examinations." },
+                        { name: "Time Management", desc: "Prioritizing tasks and allocating time efficiently to meet deadlines and goals." }
+                    ]
+                },
+                {
+                    name: "Technical Skills",
+                    class: "technical",
+                    description: "Specialized knowledge and proficiency in technology, engineering, and systematic problem-solving methods.",
+                    angle: 135,
+                    subSkills: [
+                        { name: "Programming", desc: "Writing code to create software, applications, and automated solutions." },
+                        { name: "Data Analysis", desc: "Interpreting datasets to extract insights and inform decision-making processes." },
+                        { name: "Engineering", desc: "Applying scientific principles to design, build, and optimize systems and structures." },
+                        { name: "IT Support", desc: "Troubleshooting and maintaining technology infrastructure and user systems." },
+                        { name: "Database Management", desc: "Organizing, storing, and retrieving data efficiently using database systems." },
+                        { name: "System Design", desc: "Architecting scalable, reliable technology solutions for complex requirements." }
+                    ]
+                },
+                {
+                    name: "Creative Skills",
+                    class: "creative",
+                    description: "Imaginative abilities that generate original ideas, artistic expression, and innovative solutions.",
+                    angle: 180,
+                    subSkills: [
+                        { name: "Design", desc: "Creating visual and functional solutions that balance aesthetics with usability." },
+                        { name: "Art", desc: "Expressing ideas and emotions through visual, physical, or digital mediums." },
+                        { name: "Music", desc: "Composing, performing, or appreciating sound arranged in meaningful patterns." },
+                        { name: "Creative Writing", desc: "Crafting original narratives, poetry, and imaginative literary works." },
+                        { name: "Innovation", desc: "Developing novel approaches and breakthrough ideas that create value." },
+                        { name: "Problem Solving", desc: "Finding creative solutions to challenges through divergent thinking." }
+                    ]
+                },
+                {
+                    name: "Life Skills",
+                    class: "life",
+                    description: "Practical capabilities for managing daily responsibilities and navigating personal challenges successfully.",
+                    angle: 225,
+                    subSkills: [
+                        { name: "Financial Literacy", desc: "Understanding budgeting, saving, investing, and managing money wisely." },
+                        { name: "Cooking", desc: "Preparing nutritious meals and understanding culinary techniques and nutrition." },
+                        { name: "Organization", desc: "Arranging physical and digital spaces systematically for efficiency." },
+                        { name: "Self-care", desc: "Maintaining physical, mental, and emotional well-being through healthy habits." },
+                        { name: "Decision Making", desc: "Evaluating options and choosing the best course of action in various situations." },
+                        { name: "Goal Setting", desc: "Defining clear objectives and creating actionable plans to achieve them." }
+                    ]
+                },
+                {
+                    name: "Professional Skills",
+                    class: "professional",
+                    description: "Workplace competencies that drive career advancement and organizational effectiveness.",
+                    angle: 270,
+                    subSkills: [
+                        { name: "Networking", desc: "Building and maintaining professional relationships that create opportunities." },
+                        { name: "Presentation", desc: "Delivering compelling talks that inform, persuade, and engage audiences." },
+                        { name: "Project Management", desc: "Planning, executing, and monitoring projects to achieve specific outcomes on time." },
+                        { name: "Negotiation", desc: "Reaching mutually beneficial agreements through strategic communication." },
+                        { name: "Business Writing", desc: "Creating clear, professional documents like emails, reports, and proposals." },
+                        { name: "Strategic Thinking", desc: "Planning long-term approaches that align actions with organizational objectives." }
+                    ]
+                },
+                {
+                    name: "Digital Skills",
+                    class: "digital",
+                    description: "Technology-focused competencies essential for thriving in the modern digital landscape.",
+                    angle: 315,
+                    subSkills: [
+                        { name: "Social Media", desc: "Effectively using platforms for communication, marketing, and community building." },
+                        { name: "Digital Marketing", desc: "Promoting products and services through online channels and analytics." },
+                        { name: "Cybersecurity", desc: "Protecting systems, networks, and data from digital attacks and threats." },
+                        { name: "Cloud Computing", desc: "Utilizing remote servers and services for storage, processing, and collaboration." },
+                        { name: "AI & ML", desc: "Understanding and applying artificial intelligence and machine learning technologies." },
+                        { name: "Digital Literacy", desc: "Navigating digital tools, evaluating online information, and staying safe online." }
+                    ]
+                }
+            ]
+        };
+
+        const mindMap = document.getElementById('mindMap');
+        const connectionSvg = document.getElementById('connectionSvg');
+        const tooltip = document.getElementById('tooltip');
+        const tooltipTitle = document.getElementById('tooltipTitle');
+        const tooltipDesc = document.getElementById('tooltipDesc');
+        const tooltipCategory = document.getElementById('tooltipCategory');
+
+        const baseRadius = 28;
+        let expandedCategories = new Set();
+        let nodeElements = [];
+
+        function showTooltip(title, description, category, event) {
+            tooltipTitle.textContent = title;
+            tooltipDesc.textContent = description;
+            tooltipCategory.textContent = category || 'Core';
+
+            const x = event.clientX;
+            const y = event.clientY;
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            tooltip.style.left = (x + 20 + 350 > windowWidth) ? `${x - 370}px` : `${x + 20}px`;
+            tooltip.style.top = (y + 200 > windowHeight) ? `${windowHeight - 220}px` : `${y}px`;
+
+            tooltip.classList.add('show');
+        }
+
+        function hideTooltip() {
+            tooltip.classList.remove('show');
+        }
+
+        function getNodeBounds(x, y, width, height) {
+            return {
+                left: x - width / 2,
+                right: x + width / 2,
+                top: y - height / 2,
+                bottom: y + height / 2
+            };
+        }
+
+        function checkCollision(bounds1, bounds2, margin = 2) {
+            return !(bounds1.right + margin < bounds2.left ||
+                     bounds1.left - margin > bounds2.right ||
+                     bounds1.bottom + margin < bounds2.top ||
+                     bounds1.top - margin > bounds2.bottom);
+        }
+
+        function adjustPositionToAvoidCollision(x, y, width, height, existingNodes, maxAttempts = 50) {
+            const nodeBounds = getNodeBounds(x, y, width, height);
+            let hasCollision = false;
+
+            for (let existing of existingNodes) {
+                if (checkCollision(nodeBounds, existing)) {
+                    hasCollision = true;
+                    break;
+                }
+            }
+
+            if (!hasCollision) {
+                return { x, y };
+            }
+
+            for (let attempt = 0; attempt < maxAttempts; attempt++) {
+                const offsetAngle = (attempt / maxAttempts) * 2 * Math.PI;
+                const offsetDist = 2 + (attempt * 0.5);
+                const newX = x + offsetDist * Math.cos(offsetAngle);
+                const newY = y + offsetDist * Math.sin(offsetAngle);
+
+                if (newX < 8 || newX > 92 || newY < 8 || newY > 92) continue;
+
+                const newBounds = getNodeBounds(newX, newY, width, height);
+                let collision = false;
+
+                for (let existing of existingNodes) {
+                    if (checkCollision(newBounds, existing)) {
+                        collision = true;
+                        break;
+                    }
+                }
+
+                if (!collision) {
+                    return { x: newX, y: newY };
+                }
+            }
+
+            return { x, y };
+        }
+
+        function createNode(text, className, x, y, description, category, onClick) {
+            const node = document.createElement('div');
+            node.className = `node ${className}`;
+            node.textContent = text;
+            node.style.left = `${x}%`;
+            node.style.top = `${y}%`;
+            node.style.transform = 'translate(-50%, -50%)';
+
+            node.addEventListener('mouseenter', (e) => {
+                showTooltip(text, description, category, e);
+            });
+
+            node.addEventListener('mousemove', (e) => {
+                const windowWidth = window.innerWidth;
+                const windowHeight = window.innerHeight;
+                const x = e.clientX;
+                const y = e.clientY;
+
+                tooltip.style.left = (x + 20 + 350 > windowWidth) ? `${x - 370}px` : `${x + 20}px`;
+                tooltip.style.top = (y + 200 > windowHeight) ? `${windowHeight - 220}px` : `${y}px`;
+            });
+
+            node.addEventListener('mouseleave', hideTooltip);
+
+            if (onClick) {
+                node.onclick = onClick;
+            }
+
+            return node;
+        }
+
+        function createLine(x1, y1, x2, y2, className = '') {
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('class', `connection-line-svg ${className}`);
+
+            // Convert percentage to actual SVG coordinates
+            const rect = mindMap.getBoundingClientRect();
+            const svgX1 = (x1 / 100) * rect.width;
+            const svgY1 = (y1 / 100) * rect.height;
+            const svgX2 = (x2 / 100) * rect.width;
+            const svgY2 = (y2 / 100) * rect.height;
+
+            line.setAttribute('x1', svgX1);
+            line.setAttribute('y1', svgY1);
+            line.setAttribute('x2', svgX2);
+            line.setAttribute('y2', svgY2);
+
+            return line;
+        }
+
+        function updateSvgViewBox() {
+            const rect = mindMap.getBoundingClientRect();
+            connectionSvg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+            connectionSvg.setAttribute('width', rect.width);
+            connectionSvg.setAttribute('height', rect.height);
+        }
+
+        function toggleCategory(index) {
+            const category = skillsData.categories[index];
+            const categoryId = `cat-${index}`;
+
+            if (expandedCategories.has(categoryId)) {
+                expandedCategories.delete(categoryId);
+                const subNodes = document.querySelectorAll(`.sub-${index}`);
+                const subLines = connectionSvg.querySelectorAll(`.line-${index}`);
+
+                subNodes.forEach(node => {
+                    node.classList.remove('active');
+                    setTimeout(() => node.remove(), 300);
+                });
+
+                subLines.forEach(line => {
+                    line.style.opacity = '0';
+                    setTimeout(() => line.remove(), 300);
+                });
+            } else {
+                expandedCategories.add(categoryId);
+                const catAngle = category.angle * Math.PI / 180;
+
+                // Get the actual position of the category node (after collision adjustment)
+                let catX, catY;
+                if (nodeElements[index]) {
+                    catX = nodeElements[index].x;
+                    catY = nodeElements[index].y;
+                } else {
+                    catX = 50 + baseRadius * Math.cos(catAngle);
+                    catY = 50 + baseRadius * Math.sin(catAngle);
+                }
+
+                const existingBounds = Array.from(document.querySelectorAll('.node')).map(node => {
+                    const rect = node.getBoundingClientRect();
+                    const containerRect = mindMap.getBoundingClientRect();
+                    const x = ((rect.left + rect.width / 2 - containerRect.left) / containerRect.width) * 100;
+                    const y = ((rect.top + rect.height / 2 - containerRect.top) / containerRect.height) * 100;
+                    const w = (rect.width / containerRect.width) * 100;
+                    const h = (rect.height / containerRect.height) * 100;
+                    return getNodeBounds(x, y, w, h);
+                });
+
+                category.subSkills.forEach((skill, i) => {
+                    const subRadius = 12;
+                    const spreadAngle = 0.35;
+                    const subAngle = catAngle + (i - (category.subSkills.length - 1) / 2) * spreadAngle;
+                    let subX = catX + subRadius * Math.cos(subAngle);
+                    let subY = catY + subRadius * Math.sin(subAngle);
+
+                    const estimatedWidth = 10;
+                    const estimatedHeight = 5;
+
+                    const adjusted = adjustPositionToAvoidCollision(subX, subY, estimatedWidth, estimatedHeight, existingBounds);
+                    subX = adjusted.x;
+                    subY = adjusted.y;
+
+                    const line = createLine(catX, catY, subX, subY, `line-${index}`);
+                    connectionSvg.appendChild(line);
+
+                    const subNode = createNode(
+                        skill.name,
+                        `sub-node sub-${index}`,
+                        subX,
+                        subY,
+                        skill.desc,
+                        category.name
+                    );
+                    subNode.style.animationDelay = `${i * 0.1}s`;
+                    mindMap.appendChild(subNode);
+
+                    setTimeout(() => {
+                        subNode.classList.add('active');
+                        const rect = subNode.getBoundingClientRect();
+                        const containerRect = mindMap.getBoundingClientRect();
+                        const w = (rect.width / containerRect.width) * 100;
+                        const h = (rect.height / containerRect.height) * 100;
+                        existingBounds.push(getNodeBounds(subX, subY, w, h));
+                    }, 50);
+                });
+            }
+        }
+
+        function initMindMap() {
+            // Clear only nodes, keep SVG
+            const nodes = mindMap.querySelectorAll('.node');
+            nodes.forEach(node => node.remove());
+            connectionSvg.innerHTML = '';
+            expandedCategories.clear();
+            nodeElements = [];
+
+            // Set up SVG viewbox
+            updateSvgViewBox();
+
+            const centerNode = createNode(
+                skillsData.center.name,
+                'center-node',
+                skillsData.center.x,
+                skillsData.center.y,
+                skillsData.center.description,
+                null
+            );
+            mindMap.appendChild(centerNode);
+
+            const existingBounds = [];
+            const containerWidth = mindMap.offsetWidth;
+            const containerHeight = mindMap.offsetHeight;
+            const centerWidth = (centerNode.offsetWidth / containerWidth) * 100;
+            const centerHeight = (centerNode.offsetHeight / containerHeight) * 100;
+            existingBounds.push(getNodeBounds(50, 50, centerWidth, centerHeight));
+
+            skillsData.categories.forEach((category, index) => {
+                const angle = category.angle * Math.PI / 180;
+                let x = 50 + baseRadius * Math.cos(angle);
+                let y = 50 + baseRadius * Math.sin(angle);
+
+                const tempNode = document.createElement('div');
+                tempNode.className = `node category-node ${category.class}`;
+                tempNode.textContent = category.name;
+                tempNode.style.visibility = 'hidden';
+                tempNode.style.position = 'absolute';
+                mindMap.appendChild(tempNode);
+
+                const nodeWidth = (tempNode.offsetWidth / containerWidth) * 100;
+                const nodeHeight = (tempNode.offsetHeight / containerHeight) * 100;
+                mindMap.removeChild(tempNode);
+
+                const adjusted = adjustPositionToAvoidCollision(x, y, nodeWidth, nodeHeight, existingBounds);
+                x = adjusted.x;
+                y = adjusted.y;
+
+                const line = createLine(50, 50, x, y);
+                connectionSvg.appendChild(line);
+
+                const categoryNode = createNode(
+                    category.name,
+                    `category-node ${category.class}`,
+                    x,
+                    y,
+                    category.description,
+                    category.name,
+                    () => toggleCategory(index)
+                );
+                categoryNode.style.animationDelay = `${index * 0.1}s`;
+                mindMap.appendChild(categoryNode);
+
+                existingBounds.push(getNodeBounds(x, y, nodeWidth, nodeHeight));
+                nodeElements.push({ x, y, width: nodeWidth, height: nodeHeight, element: categoryNode });
+            });
+        }
+
+        function toggleAllNodes() {
+            if (expandedCategories.size === skillsData.categories.length) {
+                skillsData.categories.forEach((_, index) => {
+                    if (expandedCategories.has(`cat-${index}`)) {
+                        toggleCategory(index);
+                    }
+                });
+            } else {
+                skillsData.categories.forEach((_, index) => {
+                    if (!expandedCategories.has(`cat-${index}`)) {
+                        toggleCategory(index);
+                    }
+                });
+            }
+        }
+
+        function resetMap() {
+            initMindMap();
+        }
+
+        initMindMap();
+
+        window.addEventListener('resize', () => {
+            updateSvgViewBox();
+            const wasExpanded = new Set(expandedCategories);
+            initMindMap();
+            wasExpanded.forEach(catId => {
+                const index = parseInt(catId.split('-')[1]);
+                toggleCategory(index);
+            });
+        });
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

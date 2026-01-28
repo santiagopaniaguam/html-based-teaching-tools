@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sociolens | Advanced Interaction Theory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            /* Light Theme Defaults */
+            --bg-body: #f8f9fa;
+            --bg-card: #ffffff;
+            --bg-nav: #ffffff;
+            --primary: #1a252f;
+            --header-gradient: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            --accent: #c0392b; 
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: #e0e0e0;
+            --card-tag-border: #eee;
+            --concept-bg: #fdf2f1;
+            
+            --border-radius: 12px;
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 35px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Dark Theme Overrides */
+        [data-theme="dark"] {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --bg-nav: #1e1e1e;
+            --primary: #ecf0f1; /* Light text for headers */
+            --header-gradient: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            --accent: #e74c3c; /* Brighter red for contrast */
+            --text-main: #e0e0e0;
+            --text-light: #a0a0a0;
+            --border-color: #333;
+            --card-tag-border: #333;
+            --concept-bg: #2c0b09; /* Dark red bg */
+            
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.5);
+            --shadow-hover: 0 15px 35px rgba(0,0,0,0.7);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--header-gradient);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 1rem auto 0;
+        }
+
+        /* --- Dark Mode Toggle Button --- */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Navigation --- */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            background: var(--bg-nav);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s;
+        }
+
+        .nav-btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            background: none;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-btn.active {
+            color: var(--accent);
+        }
+
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-btn.active::after {
+            width: 60%;
+        }
+
+        /* --- Layout --- */
+        main {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            min-height: 80vh;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* --- Theories Grid --- */
+        .controls {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .search-bar {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: 30px;
+            width: 250px;
+            font-family: 'Lato', sans-serif;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent);
+            width: 300px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-top: 4px solid var(--accent);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            border: 1px solid var(--card-tag-border);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            padding-right: 3rem; 
+        }
+
+        .card .proponent {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .card .concept {
+            background: var(--concept-bg);
+            color: var(--accent);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .card p {
+            color: var(--text-main);
+            opacity: 0.85;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            flex-grow: 1; 
+        }
+
+        /* --- Quiz Styles --- */
+        .quiz-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            transition: background-color 0.3s;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: var(--border-color);
+            border-radius: 10px;
+            height: 6px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            transition: width 0.5s ease;
+        }
+
+        .question-item {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        .question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .opt-btn {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 12px 20px;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .opt-btn:hover {
+            border-color: var(--primary);
+            filter: brightness(0.95);
+        }
+
+        /* Force light text for correct/wrong states to ensure readability */
+        .opt-btn.correct {
+            background-color: #27ae60 !important;
+            border-color: #27ae60 !important;
+            color: white !important;
+        }
+
+        .opt-btn.wrong {
+            background-color: #c0392b !important;
+            border-color: #c0392b !important;
+            color: white !important;
+        }
+
+        .score-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--header-gradient);
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            display: block;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: var(--primary);
+            color: var(--bg-card);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sociolens</h1>
+        <p>A curated compendium of social interaction frameworks and behavioral paradigms.</p>
+    </header>
+
+    <button class="theme-toggle" onclick="app.toggleTheme()" title="Toggle Dark Mode">
+        ◑
+    </button>
+
+    <div class="nav-container">
+        <button id="nav-theories" class="nav-btn active" onclick="app.switchTab('theories')">Theory Compendium</button>
+        <button id="nav-quiz" class="nav-btn" onclick="app.switchTab('quiz')">Knowledge Verification</button>
+    </div>
+
+    <main>
+        <div id="view-theories" class="section active fade-in">
+            <div class="controls">
+                <input type="text" class="search-bar" placeholder="Filter theories..." onkeyup="app.filterTheories(this.value)">
+            </div>
+            <div id="theory-grid" class="grid">
+                </div>
+        </div>
+
+        <div id="view-quiz" class="section fade-in">
+            <div class="quiz-wrapper">
+                <div class="score-box">
+                    <span>Proficiency Score</span>
+                    <span class="score-number" id="score-display">0%</span>
+                    <span id="score-fraction" style="opacity:0.7; font-size:0.9rem">0 / 0</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+
+                <div id="quiz-container">
+                    </div>
+                
+                <button class="reset-btn" onclick="app.resetQuiz()">Reset Assessment</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Built with Vanilla JavaScript. No libraries required.</p>
+</footer>
+
+    <script>
+        const data = {
+            theories: [
+                {
+                    title: "Symbolic Interactionism",
+                    proponent: "Mead, Blumer, Cooley",
+                    category: "Micro",
+                    concept: "Reality is constructed through communicated symbols.",
+                    desc: "People act toward things based on the meanings they have for them. These meanings are derived from social interaction and modified through interpretation. It emphasizes the subjective meaning of human behavior."
+                },
+                {
+                    title: "Structural Functionalism",
+                    proponent: "Durkheim, Parsons, Merton",
+                    category: "Macro",
+                    concept: "Society is a biological organism seeking equilibrium.",
+                    desc: "Society is a complex system whose parts (institutions) work together to promote solidarity and stability. Social pain or upheaval is viewed as a 'dysfunction' that the system naturally tries to correct."
+                },
+                {
+                    title: "Conflict Theory",
+                    proponent: "Karl Marx, Weber, Mills",
+                    category: "Macro",
+                    concept: "Society is defined by struggle over resources.",
+                    desc: "Social order is maintained by domination and power, rather than consensus. It focuses on the competition between groups (classes) for limited resources and the structural inequality inherent in society."
+                },
+                {
+                    title: "Social Exchange Theory",
+                    proponent: "Homans, Blau",
+                    category: "Micro",
+                    concept: "Relationships are economic cost-benefit analyses.",
+                    desc: "Social behavior is the result of an exchange process. Individuals weigh the potential benefits and risks of social relationships. When the costs outweigh the rewards, relationships are often terminated."
+                },
+                {
+                    title: "Dramaturgy",
+                    proponent: "Erving Goffman",
+                    category: "Micro",
+                    concept: "Life is a theatrical performance.",
+                    desc: "Individuals are 'actors' on a stage, performing specific roles for an audience ('front stage') while keeping their true selves hidden ('back stage'). We use 'impression management' to control how others perceive us."
+                },
+                {
+                    title: "Social Constructionism",
+                    proponent: "Berger & Luckmann",
+                    category: "Macro/Micro",
+                    concept: "Knowledge and reality are created by social agreement.",
+                    desc: "Unlike interactionism (which focuses on symbols), this focuses on how 'facts' and 'knowledge' are created. Things like currency, nations, and gender roles exist only because society agrees they exist."
+                },
+                {
+                    title: "Feminist Theory",
+                    proponent: "Martineau, Beauvoir, Butler",
+                    category: "Macro",
+                    concept: "Analyzing the gendered nature of power.",
+                    desc: "Observes gender in its relation to power, both at the level of face-to-face interaction and within a social structure. It critiques the historical male-centric perspective of sociology."
+                },
+                {
+                    title: "Social Learning Theory",
+                    proponent: "Albert Bandura",
+                    category: "Psychosocial",
+                    concept: "Learning occurs through observation and imitation.",
+                    desc: "People learn social behavior by observing and imitating the behavior of others. Key to this is 'Vicarious Reinforcement': we don't need to be rewarded directly; seeing others rewarded for a behavior is enough."
+                },
+                {
+                    title: "Rational Choice Theory",
+                    proponent: "James Coleman",
+                    category: "Micro",
+                    concept: "Individuals are rational actors maximizing self-interest.",
+                    desc: "Borrowed from economics, this theory posits that all social action is rationally motivated. Individuals calculate the likely costs and benefits of any action before deciding what to do."
+                }
+            ],
+            questions: [
+                { q: "Which theory treats society like a biological organism?", a: 1, opts: ["Conflict Theory", "Functionalism", "Dramaturgy"] },
+                { q: "Who proposed that we learn by observing others (Social Learning)?", a: 2, opts: ["Karl Marx", "Erving Goffman", "Albert Bandura"] },
+                { q: "A person staying in a bad job because the salary is high is an example of:", a: 0, opts: ["Rational Choice / Exchange", "Symbolic Interactionism", "Functionalism"] },
+                { q: "'Front stage' and 'Back stage' are concepts from which theory?", a: 1, opts: ["Feminist Theory", "Dramaturgy", "Constructivism"] },
+                { q: "Which theory primarily analyzes power dynamics and class struggle?", a: 0, opts: ["Conflict Theory", "Exchange Theory", "Interactionism"] },
+                { q: "Social Constructionism argues that reality is:", a: 2, opts: ["Biologically determined", "Fixed by divine law", "Created by social agreement"] },
+                { q: "Symbolic Interactionism operates primarily at which level?", a: 1, opts: ["Macro (Institutions)", "Micro (Face-to-face)", "Global"] }
+            ]
+        };
+
+        const app = {
+            state: {
+                score: 0,
+                answered: 0
+            },
+
+            init: function() {
+                this.initTheme();
+                this.renderTheories(data.theories);
+                this.renderQuiz();
+            },
+
+            // --- Theme Logic ---
+            initTheme: function() {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme) {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    // Auto-detect system preference
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            },
+
+            toggleTheme: function() {
+                const html = document.documentElement;
+                const current = html.getAttribute('data-theme');
+                const target = current === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', target);
+                localStorage.setItem('theme', target);
+            },
+
+            // --- Navigation Logic ---
+            switchTab: function(tab) {
+                document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+                
+                document.getElementById(`view-${tab}`).classList.add('active');
+                document.getElementById(`nav-${tab}`).classList.add('active');
+            },
+
+            // --- Render Logic ---
+            renderTheories: function(list) {
+                const container = document.getElementById('theory-grid');
+                container.innerHTML = list.map(t => `
+                    <div class="card">
+                        <span class="card-tag">${t.category}</span>
+                        <h2>${t.title}</h2>
+                        <div class="proponent">Proponents: ${t.proponent}</div>
+                        <div class="concept">${t.concept}</div>
+                        <p>${t.desc}</p>
+                    </div>
+                `).join('');
+            },
+
+            filterTheories: function(query) {
+                const lowerQ = query.toLowerCase();
+                const filtered = data.theories.filter(t => 
+                    t.title.toLowerCase().includes(lowerQ) || 
+                    t.desc.toLowerCase().includes(lowerQ) ||
+                    t.concept.toLowerCase().includes(lowerQ)
+                );
+                this.renderTheories(filtered);
+            },
+
+            renderQuiz: function() {
+                const container = document.getElementById('quiz-container');
+                container.innerHTML = data.questions.map((q, idx) => `
+                    <div class="question-item">
+                        <div class="question-text">${idx + 1}. ${q.q}</div>
+                        <div class="options-grid">
+                            ${q.opts.map((opt, optIdx) => `
+                                <button class="opt-btn" id="q${idx}_o${optIdx}" onclick="app.checkAnswer(${idx}, ${optIdx})">${opt}</button>
+                            `).join('')}
+                        </div>
+                        <div id="feedback-${idx}" style="margin-top:10px; font-weight:bold; height:20px;"></div>
+                    </div>
+                `).join('');
+                
+                this.updateScoreUI();
+            },
+
+            checkAnswer: function(qIdx, optIdx) {
+                // Check if already answered
+                if (document.getElementById(`q${qIdx}_o${optIdx}`).parentElement.classList.contains('locked')) return;
+
+                const question = data.questions[qIdx];
+                const feedbackEl = document.getElementById(`feedback-${qIdx}`);
+                const btns = document.querySelectorAll(`#q${qIdx}_o0, #q${qIdx}_o1, #q${qIdx}_o2`);
+                
+                // Lock buttons
+                btns[0].parentElement.classList.add('locked');
+
+                if (optIdx === question.a) {
+                    document.getElementById(`q${qIdx}_o${optIdx}`).classList.add('correct');
+                    feedbackEl.textContent = "Correct";
+                    feedbackEl.style.color = "#27ae60";
+                    this.state.score++;
+                } else {
+                    document.getElementById(`q${qIdx}_o${optIdx}`).classList.add('wrong');
+                    // Highlight correct one
+                    document.getElementById(`q${qIdx}_o${question.a}`).classList.add('correct');
+                    feedbackEl.textContent = "Incorrect";
+                    feedbackEl.style.color = "#c0392b";
+                }
+
+                this.state.answered++;
+                this.updateScoreUI();
+            },
+
+            updateScoreUI: function() {
+                const total = data.questions.length;
+                const percent = this.state.answered === 0 ? 0 : Math.round((this.state.score / this.state.answered) * 100);
+                const progress = (this.state.answered / total) * 100;
+
+                document.getElementById('score-display').textContent = `${percent}%`;
+                document.getElementById('score-fraction').textContent = `${this.state.score} / ${this.state.answered} Correct (Total Q: ${total})`;
+                document.getElementById('progress-bar').style.width = `${progress}%`;
+            },
+
+            resetQuiz: function() {
+                this.state.score = 0;
+                this.state.answered = 0;
+                this.renderQuiz();
+            }
+        };
+
+        // Run
+        window.onload = () => app.init();
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

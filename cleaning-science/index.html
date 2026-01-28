@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleaning Science - Understanding pH & More</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🧪 Cleaning Science</h1>
+        <p>Understanding the chemistry behind effective cleaning</p>
+    </header>
+
+    <nav class="tab-navigation">
+        <button class="tab-button active" data-tab="learning">
+            <span class="tab-icon">📚</span>
+            <span class="tab-text">Learning</span>
+        </button>
+        <button class="tab-button" data-tab="quiz">
+            <span class="tab-icon">✓</span>
+            <span class="tab-text">Quiz</span>
+        </button>
+    </nav>
+
+    <main>
+        <div id="learning-tab" class="tab-content active">
+        <section class="concept-card">
+            <h2>What is pH?</h2>
+            <div class="ph-scale-container">
+                <div class="ph-scale-visual">
+                    <div class="ph-marker" data-ph="0">
+                        <span class="ph-number">0</span>
+                        <span class="ph-example">Battery Acid</span>
+                    </div>
+                    <div class="ph-marker" data-ph="1">
+                        <span class="ph-number">1</span>
+                    </div>
+                    <div class="ph-marker" data-ph="2">
+                        <span class="ph-number">2</span>
+                        <span class="ph-example">Lemon Juice</span>
+                        <span class="ph-icon">🍋</span>
+                    </div>
+                    <div class="ph-marker" data-ph="3">
+                        <span class="ph-number">3</span>
+                        <span class="ph-example">Vinegar</span>
+                    </div>
+                    <div class="ph-marker" data-ph="4">
+                        <span class="ph-number">4</span>
+                    </div>
+                    <div class="ph-marker" data-ph="5">
+                        <span class="ph-number">5</span>
+                    </div>
+                    <div class="ph-marker" data-ph="6">
+                        <span class="ph-number">6</span>
+                    </div>
+                    <div class="ph-marker neutral" data-ph="7">
+                        <span class="ph-number">7</span>
+                        <span class="ph-example">Pure Water</span>
+                        <span class="ph-icon">💧</span>
+                    </div>
+                    <div class="ph-marker" data-ph="8">
+                        <span class="ph-number">8</span>
+                    </div>
+                    <div class="ph-marker" data-ph="9">
+                        <span class="ph-number">9</span>
+                        <span class="ph-example">Baking Soda</span>
+                    </div>
+                    <div class="ph-marker" data-ph="10">
+                        <span class="ph-number">10</span>
+                    </div>
+                    <div class="ph-marker" data-ph="11">
+                        <span class="ph-number">11</span>
+                        <span class="ph-example">Ammonia</span>
+                    </div>
+                    <div class="ph-marker" data-ph="12">
+                        <span class="ph-number">12</span>
+                    </div>
+                    <div class="ph-marker" data-ph="13">
+                        <span class="ph-number">13</span>
+                        <span class="ph-example">Bleach</span>
+                        <span class="ph-icon">🧴</span>
+                    </div>
+                    <div class="ph-marker" data-ph="14">
+                        <span class="ph-number">14</span>
+                        <span class="ph-example">Drain Cleaner</span>
+                    </div>
+                </div>
+                <div class="ph-scale-labels">
+                    <div class="ph-label acidic-label">
+                        <span class="label-title">ACIDIC</span>
+                        <span class="label-range">0-6</span>
+                    </div>
+                    <div class="ph-label neutral-label">
+                        <span class="label-title">NEUTRAL</span>
+                        <span class="label-range">7</span>
+                    </div>
+                    <div class="ph-label alkaline-label">
+                        <span class="label-title">ALKALINE</span>
+                        <span class="label-range">8-14</span>
+                    </div>
+                </div>
+            </div>
+            <p><strong>pH</strong> measures how acidic or alkaline a solution is on a scale from 0 to 14:</p>
+            <ul>
+                <li><strong>Acidic (0-6):</strong> Breaks down mineral deposits, rust, and soap scum</li>
+                <li><strong>Neutral (7):</strong> Pure water - neither acidic nor alkaline</li>
+                <li><strong>Alkaline/Basic (8-14):</strong> Cuts through grease, oils, and organic matter</li>
+            </ul>
+        </section>
+
+        <section class="concept-card">
+            <h2>Common Cleaning Agents by pH</h2>
+            <div class="agents-grid">
+                <div class="agent acidic">
+                    <h3>Acidic Cleaners</h3>
+                    <p class="ph-level">pH 1-6</p>
+                    <ul>
+                        <li>Vinegar (pH 2-3)</li>
+                        <li>Lemon juice (pH 2)</li>
+                        <li>Toilet bowl cleaners</li>
+                    </ul>
+                    <p class="use"><strong>Best for:</strong> Limescale, hard water stains, rust, mineral deposits</p>
+                </div>
+                <div class="agent neutral">
+                    <h3>Neutral Cleaners</h3>
+                    <p class="ph-level">pH 7</p>
+                    <ul>
+                        <li>Water</li>
+                        <li>Dish soap (mild)</li>
+                        <li>All-purpose cleaners</li>
+                    </ul>
+                    <p class="use"><strong>Best for:</strong> General cleaning, delicate surfaces</p>
+                </div>
+                <div class="agent alkaline">
+                    <h3>Alkaline Cleaners</h3>
+                    <p class="ph-level">pH 8-14</p>
+                    <ul>
+                        <li>Baking soda (pH 8-9)</li>
+                        <li>Ammonia (pH 11)</li>
+                        <li>Bleach (pH 12-13)</li>
+                    </ul>
+                    <p class="use"><strong>Best for:</strong> Grease, oils, protein stains, organic matter</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="concept-card">
+            <h2>Key Cleaning Concepts</h2>
+
+            <div class="concept">
+                <h3>1. Surfactants</h3>
+                <p>Molecules with one water-loving end and one oil-loving end. They break surface tension and allow water to mix with oils and dirt, lifting them away.</p>
+                <p class="example">Examples: Dish soap, laundry detergent, shampoo</p>
+            </div>
+
+            <div class="concept">
+                <h3>2. Disinfection vs. Cleaning</h3>
+                <p><strong>Cleaning</strong> removes dirt and germs from surfaces.</p>
+                <p><strong>Disinfecting</strong> kills germs using chemicals (like bleach or alcohol).</p>
+                <p class="tip">💡 Tip: Clean first, then disinfect for maximum effectiveness!</p>
+            </div>
+
+            <div class="concept">
+                <h3>3. Contact Time</h3>
+                <p>The time a cleaner needs to stay on a surface to work effectively. Most disinfectants need 3-10 minutes of contact time to kill germs.</p>
+            </div>
+
+            <div class="concept">
+                <h3>4. Mechanical Action</h3>
+                <p>Physical scrubbing or agitation helps break bonds between dirt and surfaces. Combine with the right chemical for best results.</p>
+            </div>
+
+            <div class="concept">
+                <h3>5. Water Temperature</h3>
+                <p>Warm water increases chemical activity and helps dissolve grease faster. Hot water (140-160°F) is best for sanitizing.</p>
+            </div>
+        </section>
+
+        <section class="concept-card">
+            <h2>Mixing Safety Rules</h2>
+            <div class="warning-box">
+                <h3>⚠️ NEVER Mix These:</h3>
+                <ul>
+                    <li><strong>Bleach + Vinegar/Acids:</strong> Creates toxic chlorine gas</li>
+                    <li><strong>Bleach + Ammonia:</strong> Creates toxic chloramine gas</li>
+                    <li><strong>Hydrogen Peroxide + Vinegar:</strong> Creates corrosive peracetic acid</li>
+                </ul>
+                <p class="safety-tip">When in doubt, use one cleaner at a time and rinse between products!</p>
+            </div>
+        </section>
+
+        <section class="concept-card">
+            <h2>Choosing the Right Cleaner</h2>
+            <div class="decision-tree">
+                <div class="decision">
+                    <p class="question">What are you cleaning?</p>
+                    <div class="options">
+                        <div class="option">
+                            <strong>Hard water stains, rust, mineral buildup</strong>
+                            <p>→ Use ACIDIC cleaner (vinegar, lemon juice)</p>
+                        </div>
+                        <div class="option">
+                            <strong>Grease, oil, food residue</strong>
+                            <p>→ Use ALKALINE cleaner (dish soap, baking soda)</p>
+                        </div>
+                        <div class="option">
+                            <strong>General dirt and dust</strong>
+                            <p>→ Use NEUTRAL cleaner (water + mild soap)</p>
+                        </div>
+                        <div class="option">
+                            <strong>Kill germs and bacteria</strong>
+                            <p>→ Use DISINFECTANT (bleach solution, alcohol 70%+)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <div id="quiz-tab" class="tab-content">
+        <section class="concept-card quiz-section">
+            <h2>Test Your Knowledge</h2>
+            <p class="quiz-intro">Take this quiz to verify your understanding of cleaning science concepts!</p>
+
+            <div id="quiz-container">
+                <div class="quiz-question" data-question="1">
+                    <h3>Question 1: What pH level is neutral?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="wrong">0</button>
+                        <button class="quiz-option" data-answer="correct">7</button>
+                        <button class="quiz-option" data-answer="wrong">14</button>
+                        <button class="quiz-option" data-answer="wrong">10</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="2">
+                    <h3>Question 2: Which cleaner is best for grease and oil?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="wrong">Acidic (vinegar)</button>
+                        <button class="quiz-option" data-answer="correct">Alkaline (baking soda)</button>
+                        <button class="quiz-option" data-answer="wrong">Neutral (water)</button>
+                        <button class="quiz-option" data-answer="wrong">Pure alcohol</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="3">
+                    <h3>Question 3: What is the pH of vinegar?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="wrong">pH 7</button>
+                        <button class="quiz-option" data-answer="correct">pH 2-3</button>
+                        <button class="quiz-option" data-answer="wrong">pH 10</button>
+                        <button class="quiz-option" data-answer="wrong">pH 14</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="4">
+                    <h3>Question 4: Which chemical combination is DANGEROUS?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="wrong">Water + Soap</button>
+                        <button class="quiz-option" data-answer="correct">Bleach + Ammonia</button>
+                        <button class="quiz-option" data-answer="wrong">Baking Soda + Water</button>
+                        <button class="quiz-option" data-answer="wrong">Vinegar + Water</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="5">
+                    <h3>Question 5: What should you do FIRST before disinfecting?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="wrong">Wait 10 minutes</button>
+                        <button class="quiz-option" data-answer="correct">Clean the surface</button>
+                        <button class="quiz-option" data-answer="wrong">Heat the surface</button>
+                        <button class="quiz-option" data-answer="wrong">Apply bleach immediately</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="6">
+                    <h3>Question 6: What are surfactants?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="wrong">Acids that dissolve minerals</button>
+                        <button class="quiz-option" data-answer="correct">Molecules that help water mix with oils</button>
+                        <button class="quiz-option" data-answer="wrong">Strong alkaline chemicals</button>
+                        <button class="quiz-option" data-answer="wrong">Toxic gases</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="7">
+                    <h3>Question 7: Which cleaner works best on hard water stains?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="correct">Acidic (vinegar, lemon juice)</button>
+                        <button class="quiz-option" data-answer="wrong">Alkaline (bleach)</button>
+                        <button class="quiz-option" data-answer="wrong">Neutral (dish soap)</button>
+                        <button class="quiz-option" data-answer="wrong">Hot water only</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-question="8">
+                    <h3>Question 8: What is the typical pH of bleach?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-answer="wrong">pH 2-3</button>
+                        <button class="quiz-option" data-answer="wrong">pH 7</button>
+                        <button class="quiz-option" data-answer="correct">pH 12-13</button>
+                        <button class="quiz-option" data-answer="wrong">pH 5</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="quiz-results">
+                <div class="score-display">
+                    <p class="score-text">Your Score: <span id="score">0</span> / <span id="total">8</span></p>
+                    <div class="score-bar">
+                        <div class="score-fill" id="score-fill"></div>
+                    </div>
+                    <p class="score-message" id="score-message"></p>
+                </div>
+                <button class="reset-quiz" id="reset-quiz">Retake Quiz</button>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>Understanding cleaning science helps you clean smarter, not harder!</p>
+</footer>
+
+    <script src="tabs.js"></script>
+    <script src="quiz.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

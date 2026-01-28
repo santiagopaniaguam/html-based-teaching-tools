@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usability Theory | Interactive Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Usability Theory</h1>
+            <p class="tagline">Master the principles of user-centered design</p>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="introduction">Introduction</button>
+            <button class="tab-btn" data-tab="heuristics">Heuristics</button>
+            <button class="tab-btn" data-tab="principles">Design Principles</button>
+            <button class="tab-btn" data-tab="methods">Testing Methods</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+        </nav>
+
+        <main class="content-area">
+            <!-- Introduction Tab -->
+            <section class="tab-content active" id="introduction">
+                <h2>What is Usability?</h2>
+                <div class="content-card">
+                    <p>Usability is a quality attribute that assesses how easy user interfaces are to use. It's defined by five key components:</p>
+                    <div class="principles-grid">
+                        <div class="principle-item">
+                            <div class="principle-icon">📚</div>
+                            <h3>Learnability</h3>
+                            <p>How easy is it for users to accomplish basic tasks the first time they encounter the design?</p>
+                        </div>
+                        <div class="principle-item">
+                            <div class="principle-icon">⚡</div>
+                            <h3>Efficiency</h3>
+                            <p>Once users have learned the design, how quickly can they perform tasks?</p>
+                        </div>
+                        <div class="principle-item">
+                            <div class="principle-icon">🧠</div>
+                            <h3>Memorability</h3>
+                            <p>When users return after a period of not using it, how easily can they reestablish proficiency?</p>
+                        </div>
+                        <div class="principle-item">
+                            <div class="principle-icon">🛡️</div>
+                            <h3>Errors</h3>
+                            <p>How many errors do users make, how severe are they, and how easily can they recover?</p>
+                        </div>
+                        <div class="principle-item">
+                            <div class="principle-icon">😊</div>
+                            <h3>Satisfaction</h3>
+                            <p>How pleasant is it to use the design?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Heuristics Tab -->
+            <section class="tab-content" id="heuristics">
+                <h2>Nielsen's 10 Usability Heuristics</h2>
+                <div class="content-card">
+                    <div class="heuristic-list">
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">01</span>
+                            <div>
+                                <h3>Visibility of System Status</h3>
+                                <p>The system should always keep users informed about what is going on through appropriate feedback within reasonable time.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">02</span>
+                            <div>
+                                <h3>Match Between System and Real World</h3>
+                                <p>The system should speak the users' language, with words, phrases, and concepts familiar to the user.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">03</span>
+                            <div>
+                                <h3>User Control and Freedom</h3>
+                                <p>Users often choose system functions by mistake and need a clearly marked "emergency exit" to leave the unwanted state.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">04</span>
+                            <div>
+                                <h3>Consistency and Standards</h3>
+                                <p>Users should not have to wonder whether different words, situations, or actions mean the same thing.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">05</span>
+                            <div>
+                                <h3>Error Prevention</h3>
+                                <p>Even better than good error messages is a careful design which prevents a problem from occurring in the first place.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">06</span>
+                            <div>
+                                <h3>Recognition Rather Than Recall</h3>
+                                <p>Minimize the user's memory load by making objects, actions, and options visible.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">07</span>
+                            <div>
+                                <h3>Flexibility and Efficiency of Use</h3>
+                                <p>Accelerators may speed up interaction for expert users, allowing the system to cater to both inexperienced and experienced users.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">08</span>
+                            <div>
+                                <h3>Aesthetic and Minimalist Design</h3>
+                                <p>Dialogues should not contain information which is irrelevant or rarely needed.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">09</span>
+                            <div>
+                                <h3>Help Users Recognize, Diagnose, and Recover from Errors</h3>
+                                <p>Error messages should be expressed in plain language, precisely indicate the problem, and constructively suggest a solution.</p>
+                            </div>
+                        </div>
+                        <div class="heuristic-item">
+                            <span class="heuristic-number">10</span>
+                            <div>
+                                <h3>Help and Documentation</h3>
+                                <p>It's best if the system can be used without documentation, but it may be necessary to provide help and documentation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Design Principles Tab -->
+            <section class="tab-content" id="principles">
+                <h2>Core Design Principles</h2>
+                <div class="content-card">
+                    <div class="principle-detailed">
+                        <h3>Affordances</h3>
+                        <p>An affordance is a relationship between the properties of an object and the capabilities of the user that determine how the object could be used. Buttons should look clickable, sliders should look draggable.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> A button with a shadow and rounded corners suggests it can be pressed.
+                        </div>
+                    </div>
+                    <div class="principle-detailed">
+                        <h3>Feedback</h3>
+                        <p>Users should receive immediate and clear feedback about the result of their actions. This confirms that the system has received their input and is processing it.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> A loading spinner appears when data is being fetched.
+                        </div>
+                    </div>
+                    <div class="principle-detailed">
+                        <h3>Constraints</h3>
+                        <p>Limiting the possible actions helps prevent errors. Physical, cultural, and logical constraints guide users toward correct usage.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> Disabling a "Submit" button until all required fields are filled.
+                        </div>
+                    </div>
+                    <div class="principle-detailed">
+                        <h3>Mapping</h3>
+                        <p>The relationship between controls and their effects should be clear and logical. Natural mapping takes advantage of spatial analogies.</p>
+                        <div class="example-box">
+                            <strong>Example:</strong> Volume controls where up increases volume and down decreases it.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testing Methods Tab -->
+            <section class="tab-content" id="methods">
+                <h2>Usability Testing Methods</h2>
+                <div class="content-card">
+                    <div class="method-grid">
+                        <div class="method-card">
+                            <h3>🎯 Heuristic Evaluation</h3>
+                            <p>Experts review the interface against established usability principles to identify potential issues.</p>
+                            <ul>
+                                <li>Quick and cost-effective</li>
+                                <li>Can be done early in design</li>
+                                <li>Identifies many issues</li>
+                            </ul>
+                        </div>
+                        <div class="method-card">
+                            <h3>👥 User Testing</h3>
+                            <p>Real users perform tasks while observers watch and take notes to identify usability problems.</p>
+                            <ul>
+                                <li>Reveals real user behavior</li>
+                                <li>Uncovers unexpected issues</li>
+                                <li>5-8 users find most problems</li>
+                            </ul>
+                        </div>
+                        <div class="method-card">
+                            <h3>📊 A/B Testing</h3>
+                            <p>Compare two versions of a design to see which performs better with actual users.</p>
+                            <ul>
+                                <li>Data-driven decisions</li>
+                                <li>Tests specific hypotheses</li>
+                                <li>Requires traffic volume</li>
+                            </ul>
+                        </div>
+                        <div class="method-card">
+                            <h3>🗣️ Think Aloud Protocol</h3>
+                            <p>Users verbalize their thoughts while using the interface, revealing their mental model and expectations.</p>
+                            <ul>
+                                <li>Reveals user reasoning</li>
+                                <li>Identifies confusion points</li>
+                                <li>Low-cost method</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Tab -->
+            <section class="tab-content" id="quiz">
+                <h2>Test Your Knowledge</h2>
+                <div class="content-card">
+                    <div id="quiz-container">
+                        <div class="quiz-question active">
+                            <h3>Question 1</h3>
+                            <p>Which usability component measures how easy it is for users to accomplish tasks on their first encounter?</p>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-correct="true">Learnability</button>
+                                <button class="quiz-option" data-correct="false">Efficiency</button>
+                                <button class="quiz-option" data-correct="false">Memorability</button>
+                                <button class="quiz-option" data-correct="false">Satisfaction</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <h3>Question 2</h3>
+                            <p>Which heuristic states that users need a clearly marked "emergency exit" when they make mistakes?</p>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-correct="false">Visibility of System Status</button>
+                                <button class="quiz-option" data-correct="true">User Control and Freedom</button>
+                                <button class="quiz-option" data-correct="false">Error Prevention</button>
+                                <button class="quiz-option" data-correct="false">Consistency and Standards</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <h3>Question 3</h3>
+                            <p>What design principle describes the relationship between an object's properties and how it can be used?</p>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-correct="false">Feedback</button>
+                                <button class="quiz-option" data-correct="true">Affordances</button>
+                                <button class="quiz-option" data-correct="false">Constraints</button>
+                                <button class="quiz-option" data-correct="false">Mapping</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <h3>Question 4</h3>
+                            <p>Which testing method involves experts reviewing an interface against established principles?</p>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-correct="true">Heuristic Evaluation</button>
+                                <button class="quiz-option" data-correct="false">A/B Testing</button>
+                                <button class="quiz-option" data-correct="false">User Testing</button>
+                                <button class="quiz-option" data-correct="false">Think Aloud Protocol</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <h3>Question 5</h3>
+                            <p>Which heuristic emphasizes that dialogues should not contain irrelevant information?</p>
+                            <div class="quiz-options">
+                                <button class="quiz-option" data-correct="false">Flexibility and Efficiency of Use</button>
+                                <button class="quiz-option" data-correct="false">Recognition Rather Than Recall</button>
+                                <button class="quiz-option" data-correct="true">Aesthetic and Minimalist Design</button>
+                                <button class="quiz-option" data-correct="false">Help and Documentation</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-navigation">
+                            <button id="prev-btn" disabled>Previous</button>
+                            <span class="question-counter">Question <span id="current-q">1</span> of <span id="total-q">5</span></span>
+                            <button id="next-btn">Next</button>
+                            <button id="submit-btn" style="display: none;">Submit Quiz</button>
+                        </div>
+
+                        <div id="quiz-results" style="display: none;">
+                            <h3>Quiz Complete!</h3>
+                            <div class="results-display">
+                                <div class="score-circle">
+                                    <span id="score-text">0%</span>
+                                </div>
+                                <p id="result-message"></p>
+                                <button id="restart-btn">Retake Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Interactive Usability Theory Learning Platform | Built with HTML, CSS & JavaScript</p>
+</footer>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

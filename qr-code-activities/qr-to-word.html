@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden QR Flashcards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --primary-hue: 250;
+            --accent-hue: 280;
+            --text-dark: #1a1a2e;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 460px;
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 12px 0;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            font-weight: 400;
+            margin-bottom: 36px;
+            line-height: 1.6;
+            letter-spacing: -0.2px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            resize: none;
+            height: 120px;
+            line-height: 1.6;
+            transition: border-color 0.15s ease;
+        }
+
+        textarea:focus {
+            border-color: hsl(var(--primary-hue), 70%, 60%);
+            outline: none;
+        }
+
+        textarea::placeholder {
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+            letter-spacing: 0.3px;
+            font-family: inherit;
+        }
+
+        button:active {
+            opacity: 0.9;
+        }
+
+        .btn-hide {
+            background: hsl(var(--primary-hue), 70%, 60%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-hide:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: #dc2626;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            display: none;
+        }
+
+        .qr-frame {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 240px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .qr-frame.active {
+            border-style: solid;
+            border-color: #e2e8f0;
+            background: white;
+        }
+
+        .placeholder-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.5;
+        }
+
+        .placeholder-icon {
+            font-size: 48px;
+        }
+
+        .placeholder-text {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        #qr-code img {
+            border-radius: 12px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Secret Info</h1>
+        <p>Type a phrase, hide it, and let students scan to reveal.</p>
+
+        <div class="input-wrapper">
+            <textarea id="text-input" placeholder="Type your hidden message here..."></textarea>
+        </div>
+
+        <button class="btn-hide" id="hide-btn" onclick="generateAndHide()">
+            Hide Text & Generate
+        </button>
+
+        <button class="btn-reset" id="reset-btn" onclick="resetApp()">
+            Reset & Create New
+        </button>
+
+        <div class="qr-frame" id="qr-frame">
+            <div id="placeholder" class="placeholder-content">
+                <div class="placeholder-icon">📱</div>
+                <div class="placeholder-text">QR Code will appear here</div>
+            </div>
+            <div id="qr-code"></div>
+        </div>
+    </div>
+
+    <script>
+        function generateAndHide() {
+            const inputField = document.getElementById("text-input");
+            const text = inputField.value.trim();
+            const qrDiv = document.getElementById("qr-code");
+            const placeholder = document.getElementById("placeholder");
+            const qrFrame = document.getElementById("qr-frame");
+            const hideBtn = document.getElementById("hide-btn");
+            const resetBtn = document.getElementById("reset-btn");
+
+            if (!text) {
+                inputField.focus();
+                return;
+            }
+
+            qrDiv.innerHTML = "";
+
+            try {
+                new QRCode(qrDiv, {
+                    text: text,
+                    width: 220,
+                    height: 220,
+                    colorDark: "#1a1a2e",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                placeholder.style.display = "none";
+                qrFrame.classList.add("active");
+
+                inputField.value = "";
+                inputField.placeholder = "Message encoded in QR code below";
+                inputField.disabled = true;
+                inputField.style.background = "#e2e8f0";
+
+                hideBtn.style.display = "none";
+                resetBtn.style.display = "block";
+
+            } catch (e) {
+                console.error(e);
+                alert("Error generating QR code.");
+            }
+        }
+
+        function resetApp() {
+            const inputField = document.getElementById("text-input");
+            const qrDiv = document.getElementById("qr-code");
+            const placeholder = document.getElementById("placeholder");
+            const qrFrame = document.getElementById("qr-frame");
+            const hideBtn = document.getElementById("hide-btn");
+            const resetBtn = document.getElementById("reset-btn");
+
+            qrDiv.innerHTML = "";
+            placeholder.style.display = "flex";
+            qrFrame.classList.remove("active");
+
+            inputField.disabled = false;
+            inputField.value = "";
+            inputField.placeholder = "Type your hidden message here...";
+            inputField.style.background = "#f8fafc";
+
+            resetBtn.style.display = "none";
+            hideBtn.style.display = "block";
+
+            inputField.focus();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('text-input').focus();
+        });
+    </script>
+</body>
+</html>

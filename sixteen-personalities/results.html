@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your MBTI Results</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="header-content">
+                    <h1>Myers-Briggs Type Indicator</h1>
+                    <nav>
+                        <a href="index.html" class="nav-link">Test</a>
+                        <a href="infographic.html" class="nav-link">All Types</a>
+                    </nav>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                        <span class="theme-icon" id="themeIcon">🌙</span>
+                        <span id="themeText">Dark</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <main class="results-container">
+            <div class="result-card">
+                <h2>Your Personality Type</h2>
+                <div class="type-badge" id="typeBadge"></div>
+                <h3 id="typeName"></h3>
+                <p class="type-description" id="typeDescription"></p>
+
+                <div class="dimensions">
+                    <h3>Your Preferences</h3>
+                    <div id="dimensionsBreakdown"></div>
+                </div>
+
+                <div class="characteristics">
+                    <h3>Key Characteristics</h3>
+                    <ul id="characteristicsList"></ul>
+                </div>
+
+                <div class="strengths-weaknesses">
+                    <div class="strengths">
+                        <h4>Strengths</h4>
+                        <ul id="strengthsList"></ul>
+                    </div>
+                    <div class="weaknesses">
+                        <h4>Potential Blind Spots</h4>
+                        <ul id="weaknessesList"></ul>
+                    </div>
+                </div>
+
+                <div class="validity-section">
+                    <h3>Understanding the MBTI: When It's Useful and When It's Not</h3>
+
+                    <div class="validity-content">
+                        <div class="useful-section">
+                            <h4>✓ When MBTI Can Be Helpful:</h4>
+                            <ul>
+                                <li><strong>Self-reflection and awareness</strong> - Understanding your natural preferences and tendencies</li>
+                                <li><strong>Communication improvement</strong> - Recognizing that others may process information differently</li>
+                                <li><strong>Team building</strong> - Appreciating diverse perspectives and working styles</li>
+                                <li><strong>Career exploration</strong> - Identifying environments where you might thrive</li>
+                                <li><strong>Personal development</strong> - Recognizing areas for growth and development</li>
+                                <li><strong>Relationship dynamics</strong> - Understanding different approaches to decision-making and lifestyle</li>
+                            </ul>
+                        </div>
+
+                        <div class="limitations-section">
+                            <h4>✗ When MBTI Should NOT Be Used:</h4>
+                            <ul>
+                                <li><strong>Hiring decisions</strong> - Type doesn't predict job performance; skills and experience matter more</li>
+                                <li><strong>Clinical diagnosis</strong> - MBTI is not a mental health assessment tool</li>
+                                <li><strong>Limiting yourself</strong> - Your type doesn't define what you can or cannot do</li>
+                                <li><strong>Judging others</strong> - Using type as an excuse for behavior or to stereotype people</li>
+                                <li><strong>Scientific research</strong> - MBTI lacks strong psychometric validity and test-retest reliability</li>
+                                <li><strong>Absolute predictions</strong> - People are complex and can't be reduced to 16 categories</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="important-note">
+                        <h4>Important Considerations:</h4>
+                        <p>The MBTI is based on Carl Jung's theory of psychological types and measures <em>preferences</em>, not abilities or maturity. Your results indicate your natural inclinations, but:</p>
+                        <ul>
+                            <li>You can develop skills in all areas, regardless of type</li>
+                            <li>Context matters - you may behave differently in different situations</li>
+                            <li>Personality is fluid and can evolve over time</li>
+                            <li>The MBTI uses dichotomies, but traits exist on a spectrum</li>
+                            <li>Scientific consensus favors trait-based models (like the Big Five) over type-based models</li>
+                        </ul>
+                        <p><strong>Bottom line:</strong> Use MBTI as a starting point for self-reflection and understanding, not as a definitive label or limitation.</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="downloadResults()">
+                        <span class="btn-icon">📥</span>
+                        Download Results
+                    </button>
+                    <button class="btn-primary" onclick="location.href='infographic.html'">View All Types</button>
+                    <button class="btn-secondary" onclick="location.href='index.html'">Retake Test</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="types-data.js"></script>
+    <script src="theme.js"></script>
+    <script src="results.js"></script>
+</body>
+</html>

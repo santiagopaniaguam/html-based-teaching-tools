@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chaos Current | Interactive Grimoire</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #e0e0e0;
+            --accent-primary: #bd00ff; /* Neon Purple */
+            --accent-secondary: #00ff9d; /* Cyber Green */
+            --panel-bg: #1a1a1a;
+            --font-main: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glitch Title Effect */
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--accent-secondary);
+            text-shadow: 2px 2px var(--accent-primary);
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        h1::before {
+            content: "THE CHAOS CURRENT";
+            position: absolute;
+            top: 0;
+            left: -2px;
+            color: var(--accent-primary);
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0);
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(44px, 9999px, 56px, 0); }
+            20% { clip: rect(3px, 9999px, 80px, 0); }
+            40% { clip: rect(80px, 9999px, 20px, 0); }
+            60% { clip: rect(10px, 9999px, 90px, 0); }
+            80% { clip: rect(50px, 9999px, 10px, 0); }
+            100% { clip: rect(20px, 9999px, 60px, 0); }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin-bottom: 3rem;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--accent-primary);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-primary);
+        }
+
+        /* Content Sections */
+        .section {
+            display: none;
+            background: var(--panel-bg);
+            padding: 2rem;
+            border-left: 5px solid var(--accent-secondary);
+            border-radius: 5px;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--accent-secondary);
+            border-bottom: 1px solid var(--accent-secondary);
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* --- TOOL 1: SIGIL GENERATOR --- */
+        .sigil-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 1rem;
+            background: #000;
+            border: 1px solid var(--accent-secondary);
+            color: var(--accent-secondary);
+            font-family: var(--font-main);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border: 2px solid var(--accent-primary);
+            background: radial-gradient(circle, #222 0%, #000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #sigilCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        button.action-btn {
+            background: var(--accent-secondary);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        button.action-btn:hover {
+            box-shadow: 0 0 15px var(--accent-secondary);
+        }
+
+        /* --- TOOL 2: PARADIGM SHIFTER --- */
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 200px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px dashed var(--accent-primary);
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .card-front {
+            background-color: #222;
+            color: var(--accent-primary);
+        }
+
+        .card-back {
+            background-color: var(--accent-primary);
+            color: #000;
+            transform: rotateY(180deg);
+        }
+
+        /* --- TOOL 3: GNOSIS TIMER --- */
+        .circle-loader {
+            width: 200px;
+            height: 200px;
+            border: 5px solid #333;
+            border-top: 5px solid var(--accent-secondary);
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: var(--accent-secondary);
+        }
+
+        .breathing {
+            animation: spin 10s linear infinite, breathe 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes breathe {
+            0% { box-shadow: 0 0 5px var(--accent-secondary); transform: scale(1); }
+            100% { box-shadow: 0 0 30px var(--accent-secondary); transform: scale(1.1); }
+        }
+
+        .hidden-info {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>The Chaos Current</h1>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showSection('intro')">1. The Void</button>
+        <button class="tab-btn" onclick="showSection('sigil')">2. Sigil Tech</button>
+        <button class="tab-btn" onclick="showSection('gnosis')">3. Gnosis State</button>
+        <button class="tab-btn" onclick="showSection('belief')">4. Belief Shifting</button>
+    </div>
+
+    <div class="container">
+        
+        <div id="intro" class="section active">
+            <h2>Nothing is True. Everything is Permitted.</h2>
+            <p>Welcome, initiate. Chaos Magic is not about ancient spells or dusty books. It is about <strong>results</strong>.</p>
+            <p>It is "meta-belief." We view belief as a tool, not an identity. If believing in a Greek God helps you get a job, you believe in them 100%... until you get the job. Then you drop the belief.</p>
+            <p>This application is a digital ritual space. Use the navigation above to access the tools.</p>
+            <blockquote>"Chaos Magic is the technology of the self."</blockquote>
+        </div>
+
+        <div id="sigil" class="section">
+            <h2>Sigilization Engine</h2>
+            <p>The core technique. State your intent, strip the letters, visualize the symbol, and fire it into the subconscious.</p>
+            
+            <div class="sigil-area">
+                <input type="text" id="intentInput" placeholder="WRITE YOUR DESIRE IN UPPERCASE (e.g. I HAVE WEALTH)">
+                <button class="action-btn" onclick="generateSigil()">Transmute to Sigil</button>
+                
+                <div class="canvas-container">
+                    <canvas id="sigilCanvas" width="300" height="300"></canvas>
+                </div>
+                <p class="hidden-info">Focus on the image above. Forget the words.</p>
+            </div>
+        </div>
+
+        <div id="gnosis" class="section">
+            <h2>The Gnosis State</h2>
+            <p>To launch a sigil, you need <strong>Gnosis</strong>: a state of "no-mind" or extreme focus. This shuts down the psychic censor (doubt).</p>
+            <p>Hit "Initiate" and synchronize your breathing with the circle. When the timer ends, visualize your sigil flashing in your mind.</p>
+            
+            <div id="gnosisCircle" class="circle-loader">IDLE</div>
+            
+            <div style="text-align: center;">
+                <button class="action-btn" onclick="startGnosis()">Initiate Sequence (10s)</button>
+            </div>
+        </div>
+
+        <div id="belief" class="section">
+            <h2>Paradigm Shifting</h2>
+            <p>A Chaos Magician can change their personality like a suit of clothes. We call this a Paradigm Shift. Try on a new reality for a moment.</p>
+            <p>Click the card below to receive a random paradigm to adopt for the next hour.</p>
+
+            <div class="card-container" onclick="flipCard()">
+                <div class="card" id="paradigmCard">
+                    <div class="card-face card-front">
+                        <h3>UNKNOWN REALITY</h3>
+                        <p>Click to Reveal</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 id="paradigmTitle">???</h3>
+                        <p id="paradigmDesc">???</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- NAVIGATION LOGIC ---
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            // Show selected
+            document.getElementById(id).classList.add('active');
+            
+            // Highlight button (simple loop match)
+            const buttons = document.querySelectorAll('.tab-btn');
+            if(id === 'intro') buttons[0].classList.add('active');
+            if(id === 'sigil') buttons[1].classList.add('active');
+            if(id === 'gnosis') buttons[2].classList.add('active');
+            if(id === 'belief') buttons[3].classList.add('active');
+        }
+
+        // --- SIGIL GENERATOR LOGIC ---
+        function generateSigil() {
+            const input = document.getElementById('intentInput').value.toUpperCase();
+            const canvas = document.getElementById('sigilCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // 1. Remove duplicates and spaces
+            let uniqueChars = "";
+            let seen = {};
+            // Basic vowel removal for classic method (optional, but we'll just do unique chars here)
+            for (let char of input) {
+                if (char.match(/[A-Z]/) && !seen[char]) {
+                    uniqueChars += char;
+                    seen[char] = true;
+                }
+            }
+
+            if(uniqueChars.length === 0) return;
+
+            // Clear Canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#00ff9d';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = '#00ff9d';
+
+            // 2. Map characters to coordinates (Pseudo-Rose Cross method)
+            // We use the char code to generate somewhat deterministic points
+            const points = [];
+            for (let i = 0; i < uniqueChars.length; i++) {
+                const code = uniqueChars.charCodeAt(i);
+                // Create psuedo random position based on char code
+                const x = 50 + ((code * 17) % 200); 
+                const y = 50 + ((code * 23) % 200);
+                points.push({x, y});
+            }
+
+            // 3. Draw the Sigil
+            ctx.beginPath();
+            // Start with a circle
+            ctx.arc(points[0].x, points[0].y, 5, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+
+            // End with a line cross
+            const last = points[points.length - 1];
+            ctx.beginPath();
+            ctx.moveTo(last.x - 5, last.y - 5);
+            ctx.lineTo(last.x + 5, last.y + 5);
+            ctx.moveTo(last.x + 5, last.y - 5);
+            ctx.lineTo(last.x - 5, last.y + 5);
+            ctx.stroke();
+        }
+
+        // --- GNOSIS TIMER LOGIC ---
+        function startGnosis() {
+            const circle = document.getElementById('gnosisCircle');
+            circle.classList.add('breathing');
+            circle.innerText = "BREATHE";
+            
+            let timeLeft = 10;
+            
+            const timer = setInterval(() => {
+                timeLeft--;
+                if(timeLeft <= 3) {
+                    circle.innerText = "PREPARE";
+                    circle.style.color = "#bd00ff";
+                    circle.style.borderColor = "#bd00ff";
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    circle.classList.remove('breathing');
+                    circle.innerText = "FIRE!";
+                    circle.style.backgroundColor = "#fff";
+                    circle.style.color = "#000";
+                    
+                    setTimeout(() => {
+                        circle.style.backgroundColor = "transparent";
+                        circle.style.color = "#00ff9d";
+                        circle.style.borderColor = "#333";
+                        circle.innerText = "BANISH";
+                    }, 1000);
+                }
+            }, 1000);
+        }
+
+        // --- PARADIGM SHIFT LOGIC ---
+        const paradigms = [
+            { title: "Techno-Animism", desc: "For the next hour, believe that all machines have souls. Apologize if you bump into your desk. Thank your phone for sending messages." },
+            { title: "Absolute Solipsism", desc: "You are the only conscious being in the universe. Everyone else is an NPC created by your mind. Act with total confidence." },
+            { title: "Hyper-Capitalist Mystic", desc: "View every interaction as a transaction of spiritual currency. Negotiate your energy. Seek 'profit' in joy." },
+            { title: "Retro-Causality", desc: "Believe that your future self is guiding your current actions. Trust every impulse as a message from the future." }
+        ];
+
+        function flipCard() {
+            const card = document.getElementById('paradigmCard');
+            const title = document.getElementById('paradigmTitle');
+            const desc = document.getElementById('paradigmDesc');
+
+            if(!card.classList.contains('flipped')) {
+                // Select random paradigm
+                const choice = paradigms[Math.floor(Math.random() * paradigms.length)];
+                title.innerText = choice.title;
+                desc.innerText = choice.desc;
+                card.classList.add('flipped');
+            } else {
+                card.classList.remove('flipped');
+            }
+        }
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

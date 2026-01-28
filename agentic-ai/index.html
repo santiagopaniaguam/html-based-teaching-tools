@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI: The Big Picture - Learning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Agentic AI: The Big Picture</h1>
+            <p class="subtitle">Master the fundamentals of AI, from basics to autonomous agents</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="learn">📚 Learn</button>
+            <button class="tab-btn" data-tab="quiz">🎯 Quiz</button>
+        </nav>
+
+        <!-- Learn Tab -->
+        <div id="learn" class="tab-content active">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text">Progress: <span id="progressText">0/5</span> layers completed</p>
+
+            <!-- Layer 1: AI & ML -->
+            <section class="layer-card" data-layer="1">
+                <div class="layer-header">
+                    <h2>🧠 Layer 1: AI & ML</h2>
+                    <p class="layer-tagline">Turn your data into decisions</p>
+                </div>
+                <div class="layer-content">
+                    <div class="concept">
+                        <h3>Supervised Learning</h3>
+                        <p>Training models on labeled data to make predictions. The model learns from examples where the correct answer is provided.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Reinforcement Learning</h3>
+                        <p>Learning through trial and error, where an agent learns to make decisions by receiving rewards or penalties.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Unsupervised Learning</h3>
+                        <p>Finding patterns in unlabeled data without predefined categories or outcomes.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Reasoning & Problem Solving</h3>
+                        <p>AI systems that can analyze information, draw conclusions, and solve complex problems.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Natural Language Processing</h3>
+                        <p>Enabling computers to understand, interpret, and generate human language.</p>
+                    </div>
+                    <button class="complete-btn" data-layer="1">Mark as Complete</button>
+                </div>
+            </section>
+
+            <!-- Layer 2: Deep Learning -->
+            <section class="layer-card" data-layer="2">
+                <div class="layer-header">
+                    <h2>🔬 Layer 2: Deep Learning</h2>
+                    <p class="layer-tagline">Complex neural networks for advanced tasks</p>
+                </div>
+                <div class="layer-content">
+                    <div class="concept">
+                        <h3>Large Language Models (LLMs)</h3>
+                        <p>Massive neural networks trained on vast amounts of text to understand and generate human-like text.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Transformers</h3>
+                        <p>Architecture using attention mechanisms to process sequential data efficiently, foundation of modern LLMs.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Convolutional Neural Networks (CNNs)</h3>
+                        <p>Specialized for processing grid-like data such as images, using convolutional layers to detect features.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Recurrent Networks & LSTMs</h3>
+                        <p>Networks designed for sequential data, with LSTMs handling long-term dependencies.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Deep Belief Networks</h3>
+                        <p>Probabilistic generative models composed of multiple layers of stochastic latent variables.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Code & Image Generation</h3>
+                        <p>AI models that can create new code or images based on learned patterns.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Frameworks & Runtimes</h3>
+                        <p>Tools and platforms (TensorFlow, PyTorch) for building and deploying deep learning models.</p>
+                    </div>
+                    <button class="complete-btn" data-layer="2">Mark as Complete</button>
+                </div>
+            </section>
+
+            <!-- Layer 3: Gen AI -->
+            <section class="layer-card" data-layer="3">
+                <div class="layer-header">
+                    <h2>✨ Layer 3: Generative AI</h2>
+                    <p class="layer-tagline">Generate content and code at scale</p>
+                </div>
+                <div class="layer-content">
+                    <div class="concept">
+                        <h3>Prompt Engineering</h3>
+                        <p>Crafting effective inputs to get desired outputs from AI models.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Retrieval Augmented Generation (RAG)</h3>
+                        <p>Enhancing LLM outputs by retrieving relevant information from external knowledge bases.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Context Management (state & history)</h3>
+                        <p>Maintaining conversation context and historical information across interactions.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Hallucination Mitigation</h3>
+                        <p>Techniques to reduce AI generating false or nonsensical information.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Speech Interfaces (TTS & ASR)</h3>
+                        <p>Text-to-Speech and Automatic Speech Recognition for voice interactions.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Memory Systems (short-term & long-term)</h3>
+                        <p>Storing and retrieving information across different time scales.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Multimodal Generation (text + image + audio)</h3>
+                        <p>Creating content across multiple formats simultaneously.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Self-reflection & Error Recovery</h3>
+                        <p>AI's ability to evaluate its own outputs and correct mistakes.</p>
+                    </div>
+                    <button class="complete-btn" data-layer="3">Mark as Complete</button>
+                </div>
+            </section>
+
+            <!-- Layer 4: AI Agents -->
+            <section class="layer-card" data-layer="4">
+                <div class="layer-header">
+                    <h2>🤖 Layer 4: AI Agents</h2>
+                    <p class="layer-tagline">Execute complex tasks autonomously</p>
+                </div>
+                <div class="layer-content">
+                    <div class="concept">
+                        <h3>Tool Use & Function Calling</h3>
+                        <p>Agents accessing external tools and APIs to perform actions beyond text generation.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Goal Decomposition</h3>
+                        <p>Breaking down complex objectives into smaller, manageable sub-tasks.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Tool Orchestration (Eclipse/Adapters)</h3>
+                        <p>Coordinating multiple tools and services to accomplish tasks.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Human-in-the-Loop Oversight</h3>
+                        <p>Incorporating human judgment and approval at critical decision points.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Delegation & Handoff Protocols</h3>
+                        <p>Transferring tasks between agents or to humans when appropriate.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Risk Management & Constraints</h3>
+                        <p>Setting boundaries and safety measures for agent behavior.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Agent Marketplaces & Contracts</h3>
+                        <p>Platforms for discovering, sharing, and deploying AI agents.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Autonomous Execution</h3>
+                        <p>Agents operating independently without constant human supervision.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Dynamic Tooling</h3>
+                        <p>Adapting and selecting tools based on task requirements.</p>
+                    </div>
+                    <button class="complete-btn" data-layer="4">Mark as Complete</button>
+                </div>
+            </section>
+
+            <!-- Layer 5: Agentic AI -->
+            <section class="layer-card" data-layer="5">
+                <div class="layer-header">
+                    <h2>🚀 Layer 5: Agentic AI</h2>
+                    <p class="layer-tagline">Automate entire processes with agents</p>
+                </div>
+                <div class="layer-content">
+                    <div class="concept">
+                        <h3>Agent Protocols</h3>
+                        <p>Standardized communication methods between multiple agents.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Multi-agent Collaboration</h3>
+                        <p>Multiple AI agents working together to solve complex problems.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Agent Coordination & Communication</h3>
+                        <p>Managing interactions and information sharing between agents.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>State Persistence</h3>
+                        <p>Maintaining agent state across sessions and interactions.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Planning (ReAct, CoT, ToT)</h3>
+                        <p>Reasoning and Acting, Chain of Thought, Tree of Thoughts planning strategies.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Task Scheduling & Prioritization</h3>
+                        <p>Organizing and ordering tasks based on importance and dependencies.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Feedback Loops & Evaluation</h3>
+                        <p>Continuous assessment and improvement of agent performance.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Rollback Mechanisms</h3>
+                        <p>Ability to undo actions and return to previous states when errors occur.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Self-improving Agents</h3>
+                        <p>Agents that learn and improve from their experiences over time.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Intent Preservation</h3>
+                        <p>Maintaining original goals and objectives throughout task execution.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Long-term Autonomy and Chain</h3>
+                        <p>Operating independently over extended periods with minimal intervention.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Cost & Resource Management</h3>
+                        <p>Optimizing computational resources and operational costs.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Governance, Safety & Guardrails</h3>
+                        <p>Policies and mechanisms ensuring safe and ethical agent behavior.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Memory Governance & Retention Policies</h3>
+                        <p>Managing what information is stored, for how long, and how it's used.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Observability & Tracing</h3>
+                        <p>Monitoring and understanding agent actions and decision-making processes.</p>
+                    </div>
+                    <button class="complete-btn" data-layer="5">Mark as Complete</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Quiz Tab -->
+        <div id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <div id="quizStart" class="quiz-start">
+                    <h2>Test Your Knowledge</h2>
+                    <p>Answer 15 questions about Agentic AI to assess your learning!</p>
+                    <button id="startQuiz" class="btn-primary">Start Quiz</button>
+                </div>
+
+                <div id="quizQuestions" class="quiz-questions" style="display: none;">
+                    <div class="quiz-header">
+                        <div class="quiz-progress">
+                            <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">15</span></span>
+                        </div>
+                        <div class="quiz-score">
+                            Score: <span id="currentScore">0</span>
+                        </div>
+                    </div>
+
+                    <div id="questionContainer" class="question-container">
+                        <!-- Questions will be inserted here by JavaScript -->
+                    </div>
+
+                    <div class="quiz-navigation">
+                        <button id="nextQuestion" class="btn-primary">Next Question</button>
+                    </div>
+                </div>
+
+                <div id="quizResults" class="quiz-results" style="display: none;">
+                    <h2>Quiz Complete! 🎉</h2>
+                    <div class="results-score">
+                        <div class="score-circle">
+                            <span id="finalScore">0</span>%
+                        </div>
+                    </div>
+                    <p id="resultsMessage"></p>
+                    <div class="results-breakdown">
+                        <h3>Results by Layer:</h3>
+                        <div id="layerBreakdown"></div>
+                    </div>
+                    <button id="retakeQuiz" class="btn-primary">Retake Quiz</button>
+                    <button id="reviewMaterial" class="btn-secondary">Review Material</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

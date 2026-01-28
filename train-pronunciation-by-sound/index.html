@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronunciation Practice</title>
+    <style>
+        :root {
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --container-bg: #ffffff;
+            --text-primary: #1a202c;
+            --text-secondary: #718096;
+            --word-color: #667eea;
+            --info-bg: #f7fafc;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark-mode {
+            --bg-gradient-start: #1a202c;
+            --bg-gradient-end: #2d3748;
+            --container-bg: #2d3748;
+            --text-primary: #f7fafc;
+            --text-secondary: #cbd5e0;
+            --word-color: #90cdf4;
+            --info-bg: #1a202c;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --shadow-hover: rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            transition: background 0.3s ease;
+            padding: 2rem;
+        }
+
+        .container {
+            background: var(--container-bg);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 24px 80px var(--shadow);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar {
+            background: var(--container-bg);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 24px 80px var(--shadow);
+            max-width: 300px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar h2 {
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .clear-all-btn {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .clear-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-hover);
+        }
+
+        .clear-all-btn:active {
+            transform: translateY(0);
+        }
+
+        .clear-all-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .sidebar-empty {
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .skipped-word {
+            background: var(--info-bg);
+            padding: 0.8rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .skipped-word:hover {
+            transform: translateX(5px);
+        }
+
+        .skipped-word button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.2rem 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .skipped-word button:hover {
+            color: #f56565;
+            transform: scale(1.2);
+        }
+
+        .theme-toggle, .sound-toggle, .auto-advance-toggle {
+            position: absolute;
+            top: 1.5rem;
+            background: var(--info-bg);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .theme-toggle {
+            right: 1.5rem;
+        }
+
+        .sound-toggle {
+            right: 6rem;
+        }
+
+        .auto-advance-toggle {
+            right: 10.5rem;
+        }
+
+        .theme-toggle:hover, .sound-toggle:hover, .auto-advance-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 6px 20px var(--shadow-hover);
+        }
+
+        .sound-toggle.muted, .auto-advance-toggle.disabled {
+            opacity: 0.5;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            margin-top: 5rem;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .word-display {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--word-color);
+            margin: 2.5rem 0;
+            min-height: 6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: -1px;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 10px rgba(102, 126, 234, 0.1);
+        }
+
+        .word-display.pulsing {
+            animation: soundPulse 0.1s ease-in-out;
+        }
+
+        @keyframes soundPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        #recordBtn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #recordBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow-hover);
+        }
+
+        #recordBtn:active {
+            transform: translateY(-1px);
+        }
+
+        #recordBtn.recording {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        #nextBtn {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        #nextBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow-hover);
+        }
+
+        #nextBtn:active {
+            transform: translateY(-1px);
+        }
+
+        #helpBtn {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+        }
+
+        #helpBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow-hover);
+        }
+
+        #helpBtn:active {
+            transform: translateY(-1px);
+        }
+
+        #helpBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            min-height: 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.correct {
+            color: #48bb78;
+            animation: slideIn 0.3s ease, celebrate 0.6s ease;
+        }
+
+        .feedback.incorrect {
+            color: #f56565;
+            animation: slideIn 0.3s ease;
+        }
+
+        .word-display.celebrate {
+            animation: celebrateWord 0.6s ease;
+        }
+
+        .heard {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .info {
+            margin-top: 2rem;
+            padding: 1.2rem;
+            background: var(--info-bg);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+            border: 2px solid var(--word-color);
+            background: transparent;
+            color: var(--word-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .mode-btn.active {
+            background: var(--word-color);
+            color: white;
+        }
+
+        .sound-selector {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sound-dropdown {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+            border: 2px solid var(--word-color);
+            background: var(--container-bg);
+            color: var(--text-primary);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            min-width: 300px;
+            max-width: 100%;
+        }
+
+        .sound-dropdown:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .sound-dropdown:focus {
+            outline: none;
+            border-color: var(--word-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(0.95); }
+            75% { transform: scale(1.05); }
+        }
+
+        @keyframes celebrateWord {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.15) rotate(-3deg); }
+            50% { transform: scale(1.1) rotate(3deg); }
+            75% { transform: scale(1.15) rotate(-2deg); }
+        }
+
+        @media (max-width: 1200px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                max-width: 600px;
+                max-height: 300px;
+                order: 2;
+            }
+
+            .container {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .word-display {
+                font-size: 3rem;
+                min-height: 4rem;
+            }
+
+            button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .sidebar {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="auto-advance-toggle" id="autoAdvanceToggle" title="Auto-advance to next word when correct">⏭️</button>
+        <button class="sound-toggle" id="soundToggle">🔊</button>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+        <h1>Pronunciation Practice</h1>
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="beginner">1 Syllable</button>
+            <button class="mode-btn" data-mode="intermediate">2 Syllables</button>
+            <button class="mode-btn" data-mode="advanced">3+ Syllables</button>
+        </div>
+        <div class="sound-selector">
+            <select id="soundCategory" class="sound-dropdown">
+                <option value="all">All Sounds</option>
+                <optgroup label="Vowel Sounds">
+                    <option value="vowels.ee_sound">Long E (ee/ea) - /iː/</option>
+                    <option value="vowels.i_sound">Short I (ih) - /ɪ/</option>
+                    <option value="vowels.oo_sound">Long OO (oo/u) - /uː/</option>
+                    <option value="vowels.u_sound">Short OO (uh) - /ʊ/</option>
+                    <option value="vowels.er_sound">R-colored (er/ir/ur) - /ɜːr/</option>
+                    <option value="vowels.a_sound">Short A (æ) - /æ/</option>
+                    <option value="vowels.e_sound">Short E (eh) - /ɛ/</option>
+                    <option value="vowels.uh_sound">Schwa/Short U (uh) - /ʌ/ /ə/</option>
+                    <option value="vowels.aw_sound">Open O (aw/au) - /ɔː/</option>
+                    <option value="vowels.oh_sound">Long O (oh) - /oʊ/</option>
+                    <option value="vowels.ah_sound">Father A (ah) - /ɑː/</option>
+                    <option value="vowels.ai_sound">Long I/AI (eye) - /aɪ/</option>
+                    <option value="vowels.oi_sound">OI/OY sound - /ɔɪ/</option>
+                    <option value="vowels.ow_sound">OW/OU sound - /aʊ/</option>
+                </optgroup>
+                <optgroup label="Consonant Sounds">
+                    <option value="consonants.th_voiced">TH voiced - /ð/</option>
+                    <option value="consonants.th_unvoiced">TH unvoiced - /θ/</option>
+                    <option value="consonants.sh_sound">SH sound - /ʃ/</option>
+                    <option value="consonants.zh_sound">ZH sound - /ʒ/</option>
+                    <option value="consonants.ch_sound">CH sound - /tʃ/</option>
+                    <option value="consonants.j_sound">J/soft G sound - /dʒ/</option>
+                    <option value="consonants.ng_sound">NG sound - /ŋ/</option>
+                    <option value="consonants.r_sound">R sound - /r/</option>
+                    <option value="consonants.l_sound">L sound - /l/</option>
+                    <option value="consonants.w_sound">W sound - /w/</option>
+                    <option value="consonants.y_sound">Y sound - /j/</option>
+                </optgroup>
+                <optgroup label="Difficult Patterns">
+                    <option value="difficult.silent_letters">Silent Letters</option>
+                    <option value="difficult.ough_words">OUGH combinations</option>
+                    <option value="difficult.tion_sion">TION/SION endings</option>
+                    <option value="difficult.schwa_stress">Schwa & Stress Patterns</option>
+                    <option value="difficult.foreign_words">Foreign Origin Words</option>
+                    <option value="difficult.consonant_clusters">Consonant Clusters</option>
+                    <option value="difficult.uncommon_patterns">Uncommon Patterns</option>
+                </optgroup>
+            </select>
+        </div>
+        <div class="word-display" id="wordDisplay">Click "Next Word" to start</div>
+        <div class="controls">
+            <button id="recordBtn">🎤 Record <span style="opacity: 0.7; font-size: 0.9rem;">(Space)</span></button>
+            <button id="helpBtn" disabled>🔍 How to pronounce?</button>
+            <button id="nextBtn">Next Word <span style="opacity: 0.7; font-size: 0.9rem;">(Enter)</span></button>
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <div class="heard" id="heard"></div>
+        <div class="info">
+            Click the microphone button and say the word. The app will check if you pronounced it correctly.
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Skipped Words</h2>
+            <button class="clear-all-btn" id="clearAllBtn" disabled>Clear All</button>
+        </div>
+        <div id="skippedList" class="sidebar-empty">No words skipped yet</div>
+    </div>
+
+    <script>
+        // Words organized by sound patterns and syllable count
+        const soundBasedWords = {
+            // VOWEL SOUNDS
+            vowels: {
+                // Long vowel sounds
+                'ee_sound': {
+                    name: 'Long E (ee/ea)',
+                    ipa: '/iː/',
+                    oneSyllable: ['sheep', 'beat', 'meet', 'seat', 'feet', 'keep', 'deep', 'sleep', 'need', 'seed', 'feed', 'speed', 'read', 'lead', 'beach', 'teach', 'reach', 'peace', 'please', 'east', 'least', 'beast'],
+                    twoSyllable: ['reason', 'teacher', 'greedy', 'people', 'eager', 'season', 'between', 'agree', 'succeed', 'proceed', 'freedom', 'needle', 'succeed', 'repeat', 'delete', 'complete', 'evening', 'recent', 'decent', 'secret', 'treaty', 'feature', 'creature', 'speaker'],
+                    threePlus: ['believe', 'beautiful', 'agreement', 'receive', 'niece', 'retriever', 'achievement', 'conceited', 'extremely', 'teenager', 'chimpanzee', 'employee', 'guarantee', 'referee', 'oversee', 'disagree', 'engineering', 'convenient', 'relieved']
+                },
+                'i_sound': {
+                    name: 'Short I (ih)',
+                    ipa: '/ɪ/',
+                    oneSyllable: ['ship', 'bit', 'sit', 'fit', 'dip', 'tip', 'slip', 'trip', 'chip', 'skip', 'quit', 'pick', 'thick', 'quick', 'stick', 'brick', 'trick', 'click', 'gift', 'lift', 'shift', 'which', 'rich', 'pitch'],
+                    twoSyllable: ['minute', 'business', 'women', 'pretty', 'begin', 'within', 'listen', 'sister', 'mister', 'village', 'image', 'damage', 'manage', 'simple', 'single', 'middle', 'little', 'chicken', 'kitchen', 'children', 'picnic', 'ticket', 'wicked', 'rigid'],
+                    threePlus: ['minister', 'miniature', 'minuscule', 'mischievous', 'visible', 'beginning', 'difficult', 'syllable', 'consider', 'different', 'typical', 'physical', 'critical', 'political', 'individual', 'position', 'condition', 'tradition', 'musician']
+                },
+                'oo_sound': {
+                    name: 'Long OO (oo/u)',
+                    ipa: '/uː/',
+                    oneSyllable: ['boot', 'food', 'moon', 'soon', 'room', 'pool', 'cool', 'tool', 'school', 'tooth', 'smooth', 'choose', 'loose', 'goose', 'prove', 'move', 'true', 'blue', 'glue', 'clue', 'flew', 'grew', 'knew', 'threw'],
+                    twoSyllable: ['ruler', 'through', 'rookie', 'routine', 'ballroom', 'mushroom', 'cartoon', 'harpoon', 'bamboo', 'shampoo', 'raccoon', 'kangaroo', 'voodoo', 'undo', 'tattoo', 'pursue', 'assume', 'consume', 'perfume', 'pollute'],
+                    threePlus: ['beautiful', 'absolutely', 'education', 'afternoon', 'waterproof', 'foolishness', 'opportunity', 'revolution', 'pollution', 'solution', 'introduce', 'parachute', 'beautiful', 'absolutely', 'accumulate']
+                },
+                'u_sound': {
+                    name: 'Short OO (uh)',
+                    ipa: '/ʊ/',
+                    oneSyllable: ['book', 'look', 'good', 'foot', 'put', 'cook', 'took', 'hook', 'stood', 'wood', 'would', 'could', 'should', 'push', 'pull', 'full', 'bull', 'bush', 'wool'],
+                    twoSyllable: ['woman', 'butcher', 'cushion', 'pudding', 'cookie', 'rookie', 'booklet', 'football', 'notebook', 'crooked', 'wooden', 'woolen', 'sugar', 'bullet', 'pulpit', 'forsook'],
+                    threePlus: ['neighborhood', 'understood', 'brotherhood', 'livelihood', 'likelihood', 'womanhood', 'bulletproof', 'overlooked', 'misunderstood', 'pussycat', 'pussyfoot']
+                },
+                'er_sound': {
+                    name: 'R-colored (er/ir/ur)',
+                    ipa: '/ɜːr/',
+                    oneSyllable: ['bird', 'word', 'heard', 'turn', 'work', 'first', 'third', 'girl', 'shirt', 'skirt', 'dirt', 'birth', 'hurt', 'burn', 'curve', 'serve', 'nerve', 'learn', 'earn', 'pearl', 'earth', 'search', 'worse', 'nurse'],
+                    twoSyllable: ['early', 'worthy', 'journey', 'urgent', 'person', 'certain', 'German', 'service', 'purpose', 'surface', 'perfect', 'virtue', 'thirty', 'thirsty', 'Thursday', 'further', 'murder', 'burden', 'urban', 'turkey', 'ursor', 'circus'],
+                    threePlus: ['attorney', 'emergency', 'perfectly', 'comfortable', 'certainly', 'determine', 'universe', 'furniture', 'currency', 'courtesy', 'urgently', 'tournament', 'wonderful', 'discourage', 'occurrence', 'journalist', 'hamburger', 'controversy']
+                },
+                'a_sound': {
+                    name: 'Short A (æ)',
+                    ipa: '/æ/',
+                    oneSyllable: ['bat', 'cat', 'pat', 'map', 'tap', 'hat', 'mat', 'rat', 'fat', 'sat', 'back', 'pack', 'track', 'black', 'crack', 'bag', 'tag', 'flag', 'drag', 'snap', 'trap', 'clap', 'flat', 'grab', 'hand', 'sand', 'land', 'band', 'grand'],
+                    twoSyllable: ['happy', 'cabinet', 'fashion', 'talent', 'gather', 'rabbit', 'fabric', 'habit', 'tragic', 'magic', 'astic', 'plastic', 'classic', 'traffic', 'matic', 'capture', 'chapter', 'pattern', 'matter', 'scatter', 'ladder', 'manner', 'banner', 'hammer'],
+                    threePlus: ['family', 'gradually', 'apparently', 'character', 'accurate', 'naturally', 'animal', 'cabinet', 'alphabet', 'traveler', 'passenger', 'understand', 'magazine', 'imagine', 'maximum', 'fantasy', 'strategy', 'advantage', 'masculine']
+                },
+                'e_sound': {
+                    name: 'Short E (eh)',
+                    ipa: '/ɛ/',
+                    oneSyllable: ['bet', 'met', 'red', 'pen', 'said', 'get', 'set', 'let', 'wet', 'yet', 'net', 'pet', 'bed', 'fed', 'led', 'shed', 'bread', 'head', 'dead', 'read', 'spread', 'thread', 'bell', 'tell', 'sell', 'well', 'fell', 'shell', 'smell', 'spell'],
+                    twoSyllable: ['ready', 'heavy', 'weather', 'measure', 'instead', 'steady', 'already', 'metal', 'petals', 'medal', 'level', 'seven', 'heaven', 'never', 'ever', 'better', 'letter', 'sweater', 'feather', 'leather', 'effort', 'desert', 'present', 'legend', 'weapon'],
+                    threePlus: ['necessary', 'cemetery', 'secretary', 'temperature', 'vegetable', 'elephant', 'excellent', 'remember', 'September', 'together', 'however', 'whatever', 'nevertheless', 'everything', 'evidence', 'president', 'represent', 'development']
+                },
+                'uh_sound': {
+                    name: 'Schwa/Short U (uh)',
+                    ipa: '/ʌ/ /ə/',
+                    oneSyllable: ['but', 'cut', 'bus', 'love', 'come', 'some', 'sun', 'son', 'run', 'fun', 'gun', 'bun', 'done', 'none', 'won', 'one', 'cup', 'up', 'shut', 'hut', 'nut', 'rub', 'club', 'stub', 'blood', 'flood', 'touch', 'rough', 'tough', 'young'],
+                    twoSyllable: ['mother', 'about', 'money', 'above', 'country', 'brother', 'other', 'another', 'cover', 'discover', 'nothing', 'something', 'husband', 'stomach', 'Monday', 'Sunday', 'dozen', 'cousin', 'trouble', 'double', 'couple', 'among', 'become', 'onion'],
+                    threePlus: ['suddenly', 'another', 'wonderful', 'accompany', 'comfortable', 'somebody', 'nobody', 'everyday', 'butterfly', 'yesterday', 'together', 'discover', 'recovery', 'underline', 'underground', 'understand', 'uncommon', 'buffalo', 'company']
+                },
+                'aw_sound': {
+                    name: 'Open O (aw/au)',
+                    ipa: '/ɔː/',
+                    oneSyllable: ['bought', 'caught', 'thought', 'fall', 'call', 'brought', 'taught', 'fought', 'ought', 'sought', 'ball', 'tall', 'wall', 'hall', 'small', 'stall', 'cause', 'pause', 'sauce', 'law', 'saw', 'draw', 'raw', 'jaw', 'paw', 'crawl', 'dawn', 'lawn', 'yawn'],
+                    twoSyllable: ['author', 'daughter', 'always', 'awful', 'walking', 'talking', 'August', 'auto', 'autumn', 'auction', 'caution', 'haunted', 'faucet', 'saucer', 'naughty', 'drawing', 'lawyer', 'softly', 'often', 'coffee', 'office', 'tossing', 'water', 'quarter'],
+                    threePlus: ['auditorium', 'automatic', 'thoroughly', 'authority', 'Australia', 'audience', 'audition', 'because', 'exhausted', 'dinosaur', 'astronaut', 'automobile', 'authentic', 'authorize', 'audience', 'cauliflower', 'audiobook']
+                },
+                'oh_sound': {
+                    name: 'Long O (oh)',
+                    ipa: '/oʊ/',
+                    oneSyllable: ['boat', 'coat', 'hope', 'go', 'no', 'so', 'both', 'most', 'post', 'host', 'ghost', 'road', 'load', 'toad', 'toe', 'hoe', 'doe', 'flow', 'show', 'snow', 'grow', 'throw', 'bowl', 'roll', 'soul', 'goal', 'coal', 'foam', 'home', 'bone', 'stone', 'phone', 'zone'],
+                    twoSyllable: ['only', 'open', 'over', 'moment', 'ocean', 'broken', 'frozen', 'stolen', 'golden', 'older', 'focus', 'lotus', 'notice', 'soda', 'sofa', 'global', 'total', 'local', 'vocal', 'photo', 'hotel', 'motel', 'program', 'robot', 'solo'],
+                    threePlus: ['following', 'tomorrow', 'potato', 'location', 'proposal', 'commotion', 'emotion', 'promotion', 'devotion', 'explosion', 'erosion', 'composer', 'exposure', 'enclosure', 'foreclosure', 'microphone', 'telephone', 'telescope', 'envelope']
+                },
+                'ah_sound': {
+                    name: 'Father A (ah)',
+                    ipa: '/ɑː/',
+                    oneSyllable: ['father', 'calm', 'palm', 'spa', 'ma', 'pa', 'bra', 'blah'],
+                    twoSyllable: ['honor', 'comma', 'drama', 'plaza', 'llama', 'mama', 'papa', 'salsa', 'gala', 'lava', 'saga', 'koala', 'sonata', 'nirvana'],
+                    threePlus: ['panorama', 'macaroni', 'apartment', 'iguana', 'piranha', 'banana', 'pajamas', 'Bahamas', 'tsunami', 'origami', 'wasabi', 'karate', 'safari']
+                },
+                // Diphthongs
+                'ai_sound': {
+                    name: 'Long I/AI (eye)',
+                    ipa: '/aɪ/',
+                    oneSyllable: ['pie', 'my', 'buy', 'high', 'fly', 'try', 'cry', 'dry', 'fry', 'shy', 'sky', 'spy', 'why', 'by', 'lie', 'tie', 'die', 'ice', 'mice', 'nice', 'rice', 'twice', 'price', 'slice', 'five', 'hive', 'drive', 'alive', 'time', 'lime', 'dime', 'climb', 'rhyme', 'bite', 'kite', 'white', 'write', 'quite', 'site', 'night', 'light', 'right', 'fight', 'might', 'tight', 'bright', 'flight', 'sight'],
+                    twoSyllable: ['tiger', 'private', 'cycle', 'island', 'climate', 'spider', 'wider', 'Friday', 'highway', 'final', 'title', 'Bible', 'rifle', 'idol', 'pilot', 'violent', 'silent', 'giant', 'client', 'science', 'lineup', 'diver', 'driver', 'flyer', 'dryer', 'buyer', 'license', 'Viking', 'biker', 'hiker', 'virus'],
+                    threePlus: ['dinosaur', 'library', 'society', 'hierarchy', 'anxiety', 'variety', 'priority', 'minority', 'biography', 'biology', 'primary', 'privacy', 'piracy', 'finally', 'entirely', 'exercise', 'dynamite', 'appetite', 'satellite', 'advertising', 'retirement', 'exciting', 'frightening']
+                },
+                'oi_sound': {
+                    name: 'OI/OY sound',
+                    ipa: '/ɔɪ/',
+                    oneSyllable: ['boy', 'toy', 'coin', 'join', 'point', 'joy', 'soy', 'coy', 'oil', 'boil', 'soil', 'coil', 'foil', 'toil', 'spoil', 'voice', 'choice', 'noise', 'moist', 'hoist', 'joint', 'void'],
+                    twoSyllable: ['royal', 'loyal', 'poison', 'noisy', 'enjoy', 'employ', 'destroy', 'annoy', 'ahoy', 'convoy', 'exploit', 'avoid', 'toilet', 'boiling', 'pointer', 'joyful', 'oyster', 'decoy', 'envoy', 'foyer'],
+                    threePlus: ['enjoyment', 'appointment', 'disappoint', 'rejoicing', 'employment', 'deployment', 'destroyer', 'appointment', 'disappointment', 'poisonous', 'avoidance', 'annoying', 'embroidered', 'ointment']
+                },
+                'ow_sound': {
+                    name: 'OW/OU sound',
+                    ipa: '/aʊ/',
+                    oneSyllable: ['cow', 'now', 'out', 'loud', 'down', 'how', 'wow', 'bow', 'vow', 'owl', 'fowl', 'howl', 'growl', 'prowl', 'town', 'brown', 'crown', 'clown', 'frown', 'drown', 'mouth', 'south', 'house', 'mouse', 'blouse', 'cloud', 'proud', 'shout', 'about', 'scout', 'sprout', 'count', 'mount', 'found', 'pound', 'round', 'sound', 'ground', 'bound'],
+                    twoSyllable: ['allow', 'about', 'around', 'powder', 'flower', 'power', 'tower', 'shower', 'louder', 'founder', 'counter', 'bounty', 'mountain', 'fountain', 'coward', 'vowel', 'towel', 'crowded', 'compound', 'devour', 'eyebrow'],
+                    threePlus: ['surroundings', 'however', 'powerful', 'boundary', 'announcement', 'counterpart', 'countryside', 'overcrowd', 'firepower', 'horsepower', 'cauliflower', 'sunflower', 'allowance', 'accounting', 'pronouncing', 'resounding', 'astounding', 'outstanding']
+                }
+            },
+
+            // CONSONANT SOUNDS
+            consonants: {
+                'th_voiced': {
+                    name: 'TH voiced (ð)',
+                    ipa: '/ð/',
+                    oneSyllable: ['that', 'this', 'them', 'those', 'with', 'then', 'than', 'the', 'they', 'there', 'these', 'though', 'thus', 'smooth', 'breathe', 'clothe', 'bathe', 'soothe'],
+                    twoSyllable: ['father', 'mother', 'brother', 'rather', 'whether', 'other', 'either', 'neither', 'another', 'bother', 'gather', 'leather', 'feather', 'weather', 'southern', 'northern', 'farther', 'further', 'clothing', 'soothing', 'bathing'],
+                    threePlus: ['together', 'another', 'however', 'otherwise', 'grandmother', 'grandfather', 'altogether', 'nevertheless', 'thereafter', 'wheresoever', 'bothering', 'gathering', 'fatherhood', 'motherhood', 'brotherhood']
+                },
+                'th_unvoiced': {
+                    name: 'TH unvoiced (θ)',
+                    ipa: '/θ/',
+                    oneSyllable: ['think', 'bath', 'path', 'myth', 'thin', 'thank', 'thick', 'thing', 'thorn', 'thumb', 'thaw', 'thief', 'third', 'thirst', 'thought', 'three', 'threw', 'through', 'truth', 'youth', 'mouth', 'south', 'north', 'worth', 'earth', 'birth', 'faith', 'math', 'cloth', 'moth'],
+                    twoSyllable: ['author', 'something', 'anything', 'nothing', 'method', 'birthday', 'athlete', 'ethics', 'ruthless', 'thankful', 'thoughtful', 'faithful', 'healthy', 'wealthy', 'toothbrush', 'pathway', 'bathmat', 'outhful', 'thunder', 'thorough', 'Thursday', 'therapy'],
+                    threePlus: ['athletics', 'authentic', 'enthusiast', 'sympathetic', 'arithmetic', 'everything', 'overthrow', 'mathematics', 'sympathy', 'empathy', 'mythology', 'marathon', 'cathedral', 'authority', 'birthday', 'breakthrough', 'underneath']
+                },
+                'sh_sound': {
+                    name: 'SH sound',
+                    ipa: '/ʃ/',
+                    oneSyllable: ['ship', 'shop', 'wash', 'cash', 'bush', 'she', 'shake', 'shape', 'share', 'sharp', 'shell', 'shine', 'shoe', 'shoot', 'short', 'show', 'shut', 'shy', 'dish', 'fish', 'wish', 'rush', 'push', 'brush', 'crush', 'fresh', 'flesh', 'crash', 'trash', 'flash'],
+                    twoSyllable: ['fashion', 'nation', 'pressure', 'special', 'ocean', 'station', 'action', 'section', 'mention', 'caution', 'lotion', 'motion', 'notion', 'portion', 'patient', 'ancient', 'official', 'tissue', 'issue', 'assure', 'insure', 'sugar', 'bushel', 'cushion', 'pushy', 'mushy', 'slushy', 'flashy'],
+                    threePlus: ['especially', 'cautionary', 'appreciate', 'education', 'pronunciation', 'dictionary', 'financial', 'commercial', 'association', 'revolution', 'evolution', 'devotion', 'promotion', 'information', 'situation', 'operation', 'permission', 'admission', 'emission', 'mission']
+                },
+                'zh_sound': {
+                    name: 'ZH sound (ʒ)',
+                    ipa: '/ʒ/',
+                    oneSyllable: ['beige', 'rouge', 'garage'],
+                    twoSyllable: ['measure', 'pleasure', 'treasure', 'vision', 'leisure', 'seizure', 'azure', 'casual', 'visual', 'usual', 'fusion', 'mirage', 'massage', 'prestige', 'regime', 'corsage', 'collage', 'barrage'],
+                    threePlus: ['television', 'conclusion', 'occasion', 'confusion', 'division', 'decision', 'precision', 'explosion', 'erosion', 'illusion', 'delusion', 'collision', 'invasion', 'evasion', 'revision', 'provision', 'enclosure', 'exposure', 'composure', 'disclosure', 'usually', 'casually', 'visually', 'gradually']
+                },
+                'ch_sound': {
+                    name: 'CH sound',
+                    ipa: '/tʃ/',
+                    oneSyllable: ['chip', 'much', 'rich', 'beach', 'teach', 'chat', 'chop', 'check', 'cheese', 'cheap', 'cheer', 'chest', 'child', 'chill', 'chin', 'choice', 'choose', 'chew', 'church', 'catch', 'match', 'watch', 'lunch', 'bunch', 'punch', 'reach', 'peach', 'speech', 'search', 'march', 'arch', 'touch', 'couch'],
+                    twoSyllable: ['teacher', 'kitchen', 'future', 'picture', 'question', 'chapter', 'cherry', 'chicken', 'children', 'chosen', 'urchin', 'rancher', 'catcher', 'atcher', 'pitcher', 'preacher', 'voucher', 'stretcher', 'feature', 'creature', 'culture', 'lecture', 'nature', 'pasture', 'capture', 'fracture', 'puncture', 'juncture', 'approach'],
+                    threePlus: ['chocolate', 'adventure', 'furniture', 'architecture', 'literature', 'championship', 'manufacture', 'temperature', 'departure', 'miniature', 'signature', 'legislature', 'agriculture', 'acupuncture', 'mischievous', 'chimpanzee', 'accomplish', 'achievement']
+                },
+                'j_sound': {
+                    name: 'J/soft G sound',
+                    ipa: '/dʒ/',
+                    oneSyllable: ['jump', 'page', 'age', 'edge', 'judge', 'job', 'joy', 'juice', 'jail', 'Jane', 'jaw', 'jazz', 'jeans', 'jeep', 'jet', 'joke', 'join', 'large', 'stage', 'cage', 'rage', 'wage', 'change', 'range', 'strange', 'charge', 'bridge', 'fridge', 'lodge', 'dodge', 'budge', 'grudge', 'judge'],
+                    twoSyllable: ['major', 'injured', 'gentle', 'enjoy', 'jelly', 'jungle', 'junior', 'jumper', 'agent', 'budget', 'gadget', 'ginger', 'giant', 'danger', 'stranger', 'angel', 'gender', 'legend', 'urgent', 'surgeon', 'orange', 'manage', 'damage', 'package', 'luggage', 'courage', 'college', 'engine', 'magic'],
+                    threePlus: ['imagine', 'advantage', 'dangerous', 'arrangement', 'encouragement', 'engagement', 'passenger', 'management', 'adjustment', 'judgment', 'engineer', 'energetic', 'general', 'generator', 'geography', 'geology', 'geometry', 'emergency', 'original', 'genuine', 'vegetable', 'apologize', 'gymnasium']
+                },
+                'ng_sound': {
+                    name: 'NG sound',
+                    ipa: '/ŋ/',
+                    oneSyllable: ['sing', 'ring', 'long', 'king', 'song', 'bang', 'hang', 'gang', 'rang', 'sang', 'bring', 'thing', 'string', 'spring', 'swing', 'sting', 'cling', 'fling', 'wrong', 'strong', 'along', 'young', 'lung', 'hung', 'sung', 'tongue', 'among'],
+                    twoSyllable: ['finger', 'longer', 'younger', 'stronger', 'angry', 'angle', 'single', 'mingle', 'jingle', 'tingle', 'jungle', 'hunger', 'linger', 'singer', 'ringer', 'swinger', 'slinger', 'hanger', 'banger', 'changer', 'danger', 'ranger', 'stranger', 'language', 'English', 'penguin'],
+                    threePlus: ['interesting', 'challenging', 'everything', 'belonging', 'anything', 'something', 'nothing', 'astonishing', 'flourishing', 'nourishing', 'distinguishing', 'extinguishing', 'Washington', 'ingle', 'rectangle', 'triangle', 'untangle']
+                },
+                'r_sound': {
+                    name: 'R sound',
+                    ipa: '/r/',
+                    oneSyllable: ['rap', 'red', 'run', 'try', 'cry', 'ray', 'rain', 'race', 'rage', 'rate', 'rare', 'ride', 'ripe', 'rice', 'rise', 'right', 'road', 'role', 'rope', 'rose', 'rude', 'rule', 'room', 'root', 'row', 'raw', 'wrap', 'write', 'wrong', 'wring', 'wrist', 'tree', 'three', 'free', 'fry', 'dry', 'pray', 'pray', 'groom', 'green', 'great', 'grow', 'brown', 'bread', 'break', 'bring'],
+                    twoSyllable: ['worry', 'borrow', 'spirit', 'rhythm', 'rhyme', 'rather', 'ready', 'reason', 'recent', 'river', 'rubber', 'rural', 'roster', 'ripper', 'rapper', 'roger', 'radar', 'repair', 'report', 'record', 'region', 'royal', 'really', 'rely', 'random', 'ransom', 'raccoon', 'railroad', 'rainbow', 'rival'],
+                    threePlus: ['restaurant', 'remember', 'regularly', 'territory', 'extraordinary', 'registration', 'refrigerator', 'respiratory', 'recreation', 'relationship', 'remarkable', 'representative', 'reorganize', 'responsible', 'romantic', 'raspberry', 'rarity', 'reality', 'curiosity', 'temporary', 'primary', 'February', 'library', 'summary']
+                },
+                'l_sound': {
+                    name: 'L sound',
+                    ipa: '/l/',
+                    oneSyllable: ['lap', 'let', 'fall', 'tall', 'well', 'lip', 'lid', 'lie', 'life', 'like', 'line', 'lock', 'log', 'long', 'look', 'lose', 'love', 'luck', 'lamp', 'land', 'last', 'late', 'laugh', 'law', 'leaf', 'lean', 'leap', 'learn', 'left', 'less', 'light', 'list', 'live', 'load', 'loan', 'loop', 'loud', 'bell', 'ball', 'call', 'doll', 'fill', 'full', 'grill', 'hill', 'kill', 'mall', 'mill', 'pull', 'sell', 'skill', 'small', 'smell', 'spell', 'still', 'wall'],
+                    twoSyllable: ['believe', 'colonel', 'guilty', 'parallel', 'allow', 'alive', 'alone', 'along', 'belong', 'below', 'delay', 'hello', 'pilot', 'police', 'polite', 'relax', 'release', 'religion', 'balloon', 'ellow', 'fellow', 'follow', 'hollow', 'mellow', 'shallow', 'swallow', 'willow', 'dollar', 'collar', 'killer', 'seller', 'letter', 'little', 'middle', 'bottle', 'battle', 'cattle', 'settle', 'apple', 'couple', 'people', 'simple', 'purple', 'table', 'able', 'uncle', 'angle', 'single'],
+                    threePlus: ['literally', 'deliberately', 'especially', 'parallel', 'philosophy', 'colonial', 'familiar', 'peculiar', 'particular', 'popular', 'singular', 'regular', 'irregular', 'available', 'vegetable', 'syllable', 'incredible', 'terrible', 'possible', 'responsible', 'flexible', 'reliable', 'multiply', 'religion', 'election', 'collection', 'reflection', 'selective', 'selective']
+                },
+                'w_sound': {
+                    name: 'W sound',
+                    ipa: '/w/',
+                    oneSyllable: ['wet', 'win', 'way', 'we', 'why', 'was', 'wag', 'wait', 'wake', 'walk', 'wall', 'want', 'warm', 'warn', 'wash', 'watch', 'wave', 'wax', 'weak', 'wear', 'web', 'wed', 'week', 'weep', 'weird', 'well', 'went', 'west', 'what', 'when', 'where', 'which', 'while', 'white', 'who', 'wide', 'wife', 'wild', 'will', 'wind', 'wine', 'wing', 'wink', 'wish', 'with', 'wolf', 'won', 'wood', 'wool', 'word', 'wore', 'work', 'world', 'worm', 'worn', 'worth', 'would', 'wow', 'wrap'],
+                    twoSyllable: ['away', 'always', 'forward', 'question', 'quiet', 'wander', 'water', 'weapon', 'weather', 'wedding', 'welcome', 'western', 'whisper', 'wicked', 'widget', 'widow', 'willing', 'window', 'winter', 'wisdom', 'wonder', 'wooden', 'worship', 'wounded', 'answer', 'equal', 'liquid', 'language', 'adequate', 'frequent', 'eloquent'],
+                    threePlus: ['whatever', 'anyway', 'following', 'interview', 'powerful', 'wonderful', 'wandering', 'warranty', 'warrior', 'waterfall', 'watermelon', 'Wednesday', 'whoever', 'wilderness', 'willpower', 'windshield', 'wonderful', 'meanwhile', 'equipment', 'eloquently', 'frequently', 'subsequently', 'consequently']
+                },
+                'y_sound': {
+                    name: 'Y sound',
+                    ipa: '/j/',
+                    oneSyllable: ['yet', 'yes', 'year', 'you', 'use', 'yak', 'yam', 'yang', 'yank', 'yard', 'yarn', 'yawn', 'yeah', 'yell', 'yelp', 'yield', 'yoke', 'york', 'young', 'your', 'youth', 'cute', 'fuse', 'huge', 'muse', 'pure', 'tube', 'tune', 'view', 'few', 'new', 'pew'],
+                    twoSyllable: ['beyond', 'union', 'useful', 'familiar', 'yelling', 'yellow', 'yogurt', 'Yukon', 'value', 'beauty', 'duty', 'future', 'human', 'humor', 'music', 'refuse', 'abuse', 'confuse', 'excuse', 'immune', 'volume', 'unit', 'unique', 'unite', 'genius', 'opinion', 'onion', 'senior', 'junior', 'billion', 'million', 'bunion', 'canyon', 'companion'],
+                    threePlus: ['opinion', 'usually', 'particular', 'senior', 'familiar', 'peculiar', 'behavior', 'uniform', 'universe', 'university', 'utility', 'communicate', 'continue', 'funeral', 'ューma', 'beautiful', 'champion', 'savior', 'behavior', 'million', 'billion', 'trillion', 'civilian', 'pavilion', 'rebellion', 'communion', 'reunion']
+                }
+            },
+
+            // DIFFICULT SOUND COMBINATIONS
+            difficult: {
+                'silent_letters': {
+                    name: 'Silent Letters',
+                    oneSyllable: ['knight', 'hour', 'comb', 'debt', 'psalm', 'knee', 'knife', 'knot', 'know', 'knock', 'wrist', 'wrap', 'write', 'wrong', 'lamb', 'climb', 'thumb', 'crumb', 'doubt', 'sign', 'reign', 'gnaw', 'gnat', 'heir', 'hymn', 'half', 'walk', 'talk', 'chalk', 'calm', 'palm', 'folk', 'yolk', 'sword', 'isle', 'aisle'],
+                    twoSyllable: ['answer', 'listen', 'castle', 'thistle', 'fasten', 'soften', 'often', 'hasten', 'glisten', 'christen', 'bustle', 'whistle', 'wrestle', 'muscle', 'honest', 'honor', 'column', 'autumn', 'solemn', 'salmon', 'island', 'design', 'resign', 'assign', 'foreign', 'campaign', 'knowledge', 'knuckle'],
+                    threePlus: ['government', 'Wednesday', 'handsome', 'environment', 'pronunciation', 'comfortable', 'interested', 'separate', 'chocolate', 'different', 'restaurant', 'extraordinary', 'naturally', 'basically', 'practically', 'fastening', 'christening', 'designated', 'assignment', 'alignment']
+                },
+                'ough_words': {
+                    name: 'OUGH combinations',
+                    oneSyllable: ['though', 'through', 'bough', 'cough', 'tough', 'rough', 'enough', 'trough', 'plough', 'dough', 'drought', 'bought', 'fought', 'thought', 'brought', 'sought', 'ought'],
+                    twoSyllable: ['borough', 'thorough', 'throughout', 'although', 'furlough', 'hiccough'],
+                    threePlus: ['thoroughly', 'thoughtfully', 'breakthrough', 'afterthought', 'dreadnought']
+                },
+                'tion_sion': {
+                    name: 'TION/SION endings',
+                    oneSyllable: [],
+                    twoSyllable: ['station', 'nation', 'tension', 'mission', 'action', 'potion', 'lotion', 'motion', 'notion', 'portion', 'pension', 'session', 'passion', 'fashion', 'cushion'],
+                    threePlus: ['education', 'pronunciation', 'division', 'television', 'definition', 'repetition', 'ammunition', 'attention', 'intention', 'invention', 'convention', 'prevention', 'condition', 'addition', 'tradition', 'position', 'composition', 'opposition', 'proposition', 'information', 'formation', 'transformation', 'celebration', 'operation', 'generation', 'cooperation', 'declaration', 'preparation', 'separation', 'exploration', 'explanation', 'situation', 'population', 'reputation', 'occupation', 'vacation', 'location', 'relation', 'creation', 'sensation', 'donation', 'rotation', 'quotation', 'invitation', 'limitation', 'imitation', 'meditation', 'hesitation', 'regulation', 'speculation', 'circulation', 'calculation', 'stimulation', 'inspiration', 'aspiration', 'expiration', 'respiration', 'perspiration', 'admiration', 'desperation', 'moderation', 'toleration', 'adoration', 'exploration', 'restoration', 'decoration', 'corporation', 'evaporation', 'consideration', 'acceleration', 'exaggeration']
+                },
+                'schwa_stress': {
+                    name: 'Schwa & Stress Patterns',
+                    oneSyllable: [],
+                    twoSyllable: ['about', 'separate', 'chocolate', 'police', 'across', 'upon', 'around', 'alone', 'among', 'along', 'balloon', 'between', 'machine', 'today', 'tonight', 'begin', 'mistake', 'become', 'before', 'beneath'],
+                    threePlus: ['comfortable', 'vegetable', 'temperature', 'interesting', 'different', 'category', 'definitely', 'separate', 'desperate', 'moderate', 'accurate', 'delicate', 'elaborate', 'fortunate', 'chocolate', 'corporate', 'intimate', 'appropriate', 'immediate', 'approximate', 'certificate', 'considerate', 'deliberate', 'affectionate', 'passionate', 'compassionate', 'dictionary', 'laboratory', 'secretary', 'necessary', 'ordinary', 'boundary', 'summary', 'primary', 'contrary', 'temporary', 'literary', 'military', 'voluntary', 'honorary', 'solitary', 'sanitary', 'customary', 'visionary']
+                },
+                'foreign_words': {
+                    name: 'Foreign Origin Words',
+                    oneSyllable: ['queue', 'suite', 'genre', 'chef', 'chic', 'clique', 'niche', 'cache', 'faux', 'chauffeur'],
+                    twoSyllable: ['ballet', 'debut', 'depot', 'facade', 'faux', 'buffet', 'gourmet', 'bouquet', 'crochet', 'filet', 'valet', 'beret', 'cafe', 'ballet', 'chalet', 'sorbet', 'bidet', 'croquet', 'duvet', 'sachet', 'touche', 'touché', 'cliche', 'resume', 'exposé', 'fiancé', 'protégé', 'soufflé', 'entrée', 'pâté', 'risqué', 'sauté', 'blasé', 'naïve', 'matinée'],
+                    threePlus: ['rendezvous', 'bourgeois', 'entrepreneur', 'connoisseur', 'repertoire', 'schadenfreude', 'worcestershire', 'hors d\'oeuvre', 'restaurant', 'reconnaissance', 'silhouette', 'etiquette', 'marionette', 'cigarette', 'omelette', 'roulette', 'gazette', 'brunette', 'cassette', 'palette', 'cadet', 'bayonet', 'tourniquet', 'chateau', 'plateau', 'bureau', 'bungalow', 'karate', 'karaoke', 'tsunami', 'sushi', 'wasabi', 'origami', 'kimono', 'futon', 'haiku']
+                },
+                'consonant_clusters': {
+                    name: 'Consonant Clusters',
+                    oneSyllable: ['strength', 'twelfth', 'sixth', 'months', 'clothes', 'asked', 'tasks', 'texts', 'risks', 'desks', 'masks', 'flasks', 'husks', 'dusks', 'tusks', 'glimpse', 'prompt', 'script', 'sculpt', 'warmth', 'width', 'depth', 'breadth', 'length', 'health', 'wealth', 'stealth', 'filth', 'earth', 'birth', 'worth', 'north', 'forth', 'mirth'],
+                    twoSyllable: ['arctic', 'asked', 'rhythm', 'isthmus', 'asthma', 'softly', 'mostly', 'ghastly', 'costly', 'swiftly', 'monthly', 'ninthly', 'firstly', 'eighths', 'widths', 'lengths', 'depths', 'months', 'hundredths', 'thousandths'],
+                    threePlus: ['architect', 'orchestra', 'prescription', 'extraordinary', 'synchronous', 'architecture', 'orchestra', 'psychiatrist', 'psychologist', 'psychology', 'chrysanthemum', 'anesthesia', 'enthusiasm', 'arithmetic', 'diphthong', 'twelfths', 'sixths', 'hundredths', 'thousandths']
+                },
+                'uncommon_patterns': {
+                    name: 'Uncommon Patterns',
+                    oneSyllable: ['colonel', 'yacht', 'corps', 'isle', 'aisle', 'debt', 'subtle', 'choir', 'ache', 'cache', 'niche', 'psych', 'quay'],
+                    twoSyllable: ['choir', 'chaos', 'quinoa', 'gnocchi', 'psyche', 'psycho', 'pseudo', 'pneuma', 'ennui', 'chasm', 'schism', 'epoch', 'chaos', 'pharaoh', 'phoenix', 'archive', 'orchid', 'scheme', 'anchor', 'stomach', 'chemical', 'chronic', 'echo', 'mechanic', 'monarch', 'technique'],
+                    threePlus: ['anemone', 'cacophony', 'onomatopoeia', 'epitome', 'hyperbole', 'mnemonic', 'synecdoche', 'bourgeois', 'silhouette', 'psychology', 'psychiatry', 'pneumonia', 'choreography', 'archaeology', 'technology', 'mythology', 'chronology', 'anachronism', 'synchronize', 'hierarchy', 'anarchy', 'monarchy', 'oligarchy', 'patriarchy', 'matriarchy', 'archipelago']
+                }
+            }
+        };
+
+        // Legacy flat arrays for backward compatibility
+        const beginnerWords = [];
+        const intermediateWords = [];
+        const advancedWords = [];
+
+        // Populate legacy arrays from sound-based structure
+        Object.values(soundBasedWords.vowels).forEach(category => {
+            beginnerWords.push(...category.oneSyllable);
+            intermediateWords.push(...category.twoSyllable);
+            advancedWords.push(...category.threePlus);
+        });
+
+        Object.values(soundBasedWords.consonants).forEach(category => {
+            beginnerWords.push(...category.oneSyllable);
+            intermediateWords.push(...category.twoSyllable);
+            advancedWords.push(...category.threePlus);
+        });
+
+        Object.values(soundBasedWords.difficult).forEach(category => {
+            beginnerWords.push(...category.oneSyllable);
+            intermediateWords.push(...category.twoSyllable);
+            advancedWords.push(...category.threePlus);
+        });
+
+        const wordSets = {
+            beginner: beginnerWords,
+            intermediate: intermediateWords,
+            advanced: advancedWords
+        };
+
+        let currentMode = 'beginner';
+        let currentSoundFilter = 'all';
+        let words = wordSets[currentMode];
+        let currentWord = '';
+        let recognition;
+        let remainingWords = [...words];
+        let usedWords = [];
+        let skippedWords = [];
+        let hasAttempted = false;
+        let soundEnabled = true;
+
+        // Helper function to get words for current sound filter
+        function getWordsForCurrentSettings() {
+            if (currentSoundFilter === 'all') {
+                return wordSets[currentMode];
+            }
+
+            // Parse the sound filter path (e.g., "vowels.ee_sound")
+            const [category, soundKey] = currentSoundFilter.split('.');
+            const soundData = soundBasedWords[category][soundKey];
+
+            if (!soundData) return [];
+
+            // Return words based on syllable mode
+            if (currentMode === 'beginner') {
+                return soundData.oneSyllable || [];
+            } else if (currentMode === 'intermediate') {
+                return soundData.twoSyllable || [];
+            } else {
+                return soundData.threePlus || [];
+            }
+        }
+
+        // Check if browser supports speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+        } else {
+            document.getElementById('feedback').textContent = 'Speech recognition not supported in this browser. Try Chrome.';
+            document.getElementById('recordBtn').disabled = true;
+        }
+
+        const recordBtn = document.getElementById('recordBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const helpBtn = document.getElementById('helpBtn');
+        const wordDisplay = document.getElementById('wordDisplay');
+        const feedback = document.getElementById('feedback');
+        const heard = document.getElementById('heard');
+        const skippedList = document.getElementById('skippedList');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+
+        function updateSkippedList() {
+            if (skippedWords.length === 0) {
+                skippedList.innerHTML = '<div class="sidebar-empty">No words skipped yet</div>';
+                clearAllBtn.disabled = true;
+            } else {
+                skippedList.innerHTML = skippedWords.map(word => `
+                    <div class="skipped-word">
+                        <span>${word}</span>
+                        <button onclick="removeSkipped('${word}')" title="Remove">×</button>
+                    </div>
+                `).join('');
+                clearAllBtn.disabled = false;
+            }
+        }
+
+        window.removeSkipped = (word) => {
+            skippedWords = skippedWords.filter(w => w !== word);
+            updateSkippedList();
+        };
+
+        clearAllBtn.addEventListener('click', () => {
+            skippedWords = [];
+            updateSkippedList();
+        });
+
+        // Sound category selection
+        const soundCategory = document.getElementById('soundCategory');
+        soundCategory.addEventListener('change', () => {
+            currentSoundFilter = soundCategory.value;
+            words = getWordsForCurrentSettings();
+
+            // Reset everything
+            remainingWords = [...words];
+            usedWords = [];
+            currentWord = '';
+            hasAttempted = false;
+
+            // Clear UI
+            wordDisplay.textContent = 'Click "Next Word" to start';
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            heard.textContent = '';
+            helpBtn.disabled = true;
+        });
+
+        // Mode selection (syllable count)
+        const modeBtns = document.querySelectorAll('.mode-btn');
+        modeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                modeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Change mode
+                currentMode = btn.dataset.mode;
+                words = getWordsForCurrentSettings();
+
+                // Reset everything
+                remainingWords = [...words];
+                usedWords = [];
+                skippedWords = [];
+                currentWord = '';
+                hasAttempted = false;
+
+                // Clear UI
+                wordDisplay.textContent = 'Click "Next Word" to start';
+                feedback.textContent = '';
+                feedback.className = 'feedback';
+                heard.textContent = '';
+                helpBtn.disabled = true;
+                updateSkippedList();
+            });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            // If moving to next word without correct pronunciation, mark as skipped
+            if (currentWord && currentWord !== 'Click "Next Word" to start') {
+                const wasCorrect = feedback.classList.contains('correct');
+                if (!wasCorrect && !skippedWords.includes(currentWord)) {
+                    skippedWords.push(currentWord);
+                    updateSkippedList();
+                }
+            }
+
+            // Reset attempt flag
+            hasAttempted = false;
+
+            // Reset if all words have been used
+            if (remainingWords.length === 0) {
+                remainingWords = [...words];
+                usedWords = [];
+            }
+
+            // Pick a random word from remaining words
+            const randomIndex = Math.floor(Math.random() * remainingWords.length);
+            currentWord = remainingWords[randomIndex];
+
+            // Move word from remaining to used
+            remainingWords.splice(randomIndex, 1);
+            usedWords.push(currentWord);
+
+            wordDisplay.textContent = currentWord;
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            heard.textContent = '';
+
+            // Enable help button when word is selected
+            helpBtn.disabled = false;
+        });
+
+        helpBtn.addEventListener('click', () => {
+            if (currentWord) {
+                const searchQuery = encodeURIComponent(`how to pronounce ${currentWord}`);
+                window.open(`https://www.google.com/search?q=${searchQuery}`, '_blank');
+            }
+        });
+
+        let audioContext;
+        let analyser;
+        let microphone;
+        let animationId;
+
+        recordBtn.addEventListener('click', async () => {
+            if (!currentWord) {
+                feedback.textContent = 'Please click "Next Word" first!';
+                return;
+            }
+
+            feedback.textContent = '';
+            heard.textContent = '';
+            recordBtn.classList.add('recording');
+            recordBtn.textContent = '🎤 Listening...';
+
+            // Start audio visualization
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphone = audioContext.createMediaStreamSource(stream);
+
+                analyser.fftSize = 256;
+                analyser.smoothingTimeConstant = 0.8;
+                microphone.connect(analyser);
+
+                visualizeSound();
+            } catch (err) {
+                console.log('Audio visualization not available:', err);
+            }
+
+            recognition.start();
+        });
+
+        function visualizeSound() {
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+            function animate() {
+                analyser.getByteFrequencyData(dataArray);
+                const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
+
+                if (average > 20) {
+                    wordDisplay.classList.add('pulsing');
+                    setTimeout(() => wordDisplay.classList.remove('pulsing'), 100);
+                }
+
+                if (recordBtn.classList.contains('recording')) {
+                    animationId = requestAnimationFrame(animate);
+                }
+            }
+
+            animate();
+        }
+
+        function stopVisualization() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+            if (microphone) {
+                microphone.disconnect();
+                microphone.mediaStream.getTracks().forEach(track => track.stop());
+            }
+            if (audioContext) {
+                audioContext.close();
+            }
+        }
+
+        // Create success sound using Web Audio API
+        function playSuccessSound() {
+            if (!soundEnabled) return;
+
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.4);
+        }
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript.toLowerCase().trim();
+            heard.textContent = `I heard: "${transcript}"`;
+            hasAttempted = true;
+
+            if (transcript === currentWord.toLowerCase()) {
+                feedback.textContent = '✓ Correct!';
+                feedback.className = 'feedback correct';
+
+                // Trigger celebration animation
+                wordDisplay.classList.add('celebrate');
+                setTimeout(() => wordDisplay.classList.remove('celebrate'), 600);
+
+                // Play success sound
+                playSuccessSound();
+
+                // Auto-advance to next word if enabled
+                if (autoAdvanceEnabled) {
+                    setTimeout(() => {
+                        nextBtn.click();
+                    }, 1500);
+                }
+
+                // Remove from skipped list if it was there
+                if (skippedWords.includes(currentWord)) {
+                    skippedWords = skippedWords.filter(w => w !== currentWord);
+                    updateSkippedList();
+                }
+            } else {
+                feedback.textContent = '✗ Try again';
+                feedback.className = 'feedback incorrect';
+            }
+        };
+
+        recognition.onend = () => {
+            recordBtn.classList.remove('recording');
+            recordBtn.textContent = '🎤 Record';
+            stopVisualization();
+        };
+
+        recognition.onerror = (event) => {
+            recordBtn.classList.remove('recording');
+            recordBtn.textContent = '🎤 Record';
+            feedback.textContent = 'Error: ' + event.error;
+            feedback.className = 'feedback incorrect';
+            stopVisualization();
+        };
+
+        // Sound toggle
+        const soundToggle = document.getElementById('soundToggle');
+        const savedSound = localStorage.getItem('sound');
+
+        if (savedSound === 'off') {
+            soundEnabled = false;
+            soundToggle.textContent = '🔇';
+            soundToggle.classList.add('muted');
+        }
+
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+            soundToggle.classList.toggle('muted');
+            localStorage.setItem('sound', soundEnabled ? 'on' : 'off');
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme');
+
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Auto-advance toggle
+        const autoAdvanceToggle = document.getElementById('autoAdvanceToggle');
+        let autoAdvanceEnabled = localStorage.getItem('autoAdvance') === 'on';
+
+        if (!autoAdvanceEnabled) {
+            autoAdvanceToggle.classList.add('disabled');
+        }
+
+        autoAdvanceToggle.addEventListener('click', () => {
+            autoAdvanceEnabled = !autoAdvanceEnabled;
+            autoAdvanceToggle.classList.toggle('disabled');
+            localStorage.setItem('autoAdvance', autoAdvanceEnabled ? 'on' : 'off');
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.code === 'Space') {
+                e.preventDefault();
+                recordBtn.click();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                nextBtn.click();
+            }
+        });
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

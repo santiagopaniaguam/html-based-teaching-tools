@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architect of Order v2.1</title>
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            /* Light Mode Default */
+            --bg-body: #f0f2f5;
+            --bg-container: #ffffff;
+            --bg-card: #ffffff;
+            --bg-nav: #e2e8f0;
+            --bg-nav-btn: #cbd5e1;
+            --bg-nav-btn-hover: #dce4eb;
+            --bg-section-intro: #f8fafc;
+            
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+
+            /* Accents */
+            --bio-color: #15803d;   /* Green */
+            --mind-color: #7e22ce;  /* Purple */
+            --latch-color: #c2410c; /* Orange */
+            --dikw-color: #0369a1;  /* Blue */
+            --quiz-color: #334155;  /* Slate */
+            
+            /* Visualization Specifics */
+            --tree-line: #cbd5e1;
+            --step-text: #fff;
+        }
+
+        /* Dark Mode Overrides */
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --bg-container: #1e293b;
+            --bg-card: #334155;
+            --bg-nav: #0f172a;
+            --bg-nav-btn: #1e293b;
+            --bg-nav-btn-hover: #334155;
+            --bg-section-intro: #334155;
+            
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #475569;
+            --shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+            --bio-color: #4ade80;
+            --mind-color: #c084fc;
+            --latch-color: #fb923c;
+            --dikw-color: #38bdf8;
+            --quiz-color: #94a3b8;
+            
+            --tree-line: #475569;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* --- Main App Container --- */
+        .app-container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--bg-container);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            overflow: hidden;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        /* --- Header & Toggle --- */
+        header {
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-text h1 { margin: 0; font-size: 1.5rem; }
+        .subtitle { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600;}
+
+        /* Dark Mode Switch */
+        .theme-switch {
+            background: none;
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .theme-switch:hover { background: var(--bg-nav-btn-hover); }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            background: var(--bg-nav);
+            padding: 10px 10px 0 10px;
+            gap: 5px;
+            overflow-x: auto; /* Allow scroll on small mobile */
+        }
+
+        nav button {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 5px;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            background: var(--bg-nav-btn);
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        nav button:hover { background: var(--bg-nav-btn-hover); color: var(--text-main); }
+        nav button.active { background: var(--bg-container); color: var(--text-main); }
+        
+        /* Indicators */
+        nav button.active::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            border-radius: 3px 3px 0 0;
+        }
+        nav button[data-tab="bio"].active::after { background: var(--bio-color); }
+        nav button[data-tab="mind"].active::after { background: var(--mind-color); }
+        nav button[data-tab="latch"].active::after { background: var(--latch-color); }
+        nav button[data-tab="dikw"].active::after { background: var(--dikw-color); }
+        nav button[data-tab="quiz"].active::after { background: var(--quiz-color); }
+
+        /* --- Content Area --- */
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Generic Section Styles --- */
+        .intro-box {
+            padding: 20px;
+            border-left: 4px solid #ccc;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+            background: var(--bg-section-intro);
+        }
+        .intro-box h2 { margin-top: 0; margin-bottom: 10px;}
+        
+        /* --- VISUALIZATION: LATCH Grid --- */
+        .latch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .latch-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .latch-card:hover { transform: translateY(-3px); border-color: var(--latch-color); }
+        .latch-icon { font-size: 1.5rem; display: block; margin-bottom: 10px; color: var(--latch-color); font-weight: bold;}
+
+        /* --- VISUALIZATION: DIKW Pyramid (FIXED) --- */
+        .dikw-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .dikw-level {
+            width: 100%;
+            text-align: center;
+            padding: 15px 10px;
+            color: white;
+            margin-bottom: 2px;
+            position: relative;
+            /* Standard trapezoid for lower levels */
+            clip-path: polygon(5% 0, 95% 0, 100% 100%, 0% 100%);
+        }
+        
+        /* FIX: Changed the top clip-path so it has a flat top instead of a sharp point */
+        .dikw-level:first-child { 
+            clip-path: polygon(20% 0, 80% 0, 100% 100%, 0% 100%); 
+            padding-top: 20px;
+            margin-bottom: 0;
+        }
+        
+        .dikw-level strong { font-size: 1.1rem; display: block; letter-spacing: 1px;}
+        .dikw-level span { font-size: 0.85rem; opacity: 0.9; }
+
+        /* --- VISUALIZATION: Bio Tree (Adapted for Dark Mode) --- */
+        .tax-tree { display: flex; flex-direction: column; gap: 8px; border-left: 2px dashed var(--tree-line); padding-left: 20px; }
+        .tax-level {
+            padding: 10px 15px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--bio-color);
+            border-radius: 4px;
+            margin-left: var(--depth);
+            font-size: 0.95rem;
+        }
+
+        /* --- Quiz Styles --- */
+        .quiz-container { max-width: 600px; margin: 0 auto; text-align: center; }
+        .option-btn {
+            display: block; width: 100%; padding: 15px; margin: 10px 0;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px; text-align: left; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-btn:hover { border-color: var(--quiz-color); transform: translateX(5px); }
+
+        .correct { border-color: #22c55e !important; background-color: rgba(34, 197, 94, 0.1) !important; }
+        .wrong { border-color: #ef4444 !important; background-color: rgba(239, 68, 68, 0.1) !important; }
+
+        .btn-action {
+            background: var(--text-main); color: var(--bg-container);
+            border: none; padding: 12px 30px; border-radius: 25px;
+            font-weight: bold; cursor: pointer; margin-top: 20px;
+        }
+
+        .hidden { display: none; }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="header-text">
+            <h1>Architect of Order</h1>
+            <span class="subtitle">Systems of Knowledge Organization</span>
+        </div>
+        <button class="theme-switch" onclick="toggleTheme()">
+            <span id="theme-icon">☀</span> Mode
+        </button>
+    </header>
+
+    <nav>
+        <button data-tab="latch" class="active" onclick="switchTab('latch')">LATCH (5 Ways)</button>
+        <button data-tab="dikw" onclick="switchTab('dikw')">DIKW (Value)</button>
+        <button data-tab="bio" onclick="switchTab('bio')">Taxonomy (Life)</button>
+        <button data-tab="mind" onclick="switchTab('mind')">Bloom (Mind)</button>
+        <button data-tab="quiz" onclick="switchTab('quiz')">Quiz</button>
+    </nav>
+
+    <div class="scroll-area">
+
+        <div id="latch" class="tab-content active">
+            <div class="intro-box" style="border-color: var(--latch-color);">
+                <h2 style="color: var(--latch-color)">The 5 Pillars (L.A.T.C.H.)</h2>
+                <p>According to information theorist Richard Saul Wurman, <strong>everything</strong> in the world can only be organized in these five ways. This is the ultimate "Meta-System".</p>
+            </div>
+
+            <div class="latch-grid">
+                <div class="latch-card">
+                    <span class="latch-icon">L</span>
+                    <h3>Location</h3>
+                    <p>Organizing by geography or spatial relation.</p>
+                    <small style="color: var(--text-muted)">Maps, Body Anatomy, Solar System</small>
+                </div>
+                <div class="latch-card">
+                    <span class="latch-icon">A</span>
+                    <h3>Alphabet</h3>
+                    <p>Organizing by arbitrary symbol sequence.</p>
+                    <small style="color: var(--text-muted)">Dictionaries, Contact Lists, Indices</small>
+                </div>
+                <div class="latch-card">
+                    <span class="latch-icon">T</span>
+                    <h3>Time</h3>
+                    <p>Organizing by chronology or sequence.</p>
+                    <small style="color: var(--text-muted)">History Timelines, Schedules, Instructions</small>
+                </div>
+                <div class="latch-card">
+                    <span class="latch-icon">C</span>
+                    <h3>Category</h3>
+                    <p>Organizing by similarity or type.</p>
+                    <small style="color: var(--text-muted)">Department Stores, Animal Species, Genres</small>
+                </div>
+                <div class="latch-card">
+                    <span class="latch-icon">H</span>
+                    <h3>Hierarchy</h3>
+                    <p>Organizing by magnitude or value (Big to Small).</p>
+                    <small style="color: var(--text-muted)">Military Ranks, File Sizes, Best-Seller Lists</small>
+                </div>
+            </div>
+        </div>
+
+        <div id="dikw" class="tab-content">
+            <div class="intro-box" style="border-color: var(--dikw-color);">
+                <h2 style="color: var(--dikw-color)">The Wisdom Pyramid (DIKW)</h2>
+                <p>This model describes how raw signals are transformed into actionable understanding. It is a hierarchy of <strong>value</strong>.</p>
+            </div>
+
+            <div class="dikw-wrapper" style="margin-top: 40px;">
+                <div class="dikw-level" style="background: #0c4a6e; width: 50%;">
+                    <strong>WISDOM</strong>
+                    <span>Applied insight. "Why?"</span>
+                </div>
+                <div class="dikw-level" style="background: #0284c7; width: 65%;">
+                    <strong>KNOWLEDGE</strong>
+                    <span>Structured info. "How?"</span>
+                </div>
+                <div class="dikw-level" style="background: #38bdf8; width: 80%;">
+                    <strong>INFORMATION</strong>
+                    <span>Contextualized data. "What?"</span>
+                </div>
+                <div class="dikw-level" style="background: #bae6fd; width: 95%; color: #000;">
+                    <strong>DATA</strong>
+                    <span>Raw symbols/Facts.</span>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px; color: var(--text-muted);">
+                <em>Example:</em> <strong>Data</strong> is 38°C. <strong>Information</strong> is knowing that is a high fever. <strong>Knowledge</strong> is taking medicine to lower it. <strong>Wisdom</strong> is resting to prevent it from happening again.
+            </p>
+        </div>
+
+        <div id="bio" class="tab-content">
+            <div class="intro-box" style="border-color: var(--bio-color);">
+                <h2 style="color: var(--bio-color)">Linnaean Taxonomy</h2>
+                <p>A <strong>Nested Hierarchy</strong> used in biology. Each level acts as a container for the levels below it.</p>
+            </div>
+            
+            <div class="tax-tree">
+                <div class="tax-level" style="--depth: 0px;">Domain: Eukarya</div>
+                <div class="tax-level" style="--depth: 15px;">Kingdom: Animalia</div>
+                <div class="tax-level" style="--depth: 30px;">Phylum: Chordata</div>
+                <div class="tax-level" style="--depth: 45px;">Class: Mammalia</div>
+                <div class="tax-level" style="--depth: 60px;">Order: Primates</div>
+                <div class="tax-level" style="--depth: 75px;">Family: Hominidae</div>
+                <div class="tax-level" style="--depth: 90px;">Genus: Homo</div>
+                <div class="tax-level" style="--depth: 105px; border-color: var(--text-main);">Species: Sapiens</div>
+            </div>
+        </div>
+
+        <div id="mind" class="tab-content">
+            <div class="intro-box" style="border-color: var(--mind-color);">
+                <h2 style="color: var(--mind-color)">Bloom's Taxonomy</h2>
+                <p>A <strong>Sequential Hierarchy</strong> of cognitive skills. You cannot effectively "Create" until you "Remember".</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column-reverse; gap:6px; max-width:500px; margin:0 auto; margin-top: 30px;">
+                <div style="background: #4c1d95; color: white; padding: 12px; text-align: center; border-radius: 4px; font-weight:bold;">6. CREATE</div>
+                <div style="background: #5b21b6; color: white; padding: 12px; text-align: center; border-radius: 4px; width: 92%; margin: 0 auto; font-weight:bold;">5. EVALUATE</div>
+                <div style="background: #6d28d9; color: white; padding: 12px; text-align: center; border-radius: 4px; width: 84%; margin: 0 auto; font-weight:bold;">4. ANALYZE</div>
+                <div style="background: #7c3aed; color: white; padding: 12px; text-align: center; border-radius: 4px; width: 76%; margin: 0 auto; font-weight:bold;">3. APPLY</div>
+                <div style="background: #8b5cf6; color: white; padding: 12px; text-align: center; border-radius: 4px; width: 68%; margin: 0 auto; font-weight:bold;">2. UNDERSTAND</div>
+                <div style="background: #a78bfa; color: white; padding: 12px; text-align: center; border-radius: 4px; width: 60%; margin: 0 auto; font-weight:bold;">1. REMEMBER</div>
+            </div>
+        </div>
+
+        <div id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <div id="quiz-active">
+                    <h2 id="q-text" style="margin-bottom: 30px;">Question</h2>
+                    <div id="opts-area"></div>
+                    <div id="feedback" style="margin-top: 20px; font-weight: bold;"></div>
+                    <button id="next-btn" class="hidden btn-action" onclick="nextQuestion()">Next</button>
+                </div>
+                
+                <div id="quiz-end" class="hidden">
+                    <h2>Knowledge Check Complete</h2>
+                    <p>Score: <span id="final-score" style="font-weight:bold; font-size:1.5rem;"></span></p>
+                    <button class="btn-action" onclick="restartQuiz()">Restart</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // --- APP DATA ---
+    const quizData = [
+        {
+            q: "According to LATCH, a Dictionary is organized by:",
+            a: "Alphabet",
+            opts: ["Location", "Time", "Alphabet", "Hierarchy"]
+        },
+        {
+            q: "In the DIKW pyramid, what comes immediately after Data?",
+            a: "Information",
+            opts: ["Wisdom", "Knowledge", "Information", "Context"]
+        },
+        {
+            q: "If you organize files by 'FileSize', which LATCH method are you using?",
+            a: "Hierarchy",
+            opts: ["Category", "Hierarchy", "Time", "Location"]
+        },
+        {
+            q: "Which organizational system works on a 'Nested' principle (groups inside groups)?",
+            a: "Linnaean Taxonomy",
+            opts: ["Bloom's Taxonomy", "Linnaean Taxonomy", "Alphabetical Sort", "Chronological Sort"]
+        },
+        {
+            q: "What is the highest level of the DIKW pyramid?",
+            a: "Wisdom",
+            opts: ["Knowledge", "Information", "Wisdom", "Data"]
+        }
+    ];
+
+    // --- STATE ---
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+    let isDarkMode = false;
+
+    // --- THEME LOGIC ---
+    function toggleTheme() {
+        const body = document.body;
+        const icon = document.getElementById('theme-icon');
+        isDarkMode = !isDarkMode;
+        
+        if (isDarkMode) {
+            body.classList.add('dark-mode');
+            icon.textContent = "☾";
+        } else {
+            body.classList.remove('dark-mode');
+            icon.textContent = "☀";
+        }
+    }
+
+    // --- TAB LOGIC ---
+    function switchTab(tabId) {
+        // Content
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        
+        // Buttons
+        document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+        document.querySelector(`button[data-tab="${tabId}"]`).classList.add('active');
+    }
+
+    // --- QUIZ LOGIC ---
+    function loadQuestion() {
+        answered = false;
+        document.getElementById('next-btn').classList.add('hidden');
+        document.getElementById('feedback').textContent = '';
+        
+        const q = quizData[currentQ];
+        document.getElementById('q-text').textContent = `${currentQ + 1}. ${q.q}`;
+        
+        const area = document.getElementById('opts-area');
+        area.innerHTML = '';
+        
+        q.opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(opt, btn);
+            area.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected, btn) {
+        if(answered) return;
+        answered = true;
+        
+        const correct = quizData[currentQ].a;
+        const feed = document.getElementById('feedback');
+        
+        if(selected === correct) {
+            score++;
+            btn.classList.add('correct');
+            feed.textContent = "Correct!";
+            feed.style.color = "var(--bio-color)";
+        } else {
+            btn.classList.add('wrong');
+            feed.textContent = `Wrong. Answer: ${correct}`;
+            feed.style.color = "#ef4444";
+            
+            // Highlight correct
+            document.querySelectorAll('.option-btn').forEach(b => {
+                if(b.textContent === correct) b.classList.add('correct');
+            });
+        }
+        document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        currentQ++;
+        if(currentQ < quizData.length) loadQuestion();
+        else showEnd();
+    }
+
+    function showEnd() {
+        document.getElementById('quiz-active').classList.add('hidden');
+        document.getElementById('quiz-end').classList.remove('hidden');
+        document.getElementById('final-score').textContent = `${score} / ${quizData.length}`;
+    }
+
+    function restartQuiz() {
+        currentQ = 0; score = 0;
+        document.getElementById('quiz-end').classList.add('hidden');
+        document.getElementById('quiz-active').classList.remove('hidden');
+        loadQuestion();
+    }
+
+    // Init
+    loadQuestion();
+    // Set initial tab active visually
+    document.querySelector(`button[data-tab="latch"]`).classList.add('active');
+</script>
+
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Agents Learning Hub</h1>
+            <p>Explore different types of AI agents and free tools to build them</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="types">Agent Types</button>
+            <button class="tab-btn" data-tab="tools">Free Tools</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+        </nav>
+
+        <main class="content">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <h2>What are AI Agents?</h2>
+                <p>AI agents are autonomous entities that perceive their environment through sensors and act upon that environment through actuators to achieve specific goals.</p>
+
+                <div class="info-card">
+                    <h3>Key Characteristics</h3>
+                    <ul>
+                        <li><strong>Autonomy:</strong> Operate without direct human intervention</li>
+                        <li><strong>Reactivity:</strong> Perceive and respond to their environment</li>
+                        <li><strong>Pro-activeness:</strong> Take initiative to achieve goals</li>
+                        <li><strong>Social Ability:</strong> Interact with other agents or humans</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Agent Types Tab -->
+            <div class="tab-content" id="types">
+                <h2>Types of AI Agents</h2>
+
+                <div class="agent-card">
+                    <h3>1. Simple Reflex Agents</h3>
+                    <p><strong>Description:</strong> These agents select actions based on the current percept, ignoring the rest of the percept history.</p>
+                    <p><strong>Example:</strong> A thermostat that turns heating on when temperature drops below a threshold</p>
+                    <p><strong>Use Case:</strong> Simple automated systems, basic chatbots</p>
+                </div>
+
+                <div class="agent-card">
+                    <h3>2. Model-Based Reflex Agents</h3>
+                    <p><strong>Description:</strong> Maintain an internal state to track aspects of the world that aren't evident in current percepts.</p>
+                    <p><strong>Example:</strong> Self-driving car tracking other vehicles' positions</p>
+                    <p><strong>Use Case:</strong> Robotics, navigation systems</p>
+                </div>
+
+                <div class="agent-card">
+                    <h3>3. Goal-Based Agents</h3>
+                    <p><strong>Description:</strong> Make decisions based on how well actions help achieve specific goals.</p>
+                    <p><strong>Example:</strong> GPS navigation finding the best route to a destination</p>
+                    <p><strong>Use Case:</strong> Path planning, game AI, automated planning</p>
+                </div>
+
+                <div class="agent-card">
+                    <h3>4. Utility-Based Agents</h3>
+                    <p><strong>Description:</strong> Use a utility function to evaluate how desirable different states are and choose actions to maximize expected utility.</p>
+                    <p><strong>Example:</strong> Recommendation systems balancing multiple factors</p>
+                    <p><strong>Use Case:</strong> Decision-making systems, optimization problems</p>
+                </div>
+
+                <div class="agent-card">
+                    <h3>5. Learning Agents</h3>
+                    <p><strong>Description:</strong> Can learn from experience and improve performance over time.</p>
+                    <p><strong>Example:</strong> AI that learns to play chess by playing games</p>
+                    <p><strong>Use Case:</strong> Machine learning applications, adaptive systems</p>
+                </div>
+
+                <div class="agent-card">
+                    <h3>6. Multi-Agent Systems</h3>
+                    <p><strong>Description:</strong> Multiple agents working together or competitively to solve complex problems.</p>
+                    <p><strong>Example:</strong> Swarm robotics, distributed AI systems</p>
+                    <p><strong>Use Case:</strong> Collaborative problem-solving, simulation</p>
+                </div>
+            </div>
+
+            <!-- Tools Tab -->
+            <div class="tab-content" id="tools">
+                <h2>Free Tools for Building AI Agents</h2>
+
+                <div class="tool-category">
+                    <h3>General AI Frameworks</h3>
+                    <div class="tool-card">
+                        <h4>LangChain</h4>
+                        <p><strong>Type:</strong> Framework for developing LLM-powered applications</p>
+                        <p><strong>Best for:</strong> Building conversational agents, RAG systems</p>
+                        <p><strong>Language:</strong> Python, JavaScript</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>AutoGen (Microsoft)</h4>
+                        <p><strong>Type:</strong> Framework for multi-agent conversations</p>
+                        <p><strong>Best for:</strong> Complex multi-agent systems</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>CrewAI</h4>
+                        <p><strong>Type:</strong> Framework for orchestrating role-playing AI agents</p>
+                        <p><strong>Best for:</strong> Collaborative agent teams</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <h3>Machine Learning Libraries</h3>
+                    <div class="tool-card">
+                        <h4>TensorFlow</h4>
+                        <p><strong>Type:</strong> Open-source ML platform</p>
+                        <p><strong>Best for:</strong> Learning agents, neural networks</p>
+                        <p><strong>Language:</strong> Python, JavaScript (TensorFlow.js)</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>PyTorch</h4>
+                        <p><strong>Type:</strong> Deep learning framework</p>
+                        <p><strong>Best for:</strong> Research, reinforcement learning agents</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>scikit-learn</h4>
+                        <p><strong>Type:</strong> Machine learning library</p>
+                        <p><strong>Best for:</strong> Traditional ML agents, classification</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <h3>Reinforcement Learning</h3>
+                    <div class="tool-card">
+                        <h4>OpenAI Gym</h4>
+                        <p><strong>Type:</strong> Toolkit for developing RL algorithms</p>
+                        <p><strong>Best for:</strong> Training goal-based and learning agents</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>Stable-Baselines3</h4>
+                        <p><strong>Type:</strong> Reliable RL implementations</p>
+                        <p><strong>Best for:</strong> RL agent development</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <h3>Chatbot & Conversational AI</h3>
+                    <div class="tool-card">
+                        <h4>Rasa</h4>
+                        <p><strong>Type:</strong> Open-source conversational AI framework</p>
+                        <p><strong>Best for:</strong> Building chatbots and virtual assistants</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>Botpress</h4>
+                        <p><strong>Type:</strong> Open-source chatbot platform</p>
+                        <p><strong>Best for:</strong> Enterprise chatbots</p>
+                        <p><strong>Language:</strong> JavaScript</p>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <h3>Game AI & Simulation</h3>
+                    <div class="tool-card">
+                        <h4>Unity ML-Agents</h4>
+                        <p><strong>Type:</strong> Training intelligent agents in games and simulations</p>
+                        <p><strong>Best for:</strong> Game AI, robotics simulation</p>
+                        <p><strong>Language:</strong> C#, Python</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>Mesa</h4>
+                        <p><strong>Type:</strong> Agent-based modeling framework</p>
+                        <p><strong>Best for:</strong> Multi-agent simulations</p>
+                        <p><strong>Language:</strong> Python</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div class="tab-content" id="quiz">
+                <h2>Test Your Knowledge</h2>
+                <div id="quiz-container">
+                    <div class="question active" data-question="1">
+                        <h3>Question 1</h3>
+                        <p>Which type of agent maintains an internal state to track aspects of the world?</p>
+                        <div class="options">
+                            <button class="option" data-answer="wrong">Simple Reflex Agent</button>
+                            <button class="option" data-answer="correct">Model-Based Reflex Agent</button>
+                            <button class="option" data-answer="wrong">Utility-Based Agent</button>
+                            <button class="option" data-answer="wrong">Learning Agent</button>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="2">
+                        <h3>Question 2</h3>
+                        <p>Which free tool is best for building conversational AI chatbots?</p>
+                        <div class="options">
+                            <button class="option" data-answer="wrong">OpenAI Gym</button>
+                            <button class="option" data-answer="correct">Rasa</button>
+                            <button class="option" data-answer="wrong">Mesa</button>
+                            <button class="option" data-answer="wrong">Unity ML-Agents</button>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="3">
+                        <h3>Question 3</h3>
+                        <p>What type of agent uses a utility function to maximize expected outcomes?</p>
+                        <div class="options">
+                            <button class="option" data-answer="wrong">Goal-Based Agent</button>
+                            <button class="option" data-answer="correct">Utility-Based Agent</button>
+                            <button class="option" data-answer="wrong">Simple Reflex Agent</button>
+                            <button class="option" data-answer="wrong">Model-Based Agent</button>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="4">
+                        <h3>Question 4</h3>
+                        <p>Which framework is specifically designed for multi-agent conversations?</p>
+                        <div class="options">
+                            <button class="option" data-answer="wrong">TensorFlow</button>
+                            <button class="option" data-answer="correct">AutoGen</button>
+                            <button class="option" data-answer="wrong">scikit-learn</button>
+                            <button class="option" data-answer="wrong">Botpress</button>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="5">
+                        <h3>Question 5</h3>
+                        <p>Which type of agent can improve its performance over time through experience?</p>
+                        <div class="options">
+                            <button class="option" data-answer="wrong">Simple Reflex Agent</button>
+                            <button class="option" data-answer="wrong">Goal-Based Agent</button>
+                            <button class="option" data-answer="correct">Learning Agent</button>
+                            <button class="option" data-answer="wrong">Model-Based Agent</button>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="6">
+                        <h3>Question 6</h3>
+                        <p>What is OpenAI Gym primarily used for?</p>
+                        <div class="options">
+                            <button class="option" data-answer="wrong">Building chatbots</button>
+                            <button class="option" data-answer="correct">Reinforcement learning training</button>
+                            <button class="option" data-answer="wrong">Web scraping</button>
+                            <button class="option" data-answer="wrong">Data visualization</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-nav">
+                    <button id="prev-btn" disabled>Previous</button>
+                    <span id="question-counter">1 / 6</span>
+                    <button id="next-btn">Next</button>
+                </div>
+
+                <div id="quiz-result" class="hidden">
+                    <h3>Quiz Complete!</h3>
+                    <p>Your Score: <span id="score">0</span> / 6</p>
+                    <p id="feedback"></p>
+                    <button id="restart-btn">Restart Quiz</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with HTML, CSS, and vanilla JavaScript | Open Source Learning Resource</p>
+</footer>
+    </div>
+
+    <script src="script.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

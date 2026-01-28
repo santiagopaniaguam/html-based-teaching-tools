@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI Personality Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="header-content">
+                    <h1>Myers-Briggs Type Indicator</h1>
+                    <nav>
+                        <a href="index.html" class="nav-link active">Test</a>
+                        <a href="infographic.html" class="nav-link">All Types</a>
+                    </nav>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                        <span class="theme-icon" id="themeIcon">🌙</span>
+                        <span id="themeText">Dark</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <div class="container">
+        <main class="test-container">
+            <div class="welcome-screen" id="welcomeScreen">
+                <h2>Discover Your Personality Type</h2>
+                <p>This test will help you discover your MBTI personality type based on four key dimensions:</p>
+                <ul>
+                    <li><strong>Extraversion (E) vs Introversion (I)</strong> - Energy source</li>
+                    <li><strong>Sensing (S) vs Intuition (N)</strong> - Information processing</li>
+                    <li><strong>Thinking (T) vs Feeling (F)</strong> - Decision making</li>
+                    <li><strong>Judging (J) vs Perceiving (P)</strong> - Lifestyle approach</li>
+                </ul>
+                <p>Answer 20 questions honestly to get your result.</p>
+                <button class="btn-primary" onclick="startTest()">Start Test</button>
+            </div>
+
+            <div class="quiz-screen hidden" id="quizScreen">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-counter" id="questionCounter">Question 1 of 20</div>
+
+                <div class="question-card">
+                    <h3 id="questionText"></h3>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                    <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="theme.js"></script>
+    <script src="app.js"></script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

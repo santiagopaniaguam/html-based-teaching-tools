@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PsychePattern: Behavioral Psychology Guide</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #334155;
+            --accent: #f8fafc;
+            --success: #dcfce7;
+            --success-text: #166534;
+            --error: #fee2e2;
+            --error-text: #991b1b;
+        }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.5; }
+        
+        /* Layout */
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background: var(--secondary); color: white; padding: 2rem 1rem; text-align: center; margin-bottom: 2rem; }
+        header h1 { margin: 0; font-size: 2rem; }
+        header p { opacity: 0.8; margin-top: 0.5rem; }
+
+        /* Navigation */
+        .nav-bar { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .nav-btn {
+            padding: 10px 24px; border: none; background: white; border-radius: 50px; 
+            font-weight: 600; cursor: pointer; color: var(--text);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: all 0.2s;
+        }
+        .nav-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.4); }
+        .nav-btn:hover:not(.active) { background: #e2e8f0; }
+
+        /* Search */
+        .search-wrapper { position: relative; margin-bottom: 2rem; }
+        #search-input {
+            width: 100%; padding: 16px; border: 2px solid #cbd5e1; border-radius: 12px;
+            font-size: 1rem; outline: none; transition: border-color 0.2s; box-sizing: border-box;
+        }
+        #search-input:focus { border-color: var(--primary); }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        
+        /* Cards */
+        .card {
+            background: var(--card); padding: 1.5rem; border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex; flex-direction: column;
+            border-top: 4px solid var(--primary);
+        }
+        .card-tag { 
+            background: var(--accent); color: var(--primary); padding: 4px 10px; 
+            border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            align-self: flex-start; margin-bottom: 1rem;
+        }
+        .card h3 { margin: 0 0 0.5rem 0; color: var(--secondary); }
+        .card p { margin: 0 0 1rem 0; font-size: 0.95rem; flex-grow: 1; }
+        .example { background: var(--bg); padding: 1rem; border-radius: 8px; font-size: 0.9rem; border-left: 3px solid var(--secondary); }
+
+        /* Quiz */
+        .hidden { display: none; }
+        .quiz-item { background: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .quiz-question { font-weight: 600; margin-bottom: 1rem; display: block; font-size: 1.1rem; }
+        .quiz-opt {
+            display: block; padding: 12px; margin: 8px 0; border: 2px solid #e2e8f0;
+            border-radius: 8px; cursor: pointer; transition: all 0.2s;
+        }
+        .quiz-opt:hover { background: var(--bg); border-color: #cbd5e1; }
+        .quiz-opt input { margin-right: 10px; }
+
+        /* Quiz Feedback */
+        .correct { background: var(--success) !important; border-color: var(--success-text) !important; color: var(--success-text); }
+        .wrong { background: var(--error) !important; border-color: var(--error-text) !important; color: var(--error-text); opacity: 0.8; }
+
+        #submit-btn {
+            width: 100%; padding: 16px; background: var(--secondary); color: white; border: none;
+            border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 1rem;
+        }
+        #submit-btn:hover { background: #0f172a; }
+        #score-board { margin-top: 2rem; padding: 1rem; text-align: center; font-size: 1.5rem; font-weight: bold; background: white; border-radius: 12px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PsychePattern 🧠</h1>
+        <p>A compendium of human behavioral biases and heuristics.</p>
+    </header>
+
+    <div class="container">
+        <nav class="nav-bar">
+            <button class="nav-btn active" onclick="setTab('learn')" id="tab-learn-btn">Library</button>
+            <button class="nav-btn" onclick="setTab('assess')" id="tab-assess-btn">Assessment</button>
+        </nav>
+
+        <div id="view-learn">
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Search for patterns (e.g. Sunk Cost, Placebo)..." onkeyup="renderLibrary()">
+            </div>
+            <div id="library-grid" class="grid"></div>
+        </div>
+
+        <div id="view-assess" class="hidden">
+            <div id="quiz-list"></div>
+            <button id="submit-btn" onclick="checkScore()">Submit Answers</button>
+            <div id="score-board" class="hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- THE DATA (30 Patterns) ---
+        const patterns = [
+            {
+                title: "Confirmation Bias",
+                category: "Cognitive Bias",
+                definition: "Searching for or interpreting information in a way that confirms one's preconceptions.",
+                example: "Ignoring news that contradicts your political view while sharing news that supports it.",
+                quizQuestion: "You only read articles that agree with your opinion. This is:",
+                options: ["Halo Effect", "Confirmation Bias", "Anchoring"],
+                correct: 1
+            },
+            {
+                title: "The Halo Effect",
+                category: "Social Psychology",
+                definition: "Positive impressions of a person in one area positively influence opinions in other areas.",
+                example: "Thinking a handsome person must also be smart and kind.",
+                quizQuestion: "A CEO is tall and good-looking, so you assume their business plan is perfect.",
+                options: ["The Halo Effect", "Social Proof", "Dunning-Kruger Effect"],
+                correct: 0
+            },
+            {
+                title: "Sunk Cost Fallacy",
+                category: "Decision Making",
+                definition: "Reluctance to abandon a course of action because of heavy investment, even when abandonment is better.",
+                example: "Finishing a boring movie just because you paid for the ticket.",
+                quizQuestion: "You keep fixing an old car because you've already spent $2000 on repairs.",
+                options: ["Loss Aversion", "Sunk Cost Fallacy", "Gambler's Fallacy"],
+                correct: 1
+            },
+            {
+                title: "Anchoring Bias",
+                category: "Negotiation",
+                definition: "Relying too heavily on the first piece of information offered (the 'anchor').",
+                example: "Thinking a $50 shirt is cheap because it was marked down from $100.",
+                quizQuestion: "The salesman starts with a high price to make the real price seem like a deal.",
+                options: ["Anchoring Bias", "Framing Effect", "Availability Heuristic"],
+                correct: 0
+            },
+            {
+                title: "The Bystander Effect",
+                category: "Social Psychology",
+                definition: "Individuals are less likely to offer help to a victim when other people are present.",
+                example: "No one calls 911 because they assume someone else in the crowd already did.",
+                quizQuestion: "You are less likely to be helped in a large crowd than if you were with just one person.",
+                options: ["Groupthink", "Bystander Effect", "Social Loafing"],
+                correct: 1
+            },
+            {
+                title: "Dunning-Kruger Effect",
+                category: "Competence",
+                definition: "People with low ability at a task overestimate their ability.",
+                example: "An amateur believing they could beat a professional after one week of practice.",
+                quizQuestion: "A beginner coder thinks they know more than the senior developer.",
+                options: ["Imposter Syndrome", "Dunning-Kruger Effect", "Optimism Bias"],
+                correct: 1
+            },
+            {
+                title: "Reciprocity",
+                category: "Social Influence",
+                definition: "The social norm of responding to a positive action with another positive action.",
+                example: "A waiter gives you a free mint, so you tip them more.",
+                quizQuestion: "A company sends you free address labels hoping you will donate money.",
+                options: ["Reciprocity", "Scarcity", "Authority"],
+                correct: 0
+            },
+            {
+                title: "Scarcity Heuristic",
+                category: "Marketing",
+                definition: "Placing higher value on an object that is scarce and lower value on one that is abundant.",
+                example: "Booking a flight because it says 'Only 2 seats left!'",
+                quizQuestion: "An ad says 'Sale ends in 1 hour!' to trigger your fear of missing out.",
+                options: ["Scarcity", "Urgency Bias", "Loss Aversion"],
+                correct: 0
+            },
+            {
+                title: "Loss Aversion",
+                category: "Economics",
+                definition: "The tendency to prefer avoiding losses to acquiring equivalent gains.",
+                example: "The pain of losing $10 is greater than the joy of finding $10.",
+                quizQuestion: "You hold onto a losing stock because you don't want to accept the loss.",
+                options: ["Endowment Effect", "Loss Aversion", "Status Quo Bias"],
+                correct: 1
+            },
+            {
+                title: "Gambler's Fallacy",
+                category: "Probability",
+                definition: "Believing that if an event happens frequently in the past, it is less likely to happen in the future.",
+                example: "Betting on 'Red' because 'Black' has hit 5 times in a row.",
+                quizQuestion: "A coin flipped heads 10 times. You bet tails MUST be next.",
+                options: ["Gambler's Fallacy", "Hot Hand Fallacy", "Clustering Illusion"],
+                correct: 0
+            },
+            {
+                title: "Social Proof",
+                category: "Social Influence",
+                definition: "People copy the actions of others in an attempt to undertake behavior in a given situation.",
+                example: "Going to a busy restaurant instead of an empty one because it 'must be better'.",
+                quizQuestion: "A website displays '10,000 people bought this' to convince you to buy.",
+                options: ["Authority", "Social Proof", "Liking"],
+                correct: 1
+            },
+            {
+                title: "Baader-Meinhof Phenomenon",
+                category: "Perception",
+                definition: "The illusion that something has happened more frequently recently because you just learned about it.",
+                example: "Learning a new word and suddenly hearing it everywhere.",
+                quizQuestion: "You buy a specific car and suddenly see that car everywhere on the road.",
+                options: ["Frequency Illusion", "Priming", "Recency Bias"],
+                correct: 0
+            },
+            {
+                title: "Placebo Effect",
+                category: "Medical/Psych",
+                definition: "A beneficial effect produced by a placebo treatment, due to the patient's belief in that treatment.",
+                example: "Feeling pain relief after taking a sugar pill you thought was medicine.",
+                quizQuestion: "Drinking decaf coffee but feeling energetic because you thought it was caffeinated.",
+                options: ["Nocebo Effect", "Placebo Effect", "Conditioning"],
+                correct: 1
+            },
+            {
+                title: "Paradox of Choice",
+                category: "Decision Making",
+                definition: "Having too many options can cause stress rather than happiness.",
+                example: "Walking out of a store because there were too many types of jam to choose from.",
+                quizQuestion: "Sales drop when a store displays 24 options instead of 6.",
+                options: ["Analysis Paralysis", "Paradox of Choice", "Decision Fatigue"],
+                correct: 1
+            },
+            {
+                title: "Spotlight Effect",
+                category: "Self-Perception",
+                definition: "Overestimating how much others notice your appearance or behavior.",
+                example: "Thinking everyone is staring at a tiny stain on your shirt.",
+                quizQuestion: "You are afraid to dance because you think everyone is watching you closely.",
+                options: ["Spotlight Effect", "Narcissism", "Social Anxiety"],
+                correct: 0
+            },
+            {
+                title: "Survivorship Bias",
+                category: "Logic",
+                definition: "Concentrating on the people/things that 'survived' a process and overlooking those that didn't.",
+                example: "Thinking dropping out of college is good because Bill Gates succeeded, ignoring those who failed.",
+                quizQuestion: "Analyzing only the planes that returned from war to decide where to add armor.",
+                options: ["Confirmation Bias", "Selection Bias", "Survivorship Bias"],
+                correct: 2
+            },
+            {
+                title: "Fundamental Attribution Error",
+                category: "Social Psych",
+                definition: "Under-emphasizing situational explanations for others' behavior while over-emphasizing personality.",
+                example: "Thinking a waiter is rude (personality) instead of busy (situation).",
+                quizQuestion: "Someone cuts you off in traffic. You assume they are a jerk, not that they have an emergency.",
+                options: ["Fundamental Attribution Error", "Self-Serving Bias", "Actor-Observer Bias"],
+                correct: 0
+            },
+            {
+                title: "Groupthink",
+                category: "Group Dynamics",
+                definition: "The desire for harmony in the group results in an irrational decision-making outcome.",
+                example: "A team agrees to a bad plan because no one wants to argue with the leader.",
+                quizQuestion: "No one raised safety concerns in the meeting to avoid conflict.",
+                options: ["Groupthink", "Polarization", "Social Loafing"],
+                correct: 0
+            },
+            {
+                title: "Mere Exposure Effect",
+                category: "Perception",
+                definition: "People tend to develop a preference for things merely because they are familiar with them.",
+                example: "Starting to like a pop song after hearing it on the radio 20 times.",
+                quizQuestion: "You vote for a candidate simply because you saw their name on signs the most.",
+                options: ["Mere Exposure Effect", "Availability Heuristic", "Priming"],
+                correct: 0
+            },
+            {
+                title: "Foot-in-the-Door",
+                category: "Persuasion",
+                definition: "Getting a person to agree to a large request by first having them agree to a modest request.",
+                example: "Asking to borrow a pen, then later asking to borrow $5.",
+                quizQuestion: "A petitioner asks you to sign a paper, then asks for a donation.",
+                options: ["Door-in-the-Face", "Foot-in-the-Door", "Low-Balling"],
+                correct: 1
+            },
+            {
+                title: "Door-in-the-Face",
+                category: "Persuasion",
+                definition: "Making a large request that will be turned down, followed by a smaller request.",
+                example: "Asking for $100 (No), then asking for $10 (Yes).",
+                quizQuestion: "A child asks for a pony, gets rejected, then asks for a hamster and gets a yes.",
+                options: ["Door-in-the-Face", "Anchoring", "Reciprocity"],
+                correct: 0
+            },
+            {
+                title: "Priming",
+                category: "Memory",
+                definition: "Exposure to one stimulus influences a response to a subsequent stimulus.",
+                example: "Seeing the word 'Yellow' makes you faster at recognizing the word 'Banana'.",
+                quizQuestion: "Holding a hot drink makes you rate a stranger's personality as 'warmer'.",
+                options: ["Framing", "Priming", "Conditioning"],
+                correct: 1
+            },
+            {
+                title: "Cognitive Dissonance",
+                category: "Cognition",
+                definition: "Mental discomfort from holding two conflicting beliefs or values.",
+                example: "A smoker knowing smoking is bad but justifying it by saying 'I'll quit soon'.",
+                quizQuestion: "You justify buying a car you can't afford by saying 'it's an investment'.",
+                options: ["Buyer's Remorse", "Cognitive Dissonance", "Rationalization"],
+                correct: 1
+            },
+            {
+                title: "Zeigarnik Effect",
+                category: "Memory",
+                definition: "Uncompleted or interrupted tasks are remembered better than completed tasks.",
+                example: "A waiter remembers an order perfectly until it is served, then forgets it.",
+                quizQuestion: "You can't stop thinking about the cliffhanger ending of a TV show.",
+                options: ["Zeigarnik Effect", "Recency Effect", "Primacy Effect"],
+                correct: 0
+            },
+            {
+                title: "Decoy Effect",
+                category: "Marketing",
+                definition: "Preferences change between two options when a third 'decoy' option is presented.",
+                example: "Small popcorn $3, Medium $6.50, Large $7. You buy Large because Medium makes it look like a deal.",
+                quizQuestion: "A print-only subscription is priced the same as print+digital to make the combo look better.",
+                options: ["Decoy Effect", "Framing", "Bundling"],
+                correct: 0
+            },
+            {
+                title: "Barnum Effect",
+                category: "Personality",
+                definition: "Accepting vague personality descriptions as specifically applicable to oneself.",
+                example: "Believing a generic horoscope describes your life perfectly.",
+                quizQuestion: "You think a generic personality test result describes you perfectly.",
+                options: ["Barnum Effect", "Confirmation Bias", "Self-Fulfilling Prophecy"],
+                correct: 0
+            },
+            {
+                title: "IKEA Effect",
+                category: "Value",
+                definition: "Consumers place a disproportionately high value on products they partially created.",
+                example: "Loving a wobbly table more than a store-bought one because you built it.",
+                quizQuestion: "You refuse to throw away a bad painting because you painted it yourself.",
+                options: ["Sunk Cost", "IKEA Effect", "Endowment Effect"],
+                correct: 1
+            },
+            {
+                title: "Framing Effect",
+                category: "Communication",
+                definition: "Decisions are influenced by how information is presented (framed).",
+                example: "Preferring '90% Lean' meat over '10% Fat' meat.",
+                quizQuestion: "A surgery has a '95% survival rate' vs '5% death rate'. You choose the first.",
+                options: ["Framing Effect", "Anchoring", "Positivity Bias"],
+                correct: 0
+            },
+            {
+                title: "Availability Heuristic",
+                category: "Decision Making",
+                definition: "Relying on immediate examples that come to mind when evaluating a topic.",
+                example: "Fearing plane crashes because of the news, despite cars being more dangerous.",
+                quizQuestion: "You think shark attacks are common because you saw one on the news.",
+                options: ["Availability Heuristic", "Representativeness Heuristic", "Negativity Bias"],
+                correct: 0
+            },
+            {
+                title: "Pygmalion Effect",
+                category: "Performance",
+                definition: "Higher expectations lead to an increase in performance.",
+                example: "A teacher expects a student to be smart, so the student actually performs better.",
+                quizQuestion: "Your boss expects you to fail, so you lose motivation and do fail.",
+                options: ["Golem Effect", "Pygmalion Effect", "Self-Efficacy"],
+                correct: 0
+            }
+        ];
+
+        // --- APP LOGIC ---
+
+        function init() {
+            renderLibrary();
+            renderQuiz();
+        }
+
+        // 1. Navigation
+        function setTab(tab) {
+            // Toggle Views
+            document.getElementById('view-learn').classList.toggle('hidden', tab !== 'learn');
+            document.getElementById('view-assess').classList.toggle('hidden', tab !== 'assess');
+            
+            // Toggle Buttons
+            document.getElementById('tab-learn-btn').classList.toggle('active', tab === 'learn');
+            document.getElementById('tab-assess-btn').classList.toggle('active', tab === 'assess');
+        }
+
+        // 2. Render Library
+        function renderLibrary() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const grid = document.getElementById('library-grid');
+            grid.innerHTML = '';
+
+            const filtered = patterns.filter(p => 
+                p.title.toLowerCase().includes(query) || 
+                p.definition.toLowerCase().includes(query)
+            );
+
+            if(filtered.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 20px;">No patterns found matching that search.</p>';
+                return;
+            }
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <span class="card-tag">${p.category}</span>
+                    <h3>${p.title}</h3>
+                    <p>${p.definition}</p>
+                    <div class="example"><strong>Ex:</strong> ${p.example}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 3. Render Quiz
+        function renderQuiz() {
+            const list = document.getElementById('quiz-list');
+            list.innerHTML = '';
+
+            patterns.forEach((p, idx) => {
+                const item = document.createElement('div');
+                item.className = 'quiz-item';
+                
+                let opts = '';
+                p.options.forEach((opt, optIdx) => {
+                    opts += `
+                        <label class="quiz-opt" id="q${idx}-opt${optIdx}">
+                            <input type="radio" name="q${idx}" value="${optIdx}">
+                            ${opt}
+                        </label>
+                    `;
+                });
+
+                item.innerHTML = `
+                    <span class="quiz-question">Q${idx + 1}: ${p.quizQuestion}</span>
+                    ${opts}
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // 4. Grade Quiz
+        function checkScore() {
+            let score = 0;
+            let answered = 0;
+
+            patterns.forEach((p, idx) => {
+                // Get user selection
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                
+                // Clear previous colors
+                p.options.forEach((_, optIdx) => {
+                    document.getElementById(`q${idx}-opt${optIdx}`).classList.remove('correct', 'wrong');
+                });
+
+                // Highlight Correct Answer (Always show this)
+                document.getElementById(`q${idx}-opt${p.correct}`).classList.add('correct');
+
+                if(selected) {
+                    answered++;
+                    const val = parseInt(selected.value);
+                    if(val === p.correct) {
+                        score++;
+                    } else {
+                        // Highlight Wrong Selection
+                        document.getElementById(`q${idx}-opt${val}`).classList.add('wrong');
+                    }
+                }
+            });
+
+            const board = document.getElementById('score-board');
+            board.classList.remove('hidden');
+            board.innerHTML = `You scored ${score} / ${patterns.length}`;
+            board.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Start App
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>

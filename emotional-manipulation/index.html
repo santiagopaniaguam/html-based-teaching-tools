@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotional Manipulation Awareness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a35;
+            --bg-tertiary: #252547;
+            --bg-card: #1e1e3f;
+            --text-primary: #e0e0ff;
+            --text-secondary: #a0a0c0;
+            --text-tertiary: #707090;
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --border-color: #2d2d50;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        body.light-mode {
+            --bg-primary: #f8f9ff;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f0f1ff;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --text-tertiary: #7a7a9a;
+            --border-color: #e0e0f0;
+            --shadow: 0 10px 40px rgba(99, 102, 241, 0.1);
+            --shadow-lg: 0 20px 60px rgba(99, 102, 241, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .theme-icon {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover .theme-icon {
+            transform: rotate(20deg);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: var(--bg-secondary);
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px 28px;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .tab-btn.active {
+            color: white;
+        }
+
+        .tab-btn.active::before {
+            opacity: 1;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: var(--bg-tertiary);
+            transform: translateY(-2px);
+        }
+
+        .content-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            font-weight: 600;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 70%;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .tactic {
+            background: var(--bg-card);
+            padding: 20px 24px;
+            margin: 15px 0;
+            border-left: 4px solid var(--accent-primary);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .tactic:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow);
+            border-left-width: 6px;
+        }
+
+        .tactic h3 {
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .tactic p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .warning-signs {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .warning-signs li {
+            padding: 12px 20px;
+            margin: 8px 0;
+            background: var(--bg-card);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-secondary);
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .warning-signs li:hover {
+            transform: translateX(5px);
+            background: var(--bg-tertiary);
+        }
+
+        .question {
+            background: var(--bg-card);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .question h3 {
+            margin-bottom: 18px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-primary);
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            margin-right: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .option input[type="radio"]:checked {
+            border-color: var(--accent-primary);
+            background: var(--accent-primary);
+        }
+
+        .option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .option:has(input[type="radio"]:checked) {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-primary);
+        }
+
+        button[type="submit"] {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.6);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+
+        #results {
+            display: none;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 30px;
+            animation: slideUp 0.5s ease;
+            border-left: 5px solid;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #results.low-risk {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+        }
+
+        #results.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--warning);
+        }
+
+        #results.alert {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger);
+        }
+
+        #results h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        #results h3 {
+            font-size: 1.5rem;
+            margin: 15px 0;
+        }
+
+        #results.low-risk h3 {
+            color: var(--success);
+        }
+
+        #results.warning h3 {
+            color: var(--warning);
+        }
+
+        #results.alert h3 {
+            color: var(--danger);
+        }
+
+        #results ul {
+            margin: 15px 0 15px 25px;
+        }
+
+        #results li {
+            padding: 5px 0;
+            color: var(--text-secondary);
+        }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: width 0.8s ease;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .content-card {
+                padding: 25px;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+            }
+
+            .container {
+                margin-top: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <svg class="theme-icon" fill="currentColor" viewBox="0 0 20 20">
+            <path class="sun-icon" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Emotional Manipulation</h1>
+            <p class="subtitle">Awareness & Assessment Tool</p>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('learn')">
+                <span>📚 Learn</span>
+            </button>
+            <button class="tab-btn" onclick="showTab('test')">
+                <span>✓ Take Assessment</span>
+            </button>
+        </div>
+
+        <div class="content-card">
+            <div id="learn-section" class="section active">
+                <h2>What is Emotional Manipulation?</h2>
+                <p>Emotional manipulation is when someone tries to control or influence you by exploiting your emotions, often making you feel guilty, confused, or responsible for their feelings and actions.</p>
+
+                <h2>Common Manipulation Tactics</h2>
+
+                <div class="tactic">
+                    <h3>1. Gaslighting</h3>
+                    <p>Making you question your own reality, memory, or perceptions. Example: "That never happened, you're remembering it wrong."</p>
+                </div>
+
+                <div class="tactic">
+                    <h3>2. Guilt-Tripping</h3>
+                    <p>Making you feel guilty for things that aren't your responsibility. Example: "After all I've done for you, this is how you treat me?"</p>
+                </div>
+
+                <div class="tactic">
+                    <h3>3. Playing the Victim</h3>
+                    <p>Always positioning themselves as the victim to avoid accountability. Example: "Why does everyone always attack me?"</p>
+                </div>
+
+                <div class="tactic">
+                    <h3>4. Love Bombing & Withdrawal</h3>
+                    <p>Overwhelming you with affection, then suddenly withdrawing it to keep you off-balance.</p>
+                </div>
+
+                <div class="tactic">
+                    <h3>5. Silent Treatment</h3>
+                    <p>Refusing to communicate as a form of punishment or control.</p>
+                </div>
+
+                <div class="tactic">
+                    <h3>6. Triangulation</h3>
+                    <p>Bringing a third person into the dynamic to make you feel insecure or jealous.</p>
+                </div>
+
+                <div class="tactic">
+                    <h3>7. Moving the Goalposts</h3>
+                    <p>Constantly changing expectations so you can never meet them.</p>
+                </div>
+
+                <h2>Warning Signs</h2>
+                <ul class="warning-signs">
+                    <li>You constantly second-guess yourself</li>
+                    <li>You feel like you're walking on eggshells</li>
+                    <li>You feel responsible for their emotions</li>
+                    <li>You find yourself constantly apologizing</li>
+                    <li>You feel confused or crazy after interactions</li>
+                    <li>Your boundaries are regularly dismissed</li>
+                    <li>You feel isolated from friends and family</li>
+                </ul>
+            </div>
+
+            <div id="test-section" class="section">
+                <h2>Are You Experiencing Emotional Manipulation?</h2>
+                <p>Answer the following questions honestly based on a specific relationship in your life.</p>
+
+                <form id="quiz-form">
+                    <div class="question">
+                        <h3>1. Does this person make you doubt your own memory or perception of events?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. Do you feel like you're constantly walking on eggshells around them?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. Does this person use guilt to get what they want from you?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>4. Do they dismiss or ignore your boundaries?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>5. Do you find yourself constantly apologizing, even when you haven't done anything wrong?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>6. Does this person refuse to take responsibility for their actions and blame you instead?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q6" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>7. Do they use the silent treatment or withdraw affection as punishment?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q7" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>8. Do you feel emotionally drained or exhausted after spending time with them?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q8" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>9. Does this person minimize your feelings or tell you you're too sensitive?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q9" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>10. Do you feel isolated from friends or family because of this relationship?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q10" value="0" required>
+                                Never
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="1">
+                                Rarely
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="2">
+                                Sometimes
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="3">
+                                Often
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="4">
+                                Very Often
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit">Get Results</button>
+                </form>
+
+                <div id="results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const sunIcon = document.querySelector('.sun-icon');
+            const isLight = document.body.classList.contains('light-mode');
+
+            if (isLight) {
+                sunIcon.setAttribute('d', 'M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z');
+            } else {
+                sunIcon.setAttribute('d', 'M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z');
+            }
+        }
+
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+            updateThemeIcon();
+        });
+
+        // Tab switching
+        function showTab(tab) {
+            const learnSection = document.getElementById('learn-section');
+            const testSection = document.getElementById('test-section');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+
+            if (tab === 'learn') {
+                learnSection.classList.add('active');
+                testSection.classList.remove('active');
+                tabButtons[0].classList.add('active');
+                tabButtons[1].classList.remove('active');
+            } else {
+                learnSection.classList.remove('active');
+                testSection.classList.add('active');
+                tabButtons[0].classList.remove('active');
+                tabButtons[1].classList.add('active');
+            }
+        }
+
+        // Quiz submission
+        document.getElementById('quiz-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            let totalScore = 0;
+            for (let i = 1; i <= 10; i++) {
+                const answer = document.querySelector(`input[name="q${i}"]:checked`);
+                if (answer) {
+                    totalScore += parseInt(answer.value);
+                }
+            }
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.className = '';
+
+            const percentage = (totalScore / 40) * 100;
+
+            let resultHTML = '<div class="score-display">';
+            resultHTML += `<div style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; margin-bottom: 5px;">YOUR SCORE</div>`;
+            resultHTML += `<div style="font-size: 2.5rem;">${totalScore} <span style="font-size: 1.5rem; color: var(--text-secondary)">/ 40</span></div>`;
+            resultHTML += '<div class="progress-bar"><div class="progress-fill" style="width: ' + percentage + '%"></div></div>';
+            resultHTML += '</div>';
+
+            if (totalScore <= 8) {
+                resultsDiv.classList.add('low-risk');
+                resultHTML += '<h3>Low Risk</h3>';
+                resultHTML += '<p>Based on your responses, you appear to have a healthy relationship dynamic with minimal signs of emotional manipulation. Continue to maintain your boundaries and trust your instincts.</p>';
+            } else if (totalScore <= 16) {
+                resultsDiv.classList.add('warning');
+                resultHTML += '<h3>Moderate Concern</h3>';
+                resultHTML += '<p>You are experiencing some signs of emotional manipulation. Pay attention to these patterns and consider:</p>';
+                resultHTML += '<ul>';
+                resultHTML += '<li>Setting clearer boundaries</li>';
+                resultHTML += '<li>Trusting your feelings and perceptions</li>';
+                resultHTML += '<li>Talking to a trusted friend or counselor</li>';
+                resultHTML += '<li>Documenting concerning behaviors</li>';
+                resultHTML += '</ul>';
+            } else if (totalScore <= 28) {
+                resultsDiv.classList.add('alert');
+                resultHTML += '<h3>Significant Concern</h3>';
+                resultHTML += '<p>Your responses indicate a pattern of emotional manipulation in this relationship. This is affecting your wellbeing. Consider:</p>';
+                resultHTML += '<ul>';
+                resultHTML += '<li>Speaking with a mental health professional</li>';
+                resultHTML += '<li>Reconnecting with your support network</li>';
+                resultHTML += '<li>Creating a safety plan if needed</li>';
+                resultHTML += '<li>Learning about healthy relationship dynamics</li>';
+                resultHTML += '</ul>';
+            } else {
+                resultsDiv.classList.add('alert');
+                resultHTML += '<h3>High Concern</h3>';
+                resultHTML += '<p>Your responses suggest you are experiencing significant emotional manipulation. This is a serious situation that requires support. Please:</p>';
+                resultHTML += '<ul>';
+                resultHTML += '<li>Reach out to a therapist or counselor immediately</li>';
+                resultHTML += '<li>Contact a domestic violence hotline for guidance</li>';
+                resultHTML += '<li>Develop a safety plan with professional help</li>';
+                resultHTML += '<li>Remember: This is not your fault</li>';
+                resultHTML += '</ul>';
+                resultHTML += '<p style="margin-top: 15px;"><strong>Resources:</strong><br>';
+                resultHTML += 'National Domestic Violence Hotline: 1-800-799-7233<br>';
+                resultHTML += 'Crisis Text Line: Text HOME to 741741</p>';
+            }
+
+            resultHTML += '<p style="margin-top: 20px; font-style: italic; color: var(--text-tertiary); font-size: 0.9rem;">Note: This test is for educational purposes only and is not a substitute for professional advice.</p>';
+
+            resultsDiv.innerHTML = resultHTML;
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+<div id="santiago-footer" style="position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.4); color: #fff; text-align: center; padding: 4px; font-size: 10px; z-index: 9999;">Built by Santiago Paniagua in MED-COL</div>
+</body>
+</html>
